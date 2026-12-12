@@ -659,6 +659,8 @@ Pré-requisito do documento: validar num protótipo navegável antes de publicar
 ## Arquitetura dos planos — DIRETRIZ OFICIAL (André, 12/12/2026)
 Vale para todas as próximas decisões de produto e sobre qualquer regra antiga de conta grátis × Premium que conflite com ela. **Ainda não implementada no site**: é a referência para os próximos ciclos.
 
+**No site, nada disto aparece em tabela comparativa (Gratuito × Premium) nem como lista de regras.** A tabela abaixo é só referência interna. Para o usuário, comunicar apenas a lógica, em texto corrido: a pessoa descobre os 3 ingressos, constrói o perfil, ganha 1 sorteio personalizado por mês e, para ter o acervo completo, assina.
+
 A Maratona (jornada dos 3 ingressos) é só o mecanismo de aquisição e coleta de preferências do funil. NÃO é um produto vendido pelo PCF.
 
 | Funcionalidade | Gratuito | Premium |
