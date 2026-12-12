@@ -9,7 +9,7 @@
 <link rel="canonical" href="https://pipocacomfeijao.com.br/">
 <!-- 11/12/2026 (Ciclo 3): dados estruturados para o Google (organização e site). Em /assinatura, o functions/_middleware.js troca título, canonical e acrescenta a oferta. -->
 <script type="application/ld+json" id="ld-site">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://pipocacomfeijao.com.br/#org","name":"Pipoca com Feijão","url":"https://pipocacomfeijao.com.br/","logo":"https://pipocacomfeijao.com.br/icons/icon-512.png","sameAs":["https://www.instagram.com/pipocacomfeijao1"],"email":"contato@pipocacomfeijao.com.br"},{"@type":"WebSite","@id":"https://pipocacomfeijao.com.br/#site","name":"Pipoca com Feijão","url":"https://pipocacomfeijao.com.br/","inLanguage":"pt-BR","description":"Curadoria de filmes que fogem do óbvio: indicações personalizadas, Grau de feijão e onde assistir cada filme.","publisher":{"@id":"https://pipocacomfeijao.com.br/#org"}}]}</script>
-<meta name="description" content="Uma curadoria de filmes que dificilmente chegariam até você. Responda 7 perguntas em cerca de 1 minuto e receba 3 indicações grátis.">
+<meta name="description" content="Uma curadoria de filmes que dificilmente chegariam até você. Responda 7 perguntas em cerca de 1 minuto e resgate 3 ingressos grátis.">
 <!-- Ícone da tela inicial (Etapa 4): gerado por scripts/icones.py a partir de public/icons/fonte.png. A imagem de compartilhamento (og:image) é /compartilhar.jpg -->
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png?v=4">
@@ -1896,6 +1896,12 @@ li:has(>.fa.dupla)::before,li:has(>.fa.dupla)::after{top:86px}
 .tkc .tkm .fa .fwhy{max-width:calc(100% - 110px)}
 .chf .fa.dupla{height:76px}.chf .fa .fwhy{max-width:calc(100% - 70px)}
 #list li.rvopen .fa.dupla{height:52px}
+/* 12/12/2026 (vídeo de teste): visitante nunca vê catálogo, abas, filtros nem o botão da Comunidade (mesmo com um login antigo salvo no aparelho);
+   conta grátis logada vê a Maratona, sem o conteúdo de visitante (Como funciona só pelo menu, em #como); filtros só no 3º ingresso (body.mfilt) */
+body.visitor .bar,body.visitor #list,body.visitor #stats,body.visitor #sstats,body.visitor .comub,body.visitor #cview{display:none!important}
+body.guest:not(.visitor):not(.salespage) .vsec.como:not(:target),body.guest:not(.visitor):not(.salespage) .vsec.hdemo,body.guest:not(.visitor):not(.salespage) #comu,body.guest:not(.visitor):not(.salespage) .vsec.assin{display:none!important}
+body.guest:not(.mfilt) .bar{display:none!important}
+@media(max-width:899px){.mtks{align-items:flex-start}}
 </style>
 </head>
 <body class="guest visitor"><script>/* 10/12/2026: /assinatura mostra só a página de vendas */if(/^\/assinatura\/?$/.test(location.pathname)){document.body.classList.add("salespage");document.title="Assinatura e planos · Pipoca com Feijão";}</script><script>/* 08/12/2026: aplica o último login salvo antes do primeiro desenho da tela (sem piscar "Entrar" ao atualizar) */try{var t=0;for(var i=0;i<localStorage.length;i++)if(/^sb-.*-auth-token$/.test(localStorage.key(i)))t=1;var m=t&&JSON.parse(localStorage.getItem("fdc:me")||"null");if(m&&m.loggedIn){var b=document.body;b.classList.remove("visitor");if(m.admin||m.active)b.classList.remove("guest");b.classList.add("pre");}}catch(e){}</script><script>/* 11/12/2026 (André): 1ª página de quem nunca resgatou um ingresso (e de quem vem do Instagram): só a marca, o título, o botão e o microtexto. Depois do 1º ingresso, a página completa. */try{var ua=navigator.userAgent||"",B=document.body,ig=/Instagram|FBAN|FBAV|FB_IAB|FBIOS|Threads|TikTok|musical_ly|Bytedance/i.test(ua)||/[?&]utm_source=instagram\b/i.test(location.search),ja=!!localStorage.getItem("pcf:resgatou")||/"pv"/.test(localStorage.getItem("fdc:trilha")||"");if(B.classList.contains("visitor")&&!B.classList.contains("salespage")&&!/[?&](trilha|ref|creditos|renovar|v)=|^\/f\//.test(location.search+location.pathname)&&(ig||!ja)){B.classList.add("entrada");if(ig)B.classList.add("igmode");}}catch(e){}</script>
@@ -1921,8 +1927,8 @@ li:has(>.fa.dupla)::before,li:has(>.fa.dupla)::after{top:86px}
 <section class="vsec como" id="como" aria-labelledby="comoT"><p class="vkick">Como funciona</p><h2 id="comoT">Do seu humor atual ao filme certo em 1 minuto.</h2>
 <ol class="passos">
 <li><span class="pn" aria-hidden="true">1</span><b>Conte o que você quer sentir</b><p>Responda a 7 perguntas rápidas sobre seu momento, seus gostos e o tipo de experiência que procura. Você também escolhe seu Grau de feijão: de 1 a 10, o quanto está disposto a sair do convencional.</p></li>
-<li><span class="pn" aria-hidden="true">2</span><b>Receba 3 indicações feitas para você</b><p>Descubra 3 filmes escolhidos entre mais de 500 títulos de mais de 40 países. Cada indicação vem acompanhada de uma explicação sobre por que aquele filme combina com você. A primeira aparece na hora; as outras duas chegam pelo Chat e pelos Filtros.</p></li>
-<li><span class="pn" aria-hidden="true">3</span><b>Descubra muito além das indicações</b><p>Veja onde assistir a cada filme em plataformas oficiais. Com a assinatura, você desbloqueia o catálogo completo, acesso ao curador pelo chat e seu Perfil Cinematográfico: uma forma de conhecer melhor seus gostos e explorar novos caminhos.</p></li>
+<li><span class="pn" aria-hidden="true">2</span><b>Resgate 3 ingressos feitos para você</b><p>Descubra 3 filmes escolhidos entre mais de 500 títulos de mais de 40 países. Cada ingresso vem com uma explicação sobre por que aquele filme combina com você. O primeiro sai na hora, pelo quiz; o segundo, numa conversa no Chat; o terceiro, cruzando os Filtros.</p></li>
+<li><span class="pn" aria-hidden="true">3</span><b>Descubra muito além das indicações</b><p>Veja onde assistir a cada filme em plataformas oficiais. Suas escolhas formam o seu Perfil Cinematográfico, um retrato do seu gosto. Com a assinatura, você desbloqueia o catálogo completo e o curador no chat, sempre que quiser.</p></li>
 </ol>
 </section>
 <section class="vsec hdemo" aria-label="Exemplo de ingresso"><p class="vkick">Exemplo do seu ingresso</p><div class="hdx"><div class="democ tilt" data-demo></div><div class="hnext"><p>Seu próximo filme está a 7 perguntas daqui.</p><button type="button" class="hrb" data-trilha><span class="hr7" aria-hidden="true">1</span>Resgatar meu primeiro ingresso</button></div></div></section>
@@ -1939,7 +1945,7 @@ li:has(>.fa.dupla)::before,li:has(>.fa.dupla)::after{top:86px}
 <section class="vsec assin" id="assinatura" aria-labelledby="asT">
 <p class="vkick">Assinatura · Acervo Completo</p>
 <h2 id="asT">Você nunca mais precisa depender de sorte para encontrar um bom filme.</h2>
-<p class="vlead">Com a assinatura, as descobertas não terminam nas três indicações grátis: o acervo completo, o curador e um retrato do seu gosto ficam à sua disposição sempre que você quiser.</p>
+<p class="vlead">Com a assinatura, as descobertas não terminam nos três ingressos da Maratona: o acervo completo, o curador e um retrato do seu gosto ficam à sua disposição sempre que você quiser.</p>
 
 <div class="agrp sp-only">
 <div><h3>🎲 Descubra sem limites</h3><ul><li>Indicações ilimitadas</li><li>Catálogo completo, com mais de 500 títulos</li><li>Filtros por premissa, emoção e Grau de feijão</li><li>Onde assistir cada filme</li><li>Um acervo em constante descoberta</li></ul></div>
@@ -1957,7 +1963,7 @@ li:has(>.fa.dupla)::before,li:has(>.fa.dupla)::after{top:86px}
 <p class="aextra sp-only">⚡ Quer mais indicações do curador? Assinantes podem comprar créditos extras na carteira, no cartão: 5 por R$ 9,90 ou 10 por R$ 12,90.</p>
 <div class="faq" aria-labelledby="faqT"><h3 id="faqT">Perguntas frequentes</h3>
 <details><summary>O Pipoca com Feijão exibe os filmes?</summary><p>Não. Somos uma curadoria: indicamos os filmes e mostramos em quais plataformas oficiais eles estão disponíveis.</p></details>
-<details><summary>Posso experimentar antes de assinar?</summary><p>Sim. A trilha de 7 perguntas é grátis e leva cerca de 1 minuto. Com uma conta gratuita (só o e-mail), você recebe 3 indicações personalizadas de uma vez, cada uma com o motivo da escolha.</p></details>
+<details><summary>Posso experimentar antes de assinar?</summary><p>Sim. A trilha de 7 perguntas é grátis e leva cerca de 1 minuto. Com uma conta gratuita (só o e-mail), você resgata os 3 ingressos da Maratona: o 1º pelo quiz, o 2º numa conversa no Chat e o 3º cruzando os Filtros, cada um com o motivo da escolha.</p></details>
 <details><summary>Como funcionam a cobrança no cartão e o cancelamento?</summary><p>No cartão de crédito, pelo Mercado Pago. Mensal: R$ 12,90 todo mês. Anual: R$ 99,90 cobrados de uma vez e renovados a cada 12 meses (não é parcelado). Cancele quando quiser pelo Mercado Pago: o acesso continua até o fim do período pago, e em até 7 dias depois de assinar você pode desistir e receber o valor de volta.</p></details>
 <details class="sp-only"><summary>Como eu cancelo?</summary><p>Quando quiser, pelo Mercado Pago. O acesso continua até o fim do período já pago. Em até 7 dias depois de assinar, você pode desistir e receber o valor de volta.</p></details>
 <details><summary>Como funcionam os créditos do chat com o curador?</summary><p>Cada filme indicado pelo curador usa 1 crédito. A cada pedido você escolhe: a indicação na hora (1 filme) ou especificar mais o que deseja (o curador faz perguntas, que não gastam, e indica 2 filmes). Você ganha 3 todo mês de assinatura (valem até o fim do mês, não acumulam), 5 de bônus ao assinar o Anual, 2 pela primeira resenha publicada (com no mínimo 7 linhas) e 10 por amigo que assinar pelo seu link. Se tiver pressa, dá para comprar créditos na carteira, no cartão. Perguntas e dúvidas não gastam créditos.</p></details>
@@ -2096,5 +2102,5 @@ li:has(>.fa.dupla)::before,li:has(>.fa.dupla)::after{top:86px}
 <p class="legal">Ao entrar, você concorda com os <a href="/termos.html" target="_blank">Termos de Uso e a Política de Privacidade</a>.</p>
 <p class="msg" id="lgMsg" role="status"></p>
 <div class="mdsp" aria-hidden="true"></div></dialog>
-<script type="module" src="/app.js?v=20261214j"></script>
+<script type="module" src="/app.js?v=20261214k"></script>
 </body></html>

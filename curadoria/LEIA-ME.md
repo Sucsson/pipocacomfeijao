@@ -5,7 +5,7 @@ Lotes em `curadoria/cur*.py`, lista `L` de tuplas:
 `(índice_no_catálogo, premissas, experiências, etiqueta, pergunta, premissa)` — só os 3 primeiros campos são obrigatórios; os 3 últimos podem ser `''`.
 - Premissas (1 ou 2 letras, a principal primeiro): E e se…? · T tempo fora de ordem · R realidades alternativas · A amores incomuns · I jogos de identidade · X o impossível acontece · S experimentos sociais · D destinos improváveis · M mundos imaginários
 - Experiências (1 a 3 letras): r dar boas risadas · a se apaixonar · i sair inspirado · p pensar na vida · s se surpreender · g ficar intrigado · e se emocionar · v viajar sem sair do lugar · b ficar de boca aberta · c assistir acompanhado
-Gerar: `python3 curadoria/build.py`
+Gerar: `python3 curadoria/build.py`. Desde 12/12/2026 `functions/_curadoria.js` é a fonte da curadoria (reclassificação dos 510 filmes, 12 emoções): o gerador só ACRESCENTA filmes novos do catálogo e nunca mexe num filme que já está lá. Para corrigir um filme existente, edite `functions/_curadoria.js` direto.
 
 ## Fichas (functions/_fichas.js)
 Lotes em `curadoria/fichas/lote*.py`, dicionário `F = {índice: dict(...)}`.

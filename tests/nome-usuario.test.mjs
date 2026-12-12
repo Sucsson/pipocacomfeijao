@@ -85,7 +85,7 @@ if (JSDOM) {
 // 10/12/2026: "Escolher depois" e pedido de novo ao escrever na comunidade
 {
   const APP = fs.readFileSync(ROOT + 'public/app.js', 'utf8');
-  ok(/LS\.get\('pcf:nomeDepois', false\)\) pedirNome\(true\)/.test(APP) && /LS\.set\('pcf:nomeDepois', true\)/.test(APP), 'Escolher depois: não pede de novo ao abrir o site');
+  ok(/LS\.get\('pcf:nomeDepois:' \+ String\(ME\.email\)\.toLowerCase\(\), false\)\) pedirNome\(true\)/.test(APP) && /LS\.set\('pcf:nomeDepois:' \+ String\(ME\.email \|\| ''\)\.toLowerCase\(\), true\)/.test(APP), 'Escolher depois: não pede de novo ao abrir o site (por conta, 12/12/2026)');
   ok(/data-escolher-nome>Escolher meu nome/.test(APP) && /pedirNome\('escrever'\)/.test(APP), 'na comunidade, sem nome: botão que reabre a janela do nome');
 }
 console.log(`\n${pass} ok, ${fail} falharam`); if (fail) process.exit(1);
