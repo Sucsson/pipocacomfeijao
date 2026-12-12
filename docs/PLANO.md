@@ -655,3 +655,36 @@ Pré-requisito do documento: validar num protótipo navegável antes de publicar
 - 3º (Filtros): a barra de filtros ORIGINAL (Premissa · Emoção · Grau de feijão) sobe para logo abaixo da Maratona e um passo a passo destaca cada filtro no lugar (`MFIL`, `#mftip`); "Mostrar minha seleção" → cards originais borrados (sem título real no HTML) → o escolhido se revela no design original, moldura 03 · FILTROS → "Resgatar meu ingresso". Saiu a tela de filtros própria do modal.
 - Conclusão: os 3 ingressos juntos + selo MARATONA COMPLETA (brilho uma vez) + "Você desbloqueou seu fim de semana…" / "Sua Maratona Pipoca com Feijão está completa." / "Três descobertas. Três filmes. Três maneiras de encontrar o que assistir." / "Para não perder os próximos que virão…" + o componente comercial que já existe (paywall).
 - Testes: `tests/funil-maratona.test.mjs` (tela refeita) e `tests/funil-tres.test.mjs` ajustados; suíte completa passando; conferência visual igual. app.js?v=20261214i.
+
+## Arquitetura dos planos — DIRETRIZ OFICIAL (André, 12/12/2026)
+Vale para todas as próximas decisões de produto e sobre qualquer regra antiga de conta grátis × Premium que conflite com ela. **Ainda não implementada no site**: é a referência para os próximos ciclos.
+
+A Maratona (jornada dos 3 ingressos) é só o mecanismo de aquisição e coleta de preferências do funil. NÃO é um produto vendido pelo PCF.
+
+| Funcionalidade | Gratuito | Premium |
+|---|---|---|
+| Jornada de escolha dos 3 ingressos | Sim | Sim |
+| Construção do perfil cinematográfico | Sim | Sim |
+| Visualização do perfil cinematográfico | Sim | Sim |
+| Sorteio personalizado | 1 crédito/mês | Conforme plano |
+| Chat com Feijão | Não | Sim |
+| Acesso ao acervo | Não | Sim |
+| Exploração de filmes e categorias | Não | Sim |
+| Compra avulsa de créditos | Não | Sim |
+
+**Crédito gratuito**
+- Todo usuário gratuito recebe 1 crédito por mês; ele vale 1 sorteio personalizado, que usa os dados do perfil cinematográfico.
+- O crédito não usado expira no fim do ciclo mensal; não acumula.
+- Conta gratuita não pode comprar créditos.
+
+**Lógica estratégica**
+1. Aquisição — jornada dos 3 ingressos: coleta de preferências.
+2. Relacionamento — perfil cinematográfico: identidade e histórico de preferências.
+3. Experimentação — 1 sorteio personalizado por mês: demonstra o valor da personalização e cria motivo de retorno mensal.
+4. Conversão — assinatura Premium: acesso ao universo completo do PCF (o acervo é o principal diferencial de monetização).
+
+**O que muda em relação ao site atual (a fazer quando o André pedir)**
+- Conta grátis volta a ter sorteio, agora só o personalizado, 1 por mês (o PR #175 tinha tirado o "Sortear um filme" da conta grátis).
+- O chat e os filtros seguem abertos na conta grátis só dentro da Maratona (2º e 3º ingressos); fora dela ficam fechados.
+- Conta grátis sem compra de créditos (hoje o chat sem créditos mostra a compra no cartão).
+- Pendente de definição: quantos sorteios personalizados o Premium tem ("conforme plano") e se o crédito do sorteio grátis é separado dos créditos do chat.
