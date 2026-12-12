@@ -212,7 +212,8 @@ async function resgateFiltros(env, user, body, ans, st, devolve) {
   const cand = candidatosFiltro(f, st.titles, ans, OPTS);
   if (!cand.length) return json({ error: 'indisponivel' }, 503);
   const exato = cand.filter((x) => x.n === 3).length;
-  if (body.escolha == null) return json({ sel: cand.length, exato }); // só a quantidade: os filmes continuam escondidos
+  // só a quantidade e a faixa de premissas de cada card (a mesma que o card mostra depois de revelado): nenhum título antes da escolha
+  if (body.escolha == null) return json({ sel: cand.length, exato, ps: cand.map((x) => cur(x.d[0])[1] || f.p) });
   const i = Number(body.escolha);
   if (!Number.isInteger(i) || i < 0 || i >= cand.length) return json({ error: 'escolha' }, 400);
   const x = cand[i];

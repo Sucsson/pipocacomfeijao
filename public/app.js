@@ -43,7 +43,7 @@ function descMap() {
 let DESC = new Map();
 let AVF = ''; // dentro de "avaliados": '' todos, 'bom' 👍, 'ruim' 👎
 const KEEP = new Set();
-const FULL = () => ME.admin || ME.active;
+const FULL = () => !!SESSION && !!(ME.admin || ME.active); // 12/12/2026 (vídeo de teste): sem sessão nunca é o modo assinante (estado salvo de outra conta não vale)
 // Filtro da curadoria por Grau de feijão: faixas 1–3, 4–6, 7–8, 9–10 (só filmes com grau publicado)
 const GF_FX = { 1: [1, 3], 4: [4, 6], 7: [7, 8], 9: [9, 10] };
 const gfFaixa = (d, v) => { const g = +d[22] || 0, f = GF_FX[v]; return !!f && g >= f[0] && g <= f[1]; };
@@ -186,7 +186,7 @@ async function refreshMe() {
   if (ME.loggedIn) { bindRef(); voltaCompra(); }
   setMode();
   // 10/12/2026: toda conta escolhe um nome de usuário; dá para deixar para depois (aí o pedido volta ao escrever na comunidade)
-  if (ME.loggedIn && ME.email && !ME.nick && !LS.get('pcf:nomeDepois', false)) pedirNome(true);
+  if (ME.loggedIn && ME.email && !ME.nick && !LS.get('pcf:nomeDepois:' + String(ME.email).toLowerCase(), false)) pedirNome(true); // 12/12/2026: "deixar para depois" vale por conta, não pelo aparelho
   // Já entrou: a janela "Entrar" (esperando o link do e-mail) não faz mais sentido nesta aba.
   const dl = document.getElementById('dLogin'); if (ME.loggedIn && dl && dl.open) dl.close();
   try { promoChegada(); } catch (e) {}
@@ -500,7 +500,8 @@ const PAY_BEN = ['🎲 Descobertas sem limite', '🎬 Catálogo completo', '💬
 const DIA1 = 0, DIA1_H = 24; // 12/12/2026 (André): bônus de 1º dia desligado (o +5 é o do Anual)
 const dia1Ate = () => { if (!DIA1) return 0; const t = Number(LS.get('pcf:trilhaAt', 0)) || 0, ate = t + DIA1_H * 3600e3; return t && !FULL() && Date.now() < ate ? ate : 0; };
 const dia1HTML = () => { const ate = dia1Ate(); if (!ate) return ''; const d = new Date(ate), hoje = d.toDateString() === new Date().toDateString(); return `<p class="dia1">⚡ Assinando até ${hoje ? 'hoje' : 'amanhã'} às ${d.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })}, você ganha <b>+${DIA1} créditos extras</b> para conversar com o curador.</p>`; };
-const paywallHTML = () => `<div class="fbp"><p><b>Você já descobriu três filmes fora do óbvio. Mas o acervo tem muito mais esperando por você.</b></p><p>Com a assinatura, suas descobertas não têm limite: explore o catálogo completo, converse com nosso curador e encontre seu próximo filme sempre que quiser.</p><ul class="fbben">${PAY_BEN.map((b) => `<li>${esc(b)}</li>`).join('')}</ul><button type="button" class="ok" data-paywall>Quero descobrir sem limites</button><p class="fbpr">Planos a partir de R$ 8,33/mês no Anual (R$ 99,90 por ano, à vista).</p>${dia1HTML()}</div>`;
+// semTopo (conclusão da Maratona, que já tem o próprio título): sem a frase "Você já descobriu três filmes…" (12/12/2026, vídeo de teste)
+const paywallHTML = (semTopo) => `<div class="fbp">${semTopo ? '' : '<p><b>Você já descobriu três filmes fora do óbvio. Mas o acervo tem muito mais esperando por você.</b></p>'}<p>Com a assinatura, suas descobertas não têm limite: explore o catálogo completo, converse com nosso curador e encontre seu próximo filme sempre que quiser.</p><ul class="fbben">${PAY_BEN.map((b) => `<li>${esc(b)}</li>`).join('')}</ul><button type="button" class="ok" data-paywall>Quero descobrir sem limites</button><p class="fbpr">Planos a partir de R$ 8,33/mês no Anual (R$ 99,90 por ano, à vista).</p>${dia1HTML()}</div>`;
 function showQuota() {
   quotaEl.classList.remove('fb');
   rollG.hidden = !FULL();
@@ -570,7 +571,8 @@ function maraHTML(pend) {
       return QIND_DONE !== lk ? mtkHTML(i, null, 'resg', '<p class="mtkm">Carregando…</p>') : mtkHTML(i, null, 'resg', '<p class="mtkm">Não consegui mostrar este filme agora.</p><button type="button" class="y" data-mrel>Tentar de novo</button>');
     }
     if (i === MDESC) return mtkHTML(i, null, 'desc');
-    return i === got ? mtkHTML(i, null, 'disp', `<button type="button" class="y" data-ticket>${MBTN[i]}</button>`) : mtkHTML(i, null, 'bloq');
+    // 12/12/2026 (vídeo de teste): com a caixa de condução logo abaixo, a vaga não repete o botão de resgate
+    return i === got ? mtkHTML(i, null, 'disp', B && MDESC < 0 ? '' : `<button type="button" class="y" data-ticket>${MBTN[i]}</button>`) : mtkHTML(i, null, 'bloq');
   };
   const B = MARA_BOX[pend];
   const box = B && MDESC < 0 ? `<div class="mbox"><p><b>${B[0]}</b></p><p>${B[1]}</p><button type="button" class="y" data-ticket>🎟️ ${B[2]}</button></div>` : B ? '' : promoHTML() + mfimHTML();
@@ -613,7 +615,7 @@ function mfimHTML() {
   const cele = !LS.get(QIND_K() + ':cele', 0); if (cele) LS.set(QIND_K() + ':cele', Date.now());
   return `<div class="mfim2${cele ? ' cele' : ''}"><p class="mstamp" aria-hidden="true"><span>Maratona completa</span></p><h3>Você desbloqueou seu fim de semana sem perder horas caçando o que assistir!</h3>`
     + '<p>Sua Maratona Pipoca com Feijão está completa.</p><p class="m3"><b>Três descobertas. Três filmes. Três maneiras de encontrar o que assistir.</b></p><p class="mprox">Para não perder os próximos que virão…</p>'
-    + `${paywallHTML()}</div>`;
+    + `${paywallHTML(true)}</div>`;
 }
 const maraEl = () => quotaEl.querySelector('.mara');
 function maraVer() { showQuota(); const m = maraEl(); if (m && m.scrollIntoView) m.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
@@ -764,13 +766,14 @@ function mfSair() {
   showQuota();
 }
 // Card original "em segredo": mesma estrutura do card do acervo, com a premissa escolhida e o resto borrado até a escolha.
-const mfFake = (i) => { const d = ['Filme em segredo ' + (i + 1), '', 0, '', 2000, 'Em segredo', '', 'A sinopse fica guardada até você escolher este card.', 'Em segredo', 7, '', 100, '', MFIL.p, '']; d.length = 25; d[22] = 5; return d; };
+// 12/12/2026 (vídeo de teste): a faixa do card borrado é a mesma do card revelado (o servidor manda só as premissas, sem título)
+const mfFake = (i) => { const d = ['Filme em segredo ' + (i + 1), '', 0, '', 2000, 'Em segredo', '', 'A sinopse fica guardada até você escolher este card.', 'Em segredo', 7, '', 100, '', (MFIL.ps && MFIL.ps[i]) || MFIL.p, '']; d.length = 25; d[22] = 5; return d; };
 async function mfMostrar(btn) {
   if (!MFIL) return; btn.disabled = true; const err = document.querySelector('[data-mferr]');
   try {
     const r = await api('/api/trilha', { method: 'POST', body: JSON.stringify({ resgate: 3, filtros: { p: MFIL.p, e: MFIL.e, g: MFIL.g } }) }); const j = await r.json().catch(() => ({}));
     if (r.ok && j.sel) {
-      MFIL.s = 4; MFIL.n = j.sel; document.querySelectorAll('.mfspot').forEach((x) => x.classList.remove('mfspot')); const t = $('mftip'); if (t) t.remove();
+      MFIL.s = 4; MFIL.n = j.sel; MFIL.ps = Array.isArray(j.ps) ? j.ps.map((x) => String(x || '').replace(/[^A-Z]/g, '').slice(0, 3)) : null; document.querySelectorAll('.mfspot').forEach((x) => x.classList.remove('mfspot')); const t = $('mftip'); if (t) t.remove();
       const nota = j.exato >= j.sel ? '' : j.exato ? `${j.exato} ${pl(j.exato, 'filme reúne', 'filmes reúnem')} as três características; ${pl(j.sel - j.exato, 'o outro chega', 'os outros chegam')} perto, com duas delas.` : 'Nenhum filme reúne as três características ao mesmo tempo: estes chegam perto, com duas delas.';
       $('mfres').innerHTML = `<p class="mk">🎟️ Ingresso 03 · Filtros</p><h3>Sua seleção: escolha um card</h3><p class="mfn">${j.sel} ${pl(j.sel, 'filme combina', 'filmes combinam')} com o que você escolheu. Toque em um card para revelar o seu filme.${nota ? ' ' + esc(nota) : ''}</p>`
         + `<ul class="qcards mfgrid">${Array.from({ length: j.sel }, (_, i) => item(mfFake(i), true).replace(/^<li class="([^"]*)">/, (m, c) => `<li class="${c} mblur" style="--d:${i * 70}ms"><button type="button" class="mfpick" data-mfpick="${i}" aria-label="Revelar o card ${i + 1}"><span>Revelar</span></button>`)).join('')}</ul>`
@@ -1168,7 +1171,7 @@ function pedirNome(obrigatorio) {
 }
 if (dNome) {
   dNome.addEventListener('cancel', (e) => { if (dNome.dataset.obr) e.preventDefault(); }); // na 1ª vez, Esc não fecha
-  $('nmDepois').addEventListener('click', () => { LS.set('pcf:nomeDepois', true); dNome.dataset.obr = ''; dNome.close(); });
+  $('nmDepois').addEventListener('click', () => { LS.set('pcf:nomeDepois:' + String(ME.email || '').toLowerCase(), true); dNome.dataset.obr = ''; dNome.close(); });
   $('nmForm').addEventListener('submit', async (e) => {
     e.preventDefault(); const msg = $('nmMsg'), btn = $('nmBtn'), v = $('nmIn').value.trim();
     if (v.length < 3) { msg.textContent = 'Use de 3 a 24 caracteres.'; return; }
@@ -1186,10 +1189,10 @@ let afterLogin = null;
 function askLogin(then) { afterLogin = then || null; $('lgMsg').textContent = '';
   dLogin.querySelector('h3').textContent = then === 'criar' ? 'Criar uma conta' : 'Entrar';
   $('lgBtn').textContent = then === 'criar' ? 'Criar conta grátis' : 'Enviar link de acesso';
-  $('lgTx').innerHTML = then === 'chat' ? 'Entre com seu e-mail para pedir indicações ao chat. Contas novas têm <b>3 indicações grátis</b>, que começam na trilha de 7 perguntas. Enviamos um link de acesso, sem senha.'
+  $('lgTx').innerHTML = then === 'chat' ? 'Entre com seu e-mail para pedir indicações ao chat. Contas novas resgatam <b>3 ingressos grátis</b> na Maratona, começando pela trilha de 7 perguntas. Enviamos um link de acesso, sem senha.'
     : then === 'promo' ? 'Entre com o e-mail em que você recebeu o presente para usar seu crédito de sorteio. Enviamos um link de acesso, sem senha.'
     : then === 'sugerir' ? 'Entre com seu e-mail para sugerir um filme ao acervo. Enviamos um link de acesso, sem senha. Depois do login, toque de novo em Sugerir um filme.'
-    : then === 'criar' ? 'Crie sua conta grátis com seu e-mail, sem senha: enviamos um link de acesso. Você ganha <b>3 indicações grátis</b>. <button type="button" class="lnk" data-trilha>Dica: comece pela trilha de 7 perguntas</button> e já receba a 1ª.'
+    : then === 'criar' ? 'Crie sua conta grátis com seu e-mail, sem senha: enviamos um link de acesso. Você resgata <b>3 ingressos grátis</b> na Maratona. <button type="button" class="lnk" data-trilha>Dica: comece pela trilha de 7 perguntas</button> e já receba a 1ª.'
     : GOOGLE ? 'Entre com a sua conta Google, num toque, ou com o seu e-mail (enviamos um link de acesso, sem senha).' : 'Digite seu e-mail. Enviamos um link de acesso, sem senha.'; openD(dLogin); setTimeout(() => $('lgEmail').focus(), 50); }
 // ---------- sugerir um filme ----------
 // Quem está logado manda nome, ano (opcional), onde encontrou o filme (obrigatório desde 10/12/2026) e por quê. O dono vê no Painel, gera o card com a IA e inclui no acervo.
@@ -1356,9 +1359,11 @@ function abrirPlano(p) {
 }
 document.addEventListener('click', (e) => { const b = e.target.closest('[data-plano]'); if (b) { e.preventDefault(); abrirPlano(b.dataset.plano); } });
 if (document.body.classList.contains('salespage')) track('assinar');
-const openPaywall = () => { document.querySelectorAll('dialog[open]').forEach((d) => d.id !== 'dApoio' && d.close()); openApoio(PK().ready && !PK().left); };
+// 12/12/2026 (vídeo de teste): o cabeçalho "Você já descobriu três filmes…" só com a Maratona completa (antes aparecia com 1 de 3,
+// porque os ingressos guardados já contam como usados) e nunca quando a pessoa vem da própria conclusão, que já diz isso.
+const openPaywall = (src) => { document.querySelectorAll('dialog[open]').forEach((d) => d.id !== 'dApoio' && d.close()); const P = PK(); openApoio(!!(P.ready && !P.left && !P.pend && P.trilha_done) && !(src && src.closest && src.closest('.mfim2'))); };
 document.addEventListener('click', (e) => {
-  if (e.target.closest('[data-paywall]')) { e.preventDefault(); openPaywall(); }
+  if (e.target.closest('[data-paywall]')) { e.preventDefault(); openPaywall(e.target); }
   if (e.target.closest('[data-trilha]')) { e.preventDefault(); if (e.target.closest('#hero')) track('cta'); if (dLogin.open) dLogin.close(); openTrilha(); }
 });
 // Volta do Mercado Pago de quem assinou sem login: entra na conta sem precisar abrir o e-mail.
@@ -1571,7 +1576,7 @@ function chDraw() {
   $('chNew').hidden = !convMsgs().length; $('chNew').textContent = free ? '＋ Nova indicação' : '＋ Nova conversa';
   $('chWal').hidden = free;
   const pay = free && !can && CH.on, buy = !free && n === 0 && CH.on;
-  $('chPay').hidden = !pay; $('chBuy').hidden = !buy;
+  $('chPay').hidden = !pay; $('chBuy').hidden = !buy; if (pay) $('chPay').innerHTML = chPayHTML();
   $('chSug').hidden = convMsgs().length > 0 || buy || pay; document.querySelector('.chrule').hidden = buy || pay || !CH.on; $('chForm').hidden = buy || pay || !CH.on;
   $('chBuyTx').textContent = CHM.length ? 'Seus créditos acabaram. Compre 5 créditos por R$ 9,90 ou 10 por R$ 12,90 no cartão, ou ganhe participando:' : 'Cada filme indicado pelo chat usa 1 crédito. Compre um pacote no cartão ou ganhe participando:';
   $('chSubB').parentElement.hidden = FULL();
@@ -1617,8 +1622,18 @@ function lockPage() { if (PLOCK.on) return; PLOCK.on = true; PLOCK.y = scrollY;
 function unlockPage() { if (!PLOCK.on) return; PLOCK.on = false; document.body.classList.remove('chatopen'); for (const k of PLOCK_CSS) document.body.style[k] = '';
   try { scrollTo({ top: PLOCK.y, behavior: 'instant' }); } catch (e) { scrollTo(0, PLOCK.y); } }
 dChat.addEventListener('close', () => { unlockPage(); fabModo(); });
+// Aviso do chat na conta grátis sem indicação pelo chat: depende de onde a pessoa está na Maratona.
+function chPayHTML() {
+  const P = PK();
+  if (P.pend === 1) return '<p><b>Seu 2º ingresso já saiu pelo Chat.</b> O 3º sai pelos Filtros: você cruza Premissa, Emoção e Grau de feijão e escolhe o seu filme.</p><button type="button" class="ok wide" data-mfgo>🎟️ Resgatar terceiro ingresso</button>';
+  return '<p><b>Sua Maratona está completa.</b> Conversar com o curador sempre que quiser faz parte do Acervo Completo, com o catálogo inteiro e os filtros.</p><button type="button" class="ok wide" data-paywall>⭐ Conhecer a assinatura · mensal ou anual</button>';
+}
+document.addEventListener('click', (e) => { if (e.target.closest('[data-mfgo]')) { e.preventDefault(); if (dChat.open) dChat.close(); maraVer(); setTimeout(() => mfStart(), 300); } });
 async function openChat() {
   if (!SESSION) { askLogin('chat'); return; }
+  // 12/12/2026 (vídeo de teste): na conta grátis, o chat só existe dentro da Maratona. Com o 2º ingresso pendente, o botão
+  // do chat abre o modo Maratona (ingresso 02); sem trilha, abre a trilha; nos outros casos, o aviso certo (chPayHTML).
+  if (!FULL() && !ME.admin) { const P = PK(); if (P.ready && !P.trilha_done && P.trilha_left) { openTrilha(); return; } if (P.pend === 2) { mcOpen(); return; } }
   if (SESSION && !SESSION.access_token) await READY;
   $('chMsg').textContent = ''; chDrawLog(); chDraw(); openD(dChat); lockPage(); await chLoad();
   if (!CH.on) $('chMsg').textContent = 'O chat está em manutenção. Volte daqui a pouco.';
@@ -2320,16 +2335,16 @@ const TQ = [
     br: (l) => (l === 'Me surpreenda' ? 'Surpresa é com a gente.' : `${l}: ótima escolha.`), b: { k: 'Curadoria fora do óbvio', h: 'É exatamente isso que a gente garimpa.', p: 'Nossa curadoria vai além dos filmes populares para encontrar histórias que talvez nunca aparecessem na sua busca convencional.', v: '<span>📦 mais de 500 filmes</span> · <span>🌍 mais de 40 países</span> · <span>🧭 9 tipos de premissa</span>' } },
   // 11/12/2026 (briefing, seção 3): convencional × experimental, pelo Grau de feijão (antes: "Quanta tensão você topa hoje?")
   { k: 'Grau de feijão', q: 'Qual Grau de feijão você quer hoje?', dica: 'Quanto maior o Grau de feijão, mais fora do comum', o: [['c', '🥄', 'Grau de feijão baixo', 'algo mais perto do que você conhece'], ['e', '🫘', 'Na medida', 'um pouco fora do comum'], ['x', '🌶️', 'Grau de feijão alto', 'o mais estranho possível']],
-    br: () => 'Cada um tem seu limite, e a gente respeita.', b: { k: 'Atendimento cinematográfico', h: 'Ficou na dúvida? Pergunte.', p: 'Quer saber se um filme tem jump scares, se é perturbador ou se combina com seu estado de espírito? Converse com nosso assistente cinematográfico.', v: '<span class="bub me">Dá para ver sozinho sem medo?</span><span class="bub">Dá sim: é mais tensão do que susto, e nada de cenas pesadas.</span>' } },
+    br: () => 'Cada um tem seu limite, e a gente respeita.', b: { k: 'Ingresso 02 · Chat', h: 'O próximo filme sai de uma conversa.', p: 'Depois deste quiz, seu 2º ingresso vem do Chat: você conta o que quer assistir agora e a curadoria encontra o filme para a sua Maratona.', v: '<span class="bub me">Quero algo para dar risada</span><span class="bub">Entendi: para dar boas risadas. Vamos refinar?</span>' } },
   // 11/12/2026 (briefing do funil): no lugar de "Com quem você vai assistir?", as restrições (várias respostas; letras de functions/_trilha.js)
   { k: 'Evitar', q: 'Tem algo que você prefere evitar?', multi: 5, so: 'n', dica: 'Marque quantas quiser', o: [['t', '😱', 'Sustos e terror'], ['v', '🩸', 'Violência pesada'], ['l', '🐢', 'Ritmo lento'], ['h', '🎨', 'Animação'], ['o', '📼', 'Filmes antigos', 'antes de 1970'], ['n', '✅', 'Topo tudo']],
-    br: () => 'Anotado. A curadoria respeita.', b: { k: 'Comunidade e resenhas', h: 'A experiência continua depois dos créditos.', p: 'Terminou um filme e ficou pensando no significado daquela cena? Na comunidade do Pipoca com Feijão, você escreve a sua resenha e lê como outras pessoas interpretaram o mesmo filme.', v: '<span>✍️ Resenhas</span> · <span>🔥 HYPAR</span> · <span>🏆 Top 10 da comunidade</span>' } },
+    br: () => 'Anotado. A curadoria respeita.', b: { k: 'Ingresso 03 · Filtros', h: 'E o terceiro, do seu jeito.', p: 'No 3º ingresso, você cruza Premissa, Emoção e Grau de feijão e escolhe o seu filme entre os que combinam com tudo isso.', v: '<span>📦 Premissa</span> · <span>🎭 Emoção</span> · <span>🫘 Grau de feijão</span>' } },
   { k: 'Época', q: 'Clássicos ou novidades?', o: [['c', '🎞️', 'Clássicos', 'antes de 2000'], ['m', '📀', 'Dos anos 2000 a 2015'], ['n', '✨', 'Recentes', 'de 2016 para cá'], ['x', '🎬', 'Tanto faz']],
     br: () => 'Toda época tem suas histórias.', b: { k: 'Bastidores e curiosidades', h: 'E por trás de cada filme também.', p: 'Curiosidades de produção, elenco e direção para você conhecer o filme por outro ângulo. Sempre sem spoilers.', v: '🎬 <b>Bastidores</b> · uma curiosidade por filme, direto ao ponto' } },
   { k: 'Origem', q: 'De onde vem seu próximo filme?', o: [['b', '🌎', 'Brasil e América Latina'], ['u', '🇺🇸', 'Estados Unidos'], ['o', '🌍', 'Outros países'], ['x', '🗺️', 'Tanto faz']],
-    br: () => 'Cada país tem um jeito de contar uma história.', b: { k: 'Reconhecimento e participação', h: 'Suas interpretações também têm valor.', p: 'Compartilhe suas resenhas e receba o reconhecimento da comunidade com o HYPAR. Participar também rende créditos para o chat.', v: '<span>🔥 HYPAR</span> · <span>📈 Ranking da comunidade</span> · <span>🪙 Créditos por participar</span>' } },
+    br: () => 'Cada país tem um jeito de contar uma história.', b: { k: 'Onde assistir', h: 'Achou o filme? A gente mostra onde ver.', p: 'Cada ingresso mostra em quais plataformas oficiais o filme está disponível. Somos uma curadoria: não exibimos os filmes aqui.', v: '▶ <b>Onde assistir</b> · plataformas oficiais, conferidas pela curadoria' } },
   { k: 'Tempo', q: 'Quanto tempo você tem?', o: [['c', '⏱️', 'Até 1h30'], ['m', '🕑', 'Até 2h'], ['l', '🌙', 'A noite toda']],
-    br: () => 'Pronto: agora é com a curadoria.', b: { k: 'Um universo para explorar', h: 'Encontrar um bom filme é só o começo.', p: 'No Pipoca com Feijão, você descobre novas histórias, conhece outras perspectivas e encontra motivos para continuar explorando o cinema.', v: '🎟️ 3 indicações agora, escolhidas pelas suas respostas' } },
+    br: () => 'Pronto: agora é com a curadoria.', b: { k: 'Um universo para explorar', h: 'Encontrar um bom filme é só o começo.', p: 'No Pipoca com Feijão, você descobre novas histórias, conhece outras perspectivas e encontra motivos para continuar explorando o cinema.', v: '🎟️ Seu 1º ingresso sai agora, escolhido pelas suas respostas' } },
 ];
 const dTrilha = $('dTrilha'), trBody = $('trBody');
 // 11/12/2026 (Plano de execução do funil, 5.2): microtexto de progresso em cada pergunta.
@@ -2371,7 +2386,7 @@ function trDraw() {
       + (Q.multi ? `<button type="button" class="trgo" data-cont${TR.a[TR.i] ? '' : ' disabled'}>Continuar ›</button>` : '');
   } else if (TR.ph === 'b') {
     const B = Q.b;
-    h = `<p class="trbr">${esc(Q.br(trLabel(TR.i)))}</p><div class="trben">${B.soon ? '<span class="soon">em breve</span>' : ''}<p class="bk">${TR.i + 1}/7 · ${esc(B.k)}</p><h3>${esc(B.h)}</h3><p>${esc(B.p)}</p>${B.v ? `<div class="bv">${B.v}</div>` : ''}</div>`
+    h = `<p class="trbr">${esc(Q.br(trLabel(TR.i)))}</p><div class="trben">${B.soon ? '<span class="soon">em breve</span>' : ''}<p class="bk">${esc(B.k)}</p><h3>${esc(B.h)}</h3><p>${esc(B.p)}</p>${B.v ? `<div class="bv">${B.v}</div>` : ''}</div>`
       + `<button type="button" class="trgo${TR.i === 6 ? ' gold' : ''}" data-next>${TR.i === 6 ? '🎟️ Revelar meu filme' : 'Próxima pergunta ›'}</button>`;
   } else if (TR.ph === 'mail') {
     // 12/12/2026 (André, funil da Maratona): texto do documento. Sem senha: o link do e-mail cria a conta grátis e revela o filme.
@@ -2662,7 +2677,7 @@ function setMode() {
     : `<span class="who"><span class="emr"><span class="em">${oc ? 'Usuário' : esc(em)}</span><button type="button" class="emh" data-ocultar-email aria-pressed="${oc}" aria-label="${oc ? 'Mostrar e-mail' : 'Ocultar e-mail'}" title="${oc ? 'Mostrar e-mail' : 'Ocultar e-mail'}">${oc ? OLHO_FECHADO : OLHO}</button></span><span class="atag">${tag}</span></span>`;
   $('acct').closest('.acctbar').classList.toggle('on', !!em);
   $('acct').hidden = !SESSION;
-  $('walBtn').hidden = !SESSION;
+  $('walBtn').hidden = !SESSION || (!full && !extraPicks()); // 12/12/2026: conta grátis não tem créditos (só quem ainda tem saldo comprado antes vê a carteira)
   $('sgrTop').hidden = !SESSION; // 12/12/2026 (André): logado, o "Sugira um filme" vai para baixo do painel do usuário // carteira de créditos, ao lado do e-mail e do Sair
   { const dm = $('desMini'); if (dm) dm.hidden = true; } // 10/12/2026 (André, D7): sem "Desafio do Mês · Em breve"; o desafio só aparece quando estiver no ar
   $('pfBtn').hidden = !SESSION; // Meu Perfil Cinematográfico (6D)

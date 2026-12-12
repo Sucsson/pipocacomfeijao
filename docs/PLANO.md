@@ -685,3 +685,19 @@ A Maratona (jornada dos 3 ingressos) é só o mecanismo de aquisição, coleta d
 - Só vale para Maratonas completadas depois da publicação (quem completou antes não tem a data registrada).
 - **Depende do `supabase/etapa19.sql`** (aba 🗄️ Supabase › ▶️ Rodar no Supabase). Sem ele, nada é concedido e o site segue igual.
 - Teste: `tests/recuperacao-promo.test.mjs`. app.js?v=20261214j.
+
+## Vídeo de teste da Maratona (12/12/2026, conta nova no iPhone) — correções aprovadas pelo André
+- [x] Visitante nunca vê barra de filtros, catálogo, abas nem o botão da Comunidade, mesmo com um login antigo salvo no aparelho (`FULL()` exige sessão; CSS `body.visitor …`). No vídeo apareciam "Nenhum título com esses filtros" e a faixa "Comunidade".
+- [x] Conta grátis: barra de filtros só durante o 3º ingresso (`body.guest:not(.mfilt) .bar`).
+- [x] Conta grátis logada vê só a Maratona: saem Como funciona (continua pelo menu, `#como:target`), exemplo de ingresso com "Resgatar meu primeiro ingresso", vitrine da Comunidade e a página de planos (fica em /assinatura, botão "Planos").
+- [x] Botão flutuante do chat na conta grátis: com o 2º ingresso pendente abre o Chat da Maratona; com o 3º pendente, explica que ele sai pelos Filtros ("Resgatar terceiro ingresso"); com a Maratona completa, explica que o curador é do Acervo Completo (antes: "Suas 3 indicações grátis já foram usadas" com 1 de 3).
+- [x] Janela da assinatura: "Você já descobriu três filmes…" só com a Maratona completa e nunca quando aberta pela própria conclusão. A conclusão ficou com um título só.
+- [x] Vaga do 2º/3º ingresso sem botão repetido quando a caixa de condução está logo abaixo; no celular as vagas vazias não esticam até a altura do card (`.mtks{align-items:flex-start}`).
+- [x] Trilha: os avisos entre as perguntas 3, 4 e 6 falavam de chat do assinante, comunidade/HYPAR e créditos; agora: "Ingresso 02 · Chat", "Ingresso 03 · Filtros" e "Onde assistir". Sem a numeração "n/7" nos avisos. Último aviso: "Seu 1º ingresso sai agora".
+- [x] Textos: Como funciona (passo 2 "Resgate 3 ingressos feitos para você…"; passo 3: Perfil Cinematográfico é da conta grátis), assinatura ("nos três ingressos da Maratona"), FAQ "Posso experimentar", descrição do site e janelas de login falam em ingressos.
+- [x] Filtros: o card borrado mostra a mesma faixa de premissas do card revelado (`ps` na resposta de `/api/trilha` com só a quantidade; sem título).
+- [x] Carteira escondida na conta grátis (só aparece para quem ainda tem saldo comprado antes).
+- [x] "Escolher depois" do nome de usuário vale por conta (`pcf:nomeDepois:<e-mail>`), não pelo aparelho.
+- [x] **Curadoria restaurada**: o lote de 12/12/2026 rodou `curadoria/build.py`, que regenerou `_curadoria.js` com as letras antigas e desfez a reclassificação dos 510 filmes (PR #168): as emoções "dar um nó na cabeça" e "não dormir à noite" ficaram sem filmes. `_curadoria.js` voltou ao da reclassificação e o `build.py` agora só ACRESCENTA filmes novos (nunca mexe num que já existe; avisa os lotes ignorados).
+- Fora do site (André): e-mail de acesso caiu no Lixo Eletrônico do Outlook (configuração do domínio no Resend/registro DNS) e o texto do e-mail de boas-vindas ("Sua conta tem 3 indicações grátis") é um modelo do Supabase (Authentication › Email Templates), não do código.
+- Teste: `tests/video-teste-dez12.test.mjs`. app.js?v=20261214k.

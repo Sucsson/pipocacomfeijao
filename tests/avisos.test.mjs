@@ -46,7 +46,7 @@ ok(L[0].nivel === 'acao' && L[1].nivel === 'atencao' && L.slice(2).every((a) => 
     if (['credit_ledger', 'referrals', 'metrics'].includes(tb)) return J({ message: 'relation does not exist' }, 404);
     if (tb === 'suggestions') { if ((q.get('select') || '').includes('motivo')) return J({ message: 'column does not exist' }, 400); return J(q.get('status') ? [{ id: 1 }, { id: 2 }] : q.get('created_at') ? [{ email: 'ana@ex.com' }] : [{ id: 1 }]); }
     if (tb === 'posts') return J(q.get('status') === 'eq.hidden' ? [{ id: 9 }] : q.get('created_at') ? [{ kind: 'review', email: 'ana@ex.com' }, { kind: 'comment', email: 'dono@site.test' }] : []);
-    if (tb === 'events') return J([{ kind: 'assinatura_nova', created_at: '2026-12-07T12:00:00Z' }, { kind: 'cobranca_recusada', created_at: '2026-12-06T12:00:00Z' }, { kind: 'erro_chat', detail: 'status 529', created_at: '2026-12-05T12:00:00Z' }]);
+    if (tb === 'events') return J([{ kind: 'assinatura_nova', created_at: '2026-12-07T12:00:00Z' }, { kind: 'cobranca_recusada', created_at: '2026-12-06T12:00:00Z' }, { kind: 'erro_chat', detail: 'status 529', created_at: new Date(Date.now() - 864e5).toISOString() }]);
     if (tb === 'chat_usage') return J([{ in_tokens: 1e6, cache_read: 0, cache_write: 0, out_tokens: 1e6 }]); // US$ 0,60
     return J([]);
   };

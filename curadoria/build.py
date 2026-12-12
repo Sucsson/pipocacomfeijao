@@ -37,16 +37,24 @@ def prov_x(d):
     if 'drama' in g: add('e')
     if any(w in g for w in ('fantasia', 'animac', 'aventura', 'ficcao')): add('v')
     return ''.join(x[:3]) or 'b'
-out = {}
+# 12/12/2026: desde a reclassificação dos 510 filmes (PR #168), functions/_curadoria.js é a FONTE da curadoria (12 emoções
+# novas, premissas revisadas, editado direto). Este gerador NUNCA mexe num filme que já está lá: só acrescenta os filmes novos
+# do catálogo (pelos lotes cur*.py ou pela classificação provisória). Antes ele regenerava tudo com as letras antigas e
+# desfez a reclassificação no lote de 12/12/2026. Para corrigir um filme que já existe, edite functions/_curadoria.js.
+CUR_JS = os.path.join(ROOT, 'functions', '_curadoria.js')
+atual = json.loads(subprocess.check_output(['node', '-e', "import('" + CUR_JS + "').then(m=>console.log(JSON.stringify(m.default)))"])) if os.path.exists(CUR_JS) else {}
+cab = ''.join(l for l in open(CUR_JS, encoding='utf-8') if l.startswith('//')) if atual else ''
+out = {}; novos = 0; ignorados = []
 for i, d in enumerate(cat):
-    if i in cur: out[d[0]] = list(cur[i])
-    else: out[d[0]] = [prov_x(d), prov_p(d), '', '', '']
-js = '// Curadoria de cada filme: [experiências, premissas, "por que está no FDC", "E se…?", premissa].\n'
-js += '// Experiências: r risadas · a se apaixonar · i inspirado · p pensar na vida · s se surpreender · g intrigado · e se emocionar · v viajar · b boca aberta · c acompanhado\n'
-js += '// Premissas: E e se…? · T tempo fora de ordem · R realidades alternativas · A amores incomuns · I jogos de identidade · X o impossível acontece · S experimentos psicológicos · D destinos improváveis · M mundos imaginários\n'
-js += '// Filmes sem etiqueta/“E se” ainda não passaram pela curadoria manual (classificação provisória automática).\n'
+    if d[0] in atual:
+        out[d[0]] = atual[d[0]]
+        if i in cur and list(cur[i])[:2] != atual[d[0]][:2]: ignorados.append(d[0])
+    elif i in cur: out[d[0]] = list(cur[i]); novos += 1
+    else: out[d[0]] = [prov_x(d), prov_p(d), '', '', '']; novos += 1
+if ignorados: print('Aviso: lotes cur*.py diferentes da curadoria atual foram IGNORADOS (edite functions/_curadoria.js):', '; '.join(ignorados[:10]) + (' …' if len(ignorados) > 10 else ''))
+js = cab or '// Curadoria de cada filme: [emoções, premissas, "por que está no FDC", "E se…?", premissa].\n'
 js += 'export default ' + json.dumps(out, ensure_ascii=False).replace('],"', '],\n"') + ';\n'
 open(os.path.join(ROOT, 'functions', '_curadoria.js'), 'w').write(js)
-print(len(out), 'filmes;', len(cur), 'com curadoria manual')
+print(len(out), 'filmes;', novos, 'novos acrescentados; os demais mantidos como estavam')
 from collections import Counter
 print(Counter(c for v in out.values() for c in v[1])); print(Counter(c for v in out.values() for c in v[0]))
