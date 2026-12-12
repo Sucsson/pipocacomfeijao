@@ -85,8 +85,12 @@ export function textoRecup(n, f) {
 }
 
 export function emailRecup(n, f) {
-  const T = textoRecup(n, f);
-  const rodape = 'Você recebe este e-mail porque pediu novidades e indicações do Pipoca com Feijão ao fazer a trilha.';
+  return layoutEmail(textoRecup(n, f), f.sair, 'Você recebe este e-mail porque pediu novidades e indicações do Pipoca com Feijão ao fazer a trilha.');
+}
+
+// Moldura dos e-mails de recuperação (também usada pelo crédito promocional, functions/_promo.js).
+// T = { subject, titulo, paras, cta: [texto, link], nota?, pixel? }
+export function layoutEmail(T, sair, rodape) {
   const html = `<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light only"></head><body style="margin:0;padding:0;background:#f6efe4;font-family:Arial,Helvetica,sans-serif">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f6efe4"><tr><td align="center" style="padding:24px 12px">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;background:#fff6e6;border-radius:18px;overflow:hidden">
@@ -95,14 +99,15 @@ export function emailRecup(n, f) {
 <div style="font-size:24px;font-weight:bold;line-height:1.25;margin-top:8px;color:#ffffff">${esc(T.titulo)}</div></td></tr>
 <tr><td style="padding:24px 28px 6px;font-size:16px;line-height:1.55;color:#2a1216">${T.paras.map((x) => `<p style="margin:0 0 14px">${esc(x)}</p>`).join('')}</td></tr>
 <tr><td align="center" style="padding:4px 28px 14px"><a href="${esc(T.cta[1])}" style="display:inline-block;background:#f2b41f;background-image:linear-gradient(180deg,#ffd76a,#e0a526);color:#3b1a05;text-decoration:none;font-weight:bold;font-size:17px;padding:15px 30px;border-radius:999px">${esc(T.cta[0])}</a></td></tr>
-<tr><td style="padding:8px 28px 26px;font-size:12.5px;line-height:1.5;color:#6b4a46">${esc(rodape)} <a href="${esc(f.sair)}" style="color:#b3122e">Não quero mais receber estes e-mails</a>.</td></tr>
+${T.nota ? `<tr><td align="center" style="padding:0 28px 12px;font-size:13.5px;line-height:1.5;color:#6b4a46">${esc(T.nota)}</td></tr>` : ''}${T.fim ? `<tr><td style="padding:6px 28px 8px;font-size:16px;line-height:1.55;color:#2a1216">${T.fim.map((x) => `<p style="margin:0 0 10px">${esc(x)}</p>`).join('')}</td></tr>` : ''}
+<tr><td style="padding:8px 28px 26px;font-size:12.5px;line-height:1.5;color:#6b4a46">${esc(rodape)} <a href="${esc(sair)}" style="color:#b3122e">Não quero mais receber estes e-mails</a>.${T.pixel ? `<img src="${esc(T.pixel)}" width="1" height="1" alt="" style="display:block;border:0;width:1px;height:1px">` : ''}</td></tr>
 </table></td></tr></table></body></html>`;
-  const text = `${T.titulo}\n\n${T.paras.join('\n\n')}\n\n${T.cta[0]}: ${T.cta[1]}\n\n${rodape}\nPara sair da lista: ${f.sair}`;
+  const text = `${T.titulo}\n\n${T.paras.join('\n\n')}\n\n${T.cta[0]}: ${T.cta[1]}${T.nota ? '\n' + T.nota : ''}${T.fim ? '\n\n' + T.fim.join('\n\n') : ''}\n\n${rodape}\nPara sair da lista: ${sair}`;
   return { subject: T.subject, html, text };
 }
 
 // Lista de contas (Auth do Supabase), por e-mail.
-async function contas(env) {
+export async function contas(env) {
   const out = new Map();
   for (let page = 1; page <= 20; page++) {
     const r = await fetch(`${env.SUPABASE_URL}/auth/v1/admin/users?page=${page}&per_page=1000`, { headers: { apikey: env.SUPABASE_SERVICE_KEY } });
@@ -114,7 +119,7 @@ async function contas(env) {
   return out;
 }
 
-async function enviar(env, para, msg, sair) {
+export async function enviar(env, para, msg, sair) {
   const r = await fetch('https://api.resend.com/emails', {
     method: 'POST',
     headers: { authorization: `Bearer ${env.RESEND_API_KEY}`, 'content-type': 'application/json' },

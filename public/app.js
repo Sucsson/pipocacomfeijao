@@ -68,6 +68,8 @@ const GSVG = '<svg viewBox="0 0 48 48" width="20" height="20" aria-hidden="true"
 let GCID = ''; // ID do cliente Google (público). Com ele, o Google volta direto para pipocacomfeijao.com.br
 let GOOGLE = false; // login com Google ligado no Supabase e navegador comum (Safari, Chrome…)
 { const t0 = new URLSearchParams(location.search).get('trilha'); if (t0) { if (/^[A-Za-z*]{7}$|^([A-Za-z*]{1,5}-){6}[A-Za-z*]{1,5}$/.test(t0)) { const pv0 = new URLSearchParams(location.search).get('pv'); try { localStorage.setItem('fdc:trilha', JSON.stringify({ a: t0, at: Date.now(), ...(/^[A-Za-z0-9_.-]{20,500}$/.test(pv0 || '') ? { pv: pv0 } : {}) })); } catch (e) {} } const u = new URL(location.href); u.searchParams.delete('trilha'); u.searchParams.delete('pv'); history.replaceState(null, '', u.pathname + u.search + u.hash); } }
+// 12/12/2026: botão do e-mail do crédito de recuperação (?promo=1): guarda o pedido e tira só esse parâmetro do endereço.
+{ if (new URLSearchParams(location.search).get('promo') === '1') { try { localStorage.setItem('pcf:promo', JSON.stringify(Date.now())); } catch (e) {} const u = new URL(location.href); u.searchParams.delete('promo'); history.replaceState(null, '', u.pathname + u.search + u.hash); } }
 { const v0 = new URLSearchParams(location.search).get('v'); if (v0) { try { localStorage.setItem('fdc:v', JSON.stringify(v0)); } catch (e) {} history.replaceState(null, '', location.pathname + location.hash); } }
 // ---------- métricas (Etapa 5B) ----------
 // Anônimas: um número aleatório por navegador, sem IP e sem e-mail (o servidor só liga a conta no evento "ativo").
@@ -187,6 +189,7 @@ async function refreshMe() {
   if (ME.loggedIn && ME.email && !ME.nick && !LS.get('pcf:nomeDepois', false)) pedirNome(true);
   // Já entrou: a janela "Entrar" (esperando o link do e-mail) não faz mais sentido nesta aba.
   const dl = document.getElementById('dLogin'); if (ME.loggedIn && dl && dl.open) dl.close();
+  try { promoChegada(); } catch (e) {}
 }
 
 // ---------- avaliações e lista sincronizadas ----------
@@ -570,9 +573,40 @@ function maraHTML(pend) {
     return i === got ? mtkHTML(i, null, 'disp', `<button type="button" class="y" data-ticket>${MBTN[i]}</button>`) : mtkHTML(i, null, 'bloq');
   };
   const B = MARA_BOX[pend];
-  const box = B && MDESC < 0 ? `<div class="mbox"><p><b>${B[0]}</b></p><p>${B[1]}</p><button type="button" class="y" data-ticket>🎟️ ${B[2]}</button></div>` : B ? '' : mfimHTML();
+  const box = B && MDESC < 0 ? `<div class="mbox"><p><b>${B[0]}</b></p><p>${B[1]}</p><button type="button" class="y" data-ticket>🎟️ ${B[2]}</button></div>` : B ? '' : promoHTML() + mfimHTML();
   return `<section class="mara qind${pend ? '' : ' mdone'}" aria-label="Maratona Pipoca com Feijão"><p class="mk">🎟️ Maratona Pipoca com Feijão</p>${mprogHTML(got)}`
     + `<div class="mtks">${[0, 1, 2].map(tk).join('')}</div>${box}</section>`;
+}
+// 12/12/2026 (crédito de recuperação, functions/_promo.js): quem completou a Maratona e não assinou em 5 dias ganha UMA vez
+// 1 crédito para um sorteio personalizado (válido por 7 dias). Aparece aqui, acima da conclusão; depois de usado, fica o filme.
+function promoHTML() {
+  const P = ME && ME.promo; if (!P) return '';
+  if (P.usado) return P.film ? `<div class="mpromo usado" id="mpromo"><p class="mk">🎁 Seu sorteio personalizado</p><ul class="qcards mtkc">${item(qRow(P.film), true)}</ul><p class="mpv">Escolhido a partir do seu Perfil Cinematográfico. Para continuar descobrindo, conheça o acervo completo abaixo.</p></div>` : '';
+  const d = new Date(P.ate), ate = d.toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' }) + ' às ' + d.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+  if (!LS.get('pcf:promo:visto', 0)) { LS.set('pcf:promo:visto', Date.now()); track('promo', 1); }
+  return `<div class="mpromo" id="mpromo"><p class="mk">🎁 Um presente do Pipoca com Feijão</p><h3>Você ganhou 1 crédito para sortear um filme que combina com você!</h3>`
+    + '<p>O sorteio usa o seu Perfil Cinematográfico, construído a partir dos três filmes que você escolheu na Maratona.</p>'
+    + `<button type="button" class="y" data-promo>🎲 Sortear meu filme</button><p class="mpv">Válido até ${ate} · um sorteio</p><p class="mpm" id="mpromoMsg" hidden></p></div>`;
+}
+async function promoSortear(b) {
+  if (b.disabled) return; b.disabled = true; b.textContent = '🎲 Sorteando…'; const m = $('mpromoMsg');
+  try {
+    const r = await api('/api/curador', { method: 'POST', body: JSON.stringify({ promo: 1 }) }); const j = await r.json().catch(() => ({}));
+    if (r.ok && j.promo) { ME.promo = j.promo; LS.set('fdc:me', ME); track('promo', 2, j.t); descAdd(j.t, 'gosto'); showQuota(); const el = $('mpromo'); if (el && el.scrollIntoView) el.scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
+    if (r.status === 403) { delete ME.promo; showQuota(); return; } // venceu ou já foi usado em outro aparelho
+    if (m) { m.textContent = j.msg || 'Não consegui sortear agora. Seu crédito continua guardado: tente de novo.'; m.hidden = false; }
+  } catch (e) { if (m) { m.textContent = 'Não consegui sortear agora. Seu crédito continua guardado: tente de novo.'; m.hidden = false; } }
+  b.disabled = false; b.textContent = '🎲 Sortear meu filme';
+}
+document.addEventListener('click', (e) => { const b = e.target.closest('[data-promo]'); if (b) { e.preventDefault(); promoSortear(b); } });
+// Chegou pelo botão do e-mail: sem login, pede para entrar; logado, registra o clique e mostra o presente.
+function promoChegada() {
+  const t = LS.get('pcf:promo', 0); if (!t) return;
+  if (Date.now() - t > 3 * 864e5) { try { localStorage.removeItem('pcf:promo'); } catch (e) {} return; }
+  if (!ME.loggedIn) { if (!dLogin.open) askLogin('promo'); return; }
+  try { localStorage.removeItem('pcf:promo'); } catch (e) {}
+  api('/api/promo', { method: 'POST', body: JSON.stringify({ acao: 'clique' }) }).catch(() => {});
+  setTimeout(() => { const el = $('mpromo'); if (el && el.scrollIntoView) el.scrollIntoView({ behavior: 'smooth', block: 'center' }); }, 400);
 }
 // Conclusão: os 3 ingressos juntos (acima), o selo MARATONA COMPLETA e o convite com o componente comercial que já existe.
 function mfimHTML() {
@@ -1153,6 +1187,7 @@ function askLogin(then) { afterLogin = then || null; $('lgMsg').textContent = ''
   dLogin.querySelector('h3').textContent = then === 'criar' ? 'Criar uma conta' : 'Entrar';
   $('lgBtn').textContent = then === 'criar' ? 'Criar conta grátis' : 'Enviar link de acesso';
   $('lgTx').innerHTML = then === 'chat' ? 'Entre com seu e-mail para pedir indicações ao chat. Contas novas têm <b>3 indicações grátis</b>, que começam na trilha de 7 perguntas. Enviamos um link de acesso, sem senha.'
+    : then === 'promo' ? 'Entre com o e-mail em que você recebeu o presente para usar seu crédito de sorteio. Enviamos um link de acesso, sem senha.'
     : then === 'sugerir' ? 'Entre com seu e-mail para sugerir um filme ao acervo. Enviamos um link de acesso, sem senha. Depois do login, toque de novo em Sugerir um filme.'
     : then === 'criar' ? 'Crie sua conta grátis com seu e-mail, sem senha: enviamos um link de acesso. Você ganha <b>3 indicações grátis</b>. <button type="button" class="lnk" data-trilha>Dica: comece pela trilha de 7 perguntas</button> e já receba a 1ª.'
     : GOOGLE ? 'Entre com a sua conta Google, num toque, ou com o seu e-mail (enviamos um link de acesso, sem senha).' : 'Digite seu e-mail. Enviamos um link de acesso, sem senha.'; openD(dLogin); setTimeout(() => $('lgEmail').focus(), 50); }

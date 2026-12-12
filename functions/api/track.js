@@ -2,6 +2,7 @@ import { json, getUser, db, isAdmin, adminEmails } from '../_lib.js';
 import { cleanEvent, cleanAttr, EMAIL_KINDS, LOGIN_KINDS } from '../_metricas.js';
 import { linkOrigin } from '../_analitica.js';
 import { rodarRecuperacao } from '../_recupera.js';
+import { rodarPromo } from '../_promo.js';
 // Métricas de uso (Etapa 5B + Fase 2 do painel). POST { sid, k, s, src, r?, dev?, a? }. Sempre responde 204: métrica nunca atrapalha o site.
 //   r   = objeto do evento (filme, busca, filtro) · dev = celular/tablet/computador
 //   a   = origem da 1ª visita (UTM completo, domínio de onde veio, página de entrada, aparelho, dia): vai para visitors
@@ -32,7 +33,7 @@ export const onRequestPost = async ({ request, env, waitUntil }) => {
     if (user && row.kind === 'ativo' && !isAdmin(user, env)) tasks.push(linkOrigin(env, user.email, row.sid, attr, 'login'));
     await Promise.all(tasks);
     // 11/12/2026: as visitas puxam a sequência de e-mails para quem fez a trilha e não assinou (no máximo 1 rodada a cada 20 min)
-    if (row.kind === 'visita' && typeof waitUntil === 'function') waitUntil(rodarRecuperacao(env).catch(() => {}));
+    if (row.kind === 'visita' && typeof waitUntil === 'function') { waitUntil(rodarRecuperacao(env).catch(() => {})); waitUntil(rodarPromo(env).catch(() => {})); } // 12/12/2026: crédito de recuperação (5 dias depois da Maratona)
   } catch (e) {}
   return none();
 };

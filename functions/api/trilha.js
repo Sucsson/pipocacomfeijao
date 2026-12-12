@@ -6,6 +6,7 @@ import { grauPublico } from '../_grau.js';
 import TEC from '../_tecnica.js';
 import { PESADO } from '../_pesado.js';
 import FICHAS from '../_fichas.js';
+import { marcarMaratona } from '../_promo.js';
 
 // Trilha de 7 perguntas -> 1ª indicação grátis (ingresso).
 // POST { answers: '7 letras' }: guarda as respostas, escolhe o filme e registra a indicação (uma única vez por pessoa).
@@ -198,6 +199,7 @@ async function resgatar(env, user, body) {
   try { up = await db(env, `free_picks?email=eq.${E(user.email)}&conv_id=eq.trilha:${n}:p`, { method: 'PATCH', body: { title: nx.d[0], conv_id: `trilha:${n}` }, prefer: 'return=representation' }); }
   catch (e) { console.log('trilha_resgate', String(e).slice(0, 200)); return json({ error: 'indisponivel' }, 503); }
   if (!up || !up.length) return devolve({ again: true });
+  if (n === 3) await marcarMaratona(env, user.email).catch(() => {}); // 12/12/2026: Maratona completa (início dos 5 dias do crédito de recuperação)
   await db(env, 'events', { method: 'POST', body: [{ kind: 'trilha_resgate', level: 'info', detail: `n:${n}|a:${aj.k}${aj.k === 'feijao' ? aj.d : aj.k === 'emocao' ? aj.s : ''}` }] }).catch(() => {});
   const s2 = estadoTrilha(await trilhaRows(env, user.email));
   const list = withWhy(s2.titles, ans).map((x) => (x.d[0] === nx.d[0] ? { ...x, A: nx.A, why: score(x.d, nx.A).why, aj: { k: aj.k, entendi: nx.entendi || [] } } : x));
@@ -218,6 +220,7 @@ async function resgateFiltros(env, user, body, ans, st, devolve) {
   try { up = await db(env, `free_picks?email=eq.${E(user.email)}&conv_id=eq.trilha:3:p`, { method: 'PATCH', body: { title: x.d[0], conv_id: 'trilha:3' }, prefer: 'return=representation' }); }
   catch (e) { console.log('trilha_filtros', String(e).slice(0, 200)); return json({ error: 'indisponivel' }, 503); }
   if (!up || !up.length) return devolve({ again: true });
+  await marcarMaratona(env, user.email).catch(() => {}); // 12/12/2026: Maratona completa
   await db(env, 'events', { method: 'POST', body: [{ kind: 'trilha_resgate', level: 'info', detail: `n:3|a:filtros|f:${f.p}${f.e}${f.g}|x:${x.n === 3 ? 1 : 0}` }] }).catch(() => {});
   const s2 = estadoTrilha(await trilhaRows(env, user.email));
   const A = [...ans]; A[0] = f.e;
