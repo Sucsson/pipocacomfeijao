@@ -656,37 +656,32 @@ Pré-requisito do documento: validar num protótipo navegável antes de publicar
 - Conclusão: os 3 ingressos juntos + selo MARATONA COMPLETA (brilho uma vez) + "Você desbloqueou seu fim de semana…" / "Sua Maratona Pipoca com Feijão está completa." / "Três descobertas. Três filmes. Três maneiras de encontrar o que assistir." / "Para não perder os próximos que virão…" + o componente comercial que já existe (paywall).
 - Testes: `tests/funil-maratona.test.mjs` (tela refeita) e `tests/funil-tres.test.mjs` ajustados; suíte completa passando; conferência visual igual. app.js?v=20261214i.
 
-## Arquitetura dos planos — DIRETRIZ OFICIAL (André, 12/12/2026)
-Vale para todas as próximas decisões de produto e sobre qualquer regra antiga de conta grátis × Premium que conflite com ela. **Ainda não implementada no site**: é a referência para os próximos ciclos.
+## Arquitetura dos planos — DIRETRIZ OFICIAL (André, 12/12/2026; revisada no mesmo dia por `docs/monetizacao-recuperacao.md`)
+Vale para todas as próximas decisões de produto e sobre qualquer regra antiga de conta grátis × Premium que conflite com ela.
 
-**No site, nada disto aparece em tabela comparativa (Gratuito × Premium) nem como lista de regras.** A tabela abaixo é só referência interna. Para o usuário, comunicar apenas a lógica, em texto corrido: a pessoa descobre os 3 ingressos, constrói o perfil, ganha 1 sorteio personalizado por mês e, para ter o acervo completo, assina.
+**No site, nada disto aparece em tabela comparativa (Gratuito × Premium) nem como lista de regras.** A tabela abaixo é só referência interna. Para o usuário, comunicar apenas a lógica, em texto corrido.
 
-A Maratona (jornada dos 3 ingressos) é só o mecanismo de aquisição e coleta de preferências do funil. NÃO é um produto vendido pelo PCF.
+A Maratona (jornada dos 3 ingressos) é só o mecanismo de aquisição, coleta de preferências e conversão. NÃO é um produto vendido pelo PCF nem um benefício permanente. Não existe personagem chamado Feijão: Pipoca com Feijão é o nome da marca.
 
 | Funcionalidade | Gratuito | Premium |
 |---|---|---|
-| Jornada de escolha dos 3 ingressos | Sim | Sim |
-| Construção do perfil cinematográfico | Sim | Sim |
-| Visualização do perfil cinematográfico | Sim | Sim |
-| Sorteio personalizado | 1 crédito/mês | Conforme plano |
-| Chat com Feijão | Não | Sim |
-| Acesso ao acervo | Não | Sim |
-| Exploração de filmes e categorias | Não | Sim |
-| Compra avulsa de créditos | Não | Sim |
+| Jornada dos 3 ingressos | Sim | Sim |
+| Construção e visualização do Perfil Cinematográfico | Sim | Sim |
+| Sorteio personalizado | Só com o crédito promocional de recuperação (uma vez) | Conforme créditos |
+| Chat com o curador (IA) | Não (só dentro da Maratona, no 2º ingresso) | Sim |
+| Acervo, exploração de filmes e categorias | Não (filtros só no 3º ingresso) | Sim |
+| Compra de créditos | Não | Sim |
 
-**Crédito gratuito**
-- Todo usuário gratuito recebe 1 crédito por mês; ele vale 1 sorteio personalizado, que usa os dados do perfil cinematográfico.
-- O crédito não usado expira no fim do ciclo mensal; não acumula.
-- Conta gratuita não pode comprar créditos.
+**Sem crédito mensal na conta grátis** (substitui o "1 crédito/mês" da primeira versão desta diretriz, que nunca foi implementado). O único benefício gratuito adicional é o crédito de recuperação:
 
-**Lógica estratégica**
-1. Aquisição — jornada dos 3 ingressos: coleta de preferências.
-2. Relacionamento — perfil cinematográfico: identidade e histórico de preferências.
-3. Experimentação — 1 sorteio personalizado por mês: demonstra o valor da personalização e cria motivo de retorno mensal.
-4. Conversão — assinatura Premium: acesso ao universo completo do PCF (o acervo é o principal diferencial de monetização).
-
-**O que muda em relação ao site atual (a fazer quando o André pedir)**
-- Conta grátis volta a ter sorteio, agora só o personalizado, 1 por mês (o PR #175 tinha tirado o "Sortear um filme" da conta grátis).
-- O chat e os filtros seguem abertos na conta grátis só dentro da Maratona (2º e 3º ingressos); fora dela ficam fechados.
-- Conta grátis sem compra de créditos (hoje o chat sem créditos mostra a compra no cartão).
-- Pendente de definição: quantos sorteios personalizados o Premium tem ("conforme plano") e se o crédito do sorteio grátis é separado dos créditos do chat.
+- [x] **Crédito de recuperação** (12/12/2026, `functions/_promo.js`, `supabase/etapa19.sql`, tabela `promo_credits`, uma linha por pessoa). Quem resgata o 3º ingresso tem a Maratona marcada (`marcarMaratona` em `api/trilha.js`; refazer não reinicia). Depois de 5 dias completos sem assinar, recebe UMA vez 1 crédito para um sorteio personalizado, válido por 7 dias, separado dos créditos do chat (não entra na carteira). Conceder e usar são UPDATEs condicionais (nunca duas vezes, nem com rodadas cruzadas ou cliques duplos); se o sorteio falhar, o crédito volta.
+- Rotina `rodarPromo`: puxada pelas visitas (`/api/track`) e pelo Painel, no máximo a cada 20 min. Antes de conceder confere de novo a assinatura. Dono fica de fora. Quem assinou sai da régua: fase `antes` (assinou sem precisar do crédito) ou `depois` (assinou depois de virar elegível).
+- E-mail "Você ganhou um presente do Pipoca com Feijão 🍿" com o texto do documento, botão RESGATAR MEU CRÉDITO (`/?promo=1` + UTM): **só para quem aceitou receber e-mails e não saiu da lista** (mesma regra dos e-mails da trilha). Quem não aceitou recebe o crédito e o vê ao entrar. Diferenças do documento: "fora da caixa" → "fora do comum" (regra da troca de nome) e uma linha com o prazo ("Seu crédito vale até dd/mm"). Imagem de abertura assinada (`/api/promo?abriu=`); o clique conta pelo `?promo=1`.
+- Sorteio: o mesmo "Sortear pelo meu gosto" (`/api/curador`, `{ promo: 1 }`), pela IA a partir das respostas da trilha, dos 3 filmes da Maratona e do Perfil Cinematográfico; nunca repete filme já recebido e respeita "evitar violência/sustos". Se a IA falhar ou repetir, a curadoria da trilha escolhe (`escolhaReserva`). Devolve o card do filme.
+- Site: na página da Maratona completa, acima da conclusão, o bloco "🎁 Um presente do Pipoca com Feijão" com "Sortear meu filme" e a validade; depois de usado, fica o filme sorteado. Chegando pelo e-mail sem login, abre o "Entrar" com o aviso do presente.
+- Grupo de controle: pronto, mas DESLIGADO (`PROMO.controle = 0`); com poucos usuários a comparação não é confiável. Para ligar, ex.: 0.2.
+- Painel › Funil › 🎁 Recuperação (`/api/admin/promo`): completaram, assinaram nos 5 dias, créditos, e-mails, aberturas, cliques, usos, vencidos, assinaram depois do crédito, controle, conversão total, custo da IA e receita recuperada; botão "Rodar agora". Evento de métrica `promo` (1 = viu o presente, 2 = sorteou).
+- Termos (seção 3): conta grátis sem créditos mensais nem compra; o crédito promocional único e suas regras.
+- Só vale para Maratonas completadas depois da publicação (quem completou antes não tem a data registrada).
+- **Depende do `supabase/etapa19.sql`** (aba 🗄️ Supabase › ▶️ Rodar no Supabase). Sem ele, nada é concedido e o site segue igual.
+- Teste: `tests/recuperacao-promo.test.mjs`. app.js?v=20261214j.

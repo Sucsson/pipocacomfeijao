@@ -1,4 +1,6 @@
 import { nomeDaConta } from '../_nome.js';
+import { linhaPromo, estadoPromo } from '../_promo.js';
+import { promoCard } from './curador.js';
 import { pontosDe, RANK_KINDS } from '../_comunidade.js';
 import { db, json, getUser, getSub, subActive, isAdmin, pickStatus, migracaoMP, naContaAntiga, isFundador, renovacaoAutorizada } from '../_lib.js';
 export const onRequestGet = async ({ request, env }) => {
@@ -18,6 +20,8 @@ export const onRequestGet = async ({ request, env }) => {
     picks: await pickStatus(env, user.email),
     // 11/12/2026 (André): pontos conquistados participando (resenhas, HYPAR, amigos indicados, Desafio do Mês), ao lado do nome.
     pontos: pontosDe(await db(env, `credit_ledger?email=eq.${encodeURIComponent(user.email.toLowerCase())}&kind=in.(${RANK_KINDS.join(',')})&select=kind,delta&limit=5000`).catch(() => [])),
+    // 12/12/2026: crédito promocional de recuperação (conta grátis, 5 dias depois da Maratona). Assinante e dono não veem.
+    ...(!isAdmin(user, env) && !subActive(sub) ? await (async () => { const p = estadoPromo(await linhaPromo(env, user.email)); return p ? { promo: p.usado ? { usado: p.usado, film: promoCard(p.usado) } : p } : {}; })().catch(() => ({})) : {}),
     // Migração para a conta do CNPJ: assinatura ativa que ainda está na conta antiga → o site pede para renovar (sem cobrar agora).
     ...(migracaoMP(env) && sub && sub.status === 'authorized' && subActive(sub) && !isAdmin(user, env) && await naContaAntiga(env, sub.preapproval_id).catch(() => false)
       && !(await renovacaoAutorizada(env, user.email).catch(() => null))
