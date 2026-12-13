@@ -8,7 +8,7 @@ const item = A.slice(A.indexOf('function item(d, muralArg)'), A.indexOf('functio
 const iW = item.indexOf('class="watch"'), iB = item.indexOf('<i class="brk"></i>'), iBs = item.indexOf('data-v="bast"'), iC = item.indexOf('data-corrigir');
 ok(iW > 0 && iW < iB && iB < iBs && iBs < iC, 'C1: Onde assistir na 1ª linha; Bastidores, Resenhas e correção na 2ª');
 ok(/class="corr" data-corrigir/.test(item) && !/class="bsb crb"/.test(A) && /\.acts button\.corr\{/.test(H), 'C1: ✏️ discreto (sem dourado e sem herdar o estilo das resenhas)');
-ok(/<div class="t">\$\{dispH\(d\)\.replace\(/.test(item) && /class="gfr">\$\{o\}/.test(item) && /<h3>\$\{dispH\(d\)\}<\/h3>/.test(A) && /class=\\?"tor\\?"/.test(A), 'C2: título original numa linha à parte (card e sorteio)');
+ok(/<div class="t">\$\{dispH\(d\)\.replace\(/.test(item) && /class="gfr">\$\{o\}/.test(item) && /<h3>\$\{dispH\(d\)\.replace\(/.test(A) && /class=\\?"tor\\?"/.test(A), 'C2: título original numa linha à parte (card e sorteio)');
 const meta = A.match(/const meta = \(d\) => .*$/m)[0];
 ok(/IMDb\\u00a0/.test(meta) && /\)\.replace\(\/ \/g, '\\u00a0'\)/.test(meta) && /durTxt\(d\)/.test(meta), 'C3: duração e IMDb sem quebra no meio');
 ok(/translate\(\$\{dx\}px,\$\{dy\}px\) rotate\(\$\{tilt\}deg\) scale\(\$\{sc\}\)/.test(A), 'C5: símbolo da arte com posição e tamanho próprios de cada filme');

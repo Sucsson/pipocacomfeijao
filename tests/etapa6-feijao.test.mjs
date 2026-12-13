@@ -54,7 +54,7 @@ void lib; void env;
 
 // ---------- interface ----------
 const app = fs.readFileSync(ROOT + '/public/app.js', 'utf8'), html = fs.readFileSync(ROOT + '/public/index.html', 'utf8'), adm = fs.readFileSync(ROOT + '/public/admin.html', 'utf8');
-ok(/<div class="gfr">\$\{grauHTML\(d\)\}<\/div>/.test(app) && /<div class="gfr">\$\{o\}\$\{g\}<\/div>/.test(app), 'selo no card do catálogo e no sorteio (13/12/2026: à direita, entre o título e a sinopse)');
+ok((app.match(/<div class="gfr">\$\{o\}\$\{g\}<\/div>/g) || []).length >= 2, 'selo no card do catálogo e no sorteio (13/12/2026: à direita, entre o título e a sinopse)');
 ok(/Não é nota de qualidade/.test(app), 'explica que não é nota de qualidade');
 ok(html.includes('Compartilhe com a comunidade um título curioso, insólito, inusitado.') && !html.includes('Conhece um filme que leva feijão?'), 'texto novo do Sugerir um filme');
 ok(/id="sgW"/.test(html) && /id="sgG"/.test(html) && /motivo: \$\('sgW'\)/.test(app), 'campos opcionais: por que e grau');
