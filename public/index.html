@@ -2074,14 +2074,16 @@ li>.fa .fwhy{bottom:18px}li>.fa.dupla .fwhy{bottom:17px}
   .rolls:has(>#rollG:not([hidden]))>.rollg small{font-size:10.5px;padding:2px 7px}
   .rolls:has(>#rollG:not([hidden]))>.roll svg{width:20px;height:20px;flex:none}
   .rolls>.sgr,.rolls>.rgmsg{grid-column:1/-1}
-  .acctbar.on{display:grid!important;grid-template-columns:1fr 1fr 46px;gap:8px;align-items:stretch}
+  /* 13/12/2026 (André): painel da conta na horizontal: nome + Sair na 1ª linha; Meu perfil | Conheça os Planos (ou Carteira) | tema na 2ª */
+  .acctbar.on{display:grid!important;grid-template-columns:1fr 1fr auto;gap:8px;align-items:stretch}
   .acctbar.on>*{min-width:0}
-  .acctbar.on .acct{grid-column:1/-1;order:0}
-  .acctbar.on #pfBtn{order:1}.acctbar.on #walBtn{order:2}.acctbar.on .tema{order:3;grid-column:3}
-  .acctbar.on:has(#walBtn[hidden]) #pfBtn{grid-column:1/3}
+  .acctbar.on .acct{grid-column:1/3;grid-row:1;order:0;border-bottom:0;padding-bottom:2px}
+  .acctbar.on #entrar{grid-column:3;grid-row:1;align-self:start;min-height:32px;padding:0 12px;font-size:12px;opacity:.85}
+  .acctbar.on #pfBtn{order:1}.acctbar.on #walBtn{order:2}.acctbar.on .plb{order:2}.acctbar.on .tema{order:3;grid-column:3}
+  .acctbar.on:has(#walBtn:not([hidden])) .plb{order:5;grid-column:1/-1}
+  .acctbar.on:has(#walBtn[hidden]):has(.plb[hidden]) #pfBtn,body:not(.guest) .acctbar.on:has(#walBtn[hidden]) #pfBtn{grid-column:1/3}
   .acctbar.on .adm{order:4;grid-column:1/-1}
-  .acctbar.on .plb{order:6;grid-column:1/-1} /* 13/12/2026 (André): sem "Como funciona" no painel; Planos ocupa a linha */
-  .acctbar.on #entrar{order:7;grid-column:1/-1;min-height:36px;opacity:.85}
+  .acctbar.on .plb,.acctbar.on #pfBtn{white-space:nowrap;padding:0 8px;font-size:13px}
   .acctbar.on .walb .wt,body.admin .acctbar.on .walb .wt{display:inline!important}
   .acctbar.on .ent,.acctbar.on .adm{justify-content:center;display:inline-flex;align-items:center;gap:6px}
 }
@@ -2824,5 +2826,5 @@ dialog.md.trilha.tramigo .mdx{position:absolute!important;z-index:6;background:#
 <p class="legal">Ao entrar, você concorda com os <a href="/termos.html" target="_blank">Termos de Uso e a Política de Privacidade</a>.</p>
 <p class="msg" id="lgMsg" role="status"></p>
 <div class="mdsp" aria-hidden="true"></div></dialog>
-<script type="module" src="/app.js?v=20261214w"></script>
+<script type="module" src="/app.js?v=20261214x"></script>
 </body></html>
