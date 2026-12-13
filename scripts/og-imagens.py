@@ -42,8 +42,8 @@ COMPOE = """async (row) => {
   c.save(); c.shadowColor = 'rgba(0,0,0,.55)'; c.shadowBlur = 40; c.shadowOffsetY = 14; c.fillStyle = '#221915';
   c.beginPath(); c.roundRect(x, y, cw, hh, 10 * 2.55 * s); c.fill(); c.restore();
   // 13/12/2026 (André): card com um leve desfoque, para instigar a abrir o link; no meio, o convite para descobrir
-  c.save(); c.beginPath(); c.roundRect(x, y, cw, hh, 10 * 2.55 * s); c.clip(); c.filter = 'blur(2.2px)'; c.drawImage(img, r.X, r.Y, r.CW, r.CH, x - 4, y - 4, cw + 8, hh + 8); c.filter = 'none';
-  c.fillStyle = 'rgba(18,11,9,.12)'; c.fillRect(x, y, cw, hh); c.restore();
+  c.save(); c.beginPath(); c.roundRect(x, y, cw, hh, 10 * 2.55 * s); c.clip(); c.filter = 'blur(7.5px)'; c.drawImage(img, r.X, r.Y, r.CW, r.CH, x - 4, y - 4, cw + 8, hh + 8); c.filter = 'none';
+  c.fillStyle = 'rgba(18,11,9,.16)'; c.fillRect(x, y, cw, hh); c.restore();
   // (13/12/2026: sem selo por cima; só o desfoque)
   const L = 54, TW = x - L - 30;
   c.fillStyle = '#f6e7cf'; c.font = 'italic 800 64px "Barlow Condensed"'; c.fillText('PIPOCA', L, 200);
