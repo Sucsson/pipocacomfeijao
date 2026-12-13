@@ -2112,7 +2112,8 @@ async function pfImagem(R, fmt, o = {}) {
     let nf = 64; x.font = `italic 700 ${nf}px ${SER}`; while (x.measureText('Meu Perfil Cinematográfico').width > PW && nf > 40) { nf -= 2; x.font = `italic 700 ${nf}px ${SER}`; }
     y += nf * .8; x.fillStyle = esc0 ? '#ffd76a' : '#7a0d1e'; x.fillText('Meu Perfil Cinematográfico', P, y);
     y += GAP + 26; x.fillStyle = INK; x.font = `700 36px ${SER}`; x.fillText(nome + ',', P, y);
-    if (R.resumo && o.resumo !== false) { wrap(R.resumo.replace(/^(Você|Voce|Estamos|Seu|Sua|Seus|Suas)(?=\s)/, (m) => m.toLowerCase()), `italic 400 32px ${SER}`, PW, 2).forEach((l) => { y += 44; x.fillStyle = SOFT; x.font = `italic 400 32px ${SER}`; x.fillText(l, P, y); }); }
+    // 13/12/2026 (André): o texto do curador vai completo, sem reticências (o corpo encolhe para caber)
+    if (R.resumo && o.resumo !== false) { wrap(R.resumo.replace(/^(Você|Voce|Estamos|Seu|Sua|Seus|Suas)(?=\s)/, (m) => m.toLowerCase()), `italic 400 32px ${SER}`, PW, 99).forEach((l) => { y += 44; x.fillStyle = SOFT; x.font = `italic 400 32px ${SER}`; x.fillText(l, P, y); }); }
     if (R.gnum) { y += GAP; const g = Math.round(R.gnum); if (PFBEAN) x.drawImage(PFBEAN, P, y - 2, 40, 48);
       x.fillStyle = INK; x.font = `800 52px ${CON}`; x.fillText(String(g), P + 56, y + 40); const wN = x.measureText(String(g)).width; x.font = `800 28px ${CON}`; x.fillText('/10', P + 58 + wN, y + 40);
       const bx = P + 58 + wN + x.measureText('/10').width + 22; for (let k = 0; k < 10; k++) { x.save(); x.translate(bx + k * 25, y + 26); x.rotate(-.28); x.beginPath(); x.ellipse(0, 0, 8.5, 12.5, 0, 0, 7); x.fillStyle = k < g ? '#f0c43c' : (esc0 ? '#4a4036' : '#e8d9bd'); x.fill(); x.restore(); }

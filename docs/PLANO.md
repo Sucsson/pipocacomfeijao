@@ -762,3 +762,4 @@ A Maratona (jornada dos 3 ingressos) é só o mecanismo de aquisição, coleta d
 - 13/12/2026: bônus do Anual (+5 créditos) SÓ para quem assina em até 24 h depois de completar a Maratona (promo_credits.maratona_at; o servidor confere pela data da assinatura no Mercado Pago). Sem exceções (nem renovação de fundador). A oferta aparece só dentro da janela da assinatura, enquanto o prazo vale.
 - 13/12/2026: ao atualizar a página, os ingressos da Maratona aparecem na moldura na hora (o id da conta é lido do aparelho no início; antes a moldura ficava vazia por alguns segundos até a sessão carregar).
 - 13/12/2026: Compartilhar meu perfil: saiu a escolha "Premissa da faixa"; a faixa do card usa sempre a premissa principal analisada pelo curador no perfil.
+- 13/12/2026: card do perfil compartilhado mostra o texto do curador completo (sem reticências).
