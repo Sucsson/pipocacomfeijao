@@ -2152,11 +2152,11 @@ let PFBEAN = null;
 const pfBean = async () => { if (PFBEAN) return; try { const im = new Image(); im.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(BEAN.replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" width="80" height="96" ')); await im.decode(); PFBEAN = im; } catch (e) {} };
 let PFOPT = { tema: 'claro', evita: true, filmes: true, prem: '', nome: LS.get('pcf:pfnome', '') };
 function pfShareOpen() {
-  const R = pfResumo(PF.perfil), PRM = pfOpts('prem'); if (!PFOPT.prem || !PRM[PFOPT.prem]) PFOPT.prem = R.premK[0] || 'E';
+  // 13/12/2026 (André): a premissa da faixa não é escolhida pela pessoa: vai sempre a que o curador analisou no perfil
+  const R = pfResumo(PF.perfil); PFOPT.prem = R.premK[0] || 'E';
   let d = $('dPfSh'); if (!d) { d = document.createElement('dialog'); d.id = 'dPfSh'; d.className = 'md pfshd'; document.body.append(d);
     d.addEventListener('click', async (e) => { if (e.target === d || e.target.closest('[data-x]')) { d.close(); return; }
       const f = e.target.closest('[data-fmt]'); if (f) { PFSH.fmt = f.dataset.fmt; pfShUI(); pfShPrev(); return; }
-      const pr = e.target.closest('[data-pprem]'); if (pr) { PFOPT.prem = pr.dataset.pprem; pfShUI(); pfShPrev(); return; }
       const te = e.target.closest('[data-tema]'); if (te) { PFOPT.tema = te.dataset.tema; pfShUI(); pfShPrev(); return; }
       if (e.target.closest('[data-dl]')) { const bl = PFSH.blob; if (!bl) return; const a = document.createElement('a'); a.href = URL.createObjectURL(bl); a.download = `meu-perfil-cinematografico-${PFSH.fmt === 'story' ? 'stories' : 'feed'}.png`; document.body.append(a); a.click(); a.remove(); track('perfil_share', 1); return; }
       if (e.target.closest('[data-sh]')) { const bl = PFSH.blob; if (!bl) return; const fl = new File([bl], 'meu-perfil-cinematografico.png', { type: 'image/png' });
@@ -2164,19 +2164,17 @@ function pfShareOpen() {
     let tn = 0; d.addEventListener('input', (e) => { const n = e.target.closest('[data-pfnome]'); if (!n) return; PFOPT.nome = n.value.slice(0, 40); LS.set('pcf:pfnome', PFOPT.nome); clearTimeout(tn); tn = setTimeout(pfShPrev, 350); });
     d.addEventListener('change', (e) => { const c = e.target.closest('[data-opt]'); if (c) { PFOPT[c.dataset.opt] = c.checked; pfShPrev(); } }); }
   const podeShare = !!(navigator.canShare && navigator.canShare({ files: [new File([''], 'x.png', { type: 'image/png' })] }));
-  const ordem = [...R.premK, ...Object.keys(PRM).filter((k) => !R.premK.includes(k))];
   d.innerHTML = '<button type="button" class="mdx" data-x aria-label="Fechar">×</button><p class="pfk">📤 Compartilhar meu perfil</p><h3>Monte o seu card</h3>'
     + '<div class="pfprev"><p class="msg">Montando a imagem…</p></div>'
     + `<p class="pfsk">Seu nome no card</p><input type="text" class="pfnome" data-pfnome maxlength="40" autocomplete="name" placeholder="@${esc(R.nick)}" value="${esc(PFOPT.nome || '')}" aria-label="Seu nome no card"><p class="pfdica">Use o seu nome de verdade, se quiser. Em branco, vai o @ do site.</p>`
     + '<p class="pfsk">Formato</p><div class="pfseg"><button type="button" data-fmt="feed">Feed / WhatsApp · 4:5</button><button type="button" data-fmt="story">Stories · 9:16</button></div>'
-    + `<p class="pfsk">Premissa da faixa</p><div class="pfseg pfprems">${ordem.map((k) => `<button type="button" data-pprem="${k}" style="--pc:${(PREM[k] || PREM.E)[0]}">${esc(PRM[k] || k)}</button>`).join('')}</div>`
     + '<p class="pfsk">Tema</p><div class="pfseg"><button type="button" data-tema="claro">☀️ Claro</button><button type="button" data-tema="escuro">🌙 Escuro</button></div>'
     + `<div class="pfopts"><label><input type="checkbox" data-opt="evita"${PFOPT.evita ? ' checked' : ''}> Mostrar o que eu evito</label><label><input type="checkbox" data-opt="filmes"${PFOPT.filmes ? ' checked' : ''}> Mostrar meus filmes</label></div>`
     + `<div class="pfa2">${podeShare ? '<button type="button" class="ok" data-sh>Compartilhar</button>' : ''}<button type="button" class="ok${podeShare ? ' pfsec2' : ''}" data-dl>Baixar PNG</button></div>`;
   openD(d); pfShUI(); pfShPrev();
 }
 let PFSH = { fmt: 'feed', blob: null, n: 0 };
-function pfShUI() { const d = $('dPfSh'); if (!d) return; d.querySelectorAll('[data-fmt]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.fmt === PFSH.fmt))); d.querySelectorAll('[data-pprem]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.pprem === PFOPT.prem))); d.querySelectorAll('[data-tema]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.tema === PFOPT.tema))); }
+function pfShUI() { const d = $('dPfSh'); if (!d) return; d.querySelectorAll('[data-fmt]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.fmt === PFSH.fmt))); d.querySelectorAll('[data-tema]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.tema === PFOPT.tema))); }
 async function pfShPrev() {
   const d = $('dPfSh'); if (!d || !PF || !PF.perfil) return; const n = ++PFSH.n; PFSH.blob = null; await pfBean();
   const bl = await pfImagem(pfResumo(PF.perfil), PFSH.fmt, PFOPT); if (n !== PFSH.n) return; PFSH.blob = bl;
