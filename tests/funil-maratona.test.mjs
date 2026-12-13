@@ -184,9 +184,11 @@ d.getElementById('chForm').dispatchEvent(new w.Event('submit', { cancelable: tru
 ok(posts.some((p) => p.ler === 'algo para dar risada') && /Entendi: para dar boas risadas/.test(chLog.textContent) && /Para refinar a busca/.test(chLog.textContent) && chLog.querySelector('[data-mc="f+"]'), 'Chat, seção 2: o curador diz o que entendeu e pergunta para refinar');
 chLog.querySelector('[data-mc="f+"]').click(); await sleep(500);
 ok(!posts.some((p) => p.resgate === 2 && p.ajuste) && /Última pergunta antes de eu escolher/.test(chLog.textContent) && !d.getElementById('chForm').hidden && !chLog.querySelector('.mtk'), '3ª pergunta antes de revelar (nada resgatado ainda, campo de texto aberto)');
+const RESUMO = () => /Então vou buscar:/.test(chLog.textContent);
 d.getElementById('chIn').value = 'sem sustos';
 d.getElementById('chForm').dispatchEvent(new w.Event('submit', { cancelable: true, bubbles: true })); await sleep(1300);
 snap('2');
+ok(RESUMO() && posts.some((p) => p.ler === 'sem sustos'), 'o curador resume as três respostas antes de escolher');
 ok(posts.some((p) => p.resgate === 2 && p.ajuste && p.ajuste.k === 'chat' && p.ajuste.d === '+' && p.ajuste.txt === 'algo para dar risada. sem sustos'), 'texto e refinamento vão juntos ao servidor');
 const fr2 = chLog.querySelector('.mtk');
 ok(fr2 && /02/.test(fr2.querySelector('.mtkn').textContent) && /CHAT/.test(fr2.textContent) && fr2.querySelector('.mtkc li') && /Encontrei pelo que você contou/.test(chLog.textContent) && chLog.querySelector('[data-mres]'), '2º no card original, moldura 02 · CHAT, com justificativa e "Resgatar meu ingresso"');

@@ -748,7 +748,7 @@ async function mcLer(txt) {
   await new Promise((ok) => setTimeout(ok, 400));
   if (!MCHAT) return; w.remove(); MCHAT.busy = false; mcChrome();
   const ent = Array.isArray(j.entendi) ? j.entendi : [], f1 = (LS.get(QIND_K(), null) || [])[0] || {}, g = +f1.fe || 0;
-  chSay('a', ent.length ? `Entendi: ${esc(ent.join(' · '))}.` : 'Anotado! Vou buscar algo nessa linha.');
+  MCHAT.ent = ent; chSay('a', ent.length ? `Entendi: ${esc(ent.join(' · '))}.` : 'Anotado! Vou buscar algo nessa linha.');
   if (j.feijao) { chSay('a', 'Para refinar a busca: quanto tempo você tem para este filme?'); mcChips([['tc', '⏱️ Até 1h30'], ['tm', '🕑 Até 2h'], ['tl', '🌙 Sem pressa']]); return; }
   chSay('a', `Para refinar a busca: ${g ? `seu 1º filme tem Grau de feijão ${g}. ` : ''}Quanto você quer fugir do convencional desta vez?`);
   mcChips([['f=', '🫘 Na mesma medida'], ['f-', '🥄 Mais perto do convencional'], ['f+', '🌶️ Mais fora do comum']]);
@@ -760,7 +760,7 @@ async function mcEscolhe(v, label, livre) {
   if (!MCHAT || MCHAT.busy) return;
   chLog.querySelectorAll('.chnext').forEach((x) => x.remove()); chSay('u', esc(label));
   if (MCHAT.step === 1) { // 2ª resposta: guarda o refinamento e faz a 3ª pergunta
-    MCHAT.aj = v[0] === 'f' ? { d: v[1] } : { tm: v[1] }; MCHAT.step = 2; mcChrome();
+    MCHAT.aj = v[0] === 'f' ? { d: v[1] } : { tm: v[1] }; MCHAT.ajL = String(label).replace(/^[^\p{L}]+/u, ''); MCHAT.step = 2; mcChrome();
     await new Promise((ok) => setTimeout(ok, 350)); if (!MCHAT) return;
     chSay('a', 'Anotado! Última pergunta antes de eu escolher: tem algo que você não quer ver de jeito nenhum? Ou um filme que você amou e quer algo na mesma linha?');
     mcChips(C2_EVITA.map((t) => ['e:' + t, t]));
@@ -769,7 +769,14 @@ async function mcEscolhe(v, label, livre) {
   }
   if (MCHAT.step !== 2) return;
   const txt3 = livre ? label : (v.startsWith('e:') ? v.slice(2) : label), txt = [MCHAT.txt || '', txt3 === 'Nada a evitar' ? '' : txt3].filter(Boolean).join('. ');
-  MCHAT.busy = true; mcChrome(); const w = chSay('a', 'O curador está escolhendo…', 'w'); const t0 = Date.now();
+  MCHAT.busy = true; mcChrome();
+  // 13/12/2026 (André): o curador devolve o que entendeu da 3ª resposta e resume as três antes de escolher (a indicação soa pessoal)
+  { const w0 = chSay('a', 'O curador está lendo…', 'w'); let e3 = [];
+    if (txt3 !== 'Nada a evitar') { try { const r = await api('/api/trilha', { method: 'POST', body: JSON.stringify({ resgate: 2, ler: txt3 }) }); const j = await r.json().catch(() => ({})); e3 = Array.isArray(j.entendi) ? j.entendi : []; } catch (e) {} }
+    await new Promise((ok) => setTimeout(ok, 350)); if (!MCHAT) return; w0.remove();
+    const p1 = (MCHAT.ent && MCHAT.ent.length ? MCHAT.ent.join(' · ') : MCHAT.txt) || '', p3 = txt3 === 'Nada a evitar' ? 'sem restrições' : (e3.length ? e3.join(' · ') : txt3);
+    chSay('a', `Então vou buscar: <b>${esc(p1)}</b> · <b>${esc((MCHAT.ajL || '').toLowerCase())}</b> · <b>${esc(p3)}</b>. Deixa comigo.`); }
+  const w = chSay('a', 'O curador está escolhendo…', 'w'); const t0 = Date.now();
   let res = null;
   try { res = await mResg(2, { ajuste: { k: 'chat', txt, ...(MCHAT.aj || {}) } }); } catch (e) {}
   if (Date.now() - t0 < 900) await new Promise((ok) => setTimeout(ok, 900 - (Date.now() - t0)));
@@ -1219,7 +1226,8 @@ const savedEl = $('saved');
 addEventListener('scroll', () => { if (location.hash !== '#como' || document.body.classList.contains('visitor')) return; const c = document.getElementById('como'); if (!c) return;
   if (c.getBoundingClientRect().top > innerHeight + 40) { try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {} } }, { passive: true });
 function showSaved() {
-  if (FULL()) { savedEl.hidden = true; return; }
+  // 13/12/2026 (André): conta grátis não vê "Seus filmes salvos" (os filmes dela estão nos ingressos da Maratona)
+  if (FULL() || (SESSION && !ME.admin)) { savedEl.hidden = true; return; }
   const L = [...SV].map((t) => SVD[t]).filter(Boolean);
   savedEl.hidden = !L.length; if (!L.length) return;
   savedEl.innerHTML = '<h4>Seus filmes salvos</h4><ul>' + L.map((d) => `<li><span>${esc(base(d[0]))}${d[4] ? ` <small>(${esc(d[4])})</small>` : ''}</span><span><a href="${watchUrl(d)}" data-onde="${esc(d[0])}">Onde assistir</a><button type="button" data-rm="${esc(d[0])}" aria-label="Remover">×</button></span></li>`).join('') + '</ul>';
