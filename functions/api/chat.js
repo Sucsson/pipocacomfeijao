@@ -319,7 +319,7 @@ export const onRequestPost = async ({ request, env, waitUntil }) => {
         headers: { 'x-api-key': env.ANTHROPIC_API_KEY, 'anthropic-version': '2023-06-01', 'content-type': 'application/json' },
         body: JSON.stringify({
           model: env.CHAT_MODEL || 'claude-haiku-5-5',
-          max_tokens: 900, // resposta de ~95 palavras + linhas finais; folga para não cortar no meio
+          max_tokens: estilo === 'papo' ? 1300 : 900, // resposta de ~95 palavras + linhas finais; folga para não cortar no meio
           // Sem 'pensamento' antes de responder: as indicações são simples, e o pensamento gastava o limite de texto (resposta vazia).
           thinking: { type: 'disabled' },
           output_config: { effort: 'low' },
@@ -379,11 +379,13 @@ export const onRequestPost = async ({ request, env, waitUntil }) => {
   let picked = false, usados = 0, saldoDepois = left;
   if (!free) {
     // 12/12/2026 (André): 1 crédito por filme indicado; "só uma dúvida" não traz filme; nunca mais filmes do que o saldo permite.
-    films = films.slice(0, estilo === 'duvida' ? 0 : estilo === 'logo' ? 1 : maxFilmes);
+    films = films.slice(0, estilo === 'duvida' || estilo === 'papo' ? 0 : estilo === 'logo' ? 1 : maxFilmes);
     if (!owner) {
       const pagos = [];
       for (const f of films) { const v = await rpc(env, 'use_chat_credit', { p_email: user.email }).catch(() => -1); if (v < 0) break; pagos.push(f); saldoDepois = v; }
       films = pagos; usados = pagos.length;
+      // 13/12/2026 (André): "quero conversar sobre filmes": cada mensagem respondida usa 1 crédito (sem indicação)
+      if (estilo === 'papo') { const v = await rpc(env, 'use_chat_credit', { p_email: user.email }).catch(() => -1); if (v >= 0) { usados = 1; saldoDepois = v; } }
     }
   }
   if (free) {

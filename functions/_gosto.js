@@ -37,11 +37,12 @@ export function stageText(msgs, { free = false } = {}) {
 //   'conversa' → especificar mais: até 2 rodadas de perguntas (grátis) e então EXATAMENTE 2 filmes (as 2 opções compensam a conversa);
 //   'duvida'   → só uma dúvida (depois de uma indicação): responde sem indicar filme novo.
 // max = quantos filmes o saldo permite (1 quando só resta 1 crédito).
-export const ESTILOS = ['logo', 'conversa', 'duvida'];
-export const filmesDoEstilo = (estilo) => (estilo === 'logo' ? 1 : estilo === 'duvida' ? 0 : 2);
+export const ESTILOS = ['logo', 'conversa', 'duvida', 'papo']; // 13/12/2026: 'papo' = só conversar sobre filmes (1 crédito por mensagem)
+export const filmesDoEstilo = (estilo) => (estilo === 'logo' ? 1 : estilo === 'duvida' || estilo === 'papo' ? 0 : 2);
 export function estiloText(estilo, msgs, max = 2) {
   const want = Math.min(filmesDoEstilo(estilo), max);
   const qtd = want === 1 ? 'EXATAMENTE 1 filme (nunca 2)' : 'EXATAMENTE 2 filmes';
+  if (estilo === 'papo') return 'ETAPA DA CONVERSA: a pessoa escolheu NÃO receber indicação agora: ela quer CONVERSAR SOBRE FILMES para aprimorar a experiência e o próprio gosto (cada mensagem dela usa 1 crédito, ela sabe disso). Converse como um amigo cinéfilo que entende muito: comente os filmes que ela trouxer (do catálogo ou não), discuta ideias, direção, atmosfera, finais e o que cada filme provoca, compare com outros, traga curiosidades e pontos de vista, e aprofunde o que a pega ou a incomoda. Não indique filme novo (termine com FILMES: nenhum) e não ofereça indicação; só se ela pedir, diga em uma frase que é só tocar em Nova indicação. Pode passar de 95 palavras se o assunto pedir (até cerca de 160). Termine com uma pergunta aberta que ajude a conhecer melhor o gosto dela. Avise antes de qualquer spoiler.';
   if (estilo === 'duvida') return 'ETAPA DA CONVERSA: a pessoa avisou que é só uma dúvida. Responda a dúvida sem indicar filme novo e termine com FILMES: nenhum. Se ela pedir outro filme, diga em uma frase que é só tocar em "Quero logo a indicação" ou "Quero especificar mais" na próxima mensagem.';
   if (estilo === 'logo' || want === 1 && estilo !== 'conversa') return `ETAPA DA CONVERSA: a pessoa escolheu receber a indicação LOGO. Não faça perguntas: indique agora ${qtd}, com base no que ela pediu e no gosto dela.`;
   const n = rounds(msgs);

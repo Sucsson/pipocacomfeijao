@@ -1851,6 +1851,7 @@ body:not(.visitor) .rolls .sgr{display:none}
 .chesc .chq{flex-direction:column;align-items:stretch}
 .chesc .chq button{display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-height:48px;padding:8px 14px;border-radius:14px;text-align:left;font-size:14px}
 .chesc .chq button small{font-weight:500;font-size:12px;opacity:.75}
+.chesc .chq button.chpapo{border-style:dashed;border-color:light-dark(#c99a1c,#ffd76a);background:light-dark(#fff8e6,#2e2616);color:light-dark(#7a0d1e,#ffd76a)} /* 13/12/2026: conversar sobre filmes (1 crédito por mensagem) */
 .chpend{opacity:.75}
 /* 12/12/2026 (André): filme com 2 premissas: faixa dividida nas duas cores, os dois símbolos unidos por um elo */
 .fa.dupla{--s:46px;--seam:calc(100% - 14px - var(--s) - 10px);background:linear-gradient(102deg,color-mix(in oklab,var(--c1) 24%,var(--card)) 0,color-mix(in oklab,var(--c1) 12%,var(--card)) calc(var(--seam) - 1px),color-mix(in oklab,var(--c1) 45%,var(--card)) var(--seam),color-mix(in oklab,var(--c2) 45%,var(--card)) calc(var(--seam) + 1.5px),color-mix(in oklab,var(--c2) 20%,var(--card)) calc(var(--seam) + 2px),color-mix(in oklab,var(--c2) 30%,var(--card)) 100%)}
@@ -2669,7 +2670,7 @@ dialog.md.trilha.tramigo .mdx{position:absolute!important;z-index:6;background:#
 <details><summary>Posso experimentar antes de assinar?</summary><p>Sim. A trilha de 7 perguntas é grátis e leva cerca de 1 minuto. Com uma conta gratuita (só o e-mail), você resgata os 3 ingressos da Maratona: o 1º pelo quiz, o 2º numa conversa no Chat e o 3º cruzando os Filtros, cada um com o motivo da escolha.</p></details>
 <details><summary>Como funcionam a cobrança no cartão e o cancelamento?</summary><p>No cartão de crédito, pelo Mercado Pago. Mensal: R$ 14,90 todo mês. Anual: R$ 119,90 cobrados de uma vez e renovados a cada 12 meses (não é parcelado). Cancele quando quiser pelo Mercado Pago: o acesso continua até o fim do período pago, e em até 7 dias depois de assinar você pode desistir e receber o valor de volta.</p></details>
 <details class="sp-only"><summary>Como eu cancelo?</summary><p>Quando quiser, pelo Mercado Pago. O acesso continua até o fim do período já pago. Em até 7 dias depois de assinar, você pode desistir e receber o valor de volta.</p></details>
-<details><summary>Como funcionam os créditos do chat com o curador?</summary><p>Cada filme indicado pelo curador usa 1 crédito. A cada pedido você escolhe: a indicação na hora (1 filme) ou especificar mais o que deseja (o curador faz perguntas, que não gastam, e indica 2 filmes). Você ganha 3 todo mês de assinatura (valem até o fim do mês, não acumulam), 5 de bônus ao assinar o Anual em até 24 h depois de completar a Maratona, 2 pela primeira resenha publicada (com no mínimo 7 linhas) e 5 por amigo que assinar pelo seu link. Se tiver pressa, dá para comprar créditos na carteira, no cartão. Perguntas e dúvidas não gastam créditos.</p></details>
+<details><summary>Como funcionam os créditos do chat com o curador?</summary><p>Cada filme indicado pelo curador usa 1 crédito. A cada pedido você escolhe: a indicação na hora (1 filme) ou especificar mais o que deseja (o curador faz perguntas, que não gastam, e indica 2 filmes). Se quiser só conversar sobre filmes, sem indicação, cada mensagem usa 1 crédito, e essa conversa aprofunda a análise do seu perfil e as próximas indicações. Você ganha 3 todo mês de assinatura (valem até o fim do mês, não acumulam), 5 de bônus ao assinar o Anual em até 24 h depois de completar a Maratona, 2 pela primeira resenha publicada (com no mínimo 7 linhas) e 5 por amigo que assinar pelo seu link. Se tiver pressa, dá para comprar créditos na carteira, no cartão. Perguntas e dúvidas não gastam créditos.</p></details>
 <details><summary>O que é o Grau de feijão?</summary><p>Uma escala de 1 a 10 que mostra o quanto um filme foge do convencional. Não é nota de qualidade: um filme com pouco feijão pode ser ótimo, e um com muito feijão pode não ser para o seu momento.</p></details>
 <details class="sp-only"><summary>Preciso de senha?</summary><p>Não. Você entra com o seu e-mail (enviamos um link de acesso) ou com a conta Google. O acesso vale em qualquer aparelho.</p></details>
 </div>
@@ -2808,5 +2809,5 @@ dialog.md.trilha.tramigo .mdx{position:absolute!important;z-index:6;background:#
 <p class="legal">Ao entrar, você concorda com os <a href="/termos.html" target="_blank">Termos de Uso e a Política de Privacidade</a>.</p>
 <p class="msg" id="lgMsg" role="status"></p>
 <div class="mdsp" aria-hidden="true"></div></dialog>
-<script type="module" src="/app.js?v=20261214q"></script>
+<script type="module" src="/app.js?v=20261214r"></script>
 </body></html>

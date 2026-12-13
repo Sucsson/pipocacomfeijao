@@ -49,6 +49,7 @@ export function deveGerar(row, base, { force = false, now = Date.now(), notasMud
 
 export const INSTR = `Você analisa o gosto cinematográfico de UMA pessoa a partir do histórico dela no Pipoca com Feijão (conversas com o curador "Pergunte ao PCF", filmes indicados e as reações, avaliações, lista e resenhas). O resultado é o "Meu Perfil Cinematográfico": um retrato em evolução, apresentado como HIPÓTESE, nunca como verdade.
 Regras:
+- Conversas livres sobre filmes (a pessoa falando do que sente, pensa e percebe nos filmes, sem pedir indicação) são evidência valiosa: use-as para aprofundar o "detalhe" e os motivos do gosto.
 - Só afirme o que tem evidência no histórico. Nada de suposições genéricas. Pouca evidência = poucos itens (pode ser 2 ou 3). Duas pessoas podem gostar do mesmo filme por motivos diferentes: procure o motivo DESTA pessoa no que ela escreveu.
 - Categorias: "emocao" (experiências emocionais: desconforto, inquietação, surpresa, perplexidade, tensão psicológica, melancolia, contemplação, ambiguidade, mistério, absurdo, provocação intelectual, estranheza, imprevisibilidade… a lista é aberta); "premissa" (ideias e situações narrativas que a fisgam); "estilo" (ritmo, construção narrativa, atmosfera, personagens, humor, surrealismo, desfechos, direção e visual); "gosta" (afinidades gerais); "evita" (o que ela prefere evitar ou rejeitou).
 - Em "emocao", diga o tipo: "busca" (ela procura isso de propósito), "apreciou" (gostou disso em filmes específicos) ou "conversou" (só apareceu na conversa, sem mostrar que busca).
