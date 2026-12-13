@@ -1954,6 +1954,18 @@ li:has(>.fa.dupla){--fdT:96px;background-image:linear-gradient(to bottom,transpa
   color-mix(in oklab,var(--card) 80%,transparent) 55%,color-mix(in oklab,var(--card) 94%,transparent) 72%,var(--card) 88%),
   linear-gradient(102deg,color-mix(in oklab,var(--c1) 42%,var(--card)) 0,color-mix(in oklab,var(--c1) 32%,var(--card)) 58%,color-mix(in oklab,var(--c2) 36%,var(--card)) 72%,color-mix(in oklab,var(--c2) 44%,var(--card)) 100%)!important}
 #list li.rvopen:has(>.fa.dupla){--fdT:52px}
+/* 12/12/2026 (André): o fade só começa ABAIXO do picote: a faixa fica com a cor cheia até a fileira de furos e, a partir dela,
+   o card escurece (escuro) ou clareia (claro) com uma curva suave, sem degrau na linha. */
+li:has(>.fa){background-image:linear-gradient(to bottom,
+  color-mix(in oklab,var(--c1) 40%,transparent) 0,color-mix(in oklab,var(--c1) 40%,transparent) var(--fdT),
+  color-mix(in oklab,var(--c1) 36%,transparent) calc(var(--fdT) + 18px),color-mix(in oklab,var(--c1) 28%,transparent) calc(var(--fdT) + 56px),
+  color-mix(in oklab,var(--c1) 18%,transparent) calc(var(--fdT) + 120px),color-mix(in oklab,var(--c1) 9%,transparent) 60%,
+  color-mix(in oklab,var(--c1) 3%,transparent) 76%,transparent 90%)!important}
+li:has(>.fa.dupla){background-image:linear-gradient(to bottom,transparent 0,transparent var(--fdT),
+  color-mix(in oklab,var(--card) 10%,transparent) calc(var(--fdT) + 18px),color-mix(in oklab,var(--card) 30%,transparent) calc(var(--fdT) + 56px),
+  color-mix(in oklab,var(--card) 55%,transparent) calc(var(--fdT) + 120px),color-mix(in oklab,var(--card) 78%,transparent) 60%,
+  color-mix(in oklab,var(--card) 93%,transparent) 76%,var(--card) 90%),
+  linear-gradient(102deg,color-mix(in oklab,var(--c1) 42%,var(--card)) 0,color-mix(in oklab,var(--c1) 36%,var(--card)) 58%,color-mix(in oklab,var(--c2) 38%,var(--card)) 72%,color-mix(in oklab,var(--c2) 44%,var(--card)) 100%)!important}
 </style>
 </head>
 <body class="guest visitor"><script>/* 10/12/2026: /assinatura mostra só a página de vendas */if(/^\/assinatura\/?$/.test(location.pathname)){document.body.classList.add("salespage");document.title="Assinatura e planos · Pipoca com Feijão";}</script><script>/* 08/12/2026: aplica o último login salvo antes do primeiro desenho da tela (sem piscar "Entrar" ao atualizar) */try{var t=0;for(var i=0;i<localStorage.length;i++)if(/^sb-.*-auth-token$/.test(localStorage.key(i)))t=1;var m=t&&JSON.parse(localStorage.getItem("fdc:me")||"null");if(m&&m.loggedIn){var b=document.body;b.classList.remove("visitor");if(m.admin||m.active)b.classList.remove("guest");b.classList.add("pre");}}catch(e){}</script><script>/* 11/12/2026 (André): 1ª página de quem nunca resgatou um ingresso (e de quem vem do Instagram): só a marca, o título, o botão e o microtexto. Depois do 1º ingresso, a página completa. */try{var ua=navigator.userAgent||"",B=document.body,ig=/Instagram|FBAN|FBAV|FB_IAB|FBIOS|Threads|TikTok|musical_ly|Bytedance/i.test(ua)||/[?&]utm_source=instagram\b/i.test(location.search),ja=!!localStorage.getItem("pcf:resgatou")||/"pv"/.test(localStorage.getItem("fdc:trilha")||"");if(B.classList.contains("visitor")&&!B.classList.contains("salespage")&&!/[?&](trilha|ref|creditos|renovar|v)=|^\/f\//.test(location.search+location.pathname)&&(ig||!ja)){B.classList.add("entrada");if(ig)B.classList.add("igmode");}}catch(e){}</script>
@@ -2154,5 +2166,5 @@ li:has(>.fa.dupla){--fdT:96px;background-image:linear-gradient(to bottom,transpa
 <p class="legal">Ao entrar, você concorda com os <a href="/termos.html" target="_blank">Termos de Uso e a Política de Privacidade</a>.</p>
 <p class="msg" id="lgMsg" role="status"></p>
 <div class="mdsp" aria-hidden="true"></div></dialog>
-<script type="module" src="/app.js?v=20261214s"></script>
+<script type="module" src="/app.js?v=20261214t"></script>
 </body></html>
