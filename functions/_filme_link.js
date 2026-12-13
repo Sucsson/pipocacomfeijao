@@ -40,7 +40,7 @@ export const OG_V = 6; // 13/12/2026: card e prévia no padrão claro do site
 export async function ogChave(t) { return hex(await crypto.subtle.digest('SHA-256', enc.encode('pcf-og|' + t))).slice(0, 16); }
 export async function ogImagem(d, origin) { return OG.has(d[0]) ? `${origin}/og/${await ogChave(d[0])}.jpg?v=${OG_V}` : null; }
 export const OG_TIT = '🎟️ Seu ingresso para a próxima sessão está disponível';
-export const OG_DESC = 'Uma indicação do Pipoca com Feijão, escolhida a dedo. Abra e descubra o filme.';
+export const OG_DESC = 'Uma indicação do Pipoca com Feijão, escolhida a dedo. Abra e descubra o filme';
 export function paginaFilme(html, d, url, img = null) {
   const f = cardPublico(d), tit = `${base(d[0])}${d[4] ? ` (${d[4]})` : ''} · uma indicação do Pipoca com Feijão`;
   const desc = esc(d[7] || 'Critério na curadoria e caos na combinação.');

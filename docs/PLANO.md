@@ -788,3 +788,7 @@ A Maratona (jornada dos 3 ingressos) é só o mecanismo de aquisição, coleta d
 - 13/12/2026: Meu Perfil Cinematográfico passa a ser exclusivo de assinantes (substitui a decisão de 08/12/2026): sem o botão na conta grátis (nem no topo nem no chat); quem tentar abrir vai para a assinatura; o servidor responde 403 (apagar continua liberado). No painel da conta grátis, "Conheça os Planos" ocupa o lugar.
 - 13/12/2026: no chat da conta grátis com a Maratona completa, "Conhecer a assinatura · mensal ou anual" leva à página de planos (/assinatura).
 - 13/12/2026: crédito de recuperação: textos (site, Termos e curador) dizem que o sorteio é feito a partir dos 3 filmes da Maratona (a conta grátis não tem Meu Perfil).
+- 13/12/2026: prévia do link do ingresso: "… Abra e descubra o filme" sem ponto final.
+- 13/12/2026: "‹ Voltar" da página de planos vai sempre para a página inicial (antes voltava no histórico, o que nem sempre levava aos 3 ingressos).
+- 13/12/2026: topo logado no celular: feijão no espaço livre à direita do nome e do subtítulo, centralizado, com a altura desse bloco (92px).
+- 13/12/2026: o feijão do topo continua aparecendo na página de planos; subtítulo do topo logado um pouco menor (15px).

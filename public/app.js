@@ -1488,8 +1488,7 @@ function abrirPlano(p) {
 }
 document.addEventListener('click', (e) => { const b = e.target.closest('[data-plano]'); if (b) { e.preventDefault(); abrirPlano(b.dataset.plano); } });
 if (document.body.classList.contains('salespage')) track('assinar');
-// 13/12/2026 (André): Voltar na página de planos: volta para onde a pessoa estava no site; se chegou direto, vai para o início
-document.addEventListener('click', (e) => { const a = e.target.closest('[data-voltar]'); if (!a) return; let interno = false; try { interno = !!document.referrer && new URL(document.referrer).origin === location.origin; } catch (er) {} if (interno && history.length > 1) { e.preventDefault(); history.back(); } });
+// 13/12/2026 (André): Voltar na página de planos vai sempre para a página inicial (onde ficam os 3 ingressos); o link é o próprio href="/"
 // 12/12/2026 (vídeo de teste): o cabeçalho "Você já descobriu três filmes…" só com a Maratona completa (antes aparecia com 1 de 3,
 // porque os ingressos guardados já contam como usados) e nunca quando a pessoa vem da própria conclusão, que já diz isso.
 const openPaywall = (src) => { document.querySelectorAll('dialog[open]').forEach((d) => d.id !== 'dApoio' && d.close()); const P = PK(); openApoio(!!(P.ready && !P.left && !P.pend && P.trilha_done) && !(src && src.closest && src.closest('.mfim2'))); };
