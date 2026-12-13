@@ -736,3 +736,4 @@ A Maratona (jornada dos 3 ingressos) é só o mecanismo de aquisição, coleta d
 - 13/12/2026: rodapé do card do perfil: feijãozinho + Siga @pipocacomfeijao1, com o site embaixo.
 - 13/12/2026: rodapé do card do perfil numa linha: feijãozinho + Siga @pipocacomfeijao1 à esquerda, site à direita.
 - 13/12/2026: card do perfil: faixa destaca as premissas; no lugar do nome entra Meu Perfil Cinematográfico; o nome vai logo acima da análise ('André, você gosta…').
+- 13/12/2026: card do perfil com espaçamento único entre os blocos e só o primeiro nome ('André,') acima do resumo (que começa em minúscula).
