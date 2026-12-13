@@ -2235,6 +2235,8 @@ $('chSubB').addEventListener('click', () => { dChat.close(); openApoio(); });
 // Rotas: #comunidade · #comunidade/discussoes[/<filme>] · #comunidade/topico/<id> · #comunidade/filme/<título> · #comunidade/autor/<apelido>
 // A conta grátis só vê a vitrine bloqueada.
 const cview = $('cview');
+// 13/12/2026 (André): a escrita da resenha fica no fim da página; o atalho do topo leva até ela
+document.addEventListener('click', (e) => { if (!e.target.closest('[data-cwrite]')) return; const w = document.querySelector('.cwrite'); if (w) { w.scrollIntoView({ behavior: 'smooth', block: 'start' }); const f = w.querySelector('input,textarea'); if (f) setTimeout(() => f.focus({ preventScroll: true }), 500); } });
 const CREASONS = ['Spoiler sem aviso', 'Ofensa ou preconceito', 'Spam ou propaganda', 'Conteúdo impróprio', 'Outro motivo'];
 let CM = null, CROUTE = null;
 const when = (iso) => { const t = new Date(iso), m = (Date.now() - t) / 60e3; return m < 1 ? 'agora' : m < 60 ? `há ${Math.floor(m)} min` : m < 1440 ? `há ${Math.floor(m / 60)} h` : t.toLocaleDateString('pt-BR', { day: '2-digit', month: 'short', year: t.getFullYear() === new Date().getFullYear() ? undefined : 'numeric' }); };
@@ -2390,7 +2392,7 @@ function cDraw() {
   cview.innerHTML = `<div class="chead">${out}</div><div class="chero"><h2>Comunidade PCF</h2><p>A experiência continua depois dos créditos.</p>`
     + (j.me.nick ? `<p class="cmeL">Você participa como <a href="${ahash(j.me.nick)}">@${esc(j.me.nick)}</a> · ${j.me.reviews} ${pl(j.me.reviews, 'resenha', 'resenhas')} · 🔥 ${j.me.hypes} HYPAR ${pl(j.me.hypes, 'recebido', 'recebidos')}</p>` : '') + '</div>'
     + tabsHTML('res') + '<div id="cDes"></div>' + onboardHTML(j)
-    + (canWrite(j) ? `<section class="cbox cwrite"><h3>✍️ Escreva sua resenha</h3><p class="cnote">Escolha um filme do catálogo e conte o que ele despertou em você: interpretações, sensações, cenas marcantes. Mínimo de ${j.cfg.REVIEW_MIN || 80} caracteres.</p>${editorHTML('review', { pick: true, ph: 'Comece sua resenha aqui…' })}${filmList()}</section>` : '')
+    + (canWrite(j) ? '<p class="cjump"><button type="button" class="cbt" data-cwrite>✍️ Escrever uma resenha</button></p>' : '')
     + (j.relevant.length ? `<section class="cbox"><h3>🔥 Resenhas em destaque</h3>${SPOILER_NOTE}${j.relevant.map((p) => postHTML(p, { film: true, cut: true })).join('')}</section>` : '')
     + `<section class="cbox"><h3>Resenhas recentes</h3>${j.recent.length ? SPOILER_NOTE + j.recent.map((p) => postHTML(p, { film: true, cut: true })).join('') : '<p class="cwait">Ainda não há resenhas. A primeira pode ser a sua!</p>'}</section>`
     + '<div class="cgrid">'
@@ -2399,6 +2401,7 @@ function cDraw() {
     + rankBox('🏅 Ranking da comunidade · este mês', j.ranking, 'O ranking do mês começa quando 3 pessoas ganharem créditos participando.', (x) => `<li><a href="${ahash(x.nick)}">@${esc(x.nick)}</a><small>+${x.credits} ${pl(x.credits, 'crédito', 'créditos')} ganhos participando</small></li>`, '<p class="cnote">Conta só os créditos ganhos com atividades na comunidade: resenhas, discussões movimentadas e amigos indicados. Créditos comprados e presentes de assinatura não entram.</p><p class="cnote cprem">🏆 Em breve, prêmios a serem divulgados para os primeiros colocados do mês.</p>')
     + '</div>'
     + (j.topics && j.topics.length ? `<section class="cbox"><h3>💬 Em discussão agora</h3><ul class="ctops">${j.topics.slice(0, 3).map((t) => topicRow(t)).join('')}</ul><a class="cbt" href="${dhash()}">Ver todas as discussões ›</a></section>` : '')
+    + (canWrite(j) ? `<section class="cbox cwrite"><h3>✍️ Escreva sua resenha</h3><p class="cnote">Escolha um filme do catálogo e conte o que ele despertou em você: interpretações, sensações, cenas marcantes. Mínimo de ${j.cfg.REVIEW_MIN || 80} caracteres.</p>${editorHTML('review', { pick: true, ph: 'Comece sua resenha aqui…' })}${filmList()}</section>` : '')
     + rulesHTML(j.rules);
   drawDesafio();
 }
