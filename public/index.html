@@ -2074,8 +2074,9 @@ li>.fa .fwhy{bottom:18px}li>.fa.dupla .fwhy{bottom:17px}
   .hd>div:has(>.capa)>.sub{align-self:start;margin-top:6px}
   .capa{width:min(15vw,62px);margin:0;align-self:center}
   /* 13/12/2026 (André): logado no celular, o feijão fica à direita, ocupando a altura do nome e do subtítulo (sem buraco embaixo dele) */
-  body:not(.visitor) .hd>div:has(>.capa){grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"t m" "s m";justify-content:stretch;width:100%}
-  body:not(.visitor) .capa{width:min(20vw,80px);justify-self:end;align-self:center;margin:0 2px 0 0}
+  body:not(.visitor) .hd>div:has(>.capa){grid-template-columns:auto auto;grid-template-areas:"t m" "s s";justify-content:start;align-items:center;column-gap:10px;width:100%}
+  /* 13/12/2026 (André): o feijão fica do lado do nome, na mesma altura dele (nunca maior que o título) */
+  body:not(.visitor) .capa{width:auto;height:48px;aspect-ratio:362/518;justify-self:start;align-self:center;margin:0}
   /* 13/12/2026 (André): subtítulo um pouco menor que o nome do site; nome maior */
   body:not(.visitor) .hd>div:has(>.capa)>.logo{font-size:min(8.3vw,40px)!important}
   body:not(.visitor) .hd>div:has(>.capa)>.sub{font-size:min(16px,4.1vw)!important;margin-top:8px}
@@ -2844,5 +2845,5 @@ dialog.md.trilha.tramigo .mdx{position:absolute!important;z-index:6;background:#
 <p class="legal">Ao entrar, você concorda com os <a href="/termos.html" target="_blank">Termos de Uso e a Política de Privacidade</a>.</p>
 <p class="msg" id="lgMsg" role="status"></p>
 <div class="mdsp" aria-hidden="true"></div></dialog>
-<script type="module" src="/app.js?v=20261215d"></script>
+<script type="module" src="/app.js?v=20261215e"></script>
 </body></html>
