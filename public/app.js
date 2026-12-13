@@ -2234,6 +2234,24 @@ $('chSubB').addEventListener('click', () => { dChat.close(); openApoio(); });
 // Duas áreas: "Resenhas" (textos sobre um filme do catálogo) e "Discussões e pontos de vista" (fórum).
 // Rotas: #comunidade · #comunidade/discussoes[/<filme>] · #comunidade/topico/<id> · #comunidade/filme/<título> · #comunidade/autor/<apelido>
 // A conta grátis só vê a vitrine bloqueada.
+// 13/12/2026 (André): filtro das resenhas: Em destaque · Recentes · Por filme (só os filmes que já têm resenha)
+let CFILT = '';
+function cResFiltro(j) {
+  const fm = new Map(); [...(j.relevant || []), ...(j.recent || [])].forEach((p) => { if (p.film && !fm.has(p.id + '')) { fm.set(p.id + '', p.film); } });
+  const cont = new Map(); [...fm.values()].forEach((f) => cont.set(f, (cont.get(f) || 0) + 1));
+  (j.top || []).forEach((x) => { if (x.film && x.reviews) cont.set(x.film, Math.max(cont.get(x.film) || 0, x.reviews)); });
+  (j.films || []).forEach((x) => { if (x.film && x.n) cont.set(x.film, Math.max(cont.get(x.film) || 0, x.n)); }); // lista completa do servidor
+  const filmes = [...cont].sort((a, b) => b[1] - a[1] || ctitle(a[0]).localeCompare(ctitle(b[0])));
+  if (!CFILT) CFILT = j.relevant.length ? 'dest' : 'rec';
+  if (CFILT === 'dest' && !j.relevant.length) CFILT = 'rec';
+  const tab = (k, l, n) => `<button type="button" data-cfilt="${k}" aria-pressed="${CFILT === k}"${n === 0 ? ' disabled' : ''}>${l}</button>`;
+  let h = `<div class="cfilt" role="group" aria-label="Filtrar resenhas">${tab('dest', '🔥 Em destaque', j.relevant.length)}${tab('rec', '🕒 Recentes', j.recent.length)}${tab('film', '🎬 Por filme', filmes.length)}</div>`;
+  if (CFILT === 'film') h += `<section class="cbox"><h3>🎬 Filmes com resenha</h3>${filmes.length ? `<ul class="cfilms">${filmes.map(([f, n]) => `<li><a href="${fhash(f)}"><b>${esc(ctitle(f))}</b><small>${n} ${pl(n, 'resenha', 'resenhas')}</small><em aria-hidden="true">›</em></a></li>`).join('')}</ul>` : '<p class="cwait">Ainda não há filmes com resenha.</p>'}</section>`;
+  else if (CFILT === 'dest') h += `<section class="cbox"><h3>🔥 Resenhas em destaque</h3>${SPOILER_NOTE}${j.relevant.map((p) => postHTML(p, { film: true, cut: true })).join('')}</section>`;
+  else h += `<section class="cbox"><h3>🕒 Resenhas recentes</h3>${j.recent.length ? SPOILER_NOTE + j.recent.map((p) => postHTML(p, { film: true, cut: true })).join('') : '<p class="cwait">Ainda não há resenhas. A primeira pode ser a sua!</p>'}</section>`;
+  return h;
+}
+document.addEventListener('click', (e) => { const b = e.target.closest('[data-cfilt]'); if (!b || b.disabled) return; CFILT = b.dataset.cfilt; const sec = b.closest(".cfilt"), top0 = sec ? sec.getBoundingClientRect().top : 0; try { cDraw(); } catch (er) {} const s2 = document.querySelector(".cfilt"); if (s2) scrollBy(0, s2.getBoundingClientRect().top - top0); });
 const cview = $('cview');
 // 13/12/2026 (André): a escrita da resenha fica no fim da página; o atalho do topo leva até ela
 document.addEventListener('click', (e) => { if (!e.target.closest('[data-cwrite]')) return; const w = document.querySelector('.cwrite'); if (w) { w.scrollIntoView({ behavior: 'smooth', block: 'start' }); const f = w.querySelector('input,textarea'); if (f) setTimeout(() => f.focus({ preventScroll: true }), 500); } });
@@ -2390,11 +2408,11 @@ function cDraw() {
   // Área de Resenhas (página inicial da comunidade)
   const filmRow = (x, extra) => `<li><a href="${fhash(x.film)}">${esc(ctitle(x.film))}</a><small>${extra(x)}</small></li>`;
   cview.innerHTML = `<div class="chead">${out}</div><div class="chero"><h2>Comunidade PCF</h2><p>A experiência continua depois dos créditos.</p>`
-    + (j.me.nick ? `<p class="cmeL">Você participa como <a href="${ahash(j.me.nick)}">@${esc(j.me.nick)}</a> · ${j.me.reviews} ${pl(j.me.reviews, 'resenha', 'resenhas')} · 🔥 ${j.me.hypes} HYPAR ${pl(j.me.hypes, 'recebido', 'recebidos')}</p>` : '') + '</div>'
+    // 13/12/2026 (André): quem participa, organizado: inicial, @nome e os números (resenhas · HYPAR recebidos) em blocos
+    + (j.me.nick ? `<div class="cme2"><a class="cav" href="${ahash(j.me.nick)}" aria-hidden="true" tabindex="-1">${esc(String(j.me.nick).charAt(0).toUpperCase())}</a><div class="cme2n"><small>Você participa como</small><a href="${ahash(j.me.nick)}">@${esc(j.me.nick)}</a></div><div class="cme2s"><span><b>${j.me.reviews}</b>${pl(j.me.reviews, 'resenha', 'resenhas')}</span><span><b>🔥 ${j.me.hypes}</b>HYPAR ${pl(j.me.hypes, 'recebido', 'recebidos')}</span></div></div>` : '') + '</div>'
     + tabsHTML('res') + '<div id="cDes"></div>' + onboardHTML(j)
     + (canWrite(j) ? '<p class="cjump"><button type="button" class="cbt" data-cwrite>✍️ Escrever uma resenha</button></p>' : '')
-    + (j.relevant.length ? `<section class="cbox"><h3>🔥 Resenhas em destaque</h3>${SPOILER_NOTE}${j.relevant.map((p) => postHTML(p, { film: true, cut: true })).join('')}</section>` : '')
-    + `<section class="cbox"><h3>Resenhas recentes</h3>${j.recent.length ? SPOILER_NOTE + j.recent.map((p) => postHTML(p, { film: true, cut: true })).join('') : '<p class="cwait">Ainda não há resenhas. A primeira pode ser a sua!</p>'}</section>`
+    + cResFiltro(j)
     + '<div class="cgrid">'
     + rankBox('🏆 Top 10 filmes da comunidade', j.top, 'O Top 10 aparece quando houver conversa de verdade em pelo menos 3 filmes.', (x) => filmRow(x, (y) => `${y.people} ${pl(y.people, 'pessoa', 'pessoas')} · ${y.reviews} ${pl(y.reviews, 'resenha', 'resenhas')}`), '<p class="cnote">Mede a participação da comunidade, não é uma lista dos melhores filmes.</p>')
     + rankBox('💬 Filmes mais comentados', j.commented, 'Aparece quando 3 filmes tiverem conversa entre duas ou mais pessoas no último mês.', (x) => filmRow(x, (y) => `${y.posts} ${pl(y.posts, 'publicação', 'publicações')} · ${y.people} pessoas`))
