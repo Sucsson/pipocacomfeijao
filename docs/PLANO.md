@@ -734,3 +734,4 @@ A Maratona (jornada dos 3 ingressos) é só o mecanismo de aquisição, coleta d
 - 13/12/2026: card do perfil com 'Siga @pipocacomfeijao1' no rodapé e campo 'Seu nome no card' (nome livre, guardado no aparelho; em branco usa o @ do site).
 - 13/12/2026: no card do perfil, título MEU PERFIL CINEMATOGRÁFICO maior, premissas da faixa menores abaixo dele.
 - 13/12/2026: rodapé do card do perfil: feijãozinho + Siga @pipocacomfeijao1, com o site embaixo.
+- 13/12/2026: rodapé do card do perfil numa linha: feijãozinho + Siga @pipocacomfeijao1 à esquerda, site à direita.
