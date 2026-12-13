@@ -2240,6 +2240,20 @@ dialog.md.trilha .trbody{padding:0 18px}
 .trqz .trgo[disabled]{opacity:.45;filter:grayscale(.4)}
 .trqz .trgo .trcnt{margin-left:6px;padding:2px 8px;border-radius:999px;background:#9c0f27;color:#ffd76a;font:700 11px Inter,sans-serif;letter-spacing:0;vertical-align:2px}
 @media(prefers-reduced-motion:reduce){.trprog i.cur::after,.trqz .tro button,.trqz .tro button .e,.trqz .tro button.pick::after,.trqz.novo .trq{animation:none!important;transition:none!important}}
+/* 13/12/2026 (André): contador de feijões nas opções do Grau de feijão do quiz */
+.trfj{display:flex;align-items:center;gap:3px;margin-top:8px}
+.trfj i{flex:none;width:11px;height:15px;border-radius:56% 46% 50% 60%/50% 46% 54% 50%;transform:rotate(-16deg);background:#efe1c6;box-shadow:inset -2px -2px 0 rgba(0,0,0,.06)}
+.trfj i.ant{background:#e6cfae}
+.trfj i.on{background:radial-gradient(circle at 34% 30%,#d9644b 0 18%,transparent 19%),linear-gradient(160deg,#b8352a,#7a1a12);box-shadow:0 1px 2px rgba(90,19,0,.35)}
+.trfj b{margin-left:8px;font:800 12px var(--cond);letter-spacing:1px;color:#9c0f27}
+.trqz.novo .trfj i.on{animation:trfjp .4s cubic-bezier(.3,1.6,.5,1) both;animation-delay:calc(var(--k) * 45ms + 300ms)}
+@keyframes trfjp{from{transform:rotate(-16deg) scale(0)}to{transform:rotate(-16deg) scale(1)}}
+.trqz .tro button[aria-pressed=true] .trfj i{background:rgba(255,243,214,.25);box-shadow:none}
+.trqz .tro button[aria-pressed=true] .trfj i.on{background:radial-gradient(circle at 34% 30%,#fff3d6 0 18%,transparent 19%),linear-gradient(160deg,#ffd76a,#e0a526)}
+.trqz .tro button[aria-pressed=true] .trfj b{color:#ffd76a}
+.trqz .tro button:hover .trfj i.on{animation:trfjb .5s ease-in-out;animation-delay:calc(var(--k) * 30ms)}
+@keyframes trfjb{50%{transform:rotate(-16deg) translateY(-3px)}}
+@media(prefers-reduced-motion:reduce){.trfj i{animation:none!important}}
 </style>
 </head>
 <body class="guest visitor"><script>/* 10/12/2026: /assinatura mostra só a página de vendas */if(/^\/assinatura\/?$/.test(location.pathname)){document.body.classList.add("salespage");document.title="Assinatura e planos · Pipoca com Feijão";}</script><script>/* 08/12/2026: aplica o último login salvo antes do primeiro desenho da tela (sem piscar "Entrar" ao atualizar) */try{var t=0;for(var i=0;i<localStorage.length;i++)if(/^sb-.*-auth-token$/.test(localStorage.key(i)))t=1;var m=t&&JSON.parse(localStorage.getItem("fdc:me")||"null");if(m&&m.loggedIn){var b=document.body;b.classList.remove("visitor");if(m.admin||m.active)b.classList.remove("guest");b.classList.add("pre");}}catch(e){}</script><script>/* 11/12/2026 (André): 1ª página de quem nunca resgatou um ingresso (e de quem vem do Instagram): só a marca, o título, o botão e o microtexto. Depois do 1º ingresso, a página completa. */try{var ua=navigator.userAgent||"",B=document.body,ig=/Instagram|FBAN|FBAV|FB_IAB|FBIOS|Threads|TikTok|musical_ly|Bytedance/i.test(ua)||/[?&]utm_source=instagram\b/i.test(location.search),ja=!!localStorage.getItem("pcf:resgatou")||/"pv"/.test(localStorage.getItem("fdc:trilha")||"");if(B.classList.contains("visitor")&&!B.classList.contains("salespage")&&!/[?&](trilha|ref|creditos|renovar|v)=|^\/f\//.test(location.search+location.pathname)&&(ig||!ja)){B.classList.add("entrada");if(ig)B.classList.add("igmode");}}catch(e){}</script>
@@ -2440,5 +2454,5 @@ dialog.md.trilha .trbody{padding:0 18px}
 <p class="legal">Ao entrar, você concorda com os <a href="/termos.html" target="_blank">Termos de Uso e a Política de Privacidade</a>.</p>
 <p class="msg" id="lgMsg" role="status"></p>
 <div class="mdsp" aria-hidden="true"></div></dialog>
-<script type="module" src="/app.js?v=20261213l"></script>
+<script type="module" src="/app.js?v=20261213m"></script>
 </body></html>

@@ -2453,6 +2453,9 @@ const TQ = [
   { k: 'Tempo', q: 'Quanto tempo você tem?', o: [['c', '⏱️', 'Até 1h30'], ['m', '🕑', 'Até 2h'], ['l', '🌙', 'A noite toda']],
     br: () => 'Pronto: agora é com a curadoria.', b: { k: 'Um universo para explorar', h: 'Encontrar um bom filme é só o começo.', p: 'No Pipoca com Feijão, você descobre novas histórias, conhece outras perspectivas e encontra motivos para continuar explorando o cinema.', v: '🎟️ Seu 1º ingresso sai agora, escolhido pelas suas respostas' } },
 ];
+// 13/12/2026 (André): na pergunta do Grau de feijão, cada opção mostra o contador de feijões (1 a 3 · 4 a 6 · 7 a 10)
+const TR_FX = { c: [1, 3], e: [4, 6], x: [7, 10] };
+const trFeij = (c) => { const f = TR_FX[c]; if (!f) return ''; return `<span class="trfj" aria-label="Grau de feijão de ${f[0]} a ${f[1]}">${Array.from({ length: 10 }, (_, k) => `<i class="${k + 1 >= f[0] && k + 1 <= f[1] ? 'on' : k + 1 < f[0] ? 'ant' : ''}" style="--k:${k}"></i>`).join('')}<b>${f[0]} a ${f[1]}</b></span>`; };
 const dTrilha = $('dTrilha'), trBody = $('trBody');
 // 11/12/2026 (Plano de execução do funil, 5.2): microtexto de progresso em cada pergunta.
 // Plano V5 (11/12/2026): o microtexto mostra a convergência acontecendo (Emoção na 1ª, Premissa na 2ª, Feijão na 3ª).
@@ -2489,7 +2492,7 @@ function trDraw() {
   let h = '';
   if (TR.ph === 'q') {
     const novo = TR.qv !== TR.i + ':' + TR.ph; h = `<div class="trqz${novo ? ' novo' : ''}" data-q="${TR.i}"><p class="trk"><span class="trclap" aria-hidden="true"></span>Pergunta ${TR.i + 1} de 7 · ${esc(Q.k)}</p>${trEixos()}${TR.i ? `<p class="trmic">${TRMIC[TR.i]}</p>` : ''}${TR.i === 0 ? '<p class="trbr">O cinema é a sétima arte. Sua descoberta começa com sete perguntas.</p>' : ''}<h3 class="trq">${esc(Q.q)}</h3>${Q.dica ? `<p class="trdica">${esc(Q.dica)}</p>` : ''}<div class="tro">`
-      + Q.o.map(([c, e, l, sm], k) => `<button type="button" data-a="${c}" style="--i:${k}" aria-pressed="${(TR.a[TR.i] || '').includes(c)}"><span class="e" aria-hidden="true">${e}</span><span class="tl">${esc(l)}${sm ? `<small>${esc(sm)}</small>` : ''}</span><i class="tck" aria-hidden="true">✓</i></button>`).join('') + '</div>'
+      + Q.o.map(([c, e, l, sm], k) => `<button type="button" data-a="${c}" style="--i:${k}" aria-pressed="${(TR.a[TR.i] || '').includes(c)}"><span class="e" aria-hidden="true">${e}</span><span class="tl">${esc(l)}${sm ? `<small>${esc(sm)}</small>` : ''}${TR.i === 2 ? trFeij(c) : ''}</span><i class="tck" aria-hidden="true">✓</i></button>`).join('') + '</div>'
       + (Q.multi ? `<button type="button" class="trgo" data-cont${TR.a[TR.i] ? '' : ' disabled'}>Continuar ›${TR.a[TR.i] && Q.multi < 5 ? ` <small class="trcnt">${TR.a[TR.i].length} de ${Q.multi}</small>` : ''}</button>` : '') + '</div>';
   } else if (TR.ph === 'b') {
     const B = Q.b;
