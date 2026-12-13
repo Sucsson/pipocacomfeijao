@@ -551,9 +551,10 @@ var MDESC = -1; // vaga em descoberta enquanto o chat ou os filtros da Maratona 
 const n2 = (i) => '0' + (i + 1);
 const MVAZ = ['Encontre pelo Quiz', 'Encontre conversando no Chat', 'Encontre cruzando os Filtros'];
 const MBTN = ['Resgatar primeiro ingresso', 'Resgatar segundo ingresso', 'Resgatar terceiro ingresso'];
+// 13/12/2026 (André): o ingresso resgatado no design horizontal (canhoto "Maratona PCF"); abaixo, só as ações do card
 function mtkHTML(i, f, st, extra = '') {
   const ic = st === 'resg' ? '✓ ' : st === 'bloq' ? '🔒 ' : st === 'desc' ? '<i class="mdot" aria-hidden="true"></i>' : '';
-  const body = f ? `<ul class="qcards mtkc">${item(qRow(f), true)}</ul>` : `<div class="mtkv"><span aria-hidden="true">🎟️</span><small>${MVAZ[i]}</small>${extra}</div>`;
+  const body = f ? `${tkvTicket(f, 'Maratona PCF', ' mtkt2')}<ul class="qcards mtkc mtkt">${item(qRow(f), true)}</ul>` : `<div class="mtkv"><span aria-hidden="true">🎟️</span><small>${MVAZ[i]}</small>${extra}</div>`;
   return `<div class="mtk st-${st}" data-i="${i}"><div class="mtkh"><b class="mtkn">${n2(i)}</b><span class="mtki" aria-hidden="true">${MTOOL_I[i]}</span><span class="mtko">${MTOOL[i].toUpperCase()}</span><span class="mtkst">${ic}${MSTAT[st]}</span></div><div class="mtkb">${body}</div></div>`;
 }
 // Progressão sempre à vista (no celular fica presa no topo enquanto a pessoa rola os ingressos): 1/3 → 2/3 → 3/3 e o próximo passo.
@@ -2793,18 +2794,22 @@ function tkvCabe() {
   fit(); requestAnimationFrame(fit); setTimeout(fit, 350); try { document.fonts.ready.then(fit); } catch (e) {} if (!window.__tkvR) { window.__tkvR = 1; addEventListener('resize', () => { if (dTrilha.classList.contains('tramigo')) tkvCabe(); }); }
 }
 function amigoHTML(f) {
-  const n = String(hsh(f.t) % 900000 + 100000), ps = [...(f.p || 'E')].filter((c) => PREM[c]); if (!ps.length) ps.push('E');
-  const c1 = PREM[ps[0]][0], c2 = PREM[ps[1] || ps[0]][0], gd = []; gd[22] = f.fe; const g = grauHTML(gd);
-  const m = [f.c, f.g, f.m ? durTxt([0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, f.m]) : '', f.r != null ? 'IMDb ' + Number(f.r).toFixed(1).replace('.', ',') : ''].filter(Boolean).join(' · ');
-  const o = f.o && !sameT(base(f.t), f.o) ? `<span class="tor">${esc(f.o)}</span>` : '';
   const pe = FULL() ? '<p>Ele está no acervo completo: procure pelo nome no catálogo.</p><button type="button" class="trgo gold" data-close-tr>Explorar o acervo</button>'
     : '<p><b>E o seu próximo filme?</b> 3 indicações grátis</p><button type="button" class="trgo gold" data-trstart>Descobrir os meus filmes</button>';
   // 13/12/2026 (André): na horizontal, como os ingressos do site (canhoto à direita), com assinatura própria: canhoto dourado,
   // selo "Para você" e o carimbo de quem indica (a curadoria do Pipoca com Feijão)
   return `<p class="tkvq">Um filme que foge do óbvio</p>` // 13/12/2026 (André): sem o "Te mandaram uma indicação"
-    + `<div class="tkv pop-in" style="--c1:${c1};--c2:${c2}"><div class="tkvm">${filmArt(f.t, f.p, f.y, f.l, false, false)}<div class="tkvb"><p class="tkk">Uma indicação do Pipoca com Feijão</p><h4>${esc(base(f.t))}${f.y ? ` <small>(${f.y})</small>` : ''}</h4>${o || g ? `<div class="gfr">${o}${g}</div>` : ''}<p class="sy">${esc(f.s || '')}</p>${f.cu ? `<p class="cu"><b>Por que indicamos:</b> ${esc(f.cu)}</p>` : ''}<p class="m">${esc(m)}</p></div></div>`
-    + `<div class="tkvs2" aria-hidden="true"><span class="tkvselo"><i>Para</i>você</span><b>Indicação especial</b><small>Nº ${n}</small></div></div>`
+    + tkvTicket(f, 'Indicação especial', ' pop-in')
     + `<div class="tkvs">${pe}</div>`;
+}
+// 13/12/2026 (André): o ingresso horizontal (canhoto dourado à direita) serve à indicação recebida e aos 3 ingressos da Maratona
+function tkvTicket(f, stub, cls = '') {
+  const n = String(hsh(f.t) % 900000 + 100000), ps = [...(f.p || 'E')].filter((c) => PREM[c]); if (!ps.length) ps.push('E');
+  const c1 = PREM[ps[0]][0], c2 = PREM[ps[1] || ps[0]][0], gd = []; gd[22] = f.fe; const g = grauHTML(gd);
+  const m = [f.c, f.g, f.m ? durTxt([0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, f.m]) : '', f.r != null ? 'IMDb ' + Number(f.r).toFixed(1).replace('.', ',') : ''].filter(Boolean).join(' · ');
+  const o = f.o && !sameT(base(f.t), f.o) ? `<span class="tor">${esc(f.o)}</span>` : '';
+  return `<div class="tkv${cls}" style="--c1:${c1};--c2:${c2}"><div class="tkvm">${filmArt(f.t, f.p, f.y, f.l, false, false)}<div class="tkvb"><p class="tkk">Uma indicação do Pipoca com Feijão</p><h4>${esc(base(f.t))}${f.y ? ` <small>(${f.y})</small>` : ''}</h4>${o || g ? `<div class="gfr">${o}${g}</div>` : ''}<p class="sy">${esc(f.s || '')}</p>${f.cu ? `<p class="cu"><b>Por que indicamos:</b> ${esc(f.cu)}</p>` : ''}<p class="m">${esc(m)}</p></div></div>`
+    + `<div class="tkvs2" aria-hidden="true"><span class="tkvselo"><i>Para</i>você</span><b>${esc(stub)}</b><small>Nº ${n}</small></div></div>`;
 }
 function ticketHTML(f, why, full, demo, k) {
   const d = [f.t, '', 0, '', f.y], n = String(hsh(f.t) % 900000 + 100000);
