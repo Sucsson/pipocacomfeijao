@@ -2488,7 +2488,7 @@ dialog.md.trilha.tramigo .mdx{position:absolute!important;z-index:6;background:#
 #dApoio.ap2 .mdx{top:10px;right:10px}
 #dApoio .payh{margin:0 44px 12px 0;padding:10px 12px;border-radius:14px;border:1.5px dashed #e0a526;background:light-dark(#fff3d6,#2b2416)}
 #dApoio .payh .payk{display:none}#dApoio .payh h3{margin:0 0 4px;font-size:16px!important;line-height:1.3;color:var(--ap-acc)}#dApoio .payh p{margin:0;font-size:13px;color:var(--ap-soft)}
-#dApoio .aph{position:relative;margin:0 44px 14px 0;padding:0;background:none;box-shadow:none;border:0;overflow:visible}
+#dApoio .aph{position:relative;margin:0 0 14px 0;padding:0;background:none;box-shadow:none;border:0;overflow:visible}
 #dApoio .apk{display:inline-block;padding:3px 10px;border-radius:999px;background:light-dark(#fbe9d8,#3a1d1a);color:var(--ap-acc);font:800 11px var(--cond);letter-spacing:1.6px;text-transform:uppercase}
 #dApoio .aph h3{margin:6px 0 2px;font:italic 800 clamp(28px,8vw,34px)/1.02 var(--serif,Georgia),serif;color:light-dark(#7a0d1e,#fff6e6)}
 #dApoio .aphs{display:block!important;margin:2px 0 0;font:600 13px/1.4 Inter,sans-serif;color:var(--ap-soft)}
@@ -2545,7 +2545,8 @@ dialog.md.trilha.tramigo .mdx{position:absolute!important;z-index:6;background:#
 #dApoio ul.ben.bgrid>li>span{display:block;font-size:11.5px;line-height:1.3;color:var(--ap-soft)}
 #dApoio ul.ben.bgrid>li>span>b{display:block;font:700 12.5px Inter,sans-serif;color:var(--ap-ink);margin:0 0 1px}
 #dApoio .legal{margin:12px 0 0;font-size:10.5px;line-height:1.45;color:var(--ap-soft)}#dApoio .legal a{color:var(--ap-acc)}
-#dApoio .curtop{margin:6px 0 0;padding:0;border:0;background:none;box-shadow:none;font-size:10.5px;line-height:1.45;color:var(--ap-soft)}#dApoio .curtop b{color:var(--ap-soft)}
+#dApoio .curtop{margin:0 48px 12px 0;padding:8px 12px;border:0;border-left:3px solid #e0a526;border-radius:10px;background:light-dark(#fff3d6,#2b2416);box-shadow:none;font-size:12px;line-height:1.4;color:var(--ap-ink)}#dApoio .curtop b{color:var(--ap-acc)}
+#dApoio .payh:not([hidden])~.curtop{margin-right:0}
 @media(max-width:360px){#dApoio .plv b{font-size:25px}#dApoio .pl{padding:20px 10px 10px}#dApoio ul.ben.bgrid{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){#dApoio #subBtn .shine{animation:none}#dApoio .pl,#dApoio .plr::after{transition:none}}
 </style>
@@ -2653,6 +2654,7 @@ dialog.md.trilha.tramigo .mdx{position:absolute!important;z-index:6;background:#
 <button type="button" id="totop" class="totop" aria-label="Voltar ao topo" hidden><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
 
 <dialog class="md ap2" id="dApoio"><button type="button" class="mdx" data-close aria-label="Fechar">×</button><div class="payh" id="payHead" hidden><p class="payk">🎟️ 🎟️ 🎟️</p><h3>Você já descobriu três filmes fora do óbvio. Mas o acervo tem muito mais esperando por você.</h3><p>Com a assinatura, suas descobertas não têm limite: explore o catálogo completo, converse com nosso curador e encontre seu próximo filme sempre que quiser.</p></div>
+<p class="curnote curtop">🎬 <b>Somos uma curadoria:</b> indicamos os filmes e mostramos em quais plataformas oficiais eles estão disponíveis. Os filmes não são exibidos no site.</p>
 <div class="aph" id="apoioT"><span class="apk">⭐ Assinatura</span><h3>Acervo Completo</h3><p class="aphs">Indicações sem limite · Catálogo completo · Curador no chat</p></div>
 <div class="planos" role="radiogroup" aria-label="Escolha o plano"><label class="pl pl-anual"><input type="radio" name="plano" value="anual" checked><i class="plr" aria-hidden="true"></i><span class="plk">Anual</span><em class="plt">Economize 33%</em><span class="plv"><small>R$</small><b>9,99</b><small>/mês</small></span><span class="ple">total R$&nbsp;119,90/ano<br>à vista, 1 vez por ano</span><em class="plt plg">🎁 +5 créditos</em></label><label class="pl pl-mensal"><input type="radio" name="plano" value="mensal"><i class="plr" aria-hidden="true"></i><span class="plk">Mensal</span><span class="plv"><small>R$</small><b>14,90</b><small>/mês</small></span><span class="ple">cobrado todo mês</span></label></div>
 <p class="apmig" id="migNota" hidden></p><div id="dia1Nota" hidden></div><p class="apbon" id="anualBon" hidden>🎁 <b>No Anual: 5 créditos de bônus no chat</b> ao assinar. Nos dois planos: 3 créditos todo mês.</p><p class="aps" id="plNota">No cartão · R$ 119,90 cobrados de uma vez agora e renovados a cada 12 meses · não é parcelado · cancele quando quiser</p><p class="payend" id="payEnd" hidden><b>Continue explorando. Seu próximo filme fora do óbvio está esperando por você.</b></p>
@@ -2666,16 +2668,17 @@ dialog.md.trilha.tramigo .mdx{position:absolute!important;z-index:6;background:#
 <ul class="ben bgrid">
 <li class="top"><i aria-hidden="true">🎲</i><span><b>Indicações ilimitadas</b>Sorteie quantos filmes quiser.</span></li>
 <li class="top"><i aria-hidden="true">🎬</i><span><b>Catálogo completo</b>500+ títulos de 40+ países.</span></li>
-<li class="top"><i aria-hidden="true">💬</i><span><b>Pergunte ao PCF</b>Curador no chat: 3 créditos todo mês (+5 no Anual).</span></li>
+<li class="top"><i aria-hidden="true">🎛️</i><span><b>Filtros do seu gosto</b>Combine Premissa, Emoção e Grau de feijão.</span></li>
+<li><i aria-hidden="true">💬</i><span><b>Pergunte ao PCF</b>Curador no chat: 3 créditos todo mês (+5 no Anual).</span></li>
 <li><i aria-hidden="true">▶️</i><span><b>Onde assistir</b>As plataformas de cada filme.</span></li>
-<li><i aria-hidden="true">🗂️</i><span><b>Do seu jeito</b>Avalie, monte sua lista e filtre.</span></li>
+<li><i aria-hidden="true">🗂️</i><span><b>Do seu jeito</b>Avalie e monte sua lista.</span></li>
 <li><i aria-hidden="true">🆕</i><span><b>Acervo em constante descoberta</b>Novos títulos e curiosidades.</span></li>
 <li><i aria-hidden="true">🎞️</i><span><b>Bastidores</b>Curiosidades de cada filme.</span></li>
 <li><i aria-hidden="true">⭐</i><span><b>Favoritos do Público</b>Os mais bem avaliados.</span></li>
 <li><i aria-hidden="true">👥</i><span><b>Comunidade PCF</b>Resenhas e HYPAR.</span></li>
 <li><i aria-hidden="true">🪙</i><span><b>Créditos por participar</b>Resenhas e amigos rendem créditos.</span></li>
 </ul></div></div>
-<p class="legal">Ao assinar, você concorda com os <a href="/termos.html" target="_blank">Termos de Uso e a Política de Privacidade</a>. Renovação automática (todo mês no plano Mensal; a cada 12 meses no Anual), cancele quando quiser pelo Mercado Pago. Você pode desistir em até 7 dias e receber o valor de volta. <a href="/termos.html#arrependimento" target="_blank">Termos e direito de arrependimento</a>. O acesso vale em qualquer aparelho em que você entrar com o seu e-mail.</p><p class="curnote curtop">🎬 <b>Somos uma curadoria:</b> indicamos os filmes e mostramos em quais plataformas oficiais eles estão disponíveis. Os filmes não são exibidos no site.</p>
+<p class="legal">Ao assinar, você concorda com os <a href="/termos.html" target="_blank">Termos de Uso e a Política de Privacidade</a>. Renovação automática (todo mês no plano Mensal; a cada 12 meses no Anual), cancele quando quiser pelo Mercado Pago. Você pode desistir em até 7 dias e receber o valor de volta. <a href="/termos.html#arrependimento" target="_blank">Termos e direito de arrependimento</a>. O acesso vale em qualquer aparelho em que você entrar com o seu e-mail.</p>
 <div class="mdsp" aria-hidden="true"></div></dialog>
 
 <button type="button" id="chatHide" class="chathide" hidden aria-label="Esconder o chat" title="Esconder o chat">×</button><button type="button" id="chatShow" class="chatshow" hidden aria-label="Mostrar o chat Pergunte ao PCF" title="Pergunte ao PCF"><img src="/cena/fab-jao.webp?v=2" alt="" width="52" height="52" draggable="false"></button>
