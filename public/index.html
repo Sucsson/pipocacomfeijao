@@ -2183,6 +2183,63 @@ dialog.mboxd[open]{animation:mboxin .32s cubic-bezier(.2,.9,.3,1.2)}
 /* 13/12/2026 (vídeo de teste): feijão do chat recolhido enquanto a pessoa rola; filmes salvos com o título limpo */
 @media(max-width:899px){.chatfab{transition:transform .28s ease,opacity .28s ease}.chatfab.rolando{transform:translateX(calc(100% + 24px));opacity:0;pointer-events:none}}
 .saved li>span:first-child small{opacity:.7;font-size:.9em}
+/* 13/12/2026 (André): quiz da Maratona mais bonito e interativo, na identidade do site: faixa de filme no topo, perguntas como
+   cenas numeradas, opções em cartões grandes que se acendem, carimbam e balançam ao toque; entrada em cascata. */
+.trfade.fica{animation:none}
+dialog.md.trilha{background:radial-gradient(130% 55% at 50% -8%,#fff0cf 0%,#fdf8ee 58%) #fdf8ee;padding:0 0 18px}
+dialog.md.trilha .trtop{position:sticky;top:0;z-index:3;display:flex;width:100%!important;max-width:none!important;box-sizing:border-box;margin-left:0!important;margin-right:0!important;align-self:stretch;align-items:center;gap:10px;margin:0 0 14px;padding:14px 60px 14px 14px;
+  background:linear-gradient(#1c0f10,#2a1416);box-shadow:0 8px 18px -12px rgba(0,0,0,.6)}
+dialog.md.trilha .trtop::before,dialog.md.trilha .trtop::after{content:"";position:absolute;left:0;right:0;height:6px;
+  background:radial-gradient(circle at 6px 3px,#fdf8ee 0 2px,transparent 2.4px) 0 0/16px 6px repeat-x;opacity:.55}
+dialog.md.trilha .trtop::before{top:3px}dialog.md.trilha .trtop::after{bottom:3px}
+dialog.md.trilha .mdx{z-index:4;position:sticky;top:15px;float:none;margin:15px 12px -53px auto;background:#9c0f27;color:#ffd76a}
+dialog.md.trilha .trback{color:#ffd76a;background:rgba(255,215,106,.12);border-color:rgba(255,215,106,.35)}
+.trprog{gap:5px}
+.trprog i{height:22px;border-radius:4px;background:#3b2224;box-shadow:inset 0 0 0 1px rgba(255,215,106,.18)}
+.trprog i::after{inset:4px 3px;border-radius:2px;background:#24130f;opacity:1;transition:background .3s}
+.trprog i.on{background:#9c0f27}.trprog i.on::after{background:linear-gradient(135deg,#ffd76a,#e0a526)}
+.trprog i.cur{background:#e0a526;box-shadow:0 0 0 2px rgba(255,215,106,.35),0 0 14px rgba(255,215,106,.55)}
+.trprog i.cur::after{background:#fff3cf;animation:trpisca 1.6s ease-in-out infinite}
+@keyframes trpisca{50%{opacity:.55}}
+dialog.md.trilha .trbody{padding:0 18px}
+.trqz .trk{display:inline-flex;align-items:center;gap:8px;padding:6px 12px 6px 8px;border-radius:999px;background:#2a1416;color:#ffd76a;letter-spacing:1.6px;font-size:12px}
+.trclap{width:22px;height:16px;border-radius:3px;background:repeating-linear-gradient(-45deg,#fdf8ee 0 4px,#2a1416 4px 8px) top/100% 6px no-repeat,#fdf8ee;box-shadow:inset 0 -10px 0 #fdf8ee}
+.trqz .trax{margin:10px 0 6px}
+.trqz .trax span{background:#fff;border:1.5px solid #ead9b8;color:#8a7a6c;transition:all .3s}
+.trqz .trax span.on{background:linear-gradient(135deg,#9c0f27,#c22a3d);border-color:#9c0f27;color:#ffd76a;box-shadow:0 4px 10px -4px rgba(156,15,39,.6)}
+.trqz .trmic,.trqz .trbr{margin:4px 0 6px}
+.trqz .trq{margin:6px 0 6px;font-style:italic;font-weight:700;color:#7a0d1e;font-size:clamp(28px,7vw,36px);line-height:1.08}
+.trqz .trq::after{content:"";display:block;width:84px;height:6px;margin-top:8px;border-radius:3px;background:linear-gradient(90deg,#f0c43c,#e0a526);transform:rotate(-1.5deg)}
+.trqz .trdica{margin:8px 0 12px;color:#a93424}
+.trqz .tro{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.trqz .tro:has(>button:nth-child(3):last-child),.trqz .tro:has(>button:nth-child(4):last-child){grid-template-columns:1fr}
+.trqz .tro button{position:relative;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:10px;min-height:104px;padding:14px;border-radius:18px;
+  border:1.5px solid #ead9b8;background:linear-gradient(180deg,#fff,#fffaf0);box-shadow:0 6px 14px -10px rgba(90,19,0,.45),inset 0 -3px 0 #f3e6cc;
+  transition:transform .18s ease,box-shadow .2s,border-color .2s,background .2s;-webkit-tap-highlight-color:transparent;overflow:hidden}
+.trqz .tro:has(>button:nth-child(3):last-child) button,.trqz .tro:has(>button:nth-child(4):last-child) button{flex-direction:row;align-items:center;justify-content:flex-start;min-height:74px}
+.trqz .tro button .e{display:grid;place-items:center;width:46px;height:46px;border-radius:14px;background:#fff3d6;font-size:28px;box-shadow:inset 0 0 0 1.5px #f0d79a;transition:transform .25s}
+.trqz .tro button .tl{font:700 15.5px/1.2 Inter,sans-serif;color:#2a1216}
+.trqz .tro button .tl small{margin-top:3px;font-weight:500}
+.trqz .tro button .tck{position:absolute;top:10px;right:10px;width:24px;height:24px;display:grid;place-items:center;border-radius:50%;font:800 13px Inter,sans-serif;font-style:normal;
+  background:#ffd76a;color:#5a0816;transform:scale(0);transition:transform .25s cubic-bezier(.3,1.6,.5,1)}
+.trqz .tro button:hover{border-color:#e0a526;transform:translateY(-2px);box-shadow:0 12px 20px -12px rgba(90,19,0,.5),inset 0 -3px 0 #f3e6cc}
+.trqz .tro button:active{transform:scale(.97)}
+.trqz .tro button[aria-pressed=true]{transform:none;border-color:#9c0f27;background:linear-gradient(160deg,#9c0f27,#c22a3d);box-shadow:0 12px 22px -12px rgba(156,15,39,.8),inset 0 -3px 0 #7a0d1e}
+.trqz .tro button[aria-pressed=true] .tl,.trqz .tro button[aria-pressed=true] .tl small{color:#fff3d6}
+.trqz .tro button[aria-pressed=true] .e{background:rgba(255,215,106,.18);box-shadow:inset 0 0 0 1.5px rgba(255,215,106,.6)}
+.trqz .tro button[aria-pressed=true] .tck{transform:scale(1)}
+.trqz .tro button.just .e,.trqz .tro button.pick .e{animation:trbal .55s cubic-bezier(.3,1.6,.5,1)}
+@keyframes trbal{0%{transform:scale(1)}35%{transform:scale(1.28) rotate(-10deg)}65%{transform:scale(.95) rotate(6deg)}100%{transform:none}}
+.trqz .tro button.pick::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at var(--x,50%) var(--y,50%),rgba(255,215,106,.55),transparent 60%);animation:trbrilho .5s ease-out both;pointer-events:none}
+@keyframes trbrilho{from{opacity:1;transform:scale(.4)}to{opacity:0;transform:scale(1.6)}}
+.trqz .tro.escolheu button:not(.pick){opacity:.45;transform:scale(.98)}
+.trqz.novo .tro button{animation:trentra .42s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0) * 45ms + 80ms)}
+@keyframes trentra{from{opacity:0;transform:translateY(14px) scale(.96)}to{opacity:1;transform:none}}
+.trqz.novo .trq{animation:trentra .45s cubic-bezier(.2,.8,.2,1) both}
+.trqz .trgo{margin-top:16px;background:linear-gradient(135deg,#ffd76a,#e0a526)!important;color:#4a1a05!important;box-shadow:0 10px 20px -12px rgba(224,165,38,.9),inset 0 -3px 0 #c99a1c}
+.trqz .trgo[disabled]{opacity:.45;filter:grayscale(.4)}
+.trqz .trgo .trcnt{margin-left:6px;padding:2px 8px;border-radius:999px;background:#9c0f27;color:#ffd76a;font:700 11px Inter,sans-serif;letter-spacing:0;vertical-align:2px}
+@media(prefers-reduced-motion:reduce){.trprog i.cur::after,.trqz .tro button,.trqz .tro button .e,.trqz .tro button.pick::after,.trqz.novo .trq{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body class="guest visitor"><script>/* 10/12/2026: /assinatura mostra só a página de vendas */if(/^\/assinatura\/?$/.test(location.pathname)){document.body.classList.add("salespage");document.title="Assinatura e planos · Pipoca com Feijão";}</script><script>/* 08/12/2026: aplica o último login salvo antes do primeiro desenho da tela (sem piscar "Entrar" ao atualizar) */try{var t=0;for(var i=0;i<localStorage.length;i++)if(/^sb-.*-auth-token$/.test(localStorage.key(i)))t=1;var m=t&&JSON.parse(localStorage.getItem("fdc:me")||"null");if(m&&m.loggedIn){var b=document.body;b.classList.remove("visitor");if(m.admin||m.active)b.classList.remove("guest");b.classList.add("pre");}}catch(e){}</script><script>/* 11/12/2026 (André): 1ª página de quem nunca resgatou um ingresso (e de quem vem do Instagram): só a marca, o título, o botão e o microtexto. Depois do 1º ingresso, a página completa. */try{var ua=navigator.userAgent||"",B=document.body,ig=/Instagram|FBAN|FBAV|FB_IAB|FBIOS|Threads|TikTok|musical_ly|Bytedance/i.test(ua)||/[?&]utm_source=instagram\b/i.test(location.search),ja=!!localStorage.getItem("pcf:resgatou")||/"pv"/.test(localStorage.getItem("fdc:trilha")||"");if(B.classList.contains("visitor")&&!B.classList.contains("salespage")&&!/[?&](trilha|ref|creditos|renovar|v)=|^\/f\//.test(location.search+location.pathname)&&(ig||!ja)){B.classList.add("entrada");if(ig)B.classList.add("igmode");}}catch(e){}</script>
@@ -2383,5 +2440,5 @@ dialog.mboxd[open]{animation:mboxin .32s cubic-bezier(.2,.9,.3,1.2)}
 <p class="legal">Ao entrar, você concorda com os <a href="/termos.html" target="_blank">Termos de Uso e a Política de Privacidade</a>.</p>
 <p class="msg" id="lgMsg" role="status"></p>
 <div class="mdsp" aria-hidden="true"></div></dialog>
-<script type="module" src="/app.js?v=20261213k"></script>
+<script type="module" src="/app.js?v=20261213l"></script>
 </body></html>
