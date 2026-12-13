@@ -2791,7 +2791,7 @@ function amigoHTML(f) {
   const m = [f.c, f.g, f.m ? durTxt([0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, f.m]) : '', f.r != null ? 'IMDb ' + Number(f.r).toFixed(1).replace('.', ',') : ''].filter(Boolean).join(' · ');
   const o = f.o && !sameT(base(f.t), f.o) ? `<span class="tor">${esc(f.o)}</span>` : '';
   const pe = FULL() ? '<p>Ele está no acervo completo: procure pelo nome no catálogo.</p><button type="button" class="trgo gold" data-close-tr>Explorar o acervo</button>'
-    : '<p><b>E o seu próximo filme?</b> 7 perguntas, 3 indicações grátis.</p><button type="button" class="trgo gold" data-trstart>Descobrir os meus filmes</button>';
+    : '<p><b>E o seu próximo filme?</b> 3 indicações grátis</p><button type="button" class="trgo gold" data-trstart>Descobrir os meus filmes</button>';
   // 13/12/2026 (André): na horizontal, como os ingressos do site (canhoto à direita), com assinatura própria: canhoto dourado,
   // selo "Para você" e o carimbo de quem indica (a curadoria do Pipoca com Feijão)
   return `<p class="tkvk">Te mandaram uma indicação 🎟️</p><p class="tkvq">Um filme que foge do óbvio</p>`
@@ -2961,7 +2961,9 @@ trBody.addEventListener('click', (e) => {
     if (!anim) { TR.ph = 'b'; trDraw(); return; }
     TR.lock = true; try { if (navigator.vibrate) navigator.vibrate(12); } catch (x) {}
     b.closest('.tro').querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b))); b.classList.add('pick'); b.closest('.tro').classList.add('escolheu');
-    setTimeout(() => { TR.lock = false; TR.ph = 'b'; trDraw(); trBody.scrollTop = 0; }, 520); return;
+    // 13/12/2026 (André): tempo para ver o carimbo da escolha (~0,9 s) e uma saída suave antes da próxima tela
+    setTimeout(() => { const qz = trBody.querySelector('.trqz'); if (qz) qz.classList.add('sai'); }, 900);
+    setTimeout(() => { TR.lock = false; TR.ph = 'b'; trDraw(); trBody.scrollTop = 0; }, 1180); return;
   }
   if (b.hasAttribute('data-cont')) { if (!TR.a[TR.i]) return; track('trilha_q', TR.i + 1); TR.ph = 'b'; trDraw(); return; }
   if (b.hasAttribute('data-next')) {
