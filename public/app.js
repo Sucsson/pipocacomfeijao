@@ -911,7 +911,10 @@ document.addEventListener('click', (e) => {
 // 13/12/2026 (André): ao atualizar a página, a resposta pode chegar incompleta (sessão ainda carregando) e a vaga mostrava
 // "Não consegui mostrar este filme" por um instante. Agora tenta de novo em silêncio (até 4 vezes) antes de mostrar o erro.
 let QIND_TRY = 0;
-function qLoad(k = QIND_K()) { if (QIND_LOAD !== k) QIND_TRY = 0; QIND_LOAD = k; const need = 3 - (+String(k).split('|')[1] || 0);
+function qLoad(k = QIND_K()) { if (QIND_LOAD !== k) QIND_TRY = 0; QIND_LOAD = k;
+  // 13/12/2026 (André): ao atualizar, a sessão real ainda está carregando (só o id da conta lido do aparelho). Pedir agora voltava
+  // sem login e as tentativas ficavam cada vez mais espaçadas, deixando a vaga vazia por segundos: espera a sessão e pede uma vez.
+  if (SESSION && !SESSION.access_token) { setTimeout(() => { if (QIND_LOAD === k && QIND_DONE !== k) { QIND_LOAD = ''; qLoad(k); } }, 120); return; } const need = 3 - (+String(k).split('|')[1] || 0);
   const fim = (l) => { if (l.length) LS.set(QIND_K(), l); if (l.length < need && QIND_TRY < 4 && QIND_LOAD === k) { QIND_TRY++; setTimeout(() => { if (QIND_LOAD === k && QIND_DONE !== k) qLoad(k); }, 700 * QIND_TRY); return; } QIND_DONE = k; showQuota(); };
   api('/api/trilha').then((r) => r.ok ? r.json() : {}).then((j) => { const l = (j.films && j.films.length ? j.films : j.film ? [j.film] : []).concat(j.outras || []).filter((x, i, a) => x && a.findIndex((y) => y.t === x.t) === i).slice(0, 3); if (l.length) { LS.set(QIND_K(), l); showQuota(); } fim(l); }).catch(() => fim([])); }
 // Os 3 filmes da conta grátis (GET /api/trilha), guardados neste aparelho para a página abrir já com eles.
@@ -2112,7 +2115,8 @@ async function pfImagem(R, fmt, o = {}) {
     let nf = 64; x.font = `italic 700 ${nf}px ${SER}`; while (x.measureText('Meu Perfil Cinematográfico').width > PW && nf > 40) { nf -= 2; x.font = `italic 700 ${nf}px ${SER}`; }
     y += nf * .8; x.fillStyle = esc0 ? '#ffd76a' : '#7a0d1e'; x.fillText('Meu Perfil Cinematográfico', P, y);
     y += GAP + 26; x.fillStyle = INK; x.font = `700 36px ${SER}`; x.fillText(nome + ',', P, y);
-    if (R.resumo && o.resumo !== false) { wrap(R.resumo.replace(/^(Você|Voce|Estamos|Seu|Sua|Seus|Suas)(?=\s)/, (m) => m.toLowerCase()), `italic 400 32px ${SER}`, PW, 2).forEach((l) => { y += 44; x.fillStyle = SOFT; x.font = `italic 400 32px ${SER}`; x.fillText(l, P, y); }); }
+    // 13/12/2026 (André): o texto do curador vai completo, sem reticências (o corpo encolhe para caber)
+    if (R.resumo && o.resumo !== false) { wrap(R.resumo.replace(/^(Você|Voce|Estamos|Seu|Sua|Seus|Suas)(?=\s)/, (m) => m.toLowerCase()), `italic 400 32px ${SER}`, PW, 99).forEach((l) => { y += 44; x.fillStyle = SOFT; x.font = `italic 400 32px ${SER}`; x.fillText(l, P, y); }); }
     if (R.gnum) { y += GAP; const g = Math.round(R.gnum); if (PFBEAN) x.drawImage(PFBEAN, P, y - 2, 40, 48);
       x.fillStyle = INK; x.font = `800 52px ${CON}`; x.fillText(String(g), P + 56, y + 40); const wN = x.measureText(String(g)).width; x.font = `800 28px ${CON}`; x.fillText('/10', P + 58 + wN, y + 40);
       const bx = P + 58 + wN + x.measureText('/10').width + 22; for (let k = 0; k < 10; k++) { x.save(); x.translate(bx + k * 25, y + 26); x.rotate(-.28); x.beginPath(); x.ellipse(0, 0, 8.5, 12.5, 0, 0, 7); x.fillStyle = k < g ? '#f0c43c' : (esc0 ? '#4a4036' : '#e8d9bd'); x.fill(); x.restore(); }
@@ -2151,12 +2155,31 @@ async function pfImagem(R, fmt, o = {}) {
 let PFBEAN = null;
 const pfBean = async () => { if (PFBEAN) return; try { const im = new Image(); im.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(BEAN.replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" width="80" height="96" ')); await im.decode(); PFBEAN = im; } catch (e) {} };
 let PFOPT = { tema: 'claro', evita: true, filmes: true, prem: '', nome: LS.get('pcf:pfnome', '') };
+// 13/12/2026 (André): análise detalhada do curador: texto mais completo (gerado junto com o perfil, sem gastar créditos) e os
+// sinais que sustentam a leitura, para a pessoa ver a profundidade da análise. No fim, o aviso de que ela melhora com o uso.
+function pfDetOpen() {
+  const P = PF && PF.perfil; if (!P) return;
+  let d = $('dPfDet'); if (!d) { d = document.createElement('dialog'); d.id = 'dPfDet'; d.className = 'md pfdetd'; document.body.append(d);
+    d.addEventListener('click', (e) => { if (e.target === d || e.target.closest('[data-x]')) d.close(); }); }
+  const par = String(P.detalhe || '').split(/\n\s*\n/).filter(Boolean);
+  const txt = par.length ? par.map((x) => `<p>${esc(x)}</p>`).join('')
+    : `${P.resumo ? `<p>${esc(P.resumo)}</p>` : ''}<p class="pfdpend">O texto completo da análise fica pronto na próxima atualização do seu perfil.</p>`;
+  const forca = (n) => `<span class="pfdf" aria-label="sinal ${n === 3 ? 'forte' : n === 2 ? 'médio' : 'fraco'}">${'●'.repeat(n)}${'○'.repeat(3 - n)}</span>`;
+  const cats = PF_CATS.map(([c, lb]) => { const it = (P.itens || []).filter((i) => i.cat === c); if (!it.length) return '';
+    return `<h4>${esc(lb)}</h4><ul>${it.map((i) => `<li><b>${esc(i.t)}</b> ${forca(i.forca || 1)}${i.d ? `<span>${esc(i.d)}</span>` : ''}${i.filmes && i.filmes.length ? `<small>🎬 ${i.filmes.map(esc).join(' · ')}</small>` : ''}</li>`).join('')}</ul>`; }).join('');
+  const refs = (P.referencias || []).length ? `<h4>🎞️ Filmes que revelam o seu gosto</h4><ul>${P.referencias.map((r) => `<li><b>${esc(r.t)}</b>${r.por ? `<span>${esc(r.por)}</span>` : ''}</li>`).join('')}</ul>` : '';
+  d.innerHTML = '<button type="button" class="mdx" data-x aria-label="Fechar">×</button><p class="pfk">🎬 Análise do curador</p><h3>Análise detalhada do seu perfil</h3>'
+    + `<div class="pfdtxt">${txt}</div>`
+    + (cats || refs ? `<div class="pfdsin"><p class="pfsk">Os sinais que o curador leu</p>${cats}${refs}</div>` : '')
+    + '<p class="pfdav">💡 Quanto mais você usa a plataforma, avalia os filmes e conversa com o curador, mais assertiva fica esta análise e melhores serão as próximas sugestões.</p>';
+  openD(d); track('perfil_detalhe', 1);
+}
 function pfShareOpen() {
-  const R = pfResumo(PF.perfil), PRM = pfOpts('prem'); if (!PFOPT.prem || !PRM[PFOPT.prem]) PFOPT.prem = R.premK[0] || 'E';
+  // 13/12/2026 (André): a premissa da faixa não é escolhida pela pessoa: vai sempre a que o curador analisou no perfil
+  const R = pfResumo(PF.perfil); PFOPT.prem = R.premK[0] || 'E';
   let d = $('dPfSh'); if (!d) { d = document.createElement('dialog'); d.id = 'dPfSh'; d.className = 'md pfshd'; document.body.append(d);
     d.addEventListener('click', async (e) => { if (e.target === d || e.target.closest('[data-x]')) { d.close(); return; }
       const f = e.target.closest('[data-fmt]'); if (f) { PFSH.fmt = f.dataset.fmt; pfShUI(); pfShPrev(); return; }
-      const pr = e.target.closest('[data-pprem]'); if (pr) { PFOPT.prem = pr.dataset.pprem; pfShUI(); pfShPrev(); return; }
       const te = e.target.closest('[data-tema]'); if (te) { PFOPT.tema = te.dataset.tema; pfShUI(); pfShPrev(); return; }
       if (e.target.closest('[data-dl]')) { const bl = PFSH.blob; if (!bl) return; const a = document.createElement('a'); a.href = URL.createObjectURL(bl); a.download = `meu-perfil-cinematografico-${PFSH.fmt === 'story' ? 'stories' : 'feed'}.png`; document.body.append(a); a.click(); a.remove(); track('perfil_share', 1); return; }
       if (e.target.closest('[data-sh]')) { const bl = PFSH.blob; if (!bl) return; const fl = new File([bl], 'meu-perfil-cinematografico.png', { type: 'image/png' });
@@ -2164,19 +2187,17 @@ function pfShareOpen() {
     let tn = 0; d.addEventListener('input', (e) => { const n = e.target.closest('[data-pfnome]'); if (!n) return; PFOPT.nome = n.value.slice(0, 40); LS.set('pcf:pfnome', PFOPT.nome); clearTimeout(tn); tn = setTimeout(pfShPrev, 350); });
     d.addEventListener('change', (e) => { const c = e.target.closest('[data-opt]'); if (c) { PFOPT[c.dataset.opt] = c.checked; pfShPrev(); } }); }
   const podeShare = !!(navigator.canShare && navigator.canShare({ files: [new File([''], 'x.png', { type: 'image/png' })] }));
-  const ordem = [...R.premK, ...Object.keys(PRM).filter((k) => !R.premK.includes(k))];
   d.innerHTML = '<button type="button" class="mdx" data-x aria-label="Fechar">×</button><p class="pfk">📤 Compartilhar meu perfil</p><h3>Monte o seu card</h3>'
     + '<div class="pfprev"><p class="msg">Montando a imagem…</p></div>'
     + `<p class="pfsk">Seu nome no card</p><input type="text" class="pfnome" data-pfnome maxlength="40" autocomplete="name" placeholder="@${esc(R.nick)}" value="${esc(PFOPT.nome || '')}" aria-label="Seu nome no card"><p class="pfdica">Use o seu nome de verdade, se quiser. Em branco, vai o @ do site.</p>`
     + '<p class="pfsk">Formato</p><div class="pfseg"><button type="button" data-fmt="feed">Feed / WhatsApp · 4:5</button><button type="button" data-fmt="story">Stories · 9:16</button></div>'
-    + `<p class="pfsk">Premissa da faixa</p><div class="pfseg pfprems">${ordem.map((k) => `<button type="button" data-pprem="${k}" style="--pc:${(PREM[k] || PREM.E)[0]}">${esc(PRM[k] || k)}</button>`).join('')}</div>`
     + '<p class="pfsk">Tema</p><div class="pfseg"><button type="button" data-tema="claro">☀️ Claro</button><button type="button" data-tema="escuro">🌙 Escuro</button></div>'
     + `<div class="pfopts"><label><input type="checkbox" data-opt="evita"${PFOPT.evita ? ' checked' : ''}> Mostrar o que eu evito</label><label><input type="checkbox" data-opt="filmes"${PFOPT.filmes ? ' checked' : ''}> Mostrar meus filmes</label></div>`
     + `<div class="pfa2">${podeShare ? '<button type="button" class="ok" data-sh>Compartilhar</button>' : ''}<button type="button" class="ok${podeShare ? ' pfsec2' : ''}" data-dl>Baixar PNG</button></div>`;
   openD(d); pfShUI(); pfShPrev();
 }
 let PFSH = { fmt: 'feed', blob: null, n: 0 };
-function pfShUI() { const d = $('dPfSh'); if (!d) return; d.querySelectorAll('[data-fmt]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.fmt === PFSH.fmt))); d.querySelectorAll('[data-pprem]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.pprem === PFOPT.prem))); d.querySelectorAll('[data-tema]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.tema === PFOPT.tema))); }
+function pfShUI() { const d = $('dPfSh'); if (!d) return; d.querySelectorAll('[data-fmt]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.fmt === PFSH.fmt))); d.querySelectorAll('[data-tema]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.tema === PFOPT.tema))); }
 async function pfShPrev() {
   const d = $('dPfSh'); if (!d || !PF || !PF.perfil) return; const n = ++PFSH.n; PFSH.blob = null; await pfBean();
   const bl = await pfImagem(pfResumo(PF.perfil), PFSH.fmt, PFOPT); if (n !== PFSH.n) return; PFSH.blob = bl;
@@ -2207,6 +2228,7 @@ function pfDraw(msg = '') {
       : `<div class="pfa pfact">${RN ? '' : '<button type="button" data-pfr="ok">✓ Aprovar</button><button type="button" data-pfedit="resumo">✎ Melhorar</button><button type="button" data-pfr="no">✕ Recusar</button>'}<button type="button" data-pfedit="nuance">＋ Nuance</button></div>`;
     h += `<div class="pfcur"><p class="pfsk">🎬 Análise do curador</p><p class="pfres3">${esc(P.resumo)}</p>${P.nuances.length ? `<p class="pfnus">${P.nuances.slice(-3).map((n) => `<span>“${esc(n.txt)}”</span>`).join('')}</p>` : ''}${st}${ed}</div>`.replace('<div class="pfcur">', `<div class="pfcur${RN ? ' pfdone pfd-' + RN.s : ''}">`);
   }
+  h += '<div class="pfdetb"><button type="button" data-pfdet>🔎 Análise detalhada do curador</button></div>'; // 13/12/2026 (André)
   h += '<div class="pfsh"><button type="button" class="ok" data-pfshare>📤 Compartilhar meu perfil</button></div>';
   h += `<p class="pfft2">Atualizado em ${pfWhen(j.updated_at)}${j.pendente ? ' · suas respostas entram na próxima atualização' : ''} · <button type="button" data-pfup>Atualizar</button> · <button type="button" class="pfdel" data-pfdel>Apagar</button></p>`;
   if (msg) h += `<p class="msg" role="status">${esc(msg)}</p>`;
@@ -2239,6 +2261,7 @@ $('pfBody').addEventListener('click', async (e) => {
   if (b.hasAttribute('data-pfrsave')) { const t = $('pfFix').value.trim(); if (t.length < 3) { $('pfFix').focus(); return; } b.disabled = true; const ok = await pfPost({ action: 'resumo', s: 'fix', txt: t }); PFEDIT = null; pfDraw(ok ? 'Sua versão foi anotada. Ela já vale para o chat e entra na próxima atualização.' : 'Não consegui salvar. Tente de novo.'); return; }
   if (b.hasAttribute('data-pfadj')) { PFADJ = !PFADJ; pfDraw(); if (PFADJ) { const x = document.querySelector('.pfadjbox'); if (x) x.scrollIntoView({ behavior: 'smooth', block: 'start' }); } return; }
   if (b.hasAttribute('data-pfmais')) { PFMAIS = !PFMAIS; pfDraw(); return; }
+  if (b.hasAttribute('data-pfdet')) { pfDetOpen(); return; }
   if (b.hasAttribute('data-pfshare')) { pfShareOpen(); return; }
   if (b.hasAttribute('data-pfindc')) { try { await navigator.clipboard.writeText(REFI.link); b.textContent = 'Copiado!'; } catch (er) { $('pfIndL').select(); } return; }
   if (b.hasAttribute('data-pfinds')) { navigator.share({ title: 'Pipoca com Feijão', text: 'Descubra filmes que fogem do óbvio. Entra pelo meu link:', url: REFI.link }).catch(() => {}); return; }
@@ -3052,7 +3075,7 @@ function setMode() {
   $('acct').closest('.acctbar').classList.toggle('on', !!em);
   $('acct').hidden = !SESSION;
   $('walBtn').hidden = !SESSION || (!full && !extraPicks()); // 12/12/2026: conta grátis não tem créditos (só quem ainda tem saldo comprado antes vê a carteira)
-  $('sgrTop').hidden = !SESSION; // 12/12/2026 (André): logado, o "Sugira um filme" vai para baixo do painel do usuário // carteira de créditos, ao lado do e-mail e do Sair
+  $('sgrTop').hidden = !SESSION || !full; // 13/12/2026 (André): conta grátis não vê o "Sugira um filme" // 12/12/2026 (André): logado, o "Sugira um filme" vai para baixo do painel do usuário // carteira de créditos, ao lado do e-mail e do Sair
   { const dm = $('desMini'); if (dm) dm.hidden = true; } // 10/12/2026 (André, D7): sem "Desafio do Mês · Em breve"; o desafio só aparece quando estiver no ar
   $('pfBtn').hidden = !SESSION; // Meu Perfil Cinematográfico (6D)
   $('apoiar').hidden = full;

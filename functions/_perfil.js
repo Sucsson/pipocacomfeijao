@@ -40,6 +40,7 @@ export function deveGerar(row, base, { force = false, now = Date.now(), notasMud
   const usados = row && row.gen_day === hoje ? row.gen_n || 0 : 0;
   if (usados >= maxDia) return { gerar: false, motivo: 'limite' };
   if (!row || !row.perfil) return { gerar: true };
+  if (!('detalhe' in row.perfil)) return { gerar: true }; // 13/12/2026: perfis de antes da análise detalhada ganham uma atualização
   const nov = novidade(row.base, base);
   if (force) return nov > 0 || notasMudaram ? { gerar: true } : { gerar: false, motivo: 'igual' };
   const dt = (now - Date.parse(row.updated_at || 0)) / 60000;
@@ -54,9 +55,10 @@ Regras:
 - "filmes" e "referencias": use SÓ títulos que aparecem no histórico (mencionados, indicados, avaliados, salvos ou resenhados), escritos como lá. Nunca invente filmes.
 - Respeite o que a pessoa disse sobre o perfil anterior: mantenha o que ela CONFIRMOU; nunca repita (nem com outras palavras) o que ela REJEITOU; aplique as CORREÇÕES e as NUANCES que ela acrescentou.
 - "resumo": 2 ou 3 frases em português do Brasil, em segunda pessoa, tom de hipótese ("Estamos percebendo que você…", "Você parece…"), específicas desta pessoa, sem spoilers.
+- "detalhe": a ANÁLISE DETALHADA DO CURADOR, para quem quer entender a fundo como o sistema lê o gosto dela. 4 a 6 parágrafos curtos, separados por uma linha em branco, em português do Brasil, segunda pessoa, tom de hipótese. Conecte os sinais entre si (premissas que a fisgam, experiências emocionais, narrativa e estética, o que evita, Grau de feijão/tolerância ao estranho) e mostre de onde vem cada leitura (o que ela disse, avaliou, salvou ou resenhou, citando os filmes do histórico). Aponte também tensões e nuances (ex.: gosta do absurdo, mas não da sátira rasa) e o que ainda está incerto por falta de evidência. Sem spoilers, sem listas, sem títulos. Até 2200 caracteres.
 - Cada "d": uma frase curta com a evidência (ex.: "Você contou que o que te pegou em Borgman foi o intruso que ninguém questiona.").
 Responda SÓ com JSON válido, sem texto antes ou depois, neste formato:
-{"resumo":"…","itens":[{"cat":"emocao","t":"rótulo curto (até 5 palavras)","d":"…","tipo":"busca","filmes":["…"],"forca":2}],"referencias":[{"t":"título","por":"meia frase: o que esse filme mostra do seu gosto"}]}
+{"resumo":"…","detalhe":"…","itens":[{"cat":"emocao","t":"rótulo curto (até 5 palavras)","d":"…","tipo":"busca","filmes":["…"],"forca":2}],"referencias":[{"t":"título","por":"meia frase: o que esse filme mostra do seu gosto"}]}
 "forca" vai de 1 (sinal fraco) a 3 (sinal forte). No máximo ${PERFIL.MAX_ITENS} itens e 6 referências.`;
 
 // Texto com o histórico da pessoa (só dela) e as respostas dela ao perfil anterior.
@@ -103,8 +105,10 @@ export function limpar(raw, ev, notas = {}) {
   for (const [id, n] of Object.entries(notI)) if (n.s === 'ok' && n.item && !itens.some((i) => i.id === id || norm(i.t) === norm(n.t))) itens.push({ ...n.item, id });
   const referencias = (Array.isArray(j.referencias) ? j.referencias : []).filter((r) => r && real(r.t)).map((r) => ({ t: cut(r.t, 90), por: cut(r.por, 160) })).slice(0, 6);
   const resumo = cut(j.resumo, 600);
+  // 13/12/2026 (André): análise detalhada do curador (parágrafos preservados)
+  const detalhe = String(j.detalhe || '').split(/\n\s*\n/).map((x) => x.replace(/\s+/g, ' ').trim()).filter(Boolean).slice(0, 8).join('\n\n').slice(0, 3000);
   if (!resumo && !itens.length) return null;
-  return { resumo, itens, referencias };
+  return { resumo, detalhe, itens, referencias };
 }
 
 // Junta o perfil com as respostas da pessoa para mostrar na tela (sem gastar IA).
@@ -113,7 +117,7 @@ export function paraTela(perfil, notas = {}) {
   const N = notas.itens || {};
   const itens = (perfil.itens || []).filter((i) => !(N[i.id] && N[i.id].s === 'no')).map((i) => ({ ...i, ...(N[i.id] ? { s: N[i.id].s, ...(N[i.id].txt ? { txt: N[i.id].txt } : {}) } : {}) }));
   const rejeitados = Object.entries(N).filter(([, n]) => n.s === 'no').map(([id, n]) => ({ id, t: n.t }));
-  return { resumo: perfil.resumo, itens, referencias: perfil.referencias || [], rejeitados, nuances: notas.nuances || [], resumoNota: notas.resumo && notas.resumo.de === perfil.resumo ? { s: notas.resumo.s, txt: notas.resumo.txt || '' } : null };
+  return { resumo: perfil.resumo, detalhe: perfil.detalhe || '', itens, referencias: perfil.referencias || [], rejeitados, nuances: notas.nuances || [], resumoNota: notas.resumo && notas.resumo.de === perfil.resumo ? { s: notas.resumo.s, txt: notas.resumo.txt || '' } : null };
 }
 
 // Resposta da pessoa a um item: ok (confirmar), fix (corrigir, com texto), no (rejeitar), '' (desfazer).

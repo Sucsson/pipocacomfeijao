@@ -31,7 +31,7 @@ async function gerar(env, ev, notas) {
   const r = await fetch('https://api.anthropic.com/v1/messages', {
     method: 'POST',
     headers: { 'x-api-key': env.ANTHROPIC_API_KEY, 'anthropic-version': '2023-06-01', 'content-type': 'application/json' },
-    body: JSON.stringify({ model: env.CHAT_MODEL || 'claude-haiku-5-5', max_tokens: 2000, thinking: { type: 'disabled' }, output_config: { effort: 'low' },
+    body: JSON.stringify({ model: env.CHAT_MODEL || 'claude-haiku-5-5', max_tokens: 3500, thinking: { type: 'disabled' }, output_config: { effort: 'low' },
       system: INSTR, messages: [{ role: 'user', content: 'HISTÓRICO DESTA PESSOA:\n\n' + evidencia(ev, notas) }] }),
   });
   const j = await r.json().catch(() => ({}));
