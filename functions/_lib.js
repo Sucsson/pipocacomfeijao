@@ -9,7 +9,7 @@ import BAST from './_bastidores.js';
 
 // Planos da assinatura "Acervo Completo" (decisão do André, dez/2026 — estudo de viabilidade).
 // Cada plano vira um /preapproval do Mercado Pago com cobrança recorrente: o anual é cobrado INTEIRO
-// a cada 12 meses (nunca 12 × R$ 10,00; o equivalente mensal é só comparação na tela).
+// a cada 12 meses (nunca 12 × R$ 9,99; o equivalente mensal é só comparação na tela).
 // Fundadores: as 4 primeiras assinaturas foram feitas a R$ 9,99/mês. O valor de uma assinatura já criada
 // fica gravado no próprio /preapproval do Mercado Pago e o site NUNCA o altera, então elas seguem em R$ 9,99.
 export const PLANOS = {

@@ -9,7 +9,7 @@ const { FDC_TEXT } = await import(ROOT + 'functions/_fdc.js').catch(() => ({}));
 const FDC = fs.readFileSync(ROOT + 'functions/_fdc.js', 'utf8');
 
 // fundador fora do público
-ok(!/fundador|9,99/i.test(H.replace(/\.pl-fund[^{]*\{[^}]*\}/g, '')), 'página (inicial, /assinatura e janela) sem nenhuma menção a fundador');
+ok(!/fundador/i.test(H.replace(/\.pl-fund[^{]*\{[^}]*\}/g, '')), 'página (inicial, /assinatura e janela) sem nenhuma menção a fundador');
 ok(/if \(MIG && MIG\.fundador && !document\.querySelector\('#dApoio \.pl-fund'\)\)/.test(A), 'opção de fundador criada só na renovação do próprio fundador');
 ok(/\.planos'\)\.addEventListener\('change'/.test(A), 'troca de plano funciona também na opção criada depois');
 ok(!/R\$ 9,99|PRECO_FUNDADOR/.test(FDC) && /Não fale de planos, preços ou ofertas de fundador/.test(FDC), 'o chat não divulga preço de fundador');
