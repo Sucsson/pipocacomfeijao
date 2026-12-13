@@ -753,3 +753,4 @@ A Maratona (jornada dos 3 ingressos) é só o mecanismo de aquisição, coleta d
 - 13/12/2026: página do link de indicação (/f/) virou um ingresso na vertical que cabe inteiro na tela: canhoto vinho (Te mandaram uma indicação, Nº), picote, card no padrão do site (faixa da premissa, título, original + Grau, sinopse, Por que indicamos, ficha), picote, canhoto com o quiz. Em tela baixa a sinopse perde linhas e o Por que indicamos sai.
 - 13/12/2026: ingresso de indicação na horizontal (card do site à esquerda, canhoto dourado à direita com selo 'Para você', 'Indicação especial', feijão e Nº); título da página acima e convite do quiz abaixo; tudo cabe na tela.
 - 13/12/2026: canhoto dourado do ingresso de indicação sem o feijãozinho.
+- 13/12/2026: ingresso de indicação mostra o 'Por que indicamos' sempre na íntegra; para caber, a sinopse cede linhas (mín. 3) e, em tela baixa, a faixa da premissa encolhe.

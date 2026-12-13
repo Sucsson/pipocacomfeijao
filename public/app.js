@@ -2774,7 +2774,13 @@ function cvHTML(f) {
 // o ingresso cabe na tela: se passar da altura, a sinopse perde linhas (no mínimo 3, com reticências)
 function tkvCabe() {
   const tk = trBody.querySelector('.tkvb'), sy = tk && tk.querySelector('.sy'); if (!sy) return;
-  const cu = tk.querySelector('.cu'), fit = () => { let n = 8; if (cu) cu.style.display = ''; sy.style.setProperty('--sl', n); while (n > 3 && tk.scrollHeight > tk.clientHeight + 1) sy.style.setProperty('--sl', --n); if (cu && tk.scrollHeight > tk.clientHeight + 1) { cu.style.display = 'none'; n = 8; sy.style.setProperty('--sl', n); while (n > 3 && tk.scrollHeight > tk.clientHeight + 1) sy.style.setProperty('--sl', --n); } };
+  // 13/12/2026 (André): o "Por que indicamos" aparece sempre na íntegra; quem cede espaço é a sinopse (até 3 linhas), depois a faixa
+  const tv = tk.closest('.tkv'), over = () => tk.scrollHeight > tk.clientHeight + 1, fit = () => {
+    tv.classList.remove('aperta', 'aperta2'); let n = 8; sy.style.setProperty('--sl', n);
+    while (n > 3 && over()) sy.style.setProperty('--sl', --n);
+    if (over()) { tv.classList.add('aperta'); n = 8; sy.style.setProperty('--sl', n); while (n > 3 && over()) sy.style.setProperty('--sl', --n); }
+    if (over()) tv.classList.add('aperta2');
+  };
   fit(); requestAnimationFrame(fit); setTimeout(fit, 350); try { document.fonts.ready.then(fit); } catch (e) {} if (!window.__tkvR) { window.__tkvR = 1; addEventListener('resize', () => { if (dTrilha.classList.contains('tramigo')) tkvCabe(); }); }
 }
 function amigoHTML(f) {
