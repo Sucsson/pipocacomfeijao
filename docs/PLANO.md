@@ -791,3 +791,4 @@ A Maratona (jornada dos 3 ingressos) é só o mecanismo de aquisição, coleta d
 - 13/12/2026: prévia do link do ingresso: "… Abra e descubra o filme" sem ponto final.
 - 13/12/2026: "‹ Voltar" da página de planos vai sempre para a página inicial (antes voltava no histórico, o que nem sempre levava aos 3 ingressos).
 - 13/12/2026: topo logado no celular: feijão no espaço livre à direita do nome e do subtítulo, centralizado, com a altura desse bloco (92px).
+- 13/12/2026: o feijão do topo continua aparecendo na página de planos; subtítulo do topo logado um pouco menor (15px).
