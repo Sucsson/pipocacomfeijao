@@ -2047,14 +2047,12 @@ li>.fa .fwhy{bottom:18px}li>.fa.dupla .fwhy{bottom:17px}
 /* 12/12/2026 (André): topo no celular mais proporcional: feijão menor (do tamanho do nome do site), subtítulo logo abaixo do nome,
    botões de sorteio lado a lado e caixa do usuário organizada (nome; Meu perfil · Carteira · tema; Painel; links; Sair) */
 @media(max-width:699px){
-  .hd>div:has(>.capa){grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"t m" "s m";align-items:end;row-gap:0}
+  .hd>div:has(>.capa){grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"t t" "s m";align-items:center;row-gap:0}
   .hd>div:has(>.capa)>.logo{align-self:end;margin-bottom:4px}
   .hd>div:has(>.capa)>.sub{align-self:start;margin-top:2px}
-  .capa{width:min(16vw,68px);margin:0}
-  .hd>div:has(>.capa)>.logo{font-size:min(6.8vw,40px)}
-  .sgrtop .sgr{white-space:nowrap;font-size:14px;padding:0 14px}
+  .capa{width:min(17vw,70px);margin:0;align-self:center}
   .rolls:has(>#rollG:not([hidden])){display:grid;grid-template-columns:1fr 1fr;gap:10px}
-  .rolls:has(>#rollG:not([hidden]))>.roll{width:100%;min-height:60px;padding:6px 10px;justify-content:center;text-align:center;white-space:normal;line-height:1.05;font-size:16px;gap:6px}
+  .rolls:has(>#rollG:not([hidden]))>.roll{width:100%;min-height:60px;padding:6px 10px;justify-content:center;text-align:center;white-space:normal;line-height:1.05;gap:6px}
   .rolls:has(>#rollG:not([hidden]))>.rollg{flex-direction:column;gap:4px;padding:6px 8px}
   .rolls:has(>#rollG:not([hidden]))>.rollg .rgi{display:none}
   .rolls:has(>#rollG:not([hidden]))>.rollg small{font-size:10.5px;padding:2px 7px}
@@ -2271,5 +2269,5 @@ li>.fa .fwhy{bottom:18px}li>.fa.dupla .fwhy{bottom:17px}
 <p class="legal">Ao entrar, você concorda com os <a href="/termos.html" target="_blank">Termos de Uso e a Política de Privacidade</a>.</p>
 <p class="msg" id="lgMsg" role="status"></p>
 <div class="mdsp" aria-hidden="true"></div></dialog>
-<script type="module" src="/app.js?v=20261215c"></script>
+<script type="module" src="/app.js?v=20261215d"></script>
 </body></html>
