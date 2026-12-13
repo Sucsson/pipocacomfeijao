@@ -3078,11 +3078,13 @@ if (IN_APP) document.querySelectorAll('[data-inapp]').forEach((p) => { p.hidden 
 let CACHED_CAT = false;
 let READY_OK; const READY = new Promise((r) => (READY_OK = r));
 (() => {
-  let hasToken = false;
-  try { for (let i = 0; i < localStorage.length; i++) if (/^sb-.*-auth-token$/.test(localStorage.key(i))) hasToken = true; } catch (e) {}
+  let hasToken = false, uid = null;
+  try { for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (/^sb-.*-auth-token$/.test(k)) { hasToken = true; const t = LS.get(k, null); uid = (t && t.user && t.user.id) || (t && t.currentSession && t.currentSession.user && t.currentSession.user.id) || uid; } } } catch (e) {}
   const me = hasToken ? LS.get('fdc:me', null) : null;
   if (!me || !me.loggedIn) return;
-  ME = me; SESSION = { access_token: '', user: { id: null, email: me.email } };
+  // 13/12/2026 (André): com o id da conta já no início, os ingressos guardados no aparelho aparecem na moldura na hora
+  // (antes a moldura ficava vazia por alguns segundos, até a sessão carregar)
+  ME = me; SESSION = { access_token: '', user: { id: uid, email: me.email } };
   // Cópia do catálogo guardada no aparelho: só serve se já tiver todos os campos atuais (25, com o aviso de conteúdo pesado);
   // cópia antiga é descartada e o catálogo vem do servidor (10/12/2026).
   if (FULL()) { const cat = LS.get('fdc:cat', null); if (Array.isArray(cat) && cat.length && !(Array.isArray(cat[0]) && cat[0].length >= 25)) { try { localStorage.removeItem('fdc:cat'); } catch (e) {} } else if (Array.isArray(cat) && cat.length) { D = cat; CACHED_CAT = true; try { initFilters(); } catch (e) {} } }
