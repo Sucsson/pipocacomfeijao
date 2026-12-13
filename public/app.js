@@ -2178,13 +2178,15 @@ function pfDraw(msg = '') {
   const R = pfResumo(P), RN = P.resumoNota;
   let h = `<p class="pfnick">@${esc(R.nick)}</p>` + pfResumoHTML(R);
   if (P.resumo) {
-    const st = RN ? (RN.s === 'ok' ? '<p class="pfst ok">✓ Você aprovou este texto. <button type="button" data-pfr="">desfazer</button></p>'
-      : RN.s === 'no' ? '<p class="pfst no">✕ Você recusou. O curador escreve outro na próxima atualização. <button type="button" data-pfr="">desfazer</button></p>'
-      : `<p class="pfst fix">✎ Sua versão: “${esc(RN.txt)}” <button type="button" data-pfr="">desfazer</button></p>`) : '';
+    // 13/12/2026 (André): depois da escolha, um selo claro do que foi decidido (no lugar da frase solta) e o "desfazer" discreto
+    const UNDO = '<button type="button" class="pfundo" data-pfr="">Desfazer</button>';
+    const st = RN ? (RN.s === 'ok' ? `<div class="pfst2 pfyes"><span class="pfstamp">✓ Aprovado por você</span>${UNDO}</div><p class="pfstx">O curador usa este texto como retrato do seu gosto.</p>`
+      : RN.s === 'no' ? `<div class="pfst2 pfnao"><span class="pfstamp">✕ Recusado</span>${UNDO}</div><p class="pfstx">O curador escreve outro texto na próxima atualização.</p>`
+      : `<div class="pfst2 pffix"><span class="pfstamp">✎ Sua versão</span>${UNDO}</div><p class="pfstx pfmine">“${esc(RN.txt)}”</p>`) : '';
     const ed = PFEDIT === 'resumo' ? '<textarea id="pfFix" maxlength="300" placeholder="Como você descreveria o seu gosto? Ex.: gosto do absurdo levado a sério, sem violência gráfica"></textarea><div class="pfa"><button type="button" data-pfrsave>Salvar</button><button type="button" data-pfcancel>Cancelar</button></div>'
       : PFEDIT === 'nuance' ? '<textarea id="pfNu" maxlength="300" placeholder="Ex.: gosto de estranheza, mas não de violência gráfica"></textarea><div class="pfa"><button type="button" data-pfnu>Salvar nuance</button><button type="button" data-pfcancel>Cancelar</button></div>'
       : `<div class="pfa pfact">${RN ? '' : '<button type="button" data-pfr="ok">✓ Aprovar</button><button type="button" data-pfedit="resumo">✎ Melhorar</button><button type="button" data-pfr="no">✕ Recusar</button>'}<button type="button" data-pfedit="nuance">＋ Nuance</button></div>`;
-    h += `<div class="pfcur"><p class="pfsk">🎬 Análise do curador</p><p class="pfres3">${esc(P.resumo)}</p>${P.nuances.length ? `<p class="pfnus">${P.nuances.slice(-3).map((n) => `<span>“${esc(n.txt)}”</span>`).join('')}</p>` : ''}${st}${ed}</div>`;
+    h += `<div class="pfcur"><p class="pfsk">🎬 Análise do curador</p><p class="pfres3">${esc(P.resumo)}</p>${P.nuances.length ? `<p class="pfnus">${P.nuances.slice(-3).map((n) => `<span>“${esc(n.txt)}”</span>`).join('')}</p>` : ''}${st}${ed}</div>`.replace('<div class="pfcur">', `<div class="pfcur${RN ? ' pfdone pfd-' + RN.s : ''}">`);
   }
   h += '<div class="pfsh"><button type="button" class="ok" data-pfshare>📤 Compartilhar meu perfil</button></div>';
   h += `<p class="pfft2">Atualizado em ${pfWhen(j.updated_at)}${j.pendente ? ' · suas respostas entram na próxima atualização' : ''} · <button type="button" data-pfup>Atualizar</button> · <button type="button" class="pfdel" data-pfdel>Apagar</button></p>`;
@@ -2214,7 +2216,7 @@ const pfPost = async (body) => { try { const r = await api('/api/perfil', { meth
 $('pfBody').addEventListener('click', async (e) => {
   const b = e.target.closest('button'); if (!b) return;
   if (b.hasAttribute('data-pfchat')) { dPerf.close(); openChat(); return; }
-  if (b.hasAttribute('data-pfr')) { b.disabled = true; const s0 = b.dataset.pfr; const ok = await pfPost({ action: 'resumo', s: s0 }); pfDraw(!ok ? 'Não consegui salvar. Tente de novo.' : s0 === 'ok' ? 'Anotado: esse texto representa o seu gosto.' : s0 === 'no' ? 'Anotado: o curador escreve outro texto na próxima atualização.' : 'Desfeito.'); return; }
+  if (b.hasAttribute('data-pfr')) { b.disabled = true; const s0 = b.dataset.pfr; const ok = await pfPost({ action: 'resumo', s: s0 }); pfDraw(!ok ? 'Não consegui salvar. Tente de novo.' : ''); /* 13/12/2026: o selo no card já mostra a escolha */ return; }
   if (b.hasAttribute('data-pfrsave')) { const t = $('pfFix').value.trim(); if (t.length < 3) { $('pfFix').focus(); return; } b.disabled = true; const ok = await pfPost({ action: 'resumo', s: 'fix', txt: t }); PFEDIT = null; pfDraw(ok ? 'Sua versão foi anotada. Ela já vale para o chat e entra na próxima atualização.' : 'Não consegui salvar. Tente de novo.'); return; }
   if (b.hasAttribute('data-pfadj')) { PFADJ = !PFADJ; pfDraw(); if (PFADJ) { const x = document.querySelector('.pfadjbox'); if (x) x.scrollIntoView({ behavior: 'smooth', block: 'start' }); } return; }
   if (b.hasAttribute('data-pfmais')) { PFMAIS = !PFMAIS; pfDraw(); return; }
