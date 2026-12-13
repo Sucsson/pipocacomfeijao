@@ -778,3 +778,12 @@ A Maratona (jornada dos 3 ingressos) é só o mecanismo de aquisição, coleta d
 - 13/12/2026: o termo passa a ser "Grau de Feijão" (F maiúsculo) em todo o site, textos da IA, e-mails e Painel (antes "Grau de feijão").
 - 13/12/2026: painel da conta no celular na horizontal: nome e pontos com "Sair" à direita na 1ª linha; Meu perfil | Conheça os Planos (assinante: Carteira) | tema na 2ª.
 - 13/12/2026: página de planos: preço do Anual (R$ 9,99) em vermelho e moldura do Anual reforçada.
+- 13/12/2026: topo logado no celular: o feijão fica à direita, ocupando a altura do nome e do subtítulo (antes ficava colado ao nome, deixando um buraco embaixo).
+- 13/12/2026: conta grátis: "Siga @pipocacomfeijao1" fica acima do título "Maratona Pipoca com Feijão" (sai do fim da página).
+- 13/12/2026: modo escuro: nos ingressos (corpo claro) os feijões não completados do Grau de Feijão continuam visíveis.
+- 13/12/2026: ingressos (Maratona e indicação recebida): corpo escuro no modo escuro (antes ficava creme com cabeçalho escuro), textos ajustados; nome original do filme inteiro, sem reticências (quebra de linha se precisar); feijões não completados do Grau de Feijão visíveis no modo escuro também nos cards do catálogo.
+- 13/12/2026: topo logado no celular: nome do site maior, subtítulo um pouco menor que ele e feijão ao lado, à direita.
+- 13/12/2026: título "Maratona Pipoca com Feijão" da conta grátis um pouco maior (15px).
+- 13/12/2026: topo logado no celular: feijão ao lado do nome, com a mesma altura dele (48px), nunca maior que o título.
+- 13/12/2026: Meu Perfil Cinematográfico passa a ser exclusivo de assinantes (substitui a decisão de 08/12/2026): sem o botão na conta grátis (nem no topo nem no chat); quem tentar abrir vai para a assinatura; o servidor responde 403 (apagar continua liberado). No painel da conta grátis, "Conheça os Planos" ocupa o lugar.
+- 13/12/2026: no chat da conta grátis com a Maratona completa, "Conhecer a assinatura · mensal ou anual" leva à página de planos (/assinatura).

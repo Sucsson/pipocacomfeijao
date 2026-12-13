@@ -224,6 +224,9 @@ body:not(.guest) .own.ready{display:block}
 
 .follow{display:inline-flex;align-items:center;gap:8px;margin-top:16px;min-height:44px;color:#fff6e6;font:600 14px Inter,sans-serif;text-decoration:none;opacity:.9}
 .follow:hover{opacity:1;text-decoration:underline}
+/* 13/12/2026 (André): conta grátis: "Siga @pipocacomfeijao1" acima do título da Maratona (o do fim da página some) */
+body.guest header:has(.mara)>.follow{display:none!important}
+.mara>.follow.mfol{margin:0 0 10px;min-height:36px}
 .md .igl{color:#9c0f27;font-weight:700}
 
 .teaser{flex-basis:100%;margin:2px 0 0;font-size:13px;color:#ffe9b8}
@@ -314,6 +317,7 @@ body.guest .gx2{display:flex}
 .md .card.busy{opacity:.7;pointer-events:none}
 .md form input{width:100%;min-height:48px;border-radius:12px;border:1.5px solid #c9b8b0;padding:0 14px;font:500 16px Inter,sans-serif;margin:4px 0 10px;box-sizing:border-box;background:#fff;color:#2a1216;color-scheme:light}
 .md .ok.wide{width:100%;min-height:48px}
+.md a.ok.wide{display:flex;align-items:center;justify-content:center;text-align:center;text-decoration:none;box-sizing:border-box} /* 13/12/2026: link para a página de planos no chat */
 
 .acts .brk{flex-basis:100%;height:0}
 .acts .bsb,.acts .watch{flex:1 1 0;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 10px;font:600 14px Inter,sans-serif;margin-left:0;white-space:nowrap}
@@ -2070,6 +2074,13 @@ li>.fa .fwhy{bottom:18px}li>.fa.dupla .fwhy{bottom:17px}
   .hd>div:has(>.capa)>.logo .brush{width:0;min-width:100%}
   .hd>div:has(>.capa)>.sub{align-self:start;margin-top:6px}
   .capa{width:min(15vw,62px);margin:0;align-self:center}
+  /* 13/12/2026 (André): logado no celular, o feijão fica à direita, ocupando a altura do nome e do subtítulo (sem buraco embaixo dele) */
+  body:not(.visitor) .hd>div:has(>.capa){grid-template-columns:auto auto;grid-template-areas:"t m" "s s";justify-content:start;align-items:center;column-gap:10px;width:100%}
+  /* 13/12/2026 (André): o feijão fica do lado do nome, na mesma altura dele (nunca maior que o título) */
+  body:not(.visitor) .capa{width:auto;height:48px;aspect-ratio:362/518;justify-self:start;align-self:center;margin:0}
+  /* 13/12/2026 (André): subtítulo um pouco menor que o nome do site; nome maior */
+  body:not(.visitor) .hd>div:has(>.capa)>.logo{font-size:min(8.3vw,40px)!important}
+  body:not(.visitor) .hd>div:has(>.capa)>.sub{font-size:min(16px,4.1vw)!important;margin-top:8px}
   .rolls:has(>#rollG:not([hidden])){display:grid;grid-template-columns:1fr 1fr;gap:10px}
   .rolls:has(>#rollG:not([hidden]))>.roll{width:100%;min-height:60px;padding:6px 10px;justify-content:center;text-align:center;white-space:normal;line-height:1.05;gap:6px}
   .rolls:has(>#rollG:not([hidden]))>.rollg{flex-direction:column;gap:4px;padding:6px 8px}
@@ -2085,6 +2096,7 @@ li>.fa .fwhy{bottom:18px}li>.fa.dupla .fwhy{bottom:17px}
   .acctbar.on #pfBtn{order:1}.acctbar.on #walBtn{order:2}.acctbar.on .plb{order:2}.acctbar.on .tema{order:3;grid-column:3}
   .acctbar.on:has(#walBtn:not([hidden])) .plb{order:5;grid-column:1/-1}
   .acctbar.on:has(#walBtn[hidden]):has(.plb[hidden]) #pfBtn,body:not(.guest) .acctbar.on:has(#walBtn[hidden]) #pfBtn{grid-column:1/3}
+  .acctbar.on:has(#pfBtn[hidden]) .plb{grid-column:1/3}
   .acctbar.on .adm{order:4;grid-column:1/-1}
   .acctbar.on .plb,.acctbar.on #pfBtn{white-space:nowrap;padding:0 8px;font-size:13px}
   .acctbar.on .walb .wt,body.admin .acctbar.on .walb .wt{display:inline!important}
@@ -2293,7 +2305,7 @@ li:has(>.fa)>.m:has(+.acts),li:has(>.fa)>.lit:has(+.acts){margin-bottom:0!import
 .acts>.shb{opacity:1!important;color:var(--ink)!important}
 /* 13/12/2026 (André): card mais compacto: título original à esquerda e Grau de Feijão à direita na mesma linha; botões em 2 colunas
    iguais, todos no mesmo estilo discreto; ✏️ na 1ª linha, à direita */
-li:has(>.fa)>.gfr{justify-content:space-between;align-items:center;gap:10px;margin:6px 0 0!important}
+li:has(>.fa)>.gfr{justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;row-gap:4px;margin:6px 0 0!important}
 li:has(>.fa)>.gfr .tor{display:block;font-style:italic;color:var(--soft);font-size:14px;min-width:0;margin:0}
 li:has(>.fa)>.gfr:not(:has(.tor)){justify-content:flex-end}
 li:has(>.fa)>.gfr .gf{flex:none}
@@ -2446,8 +2458,10 @@ dialog.md.pfdetd{max-width:560px;width:calc(100% - 24px)}
 dialog.md.trilha .trtop{margin-bottom:10px}
 /* 13/12/2026 (André): Grau de Feijão sem moldura legível no tema claro: número na cor do texto e feijões apagados visíveis */
 .gfr .gf .gn,.gfr .gf .gn b{color:var(--ink)!important;text-shadow:none!important}
-.gfr .gf .gb i:not(.on){background:radial-gradient(circle at 128% 50%,transparent 3.4px,light-dark(#d9c7a8,rgba(243,231,207,.22)) 3.8px)!important}
+.gfr .gf .gb i:not(.on){background:radial-gradient(circle at 128% 50%,transparent 3.4px,light-dark(#d9c7a8,#6b5d4c) 3.8px)!important}
 .gfr .gf .gb i.on{background:radial-gradient(circle at 128% 50%,transparent 3.4px,light-dark(#e0a526,#f0c43c) 3.8px)!important}
+/* 13/12/2026 (André): nos ingressos (corpo claro também no modo escuro) os feijões não completados continuam visíveis */
+.tkv .gf .gb i:not(.on),.tkv .gfr .gf .gb i:not(.on){background:radial-gradient(circle at 128% 50%,transparent 3.4px,light-dark(#d9c7a8,#6b5d4c) 3.8px)!important}
 /* 13/12/2026: em tela baixa, a faixa da premissa encolhe antes de cortar qualquer texto */
 .tkv.aperta .tkvm>.fa{height:56px!important}.tkv.aperta .tkvb .tkk{display:none}.tkv.aperta2 .tkvb{overflow:auto}
 /* 13/12/2026 (André): ingresso de indicação na horizontal (canhoto à direita), com assinatura própria, inteiro na tela */
@@ -2458,21 +2472,23 @@ dialog.md.trilha.tramigo .mdx{position:absolute!important;z-index:6;background:#
 .trilha.tramigo .trfade{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;width:100%;max-width:520px;margin:0 auto}
 .tkvm>.fa{flex:none;height:clamp(64px,11dvh,104px)!important;border-radius:0!important;margin:0!important}
 .tkvb{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;padding:10px 18px 12px;overflow:hidden}
-.tkvb .tkk{margin:0;font:800 11.5px/1.1 var(--cond);letter-spacing:1.8px;text-transform:uppercase;color:#a93424}
-.tkvb h4{margin:6px 0 0;font:600 clamp(22px,3.4dvh,28px)/1.1 var(--serif);color:#2b1611}
-.tkvb h4 small{font-weight:500;font-size:.9em;color:#6e5a4c}
+.tkvb .tkk{margin:0;font:800 11.5px/1.1 var(--cond);letter-spacing:1.8px;text-transform:uppercase;color:light-dark(#a93424,#ff9a85)}
+.tkvb h4{margin:6px 0 0;font:600 clamp(22px,3.4dvh,28px)/1.1 var(--serif);color:light-dark(#2b1611,#f6efe6)}
+.tkvb h4 small{font-weight:500;font-size:.9em;color:light-dark(#6e5a4c,#bfae98)}
 .tkvb .gfr{justify-content:space-between;align-items:center;gap:10px;margin:6px 0 0!important}
 .tkvb .gfr:not(:has(.tor)){justify-content:flex-start}
-.tkvb .gfr .tor{font-style:italic;color:#6e5a4c;font-size:14px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tkvb .gfr{flex-wrap:wrap;row-gap:4px}
+.tkvb .gfr .tor{font-style:italic;color:light-dark(#6e5a4c,#bfae98);font-size:14px;min-width:0;flex:1 1 auto;white-space:normal;overflow-wrap:anywhere} /* 13/12/2026 (André): nome original inteiro, sem reticências */
 .tkvb .gfr .gf{flex:none}
-.tkvb .gfr .gf .gn,.tkvb .gfr .gf .gn b{color:#2b1611!important;text-shadow:none!important}
+.tkvb .gfr .gf .gn,.tkvb .gfr .gf .gn b{color:light-dark(#2b1611,#f6efe6)!important;text-shadow:none!important}
 .tkvb .sy{margin:10px 0 0;font:400 clamp(15px,2.2dvh,17px)/1.42 Inter,system-ui,sans-serif;color:#2b1611;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:var(--sl,8);overflow:hidden;flex:none}
-.tkvb .cu{margin:8px 0 0;padding-left:10px;border-left:3px solid #e0a526;font-size:13.5px;line-height:1.35;color:#4a3a30;flex:none}.tkvb .cu b{font:800 11.5px var(--cond);letter-spacing:1.4px;text-transform:uppercase;color:#a93424}
-.tkvb .m{margin:8px 0 0;font-size:13.5px;color:#6e5a4c;flex:none}
+.tkvb .sy{color:light-dark(#2b1611,#efe6da)}
+.tkvb .cu{margin:8px 0 0;padding-left:10px;border-left:3px solid #e0a526;font-size:13.5px;line-height:1.35;color:light-dark(#4a3a30,#d8cbb8);flex:none}.tkvb .cu b{font:800 11.5px var(--cond);letter-spacing:1.4px;text-transform:uppercase;color:light-dark(#a93424,#ff9a85)}
+.tkvb .m{margin:8px 0 0;font-size:13.5px;color:light-dark(#6e5a4c,#bfae98);flex:none}
 .trilha.tramigo .tkvk{margin:0 48px 0 2px;font:800 12.5px/1 var(--cond);letter-spacing:2.4px;text-transform:uppercase;color:#a93424;flex:none}
 .trilha.tramigo .tkvq{margin:6px 48px 12px 2px;font:italic 700 clamp(22px,3.6dvh,30px)/1.05 var(--serif);color:#9c0f27;flex:none}
-.tkv{--cut:#fdf8ee;flex:0 1 auto;min-height:0;display:flex;background:#fffaf2;border-radius:14px;box-shadow:0 14px 30px rgba(90,50,20,.18),0 0 0 1.5px color-mix(in oklab,var(--c1) 35%,#ecdfc6);overflow:hidden;position:relative}
-.tkvm{flex:1 1 auto;min-width:0;min-height:0;display:flex;flex-direction:column;background:linear-gradient(180deg,color-mix(in oklab,var(--c1) 18%,#fffaf2),#fffaf2 75%)}
+.tkv{--cut:light-dark(#fdf8ee,#1c1a17);flex:0 1 auto;min-height:0;display:flex;background:light-dark(#fffaf2,#221e1b);border-radius:14px;box-shadow:0 14px 30px rgba(90,50,20,.18),0 0 0 1.5px color-mix(in oklab,var(--c1) 35%,#ecdfc6);overflow:hidden;position:relative}
+.tkvm{flex:1 1 auto;min-width:0;min-height:0;display:flex;flex-direction:column;background:linear-gradient(180deg,color-mix(in oklab,var(--c1) 18%,light-dark(#fffaf2,#221e1b)),light-dark(#fffaf2,#221e1b) 75%)} /* 13/12/2026: corpo escuro no modo escuro */
 .tkvs2{flex:none;width:60px;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:8px;padding:12px 0 12px;background:linear-gradient(180deg,#f6d77a,#e0a526 55%,#c99a1c);color:#5a1a10;border-left:2.5px dotted rgba(108,15,22,.45)}
 .tkvs2::before,.tkvs2::after{content:"";position:absolute;left:-13px;width:22px;height:22px;border-radius:50%;background:var(--cut);box-shadow:inset 0 0 0 1.5px color-mix(in oklab,var(--c1) 35%,#ecdfc6)}
 .tkvs2::before{top:-12px}.tkvs2::after{bottom:-12px}
@@ -2623,6 +2639,8 @@ dialog.md.trilha.tramigo .mdx{position:absolute!important;z-index:6;background:#
 .mtkb>.mtka{display:flex;gap:8px;padding:10px 0 2px}
 .mtkb>.mtka>a,.mtkb>.mtka>button{flex:1 1 0;min-width:0;min-height:44px;display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:0 10px;border-radius:999px;border:1.5px solid light-dark(#ecd9b4,#4a4036);background:light-dark(#fffaf2,#2a2622);color:light-dark(#2b1611,#f3e7cf);font:700 14px Inter,sans-serif;text-decoration:none;cursor:pointer;white-space:nowrap;opacity:1}
 .tkv.mtkt2 .tkvb .tkk{display:none} /* 13/12/2026 (André): sem "Uma indicação do Pipoca com Feijão" nos 3 ingressos da Maratona */
+/* 13/12/2026 (André): título "Maratona Pipoca com Feijão" um pouco maior */
+.mara>.mk{font-size:15px!important;letter-spacing:1.8px!important;opacity:.92!important;margin-bottom:6px!important}
 </style>
 </head>
 <body class="guest visitor"><svg width="0" height="0" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true" focusable="false"><defs><radialGradient id="bnG" cx="32%" cy="26%" r="80%"><stop offset="0" stop-color="#c7484a"/><stop offset=".5" stop-color="#932328"/><stop offset="1" stop-color="#561015"/></radialGradient><radialGradient id="bnH" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#fff3df"/><stop offset="1" stop-color="#e7c9a8"/></radialGradient></defs></svg><script>/* 10/12/2026: /assinatura mostra só a página de vendas */if(/^\/assinatura\/?$/.test(location.pathname)){document.body.classList.add("salespage");document.title="Assinatura e planos · Pipoca com Feijão";}</script><script>/* 08/12/2026: aplica o último login salvo antes do primeiro desenho da tela (sem piscar "Entrar" ao atualizar) */try{var t=0;for(var i=0;i<localStorage.length;i++)if(/^sb-.*-auth-token$/.test(localStorage.key(i)))t=1;var m=t&&JSON.parse(localStorage.getItem("fdc:me")||"null");if(m&&m.loggedIn){var b=document.body;b.classList.remove("visitor");if(m.admin||m.active)b.classList.remove("guest");b.classList.add("pre");}}catch(e){}</script><script>/* 11/12/2026 (André): 1ª página de quem nunca resgatou um ingresso (e de quem vem do Instagram): só a marca, o título, o botão e o microtexto. Depois do 1º ingresso, a página completa. */try{var ua=navigator.userAgent||"",B=document.body,ig=/Instagram|FBAN|FBAV|FB_IAB|FBIOS|Threads|TikTok|musical_ly|Bytedance/i.test(ua)||/[?&]utm_source=instagram\b/i.test(location.search),ja=!!localStorage.getItem("pcf:resgatou")||/"pv"/.test(localStorage.getItem("fdc:trilha")||"");if(B.classList.contains("visitor")&&!B.classList.contains("salespage")&&!/[?&](trilha|ref|creditos|renovar|v)=|^\/f\//.test(location.search+location.pathname)&&(ig||!ja)){B.classList.add("entrada");if(ig)B.classList.add("igmode");}}catch(e){}</script>
@@ -2829,5 +2847,5 @@ dialog.md.trilha.tramigo .mdx{position:absolute!important;z-index:6;background:#
 <p class="legal">Ao entrar, você concorda com os <a href="/termos.html" target="_blank">Termos de Uso e a Política de Privacidade</a>.</p>
 <p class="msg" id="lgMsg" role="status"></p>
 <div class="mdsp" aria-hidden="true"></div></dialog>
-<script type="module" src="/app.js?v=20261214y"></script>
+<script type="module" src="/app.js?v=20261215g"></script>
 </body></html>

@@ -587,7 +587,8 @@ function maraHTML(pend) {
   };
   const B = MARA_BOX[pend];
   const box = B ? '' : promoHTML() + mfimHTML();
-  return `<section class="mara qind${pend ? '' : ' mdone'}" aria-label="Maratona Pipoca com Feijão"><p class="mk">🎟️ Maratona Pipoca com Feijão</p>${mprogHTML(got)}`
+  const fol = (document.querySelector('header>.follow') || {}).outerHTML || ''; // 13/12/2026 (André): "Siga @pipocacomfeijao1" acima do título
+  return `<section class="mara qind${pend ? '' : ' mdone'}" aria-label="Maratona Pipoca com Feijão">${fol.replace('class="follow"', 'class="follow mfol"')}<p class="mk">🎟️ Maratona Pipoca com Feijão</p>${mprogHTML(got)}`
     + `<div class="mtks">${[0, 1, 2].map(tk).join('')}</div><div class="mnav" aria-label="Navegar entre os ingressos"><button type="button" class="mnb" data-mgo="-1" aria-label="Ingresso anterior">‹</button><span class="mdots">${[0, 1, 2].map((k) => `<i class="${k === 0 ? 'on' : ''}" data-mi="${k}"></i>`).join('')}</span><button type="button" class="mnb" data-mgo="1" aria-label="Próximo ingresso">›</button></div>${box}</section>`;
 }
 // 12/12/2026 (crédito de recuperação, functions/_promo.js): quem completou a Maratona e não assinou em 5 dias ganha UMA vez
@@ -1756,7 +1757,7 @@ dChat.addEventListener('close', () => { unlockPage(); fabModo(); });
 function chPayHTML() {
   const P = PK();
   if (P.pend === 1) return '<p><b>Seu 2º ingresso já saiu pelo Chat.</b> O 3º sai pelos Filtros: você cruza Premissa, Emoção e Grau de Feijão e escolhe o seu filme.</p><button type="button" class="ok wide" data-mfgo>🎟️ Resgatar terceiro ingresso</button>';
-  return '<p><b>Sua Maratona está completa.</b> Conversar com o curador sempre que quiser faz parte do Acervo Completo, com o catálogo inteiro e os filtros.</p><button type="button" class="ok wide" data-paywall>⭐ Conhecer a assinatura · mensal ou anual</button>';
+  return '<p><b>Sua Maratona está completa.</b> Conversar com o curador sempre que quiser faz parte do Acervo Completo, com o catálogo inteiro e os filtros.</p><a class="ok wide" href="/assinatura">⭐ Conhecer a assinatura · mensal ou anual</a>';
 }
 document.addEventListener('click', (e) => { if (e.target.closest('[data-mfgo]')) { e.preventDefault(); if (dChat.open) dChat.close(); maraVer(); setTimeout(() => mfStart(), 300); } });
 async function openChat() {
@@ -2253,6 +2254,7 @@ async function pfLoad(force = false) {
 }
 async function openPerfil() {
   if (!SESSION) { askLogin(); return; }
+  if (!FULL()) { openApoio(true); return; } // 13/12/2026 (André): o Meu Perfil Cinematográfico é só para assinantes
   if (SESSION && !SESSION.access_token) await READY;
   PFEDIT = null; PFADJ = false; PFMAIS = false; $('pfBody').innerHTML = '<p class="msg">Montando o seu perfil… (pode levar alguns segundos)</p>'; openD(dPerf); ppMark('perfil');
   await pfLoad(); pfDraw();
@@ -3082,7 +3084,8 @@ function setMode() {
   $('walBtn').hidden = !SESSION || (!full && !extraPicks()); // 12/12/2026: conta grátis não tem créditos (só quem ainda tem saldo comprado antes vê a carteira)
   $('sgrTop').hidden = !SESSION || !full; // 13/12/2026 (André): conta grátis não vê o "Sugira um filme" // 12/12/2026 (André): logado, o "Sugira um filme" vai para baixo do painel do usuário // carteira de créditos, ao lado do e-mail e do Sair
   { const dm = $('desMini'); if (dm) dm.hidden = true; } // 10/12/2026 (André, D7): sem "Desafio do Mês · Em breve"; o desafio só aparece quando estiver no ar
-  $('pfBtn').hidden = !SESSION; // Meu Perfil Cinematográfico (6D)
+  $('pfBtn').hidden = !SESSION || !full; // Meu Perfil Cinematográfico (6D). 13/12/2026 (André): só assinantes
+  { const cp = $('chPf'); if (cp) cp.hidden = !full; }
   $('apoiar').hidden = full;
   $('teaser').hidden = full;
   $('adminLink').hidden = !ME.admin;
