@@ -496,7 +496,7 @@ let PREV = LS.get('fdc:prev', null); // última prévia bloqueada da conta grát
 const pl = (n, a, b) => (n === 1 ? a : b);
 const PK = () => (ME && ME.picks) || {};
 const extraPicks = () => (PK().paid || 0) + (PK().chat_credits || 0); // compradas antes da Etapa 1: valem no chat
-const BENEFITS = ['Acesso ao catálogo e às informações completas dos filmes.', 'Atendimento personalizado pelo chat, com 3 créditos todo mês (e 5 de bônus no plano Anual).', 'Bastidores e curiosidades cinematográficas.', 'Possibilidade de salvar filmes na sua lista.', 'Funcionalidades de avaliação.', 'Acesso à comunidade.', 'Publicação de resenhas sobre os filmes do catálogo.', 'HYPAR e reconhecimento pelas suas contribuições.', 'Créditos para o chat ao publicar sua primeira resenha e ao indicar amigos que assinam.'];
+const BENEFITS = ['Acesso ao catálogo e às informações completas dos filmes.', 'Atendimento personalizado pelo chat, com 3 créditos todo mês.', 'Bastidores e curiosidades cinematográficas.', 'Possibilidade de salvar filmes na sua lista.', 'Funcionalidades de avaliação.', 'Acesso à comunidade.', 'Publicação de resenhas sobre os filmes do catálogo.', 'HYPAR e reconhecimento pelas suas contribuições.', 'Créditos para o chat ao publicar sua primeira resenha e ao indicar amigos que assinam.'];
 const SOON = []; // recompensas e créditos entraram na Etapa 3B (estão em BENEFITS)
 // 10/12/2026 (André): mensagem depois das 3 indicações grátis = texto da Ordem de Execução; benefícios antes do preço; CTA "Quero descobrir sem limites".
 const PAY_BEN = ['🎲 Descobertas sem limite', '🎬 Catálogo completo', '💬 Chat com o curador', '🎞️ Seu Perfil Cinematográfico'];
@@ -619,11 +619,19 @@ function promoChegada() {
   setTimeout(() => { const el = $('mpromo'); if (el && el.scrollIntoView) el.scrollIntoView({ behavior: 'smooth', block: 'center' }); }, 400);
 }
 // Conclusão: os 3 ingressos juntos (acima), o selo MARATONA COMPLETA e o convite com o componente comercial que já existe.
+// 13/12/2026 (André): até quando o Anual dá o bônus (24 h depois de completar a Maratona; o servidor confere de novo ao assinar).
+// Vem do /api/me (anualAte); logo depois de completar, antes do /api/me atualizar, usa a hora da comemoração guardada no aparelho.
+const ANUAL_H = 24;
+function anualAte() {
+  if (FULL()) return 0; const agora = Date.now(), m = ME && ME.anualAte ? Date.parse(ME.anualAte) : 0; if (m > agora) return m;
+  const c = Number(LS.get(QIND_K() + ':cele', 0)) || 0, a = c ? c + ANUAL_H * 3600e3 : 0; return a > agora ? a : 0;
+}
+const ateTxt = (ms) => { const d = new Date(ms), hoje = d.toDateString() === new Date().toDateString(); return `${hoje ? 'hoje' : 'amanhã'} às ${d.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })}`; };
 function mfimHTML() {
   const cele = !LS.get(QIND_K() + ':cele', 0); if (cele) LS.set(QIND_K() + ':cele', Date.now());
   return `<div class="mfim2${cele ? ' cele' : ''}"><p class="mstamp" aria-hidden="true"><span>Maratona completa</span></p><h3>Você desbloqueou seu fim de semana sem perder horas caçando o que assistir!</h3>`
     // 13/12/2026 (André): só os textos em vermelho, a oferta e o botão
-    + `<div class="fbp"><p class="mprox">Para não perder os próximos que virão…</p><p class="moff">🎁 No plano Anual, você ganha <b>+${RWD.anual || 5} créditos</b> para usar no chat.</p><button type="button" class="ok" data-paywall>Quero descobrir sem limites</button></div></div>`;
+    + `<div class="fbp"><p class="mprox">Para não perder os próximos que virão…</p>${anualAte() ? `<p class="moff">🎁 Assine o Plano Anual em até 24h e ganhe <b>+${RWD.anual || 5} créditos</b> para usar no chat</p>` : ''}<button type="button" class="ok" data-paywall>Quero descobrir sem limites</button></div></div>`;
 }
 const maraEl = () => quotaEl.querySelector('.mara');
 // 12/12/2026 (André): no celular os 3 ingressos ficam lado a lado e dá para ir de um a outro arrastando, pelas setas, pelos pontinhos
@@ -1455,7 +1463,9 @@ function openApoio(paywall, mig) { track('assinar'); $('subMsg').textContent = '
     const n = $('migNota'); n.hidden = !MIG;
     if (MIG) { const d = MIG.ate ? new Date(new Date(MIG.ate).getTime() - 3 * 864e5) : null; const quando = d && d > Date.now() ? d.toLocaleDateString('pt-BR') : 'hoje';
       n.innerHTML = `🔄 <b>Renovação da sua assinatura</b> (o Pipoca com Feijão agora recebe pela conta da empresa). <b>Nada é cobrado agora:</b> a nova assinatura começa em <b>${esc(quando)}</b>, quando a atual renovaria, e a atual é cancelada sozinha. Seu acesso continua igual.<br>🎁 <b>Escolhendo o Anual, você ganha +5 créditos no chat.</b>`; }
-    document.querySelector('#dApoio .pl-anual .plg').textContent = MIG ? '🎁 +5 créditos' : '🎁 +5 créditos'; $('anualBon').hidden = !!MIG; }
+    // 13/12/2026 (André): o +5 do Anual só vale assinando em até 24 h depois de completar a Maratona (ou na renovação dos fundadores)
+    { const ate = anualAte(), pg = document.querySelector('#dApoio .pl-anual .plg'), ab = $('anualBon'); pg.textContent = `🎁 +${RWD.anual || 5} créditos`; pg.hidden = !(MIG || ate);
+      ab.hidden = !!MIG || !ate; if (ate) ab.innerHTML = `🎁 Assine o Plano Anual em até 24h e ganhe <b>+${RWD.anual || 5} créditos</b> para usar no chat`; } }
   { const an = document.querySelector('#dApoio input[name="plano"][value="anual"]'); if (an) { an.checked = true; mostraPlano(); } } // abre sempre com o Anual marcado
   { const me = $('subMpEmail'); if (!me.value && SESSION && SESSION.user && SESSION.user.email) me.value = SESSION.user.email; me.placeholder = SESSION ? 'E-mail da sua conta do Mercado Pago' : 'E-mail da sua conta do Mercado Pago';
     // O campo do e-mail do Mercado Pago fica recolhido: só aparece para quem toca em "usa outro e-mail?" (ou já tinha trocado antes).
@@ -1951,7 +1961,7 @@ async function openWallet() {
   // 12/12/2026 (André): os créditos do mês valem até o fim do mês (não acumulam); os outros não expiram
   if (j.doMes > 0 && j.mes) { const [yy, mm] = j.mes.split('-').map(Number), ult = new Date(Date.UTC(yy, mm, 0)).getUTCDate(); h += `<p class="msg wmes">📆 ${j.doMes} ${j.doMes === 1 ? 'crédito do mês vale' : 'créditos do mês valem'} até ${ult}/${String(mm).padStart(2, '0')} (são usados primeiro). Os outros não expiram.</p>`; }
   h += `<p class="msg" style="margin:0">Seus créditos são conquistados aqui dentro${(j.packs || []).length ? ' (e, se tiver pressa, dá para comprar um pacote)' : ''}. Cada filme indicado pelo chat usa 1 crédito; perguntas e dúvidas não gastam. Os créditos do mês valem até o fim do mês; os outros não expiram.</p>`;
-  if (!j.sub) h += `<div class="wref"><p><b>Ganhar créditos é um benefício de assinante.</b> Assinando, você recebe ${RWD.mensal || 3} créditos todo mês${RWD.anual ? ` (e ${RWD.anual} de bônus no plano Anual)` : ''} e passa a ganhar mais participando.</p><button type="button" class="ok wide" data-paywall>⭐ Conhecer a assinatura</button></div>`;
+  if (!j.sub) h += `<div class="wref"><p><b>Ganhar créditos é um benefício de assinante.</b> Assinando, você recebe ${RWD.mensal || 3} créditos todo mês e passa a ganhar mais participando.</p><button type="button" class="ok wide" data-paywall>⭐ Conhecer a assinatura</button></div>`;
   h += `<h4>Como ganhar créditos</h4><ul class="wrules">${j.rules.map((r) => r.v ? `<li title="${esc(r.t)}"><i aria-hidden="true">${r.i || ''}</i><b>+${r.v}</b><span>${esc(r.s)}</span></li>` : `<li class="wrt"><span>${esc(r.t)}</span></li>`).join('')}<li class="wsoon"><i aria-hidden="true">✨</i><b>Em breve</b><span>novas formas de ganhar</span></li></ul>`;
   h += `<p class="msg wmuda" style="margin:6px 0 0;font-size:12.5px">ℹ️ As regras e os valores para ganhar créditos podem mudar. Créditos que você já ganhou continuam na sua carteira.</p>`;
   if (j.ref) {

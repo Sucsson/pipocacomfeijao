@@ -100,8 +100,11 @@ ok((await hook.onRequestPost({ request: await hreq('outro'), env })).status === 
 // 7b. Novos assinantes: Anual ganha +10; Mensal não
 CONTAS.NOVA.set('NA1', { id: 'NA1', status: 'authorized', external_reference: 'anual@ex.com', payer_email: 'anual@ex.com', next_payment_date: iso(Date.now() + 365 * D), auto_recurring: { frequency: 12, frequency_type: 'months', transaction_amount: 119.9 } });
 CONTAS.NOVA.set('NM1', { id: 'NM1', status: 'authorized', external_reference: 'mensal@ex.com', payer_email: 'mensal@ex.com', next_payment_date: iso(Date.now() + 30 * D), auto_recurring: { frequency: 1, frequency_type: 'months', transaction_amount: 14.9 } });
-await lib.syncPreapproval(env, 'NA1'); await lib.syncPreapproval(env, 'NM1'); await lib.syncPreapproval(env, 'NA1');
-ok(cred('anual@ex.com') === 5, 'novo assinante no Anual ganha +5 créditos (além dos 5 de boas-vindas), uma vez só');
+T.promo_credits = [{ email: 'anual@ex.com', maratona_at: iso(Date.now() - 3600e3) }, { email: 'tarde@ex.com', maratona_at: iso(Date.now() - 30 * 3600e3) }];
+CONTAS.NOVA.set('NA2', { id: 'NA2', status: 'authorized', external_reference: 'tarde@ex.com', payer_email: 'tarde@ex.com', next_payment_date: iso(Date.now() + 365 * D), auto_recurring: { frequency: 12, frequency_type: 'months', transaction_amount: 119.9 } });
+await lib.syncPreapproval(env, 'NA1'); await lib.syncPreapproval(env, 'NM1'); await lib.syncPreapproval(env, 'NA1'); await lib.syncPreapproval(env, 'NA2');
+ok(cred('anual@ex.com') === 5, 'novo assinante no Anual em até 24 h depois da Maratona ganha +5 créditos, uma vez só');
+ok(cred('tarde@ex.com') === 0, '13/12/2026: Anual assinado mais de 24 h depois da Maratona não ganha o bônus');
 ok(cred('mensal@ex.com') === 0, 'novo assinante no Mensal não ganha o bônus do Anual');
 
 // 8. Telas
@@ -109,5 +112,5 @@ const H = fs.readFileSync(P + '/index.html', 'utf8'), A = fs.readFileSync(P + '/
 ok(!/<label class="pl pl-fund"/.test(H) && /const FUND_HTML = \(\) => '<label class="pl pl-fund"><input type="radio" name="plano" value="fundador">/.test(A) && /id="migNota" hidden/.test(H) && /class="pl pl-mensal"/.test(H), 'janela: plano de fundador escondido por padrão e aviso de renovação');
 ok(/ME\.migrar \? '<button type="button" class="qmig"/.test(A) && /openApoio\(false, ME\.migrar\)/.test(A) && /Nada é cobrado agora:/.test(A), 'assinante a migrar vê o botão de renovação, sem cobrança agora');
 ok(/🎁 \+5 créditos<small>no plano Anual/.test(A) && /class="plt plg">🎁 \+5 créditos/.test(H) && /Escolhendo o Anual, você ganha \+5 créditos/.test(A) && /@keyframes qmPulse/.test(H), 'botão chamativo do fundador com +5 créditos no Anual');
-ok(/No Anual: 5 créditos de bônus no chat<\/b> ao assinar/.test(H) && /MIG \? '🎁 \+5 créditos' : '🎁 \+5 créditos'/.test(A), 'janela anuncia o bônus de 5 no Anual (12/12/2026: sem presente ao assinar)');
+ok(/id="anualBon" hidden/.test(H) && /Assine o Plano Anual em até 24h e ganhe <b>\+\$\{RWD\.anual \|\| 5\} créditos<\/b> para usar no chat/.test(A) && /pg\.hidden = !\(MIG \|\| ate\)/.test(A), 'janela anuncia o bônus de 5 no Anual (12/12/2026: sem presente ao assinar)');
 console.log(`\n${pass} ok, ${fail} falharam`); if (fail) process.exit(1);
