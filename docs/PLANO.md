@@ -740,3 +740,4 @@ A Maratona (jornada dos 3 ingressos) é só o mecanismo de aquisição, coleta d
 - 13/12/2026: Comunidade: as resenhas aparecem primeiro; Escreva sua resenha vai para o fim da página, com um atalho '✍️ Escrever uma resenha' no topo.
 - 13/12/2026: Comunidade: bloco de quem participa organizado (inicial, @nome, blocos de resenhas e HYPAR recebidos).
 - 13/12/2026: Comunidade: filtro Em destaque · Recentes · Por filme; Por filme lista só os filmes que já têm resenha (lista completa vinda do servidor), com a quantidade.
+- 13/12/2026: ao carregar ou recarregar, a página começa do topo (antes, com #comunidade no endereço, pulava para o fim).
