@@ -792,3 +792,4 @@ A Maratona (jornada dos 3 ingressos) é só o mecanismo de aquisição, coleta d
 - 13/12/2026: "‹ Voltar" da página de planos vai sempre para a página inicial (antes voltava no histórico, o que nem sempre levava aos 3 ingressos).
 - 13/12/2026: topo logado no celular: feijão no espaço livre à direita do nome e do subtítulo, centralizado, com a altura desse bloco (92px).
 - 13/12/2026: o feijão do topo continua aparecendo na página de planos; subtítulo do topo logado um pouco menor (15px).
+- 13/12/2026: novo curador (busto de óculos e jaqueta, mandado pelo André): versão com balão "…" no botão flutuante do chat (public/cena/fab-curador.webp) e versão sem balão no cabeçalho do chat "Pergunte ao PCF" (public/cena/chat-curador.webp). O feijão do topo ainda é o antigo.
