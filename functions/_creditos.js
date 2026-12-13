@@ -23,7 +23,7 @@ export const REWARDS = {
   GIFT: 0,            // 12/12/2026 (André): não há presente ao assinar, só o bônus do Anual (era 10, depois 5)
   FIRST_REVIEW: 2,    // 12/12/2026 (André): bônus da 1ª resenha com no mínimo FIRST_REVIEW_LINHAS linhas (era 3), além do REVIEW
   FIRST_REVIEW_LINHAS: 7,
-  REFERRAL: 10,       // amigo indicado que assina, com o 1º pagamento confirmado (era 15; André, 09/12/2026)
+  REFERRAL: 5,        // amigo indicado que assina, com o 1º pagamento confirmado (era 15; 10 em 09/12/2026; 5 em 13/12/2026, André)
   HYPE_MILESTONE: 3,  // SIGILOSO: resenha que alcança HYPE_AT HYPAR. Nunca divulgar; só avisar a quem ganhou.
   HYPE_AT: 10,
   REVIEW_HOLD_H: 24,
