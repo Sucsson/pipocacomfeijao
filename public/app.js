@@ -2077,39 +2077,40 @@ async function pfImagem(R, fmt, o = {}) {
   { let ny = top0 + BAND - (nomes.length > 1 ? 96 : 60); nomes.forEach((n, ix) => { let fz = ix ? 40 : 64; x.font = `800 ${fz}px ${CON}`; while (x.measureText((ix ? '+ ' : '') + n).width > CW - 330 && fz > 28) { fz -= 2; x.font = `800 ${fz}px ${CON}`; } x.fillStyle = ix ? 'rgba(255,240,215,.88)' : '#fff6e6'; x.fillText((ix ? '+ ' : '') + n, P0, ny); ny += ix ? 46 : 58; }); }
   const fyLim = top0 + CH - 150;
   const corpo = (S, desenha) => {
-    x.save(); x.translate(P0, py + 96); x.scale(S, S); const P = 0, PW = PW0 / S; let y = 0;
+    x.save(); x.translate(P0, py + 60); x.scale(S, S); const P = 0, PW = PW0 / S; let y = 0;
     const real = x.fillText.bind(x), rf = x.fill.bind(x), rs = x.stroke.bind(x), rd = x.drawImage.bind(x);
     if (!desenha) { x.fillText = () => {}; x.fill = () => {}; x.stroke = () => {}; x.drawImage = () => {}; }
     const wrap = (txt, font, max, lines) => { x.font = font; const ws = String(txt).split(/\s+/); const out = []; let l = ''; for (const w of ws) { const t = l ? l + ' ' + w : w; if (x.measureText(t).width > max && l) { out.push(l); l = w; } else l = t; } if (l) out.push(l); if (out.length > lines) { out.length = lines; out[lines - 1] = out[lines - 1].replace(/\s*\S*$/, '') + '…'; } return out; };
-    const nome = (String(o.nome || '').trim() || '@' + R.nick).replace(/[,\s]+$/, '');
-    let nf = 68; x.font = `700 ${nf}px ${SER}`; while (x.measureText('Meu Perfil Cinematográfico').width > PW && nf > 40) { nf -= 2; x.font = `700 ${nf}px ${SER}`; }
-    x.fillStyle = esc0 ? '#ffd76a' : '#7a0d1e'; x.font = `italic 700 ${nf}px ${SER}`; x.fillText('Meu Perfil Cinematográfico', P, y + 10); y += 30;
-    y += 44; let nm = 36; x.font = `700 ${nm}px ${SER}`; while (x.measureText(nome + ',').width > PW && nm > 24) { nm -= 2; x.font = `700 ${nm}px ${SER}`; } x.fillStyle = INK; x.fillText(nome + ',', P, y + 8); y += 6;
-    if (R.resumo && o.resumo !== false) { y += 30; wrap(R.resumo.replace(/^(Você|Voce|Estamos|Seu|Sua|Seus|Suas)\b/, (m) => m.toLowerCase()), `italic 400 33px ${SER}`, PW, 2).forEach((l) => { x.fillStyle = SOFT; x.font = `italic 400 33px ${SER}`; x.fillText(l, P, y + 8); y += 44; }); }
-    // Grau de feijão como nos cards: feijão, número e fileira de 10 feijões
-    if (R.gnum) { y += 28; const g = Math.round(R.gnum); if (PFBEAN) x.drawImage(PFBEAN, P, y - 6, 44, 53);
-      x.fillStyle = INK; x.font = `800 58px ${CON}`; x.fillText(String(g), P + 60, y + 42); const wN = x.measureText(String(g)).width; x.font = `800 30px ${CON}`; x.fillText('/10', P + 62 + wN, y + 42);
-      let bx = P + 62 + wN + x.measureText('/10').width + 22; for (let k = 0; k < 10; k++) { x.save(); x.translate(bx + k * 26, y + 26); x.rotate(-.28); x.beginPath(); x.ellipse(0, 0, 9, 13, 0, 0, 7); x.fillStyle = k < g ? '#f0c43c' : (esc0 ? '#4a4036' : '#e8d9bd'); x.fill(); x.restore(); }
-      x.fillStyle = SOFT; x.font = `600 24px ${SAN}`; x.fillText((R.grau || '').replace(/^\S+\s/, ''), P + 60, y + 78); y += 100; }
+    // 13/12/2026 (André): espaçamento único entre os blocos (GAP) e só o primeiro nome ("André,") antes do resumo
+    const GAP = 36;
+    const n0 = String(o.nome || '').trim(), nome = (n0 ? (n0.startsWith('@') ? n0 : n0.split(/\s+/)[0]) : '@' + R.nick).replace(/[,\s]+$/, '');
+    let nf = 64; x.font = `italic 700 ${nf}px ${SER}`; while (x.measureText('Meu Perfil Cinematográfico').width > PW && nf > 40) { nf -= 2; x.font = `italic 700 ${nf}px ${SER}`; }
+    y += nf * .8; x.fillStyle = esc0 ? '#ffd76a' : '#7a0d1e'; x.fillText('Meu Perfil Cinematográfico', P, y);
+    y += GAP + 26; x.fillStyle = INK; x.font = `700 36px ${SER}`; x.fillText(nome + ',', P, y);
+    if (R.resumo && o.resumo !== false) { wrap(R.resumo.replace(/^(Você|Voce|Estamos|Seu|Sua|Seus|Suas)(?=\s)/, (m) => m.toLowerCase()), `italic 400 32px ${SER}`, PW, 2).forEach((l) => { y += 44; x.fillStyle = SOFT; x.font = `italic 400 32px ${SER}`; x.fillText(l, P, y); }); }
+    if (R.gnum) { y += GAP; const g = Math.round(R.gnum); if (PFBEAN) x.drawImage(PFBEAN, P, y - 2, 40, 48);
+      x.fillStyle = INK; x.font = `800 52px ${CON}`; x.fillText(String(g), P + 56, y + 40); const wN = x.measureText(String(g)).width; x.font = `800 28px ${CON}`; x.fillText('/10', P + 58 + wN, y + 40);
+      const bx = P + 58 + wN + x.measureText('/10').width + 22; for (let k = 0; k < 10; k++) { x.save(); x.translate(bx + k * 25, y + 26); x.rotate(-.28); x.beginPath(); x.ellipse(0, 0, 8.5, 12.5, 0, 0, 7); x.fillStyle = k < g ? '#f0c43c' : (esc0 ? '#4a4036' : '#e8d9bd'); x.fill(); x.restore(); }
+      x.fillStyle = SOFT; x.font = `600 23px ${SAN}`; x.fillText((R.grau || '').replace(/^\S+\s/, ''), P + 56, y + 74); y += 74; }
     const chips = (label, items, kind) => {
-      if (!items.length) return; y += 16; x.fillStyle = esc0 ? '#ff9a85' : '#a93424'; x.font = `800 24px ${CON}`; x.fillText(label.toUpperCase(), P, y); y += 20;
-      let cx = P, cy = y;
+      if (!items.length) return; y += GAP + 14; x.fillStyle = esc0 ? '#ff9a85' : '#a93424'; x.font = `800 24px ${CON}`; x.fillText(label.toUpperCase(), P, y); y += 14;
+      const h = kind === 'tag' ? 46 : 54; let cx = P, cy = y;
       for (const it of items) { const t = Array.isArray(it) ? it[0] : it, n = Array.isArray(it) ? it[1] : 0;
-        const f = kind === 'tag' ? `500 25px ${SAN}` : `600 27px ${SAN}`; x.font = f; const w = x.measureText(t).width + (n ? x.measureText('  •••').width : 0) + 44, h = kind === 'tag' ? 48 : 56;
-        if (cx + w > P + PW) { cx = P; cy += h + 12; }
+        const f = kind === 'tag' ? `500 24px ${SAN}` : `600 26px ${SAN}`; x.font = f; const w = x.measureText(t).width + (n ? x.measureText('  •••').width : 0) + 40;
+        if (cx + w > P + PW) { cx = P; cy += h + 10; }
         rr(cx, cy, w, h, h / 2);
         if (kind === 'tag') { x.fillStyle = esc0 ? '#3a332c' : '#f3ebdd'; x.fill(); x.fillStyle = SOFT; }
         else if (kind === 'film') { x.fillStyle = esc0 ? '#3a2a12' : '#fff3d6'; x.fill(); x.strokeStyle = esc0 ? '#6b5420' : '#ecc766'; x.lineWidth = 2; x.stroke(); x.fillStyle = INK; }
         else { x.fillStyle = esc0 ? '#221e1b' : '#ffffff'; x.fill(); x.strokeStyle = esc0 ? '#4a4036' : '#e5d3b3'; x.lineWidth = 2; x.stroke(); x.fillStyle = INK; }
-        x.font = f; x.fillText(t, cx + 22, cy + h / 2 + 10);
-        if (n) { const dx = cx + 22 + x.measureText(t + '  ').width; x.fillStyle = '#c99a1c'; x.fillText('•'.repeat(n), dx, cy + h / 2 + 10); x.fillStyle = esc0 ? '#4a4036' : '#e8d9bd'; x.fillText('•'.repeat(3 - n), dx + x.measureText('•'.repeat(n)).width, cy + h / 2 + 10); }
-        cx += w + 12; }
-      y = cy + (kind === 'tag' ? 48 : 56) + 24; };
-    y += 10; chips('Emoções principais', R.emo, 'chip');
+        x.font = f; x.fillText(t, cx + 20, cy + h / 2 + 9);
+        if (n) { const dx = cx + 20 + x.measureText(t + '  ').width; x.fillStyle = '#c99a1c'; x.fillText('•'.repeat(n), dx, cy + h / 2 + 9); x.fillStyle = esc0 ? '#4a4036' : '#e8d9bd'; x.fillText('•'.repeat(3 - n), dx + x.measureText('•'.repeat(n)).width, cy + h / 2 + 9); }
+        cx += w + 10; }
+      y = cy + h; };
+    chips('Emoções principais', R.emo, 'chip');
     if (o.evita !== false) chips('O que eu evito', R.evita, 'tag');
     if (o.filmes !== false) chips('Filmes que definem meu gosto', R.filmes.slice(0, 3).map((t) => '🎬 ' + t), 'film');
     x.fillText = real; x.fill = rf; x.stroke = rs; x.drawImage = rd; x.restore();
-    return py + 96 + y * S;
+    return py + 60 + y * S;
   };
   let S = fmt === 'story' ? 1.3 : 1; while (S > 0.6 && corpo(S, false) > fyLim) S -= 0.04;
   corpo(S, true);
