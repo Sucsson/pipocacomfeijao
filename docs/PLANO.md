@@ -722,3 +722,4 @@ A Maratona (jornada dos 3 ingressos) é só o mecanismo de aquisição, coleta d
 - 13/12/2026: conta grátis logada não vê Seus filmes salvos. No Chat do 2º ingresso, o curador devolve o que entendeu da 3ª resposta e resume as três antes de escolher.
 - 13/12/2026: quiz redesenhado e mais interativo (faixa de filme no topo com quadros que se acendem, pergunta como cena numerada, opções em cartões grandes que acendem, carimbam e balançam ao toque, entrada em cascata, Continuar dourado com contador); eixos Emoção/Premissa/Grau de feijão só marcam o que já foi respondido nesta passada.
 - 13/12/2026: no quiz, cada opção do Grau de feijão mostra o contador de 10 feijões com a faixa acesa (1 a 3 · 4 a 6 · 7 a 10), com animação.
+- 13/12/2026: contador de feijões do quiz preenchido de forma acumulada (baixo 3, na medida 6, alto 10).
