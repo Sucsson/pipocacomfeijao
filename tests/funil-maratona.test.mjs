@@ -182,9 +182,12 @@ ok(tks()[1].classList.contains('st-desc'), 'na página, a vaga 02 fica "Em desco
 d.getElementById('chIn').value = 'algo para dar risada';
 d.getElementById('chForm').dispatchEvent(new w.Event('submit', { cancelable: true, bubbles: true })); await sleep(700);
 ok(posts.some((p) => p.ler === 'algo para dar risada') && /Entendi: para dar boas risadas/.test(chLog.textContent) && /Para refinar a busca/.test(chLog.textContent) && chLog.querySelector('[data-mc="f+"]'), 'Chat, seção 2: o curador diz o que entendeu e pergunta para refinar');
-chLog.querySelector('[data-mc="f+"]').click(); await sleep(1300);
+chLog.querySelector('[data-mc="f+"]').click(); await sleep(500);
+ok(!posts.some((p) => p.resgate === 2 && p.ajuste) && /Última pergunta antes de eu escolher/.test(chLog.textContent) && !d.getElementById('chForm').hidden && !chLog.querySelector('.mtk'), '3ª pergunta antes de revelar (nada resgatado ainda, campo de texto aberto)');
+d.getElementById('chIn').value = 'sem sustos';
+d.getElementById('chForm').dispatchEvent(new w.Event('submit', { cancelable: true, bubbles: true })); await sleep(1300);
 snap('2');
-ok(posts.some((p) => p.resgate === 2 && p.ajuste && p.ajuste.k === 'chat' && p.ajuste.d === '+' && p.ajuste.txt === 'algo para dar risada'), 'texto e refinamento vão juntos ao servidor');
+ok(posts.some((p) => p.resgate === 2 && p.ajuste && p.ajuste.k === 'chat' && p.ajuste.d === '+' && p.ajuste.txt === 'algo para dar risada. sem sustos'), 'texto e refinamento vão juntos ao servidor');
 const fr2 = chLog.querySelector('.mtk');
 ok(fr2 && /02/.test(fr2.querySelector('.mtkn').textContent) && /CHAT/.test(fr2.textContent) && fr2.querySelector('.mtkc li') && /Encontrei pelo que você contou/.test(chLog.textContent) && chLog.querySelector('[data-mres]'), '2º no card original, moldura 02 · CHAT, com justificativa e "Resgatar meu ingresso"');
 chLog.querySelector('[data-mres]').click(); await sleep(900);
