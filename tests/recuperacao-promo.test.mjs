@@ -201,7 +201,7 @@ ok(/id="recuperacao"/.test(adm) && /drawPromo\(\)/.test(adm), 'Painel: seção �
   let { w, d, posts } = await abre({ promo: { ate } });
   let q = d.getElementById('quota'), pb = q.querySelector('.mpromo');
   ok(pb && q.querySelector('.mfim2') && pb.compareDocumentPosition(q.querySelector('.mfim2')) & w.Node.DOCUMENT_POSITION_FOLLOWING, 'conta grátis com crédito: o presente aparece acima da conclusão da Maratona');
-  ok(/Você ganhou 1 crédito para sortear um filme que combina com você!/.test(pb.textContent) && /Perfil Cinematográfico/.test(pb.textContent) && /Válido até \d\d\/\d\d/.test(pb.textContent), 'texto do presente com a validade');
+  ok(/Você ganhou 1 crédito para sortear um filme que combina com você!/.test(pb.textContent) && /a partir dos três filmes da sua Maratona/.test(pb.textContent) && /Válido até \d\d\/\d\d/.test(pb.textContent), 'texto do presente com a validade');
   ok(!q.querySelector('table'), 'sem tabela de planos no site');
   pb.querySelector('[data-promo]').click(); await sleep(300);
   q = d.getElementById('quota'); pb = q.querySelector('.mpromo');
