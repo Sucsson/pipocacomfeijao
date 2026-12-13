@@ -750,3 +750,4 @@ A Maratona (jornada dos 3 ingressos) é só o mecanismo de aquisição, coleta d
 - 13/12/2026: imagem da prévia do link com desfoque maior (blur 7.5px; título ilegível, formato do card visível); OG_V=5, 510 imagens refeitas.
 - 13/12/2026: "Sugerir para a sessão" compartilha só o link (sem texto do filme).
 - 13/12/2026: card de compartilhamento (imagem do story e prévia do link) no padrão claro do site: faixa da premissa com 2ª premissa, título original + Grau de feijão na mesma linha sem moldura; OG_V=6, 510 imagens refeitas.
+- 13/12/2026: página do link de indicação (/f/) virou um ingresso na vertical que cabe inteiro na tela: canhoto vinho (Te mandaram uma indicação, Nº), picote, card no padrão do site (faixa da premissa, título, original + Grau, sinopse, Por que indicamos, ficha), picote, canhoto com o quiz. Em tela baixa a sinopse perde linhas e o Por que indicamos sai.

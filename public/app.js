@@ -2707,9 +2707,7 @@ function trDraw() {
     h = `<p class="trk">Ingresso 1 de 3 · Quiz 🎟️</p><h3 class="trq">Seu primeiro filme está quase pronto!</h3><p class="trbr">Só precisamos do seu e-mail para revelar sua primeira descoberta e guardar seu ingresso da Maratona Pipoca com Feijão.</p>${trResumo()}`
       + trMailForm('Revelar meu filme');
   } else if (TR.ph === 'amigo') {
-    h = `<p class="trk">Te mandaram uma indicação 🎟️</p><h3 class="trq">Um filme que foge do óbvio</h3>${ticketHTML(TR.film, [], false, 'amigo')}`
-      + (FULL() ? '<div class="trnext">Ele está no acervo completo: procure pelo nome no catálogo.<button type="button" class="ok" data-close-tr>Explorar o acervo</button></div>'
-        : '<div class="trmore"><p class="trk">E o seu próximo filme?</p><h3 class="trq">Responda 7 perguntas e receba 3 indicações grátis</h3><p class="trbr">Cerca de 1 minuto. Com o seu e-mail, você revela a primeira na hora.</p><button type="button" class="trgo gold" data-trstart>Descobrir os meus filmes</button></div>');
+    h = amigoHTML(TR.film);
   } else if (TR.ph === 'previa') {
     // 11/12/2026 (André): 1º o ingresso; depois uma página explicando a plataforma; depois como resgatar os outros 2.
     // Plano V5: depois do 1º, a leitura do critério e a ponte para o 2º (que sai na conversa com o curador, depois do cadastro).
@@ -2751,7 +2749,8 @@ function trDraw() {
       + fs.map((f, i) => ticketHTML(f, f.why, TR.full, false, fs.length > 1 ? i + 1 : 0)).join('') + TRNOTE + trNextHTML(fs.length);
   }
   const mesma = TR.qv === TR.i + ':' + TR.ph; TR.qv = TR.i + ':' + TR.ph;
-  trBody.innerHTML = `<div class="trfade${mesma ? ' fica' : ''}">${h}</div>`;
+  dTrilha.classList.toggle('tramigo', TR.ph === 'amigo'); trBody.innerHTML = `<div class="trfade${mesma ? ' fica' : ''}">${h}</div>`;
+  if (TR.ph === 'amigo') tkvCabe();
   if (TR.ph === 'load') trPrepRun();
   if (TR.ph === 'mail') setTimeout(() => $('trEmail') && $('trEmail').focus(), 60);
   if (TR.ph === 'previa') { LS.set('pcf:resgatou', Date.now()); document.body.classList.remove('entrada', 'igmode'); } // depois do 1º ingresso, a página atrás volta a ser a completa
@@ -2768,6 +2767,26 @@ const cvLbl = (f) => ({ pm: f.pm && PREM[f.pm] ? PREM[f.pm][1] : '', ex: f.ex &&
 function cvHTML(f) {
   const L = cvLbl(f); if (!L.pm && !L.ex && !L.fx) return '';
   return `<div class="tkcv" aria-label="Por que este filme: premissa, emoção e Grau de feijão"><span><small>Premissa</small>${esc(L.pm || '—')}</span><span><small>Emoção</small>${esc(L.ex || '—')}</span><span><small>Grau de feijão</small>${L.fx ? `${esc(L.fx.replace('Grau de feijão ', '').replace(/^./, (c) => c.toUpperCase()))} · ${+f.fe}` : '—'}</span></div>`;
+}
+// 13/12/2026 (André): o ingresso de indicação (link /f/ que um amigo mandou) é especial: um ingresso na vertical, com a
+// mesma lógica do card do site (faixa da premissa, título, título original + Grau de feijão, sinopse, ficha) e que cabe
+// inteiro na tela, sem rolar. O canhoto de baixo leva ao quiz (ou ao acervo, para quem assina).
+// o ingresso cabe na tela: se passar da altura, a sinopse perde linhas (no mínimo 3, com reticências)
+function tkvCabe() {
+  const tk = trBody.querySelector('.tkvb'), sy = tk && tk.querySelector('.sy'); if (!sy) return;
+  const cu = tk.querySelector('.cu'), fit = () => { let n = 8; if (cu) cu.style.display = ''; sy.style.setProperty('--sl', n); while (n > 3 && tk.scrollHeight > tk.clientHeight + 1) sy.style.setProperty('--sl', --n); if (cu && tk.scrollHeight > tk.clientHeight + 1) { cu.style.display = 'none'; n = 8; sy.style.setProperty('--sl', n); while (n > 3 && tk.scrollHeight > tk.clientHeight + 1) sy.style.setProperty('--sl', --n); } };
+  fit(); requestAnimationFrame(fit); setTimeout(fit, 350); try { document.fonts.ready.then(fit); } catch (e) {} if (!window.__tkvR) { window.__tkvR = 1; addEventListener('resize', () => { if (dTrilha.classList.contains('tramigo')) tkvCabe(); }); }
+}
+function amigoHTML(f) {
+  const n = String(hsh(f.t) % 900000 + 100000), ps = [...(f.p || 'E')].filter((c) => PREM[c]); if (!ps.length) ps.push('E');
+  const c1 = PREM[ps[0]][0], c2 = PREM[ps[1] || ps[0]][0], gd = []; gd[22] = f.fe; const g = grauHTML(gd);
+  const m = [f.c, f.g, f.m ? durTxt([0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, f.m]) : '', f.r != null ? 'IMDb ' + Number(f.r).toFixed(1).replace('.', ',') : ''].filter(Boolean).join(' · ');
+  const o = f.o && !sameT(base(f.t), f.o) ? `<span class="tor">${esc(f.o)}</span>` : '';
+  const pe = FULL() ? '<p>Ele está no acervo completo: procure pelo nome no catálogo.</p><button type="button" class="trgo gold" data-close-tr>Explorar o acervo</button>'
+    : '<p><b>E o seu próximo filme?</b> 7 perguntas, 3 indicações grátis.</p><button type="button" class="trgo gold" data-trstart>Descobrir os meus filmes</button>';
+  return `<div class="tkv pop-in" style="--c1:${c1};--c2:${c2}"><div class="tkvh"><p class="tkvk">Te mandaram uma indicação</p><p class="tkvq">Um filme que foge do óbvio</p><p class="tkvn"><span>Ingresso · Sessão especial</span><span>Nº ${n}</span></p></div>`
+    + `<div class="tkvp" aria-hidden="true"></div><div class="tkvm">${filmArt(f.t, f.p, f.y, f.l, false, false)}<div class="tkvb"><p class="tkk">Uma indicação do Pipoca com Feijão</p><h4>${esc(base(f.t))}${f.y ? ` <small>(${f.y})</small>` : ''}</h4>${o || g ? `<div class="gfr">${o}${g}</div>` : ''}<p class="sy">${esc(f.s || '')}</p>${f.cu ? `<p class="cu"><b>Por que indicamos:</b> ${esc(f.cu)}</p>` : ''}<p class="m">${esc(m)}</p></div></div>`
+    + `<div class="tkvp" aria-hidden="true"></div><div class="tkvs">${pe}</div></div>`;
 }
 function ticketHTML(f, why, full, demo, k) {
   const d = [f.t, '', 0, '', f.y], n = String(hsh(f.t) % 900000 + 100000);
