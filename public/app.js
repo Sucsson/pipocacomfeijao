@@ -2003,6 +2003,124 @@ function pfFalta(f) {
     + lin(f.av >= f.avs, '👍', 'Avalie filmes com 👍 ou 👎', f.av, f.avs, avBtn)
     + '</ol>'; // o topo da janela já diz "Só você vê · não gasta créditos"
 }
+// ---- 13/12/2026 (André): Perfil como resumo visual, com os nomes e ícones oficiais (lidos dos filtros da própria página) ----
+let PFADJ = false;
+const pfOpts = (id) => { const m = {}; const el = $(id); if (el) [...el.options].forEach((o) => { if (o.value) m[o.value] = o.textContent.trim().replace(/\s*\(\d+\)$/, ''); }); return m; };
+const PF_EVITA = { t: 'Sem terror', v: 'Sem violência pesada', l: 'Sem ritmo lento', h: 'Sem animação', o: 'Sem filmes antigos' };
+function pfResumo(P) {
+  const PRM = pfOpts('prem'), EMO = pfOpts('sent'), FJ = pfOpts('feij');
+  // filmes que contam a favor (👍 vale 2, salvo vale 1, 👎 tira 1), do acervo ou dos ingressos da conta grátis
+  const rows = new Map(); (D || []).forEach((d) => rows.set(d[0], d)); (LS.get(QIND_K(), null) || []).forEach((f) => { if (f && f.t && !rows.has(f.t)) rows.set(f.t, qRow(f)); });
+  const peso = new Map(); Object.keys(MK || {}).forEach((t) => peso.set(t, (peso.get(t) || 0) + (MK[t] === 'bom' ? 2 : MK[t] === 'ruim' ? -1 : 0)));
+  [...(SV || [])].forEach((t) => peso.set(t, (peso.get(t) || 0) + 1));
+  (LS.get(QIND_K(), null) || []).forEach((f) => f && f.t && peso.set(f.t, (peso.get(f.t) || 0) + 1));
+  (P.referencias || []).forEach((r) => { if (r && r.t) peso.set(r.t, (peso.get(r.t) || 0) + 1); }); // os filmes que explicam o perfil também contam
+  const pc = {}, ec = {}; let gs = 0, gn = 0;
+  for (const [t, w] of peso) { const d = rows.get(t); if (!d || w <= 0) continue;
+    [...String(d[13] || '')].forEach((c) => { if (PRM[c]) pc[c] = (pc[c] || 0) + w; });
+    [...String(d[12] || '')].forEach((c) => { if (EMO[c]) ec[c] = (ec[c] || 0) + w; });
+    const g = +d[22] || 0; if (g) { gs += g * w; gn += w; } }
+  // sem filmes avaliados: usa o que a leitura do perfil encontrou, quando bate com um nome oficial
+  const acha = (txt, M) => Object.keys(M).find((k) => norm(M[k].replace(/^\S+\s/, '')).split(' ').filter((w) => w.length > 3).some((w) => norm(txt).includes(w)));
+  if (!Object.keys(pc).length) P.itens.filter((i) => i.cat === 'premissa' && i.s !== 'no').forEach((i) => { const k = acha(i.t + ' ' + (i.d || ''), PRM); if (k) pc[k] = (pc[k] || 0) + (i.forca || 1); });
+  if (!Object.keys(ec).length) P.itens.filter((i) => i.cat === 'emocao' && i.s !== 'no').forEach((i) => { const k = acha(i.t + ' ' + (i.d || ''), EMO); if (k) ec[k] = (ec[k] || 0) + (i.forca || 1); });
+  const top = (o, n) => Object.entries(o).sort((a, b) => b[1] - a[1]).slice(0, n);
+  const em = top(ec, 3), mx = em.length ? em[0][1] : 1;
+  const g = gn ? gs / gn : 0, gk = !g ? '' : g < 3.5 ? '1' : g < 6.5 ? '4' : g < 8.5 ? '7' : '9';
+  const ev = []; const tr = trParse((LS.get('fdc:trilha', null) || {}).a); if (tr) [...(tr[3] || '')].forEach((c) => PF_EVITA[c] && ev.push(PF_EVITA[c]));
+  P.itens.filter((i) => i.cat === 'evita' && i.s !== 'no').forEach((i) => { const t = String(i.t || '').trim(); if (t && t.length <= 32 && !ev.some((x) => norm(x).includes(norm(t)))) ev.push(/^sem\b/i.test(t) ? t : 'Sem ' + t.charAt(0).toLowerCase() + t.slice(1)); });
+  let fs = (P.referencias || []).map((r) => r.t).filter(Boolean);
+  if (!fs.length) fs = [...peso].filter(([, w]) => w > 0).sort((a, b) => b[1] - a[1]).map(([t]) => t);
+  return { nick: (ME && ME.nick) || String((SESSION && SESSION.user && SESSION.user.email) || 'cinefilo').split('@')[0], resumo: String(P.resumo || '').trim(),
+    prem: top(pc, 2).map(([k]) => PRM[k]), emo: em.map(([k, v]) => [EMO[k], Math.max(1, Math.round((v / mx) * 3))]), grau: gk ? FJ[gk] : '', evita: ev.slice(0, 4), filmes: fs.map((t) => base(t)) };
+}
+let PFMAIS = false;
+function pfResumoHTML(R) {
+  const sec = (k, body) => body ? `<div class="pfsec"><p class="pfsk">${k}</p><div class="pfchips">${body}</div></div>` : '';
+  const chip = (t, x = '') => `<span class="pfchip">${esc(t)}${x}</span>`;
+  const fl = R.filmes, vis = PFMAIS ? fl : fl.slice(0, 3);
+  return '<div class="pfvis">'
+    + sec('Premissas favoritas', R.prem.map((t) => chip(t)).join(''))
+    + sec('Emoções principais', R.emo.map(([t, n]) => chip(t, `<i class="pfint3" aria-label="intensidade ${n} de 3">${'•'.repeat(n)}<s>${'•'.repeat(3 - n)}</s></i>`)).join(''))
+    + sec('Seu Grau de feijão', R.grau ? `<span class="pfchip pfgrau">${esc(R.grau)}</span>` : '')
+    + sec('O que você evita', R.evita.map((t) => `<span class="pftag">${esc(t)}</span>`).join(''))
+    + sec('Filmes que definem seu gosto', vis.map((t) => `<span class="pfpil">🎬 ${esc(t)}</span>`).join('') + (fl.length > 3 ? `<button type="button" class="pfmais" data-pfmais>${PFMAIS ? 'ver menos' : '+ ver mais'}</button>` : ''))
+    + '</div>';
+}
+// Imagem para compartilhar: o mesmo cartão creme, sem botões, em 4:5 (feed/WhatsApp) ou 9:16 (Stories), PNG nítido (2x).
+async function pfImagem(R, fmt) {
+  const W = 1080, H = fmt === 'story' ? 1920 : 1350, c = document.createElement('canvas'); c.width = W; c.height = H; const x = c.getContext('2d');
+  try { await document.fonts.ready; } catch (e) {}
+  const SER = "'Fraunces', Georgia, serif", SAN = "Inter, system-ui, sans-serif", CON = "'Barlow Condensed', 'Arial Narrow', sans-serif";
+  x.fillStyle = '#F7F3EA'; x.fillRect(0, 0, W, H);
+  const M = 64, CW = W - M * 2, top0 = fmt === 'story' ? 200 : 70, CH = H - top0 * 2;
+  const rr = (X, Y, w, h, r) => { x.beginPath(); x.moveTo(X + r, Y); x.arcTo(X + w, Y, X + w, Y + h, r); x.arcTo(X + w, Y + h, X, Y + h, r); x.arcTo(X, Y + h, X, Y, r); x.arcTo(X, Y, X + w, Y, r); x.closePath(); };
+  // cartão-ingresso creme com chanfros
+  x.save(); x.shadowColor = 'rgba(90,19,0,.18)'; x.shadowBlur = 40; x.shadowOffsetY = 14; rr(M, top0, CW, CH, 34); x.fillStyle = '#FFFDF9'; x.fill(); x.restore();
+  x.strokeStyle = '#ecdcbf'; x.lineWidth = 2; rr(M, top0, CW, CH, 34); x.stroke();
+  const P0 = M + 56, PW0 = CW - 112, fyLim = top0 + CH - 64 - 70;
+  const corpo = (S, desenha) => {
+    x.save(); x.translate(P0, top0 + 88); x.scale(S, S); const P = 0, PW = PW0 / S; let y = 0;
+    const real = x.fillText.bind(x), realF = x.fill.bind(x), realS = x.stroke.bind(x), realA = x.arc.bind(x);
+    if (!desenha) { x.fillText = () => {}; x.fill = () => {}; x.stroke = () => {}; }
+  x.fillStyle = '#a93424'; x.font = `800 26px ${CON}`; x.fillText('🎞️  MEU PERFIL CINEMATOGRÁFICO', P, y); y += 66;
+    x.fillStyle = '#7a0d1e'; x.font = `italic 700 64px ${SER}`; x.fillText('@' + R.nick, P, y); y += 34;
+    const wrap = (txt, font, max, lines) => { x.font = font; const ws = String(txt).split(/\s+/); const out = []; let l = ''; for (const w of ws) { const t = l ? l + ' ' + w : w; if (x.measureText(t).width > max && l) { out.push(l); l = w; } else l = t; } if (l) out.push(l); if (out.length > lines) { out.length = lines; out[lines - 1] = out[lines - 1].replace(/\s*\S*$/, '') + '…'; } return out; };
+    if (R.resumo) { y += 26; wrap(R.resumo, `italic 400 34px ${SER}`, PW, 2).forEach((l) => { x.fillStyle = '#4a2a24'; x.font = `italic 400 34px ${SER}`; x.fillText(l, P, y + 10); y += 46; }); }
+    // faixa picotada
+    y += 22; x.fillStyle = '#e8d5b0'; for (let k = P; k < P + PW; k += 18) { x.beginPath(); x.arc(k, y, 3.4, 0, 7); x.fill(); } y += 46;
+    const chips = (label, items, kind) => {
+      if (!items.length) return; x.fillStyle = '#a93424'; x.font = `800 24px ${CON}`; x.fillText(label.toUpperCase(), P, y); y += 22;
+      let cx = P, cy = y;
+      for (const it of items) { const t = Array.isArray(it) ? it[0] : it, n = Array.isArray(it) ? it[1] : 0;
+        const f = kind === 'tag' ? `500 26px ${SAN}` : `600 28px ${SAN}`; x.font = f; const dots = n ? '  ' + '•'.repeat(n) : ''; const w = x.measureText(t).width + (n ? x.measureText('  •••').width : 0) + 44, h = kind === 'tag' ? 48 : 58;
+        if (cx + w > P + PW) { cx = P; cy += h + 12; }
+        rr(cx, cy, w, h, h / 2);
+        if (kind === 'grau') { x.fillStyle = '#7a0d1e'; x.fill(); x.fillStyle = '#ffe9b0'; }
+        else if (kind === 'tag') { x.fillStyle = '#f3ebdd'; x.fill(); x.fillStyle = '#6b5d52'; }
+        else if (kind === 'film') { x.fillStyle = '#fff3d6'; x.fill(); x.strokeStyle = '#ecc766'; x.lineWidth = 2; x.stroke(); x.fillStyle = '#2a1216'; }
+        else { x.fillStyle = '#ffffff'; x.fill(); x.strokeStyle = '#e5d3b3'; x.lineWidth = 2; x.stroke(); x.fillStyle = '#2a1216'; }
+        x.font = f; x.fillText(t, cx + 22, cy + h / 2 + 10);
+        if (n) { const dx = cx + 22 + x.measureText(t + '  ').width; x.fillStyle = '#c99a1c'; x.fillText('•'.repeat(n), dx, cy + h / 2 + 10); x.fillStyle = '#e8d9bd'; x.fillText('•'.repeat(3 - n), dx + x.measureText('•'.repeat(n)).width, cy + h / 2 + 10); }
+        cx += w + 12; if (kind === 'film') { cx = P; cy += h + 12; } }
+      y = (kind === 'film' ? cy : cy + (kind === 'tag' ? 48 : 58)) + 40; };
+    chips('Premissas favoritas', R.prem, 'chip');
+    chips('Emoções principais', R.emo, 'chip');
+    chips('Meu Grau de feijão', R.grau ? [R.grau] : [], 'grau');
+    chips('O que eu evito', R.evita, 'tag');
+    chips('Filmes que definem meu gosto', R.filmes.slice(0, 3).map((t) => '🎬 ' + t), 'film');
+    x.fillText = real; x.fill = realF; x.stroke = realS; x.restore();
+    return top0 + 88 + y * S;
+  };
+  let S = 1; while (S > 0.6 && corpo(S, false) > fyLim) S -= 0.04;
+  corpo(S, true);
+  // rodapé editorial com o feijão
+  const P = P0, PW = PW0;
+  const fy = top0 + CH - 64; x.strokeStyle = '#ecdcbf'; x.lineWidth = 2; x.beginPath(); x.moveTo(P, fy - 44); x.lineTo(P + PW, fy - 44); x.stroke();
+  try { const img = new Image(); img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(BEAN.replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" width="40" height="48" ')); await img.decode(); x.drawImage(img, P, fy - 30, 34, 41); } catch (e) {}
+  x.fillStyle = '#7a0d1e'; x.font = `800 26px ${CON}`; x.fillText('PIPOCA COM FEIJÃO', P + 48, fy - 4); x.fillStyle = '#8a7a6c'; x.font = `500 24px ${SAN}`; x.fillText('pipocacomfeijao.com.br', P + 48, fy + 26);
+  return new Promise((ok) => c.toBlob((b) => ok(b), 'image/png'));
+}
+function pfShareOpen() {
+  let d = $('dPfSh'); if (!d) { d = document.createElement('dialog'); d.id = 'dPfSh'; d.className = 'md pfshd'; document.body.append(d);
+    d.addEventListener('click', async (e) => { if (e.target === d || e.target.closest('[data-x]')) { d.close(); return; }
+      const b = e.target.closest('[data-fmt]'); if (b) { d.querySelectorAll('[data-fmt]').forEach((z) => z.setAttribute('aria-pressed', String(z === b))); pfShPrev(b.dataset.fmt); return; }
+      if (e.target.closest('[data-dl]')) { const bl = PFSH.blob; if (!bl) return; const a = document.createElement('a'); a.href = URL.createObjectURL(bl); a.download = `meu-perfil-cinematografico-${PFSH.fmt === 'story' ? 'stories' : 'feed'}.png`; document.body.append(a); a.click(); a.remove(); track('perfil_share', 1); return; }
+      if (e.target.closest('[data-sh]')) { const bl = PFSH.blob; if (!bl) return; const f = new File([bl], 'meu-perfil-cinematografico.png', { type: 'image/png' });
+        try { await navigator.share({ files: [f], title: 'Meu Perfil Cinematográfico', text: 'Meu Perfil Cinematográfico no Pipoca com Feijão 🎬 pipocacomfeijao.com.br' }); track('perfil_share', 2); } catch (er) {} } }); }
+  const podeShare = !!(navigator.canShare && navigator.canShare({ files: [new File([''], 'x.png', { type: 'image/png' })] }));
+  d.innerHTML = '<button type="button" class="mdx" data-x aria-label="Fechar">×</button><p class="pfk">📤 Compartilhar meu perfil</p><h3>Escolha o formato</h3>'
+    + '<div class="pffmt"><button type="button" data-fmt="feed" aria-pressed="true">Feed / WhatsApp · 4:5</button><button type="button" data-fmt="story" aria-pressed="false">Stories · 9:16</button></div>'
+    + '<div class="pfprev"><p class="msg">Montando a imagem…</p></div>'
+    + `<div class="pfa2">${podeShare ? '<button type="button" class="ok" data-sh>Compartilhar</button>' : ''}<button type="button" class="ok${podeShare ? ' pfsec2' : ''}" data-dl>Baixar PNG</button></div>`;
+  openD(d); pfShPrev('feed');
+}
+let PFSH = { fmt: 'feed', blob: null };
+async function pfShPrev(fmt) {
+  const d = $('dPfSh'); if (!d || !PF || !PF.perfil) return; PFSH = { fmt, blob: null };
+  const bl = await pfImagem(pfResumo(PF.perfil), fmt); if (PFSH.fmt !== fmt) return; PFSH.blob = bl;
+  const box = d.querySelector('.pfprev'); if (box) box.innerHTML = `<img alt="Prévia do seu Perfil Cinematográfico" src="${URL.createObjectURL(bl)}">`;
+}
 function pfDraw(msg = '') {
   const b = $('pfBody'), j = PF;
   if (!j) { b.innerHTML = '<p class="msg">Não consegui carregar agora. Tente de novo em instantes.</p>'; return; }
@@ -2013,13 +2131,20 @@ function pfDraw(msg = '') {
       + (j.pouco ? pfFalta(j.falta) : `<p class="msg">${j.motivo === 'limite' ? 'Seu perfil já foi atualizado hoje. Amanhã ele se atualiza de novo com as suas conversas.' : 'Não consegui montar o seu perfil agora. Tente de novo em instantes.'}</p>`
       + `<div class="pfa"><button type="button" data-pfchat>💬 Conversar com o curador</button><button type="button" data-pfup>🔄 Tentar de novo</button></div>`) + PFIND(); pfIndFill(); return;
   }
-  let h = `<p class="pfint">Um retrato em evolução do seu gosto, feito a partir das suas conversas com o Pergunte ao PCF, avaliações, lista e resenhas. São hipóteses: confirme, corrija ou descarte o que não for você. Quanto mais você conversa, mais preciso ele fica.</p>`;
-  if (P.resumo) h += `<p class="pfres">${esc(P.resumo)}</p>`;
-  for (const [c, nome] of PF_CATS) { const L = P.itens.filter((i) => i.cat === c); if (L.length) h += `<h4>${nome}</h4>` + L.map(pfItem).join(''); }
-  if (P.referencias.length) h += `<h4>🎬 Filmes que ajudam a explicar seu perfil</h4><ul class="pfref">${P.referencias.map((r) => `<li><b>${esc(r.t)}</b>${r.por ? ' — ' + esc(r.por) : ''}</li>`).join('')}</ul>`;
-  h += `<h4>✍️ Quer acrescentar alguma nuance?</h4>${P.nuances.length ? `<ul class="pfref">${P.nuances.map((n) => `<li>“${esc(n.txt)}”</li>`).join('')}</ul>` : ''}<textarea id="pfNu" maxlength="300" placeholder="Ex.: gosto de estranheza, mas não de violência gráfica"></textarea><div class="pfa"><button type="button" data-pfnu>Salvar nuance</button></div>`;
-  if (P.rejeitados.length) h += `<p class="pfx">Você descartou: ${P.rejeitados.map((r) => `${esc(r.t)} <button type="button" data-pf="" data-id="${esc(r.id)}">desfazer</button>`).join(' · ')}</p>`;
-  h += `<div class="pfft"><span>Atualizado em ${pfWhen(j.updated_at)}. ${j.pendente ? 'Suas respostas entram na próxima atualização.' : 'Ele se atualiza sozinho conforme você conversa.'}</span><button type="button" class="ok" data-pfup>🔄 Atualizar agora</button><button type="button" class="pfdel" data-pfdel>Apagar meu perfil</button></div>`;
+  // 13/12/2026 (André): resumo visual escaneável; os controles de confirmar/corrigir/descartar ficam em "Ajustar hipóteses"
+  const R = pfResumo(P);
+  let h = `<p class="pfnick">@${esc(R.nick)}</p>`;
+  if (R.resumo) h += `<p class="pfres2">${esc(R.resumo)}</p>`;
+  h += `<button type="button" class="pfadj" data-pfadj aria-expanded="${PFADJ}">${PFADJ ? 'Fechar ajustes' : 'Ajustar hipóteses'}</button>`;
+  h += pfResumoHTML(R);
+  h += '<div class="pfsh"><button type="button" class="ok" data-pfshare>📤 Compartilhar meu perfil</button></div>';
+  let a = '<p class="pfint">São hipóteses feitas a partir das suas conversas, avaliações, lista e resenhas: confirme, corrija ou descarte o que não for você.</p>';
+  for (const [c, nome] of PF_CATS) { const L = P.itens.filter((i) => i.cat === c); if (L.length) a += `<h4>${nome}</h4>` + L.map(pfItem).join(''); }
+  if (P.referencias.length) a += `<h4>🎬 Filmes que ajudam a explicar seu perfil</h4><ul class="pfref">${P.referencias.map((r) => `<li><b>${esc(r.t)}</b>${r.por ? ' — ' + esc(r.por) : ''}</li>`).join('')}</ul>`;
+  a += `<h4>✍️ Quer acrescentar alguma nuance?</h4>${P.nuances.length ? `<ul class="pfref">${P.nuances.map((n) => `<li>“${esc(n.txt)}”</li>`).join('')}</ul>` : ''}<textarea id="pfNu" maxlength="300" placeholder="Ex.: gosto de estranheza, mas não de violência gráfica"></textarea><div class="pfa"><button type="button" data-pfnu>Salvar nuance</button></div>`;
+  if (P.rejeitados.length) a += `<p class="pfx">Você descartou: ${P.rejeitados.map((r) => `${esc(r.t)} <button type="button" data-pf="" data-id="${esc(r.id)}">desfazer</button>`).join(' · ')}</p>`;
+  a += `<div class="pfft"><span>Atualizado em ${pfWhen(j.updated_at)}. ${j.pendente ? 'Suas respostas entram na próxima atualização.' : 'Ele se atualiza sozinho conforme você conversa.'}</span><button type="button" class="ok" data-pfup>🔄 Atualizar agora</button><button type="button" class="pfdel" data-pfdel>Apagar meu perfil</button></div>`;
+  h += `<div class="pfadjbox"${PFADJ ? '' : ' hidden'}>${a}</div>`;
   if (msg) h += `<p class="msg" role="status">${esc(msg)}</p>`;
   b.innerHTML = h + PFIND(); pfIndFill();
 }
@@ -2038,7 +2163,7 @@ async function pfLoad(force = false) {
 async function openPerfil() {
   if (!SESSION) { askLogin(); return; }
   if (SESSION && !SESSION.access_token) await READY;
-  PFEDIT = null; $('pfBody').innerHTML = '<p class="msg">Montando o seu perfil… (pode levar alguns segundos)</p>'; openD(dPerf); ppMark('perfil');
+  PFEDIT = null; PFADJ = false; PFMAIS = false; $('pfBody').innerHTML = '<p class="msg">Montando o seu perfil… (pode levar alguns segundos)</p>'; openD(dPerf); ppMark('perfil');
   await pfLoad(); pfDraw();
 }
 document.addEventListener('click', (e) => { if (e.target.closest('[data-perfil]')) { e.preventDefault(); openPerfil(); } });
@@ -2046,6 +2171,9 @@ const pfPost = async (body) => { try { const r = await api('/api/perfil', { meth
 $('pfBody').addEventListener('click', async (e) => {
   const b = e.target.closest('button'); if (!b) return;
   if (b.hasAttribute('data-pfchat')) { dPerf.close(); openChat(); return; }
+  if (b.hasAttribute('data-pfadj')) { PFADJ = !PFADJ; pfDraw(); if (PFADJ) { const x = document.querySelector('.pfadjbox'); if (x) x.scrollIntoView({ behavior: 'smooth', block: 'start' }); } return; }
+  if (b.hasAttribute('data-pfmais')) { PFMAIS = !PFMAIS; pfDraw(); return; }
+  if (b.hasAttribute('data-pfshare')) { pfShareOpen(); return; }
   if (b.hasAttribute('data-pfindc')) { try { await navigator.clipboard.writeText(REFI.link); b.textContent = 'Copiado!'; } catch (er) { $('pfIndL').select(); } return; }
   if (b.hasAttribute('data-pfinds')) { navigator.share({ title: 'Pipoca com Feijão', text: 'Descubra filmes que fogem do óbvio. Entra pelo meu link:', url: REFI.link }).catch(() => {}); return; }
   if (b.hasAttribute('data-pfcat')) { dPerf.close(); const bar = $('bar'); if (bar) bar.scrollIntoView({ behavior: 'smooth' }); return; }
