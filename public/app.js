@@ -527,7 +527,7 @@ function showQuota() {
   if (P.chat_left || extra) acts.push(`<button type="button" class="${P.trilha_left ? 'w' : 'y'}" data-chat>💬 Pedir indicação ao chat</button>`);
   if (P.trilha_done) acts.push('<button type="button" class="o" data-ticket>Ver minhas indicações</button>');
   // 12/12/2026 (André, funil da Maratona): a conta grátis da trilha vira a página da Maratona (3 vagas, condução e ferramentas)
-  if (P.trilha_done && (pend || (!left && !extra && !P.chat_left))) { quotaEl.innerHTML = maraHTML(pend); if (!pend) { track('limite'); track('paywall', 1); } return; }
+  if (P.trilha_done && (pend || (!left && !extra && !P.chat_left))) { quotaEl.innerHTML = maraHTML(pend); mInicio(pend); if (!pend) { track('limite'); track('paywall', 1); } return; }
   let head;
   if (left) head = `Você tem <b>${left} de 3</b> ${pl(left, 'indicação grátis', 'indicações grátis')}${P.trilha_left ? ', ' + pl(left, 'que começa', 'que começam') + ' na trilha de 7 perguntas' : ' pelo chat'}.`;
   else head = extra ? 'Suas 3 indicações grátis já foram usadas.' : '';
@@ -625,6 +625,17 @@ const maraEl = () => quotaEl.querySelector('.mara');
 // 12/12/2026 (André): no celular os 3 ingressos ficam lado a lado e dá para ir de um a outro arrastando, pelas setas, pelos pontinhos
 // ou tocando em Quiz/Chat/Filtros na barra de progresso.
 const mtksEl = () => quotaEl.querySelector('.mtks');
+// 12/12/2026 (André): no celular a fila abre no ingresso da vez (o próximo a resgatar; com a Maratona completa, o último).
+// Só se mexe quando a etapa muda, para não puxar de volta quem já arrastou.
+let M_INI = '';
+function mInicio(pend) {
+  const i = pend ? 3 - pend : 2, k = QIND_K() + '|' + i;
+  requestAnimationFrame(() => { const s = mtksEl(); if (!s || s.scrollWidth <= s.clientWidth + 4) return;
+    if (M_INI !== k) { M_INI = k; const t = s.children[i]; if (t) s.scrollLeft = t.getBoundingClientRect().left - s.getBoundingClientRect().left + s.scrollLeft; }
+    else if (M_SCROLL != null) s.scrollLeft = M_SCROLL;
+    const m = s.closest('.mara'); if (m) m.querySelectorAll('.mdots i').forEach((d, k2) => d.classList.toggle('on', k2 === mAtual(s))); });
+}
+let M_SCROLL = null;
 const mAtual = (s) => { const w = s.children[0] ? s.children[0].getBoundingClientRect().width + 14 : 1; return Math.max(0, Math.min(2, Math.round(s.scrollLeft / w))); };
 function mIr(i) {
   const s = mtksEl(); const t = s && s.children[i]; if (!t) return;
@@ -633,7 +644,7 @@ function mIr(i) {
   else if (t.scrollIntoView) t.scrollIntoView({ behavior: rm ? 'auto' : 'smooth', block: 'nearest' });
 }
 document.addEventListener('click', (e) => { const b = e.target.closest('.mara [data-mgo], .mara [data-mi]'); if (!b) return; const s = mtksEl(); if (!s) return; e.preventDefault(); mIr(b.dataset.mi != null ? +b.dataset.mi : mAtual(s) + +b.dataset.mgo); });
-document.addEventListener('scroll', (e) => { const s = e.target; if (!s.classList || !s.classList.contains('mtks')) return; const i = mAtual(s); const m = s.closest('.mara'); if (m) m.querySelectorAll('.mdots i').forEach((d, k) => d.classList.toggle('on', k === i)); }, true);
+document.addEventListener('scroll', (e) => { const s = e.target; if (!s.classList || !s.classList.contains('mtks')) return; M_SCROLL = s.scrollLeft; const i = mAtual(s); const m = s.closest('.mara'); if (m) m.querySelectorAll('.mdots i').forEach((d, k) => d.classList.toggle('on', k === i)); }, true);
 function maraVer() { showQuota(); const m = maraEl(); if (m && m.scrollIntoView) m.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
 // Próxima etapa: 2º no chat original, 3º nos filtros originais.
 function maraProx() { const P = PK(); if (P.pend === 2) mcOpen(); else if (P.pend === 1) mfStart(); else maraVer(); }
