@@ -2032,7 +2032,7 @@ function pfResumo(P) {
   let fs = (P.referencias || []).map((r) => r.t).filter(Boolean);
   if (!fs.length) fs = [...peso].filter(([, w]) => w > 0).sort((a, b) => b[1] - a[1]).map(([t]) => t);
   return { nick: (ME && ME.nick) || String((SESSION && SESSION.user && SESSION.user.email) || 'cinefilo').split('@')[0], resumo: String(P.resumo || '').trim(),
-    prem: top(pc, 2).map(([k]) => PRM[k]), emo: em.map(([k, v]) => [EMO[k], Math.max(1, Math.round((v / mx) * 3))]), grau: gk ? FJ[gk] : '', evita: ev.slice(0, 4), filmes: fs.map((t) => base(t)) };
+    prem: top(pc, 2).map(([k]) => PRM[k]), premK: top(pc, 3).map(([k]) => k), gnum: g, emo: em.map(([k, v]) => [EMO[k], Math.max(1, Math.round((v / mx) * 3))]), grau: gk ? FJ[gk] : '', evita: ev.slice(0, 4), filmes: fs.map((t) => base(t)) };
 }
 let PFMAIS = false;
 function pfResumoHTML(R) {
@@ -2047,79 +2047,107 @@ function pfResumoHTML(R) {
     + sec('Filmes que definem seu gosto', vis.map((t) => `<span class="pfpil">🎬 ${esc(t)}</span>`).join('') + (fl.length > 3 ? `<button type="button" class="pfmais" data-pfmais>${PFMAIS ? 'ver menos' : '+ ver mais'}</button>` : ''))
     + '</div>';
 }
-// Imagem para compartilhar: o mesmo cartão creme, sem botões, em 4:5 (feed/WhatsApp) ou 9:16 (Stories), PNG nítido (2x).
-async function pfImagem(R, fmt) {
+// Imagem para compartilhar (13/12/2026, André): no molde dos cards do Pipoca com Feijão: faixa da premissa com a cor dela, picote
+// com chanfros, @nome, análise em 2 linhas, Grau de feijão com a fileira de feijões, emoções, o que evita e filmes. Personalizável:
+// premissa da faixa, tema claro ou escuro e o que aparece. 4:5 (feed/WhatsApp) ou 9:16 (Stories), PNG 1080 px.
+async function pfImagem(R, fmt, o = {}) {
   const W = 1080, H = fmt === 'story' ? 1920 : 1350, c = document.createElement('canvas'); c.width = W; c.height = H; const x = c.getContext('2d');
   try { await document.fonts.ready; } catch (e) {}
   const SER = "'Fraunces', Georgia, serif", SAN = "Inter, system-ui, sans-serif", CON = "'Barlow Condensed', 'Arial Narrow', sans-serif";
-  x.fillStyle = '#F7F3EA'; x.fillRect(0, 0, W, H);
-  const M = 64, CW = W - M * 2, top0 = fmt === 'story' ? 200 : 70, CH = H - top0 * 2;
+  const esc0 = o.tema === 'escuro', BG = esc0 ? '#1c1917' : '#F7F3EA', CARD = esc0 ? '#2a2420' : '#FFFDF9', INK = esc0 ? '#f3e7cf' : '#2a1216', SOFT = esc0 ? '#cdbfa8' : '#6b5d52', LINE = esc0 ? '#4a4036' : '#ecdcbf';
+  const pk = o.prem || R.premK[0] || 'E', cor = (PREM[pk] || PREM.E)[0], PRM = pfOpts('prem');
+  const mix = (hex, a) => { const n = parseInt(hex.slice(1), 16); return `rgba(${n >> 16},${(n >> 8) & 255},${n & 255},${a})`; };
+  x.fillStyle = BG; x.fillRect(0, 0, W, H);
+  const M = 70, CW = W - M * 2, top0 = fmt === 'story' ? 190 : 60, CH = H - top0 * 2, BAND = fmt === 'story' ? 330 : 270;
   const rr = (X, Y, w, h, r) => { x.beginPath(); x.moveTo(X + r, Y); x.arcTo(X + w, Y, X + w, Y + h, r); x.arcTo(X + w, Y + h, X, Y + h, r); x.arcTo(X, Y + h, X, Y, r); x.arcTo(X, Y, X + w, Y, r); x.closePath(); };
-  // cartão-ingresso creme com chanfros
-  x.save(); x.shadowColor = 'rgba(90,19,0,.18)'; x.shadowBlur = 40; x.shadowOffsetY = 14; rr(M, top0, CW, CH, 34); x.fillStyle = '#FFFDF9'; x.fill(); x.restore();
-  x.strokeStyle = '#ecdcbf'; x.lineWidth = 2; rr(M, top0, CW, CH, 34); x.stroke();
-  const P0 = M + 56, PW0 = CW - 112, fyLim = top0 + CH - 64 - 70;
+  // corpo do card + faixa da premissa (a cor invade o card e esmaece a partir do picote, como nos cards do site)
+  x.save(); x.shadowColor = 'rgba(40,6,8,.25)'; x.shadowBlur = 50; x.shadowOffsetY = 18; rr(M, top0, CW, CH, 30); x.fillStyle = CARD; x.fill(); x.restore();
+  x.save(); rr(M, top0, CW, CH, 30); x.clip();
+  let gr = x.createLinearGradient(0, top0, 0, top0 + CH); gr.addColorStop(0, mix(cor, .75)); gr.addColorStop(BAND / CH, mix(cor, .62)); gr.addColorStop(BAND / CH + .004, mix(cor, .3)); gr.addColorStop(Math.min(1, BAND / CH + .35), mix(cor, .06)); gr.addColorStop(1, mix(cor, 0));
+  x.fillStyle = gr; x.fillRect(M, top0, CW, CH);
+  const em = (PRM[pk] || '📦').split(' ')[0]; x.globalAlpha = .9; x.font = `${Math.round(BAND * .5)}px ${SAN}`; x.textAlign = 'right'; x.fillText(em, M + CW - 60, top0 + BAND * .66); x.textAlign = 'left'; x.globalAlpha = 1;
+  x.restore();
+  // chanfros e picote
+  const py = top0 + BAND; x.fillStyle = BG; x.beginPath(); x.arc(M, py, 24, 0, 7); x.fill(); x.beginPath(); x.arc(M + CW, py, 24, 0, 7); x.fill();
+  x.fillStyle = esc0 ? '#14110f' : mix(cor, .9); for (let k = M + 46; k < M + CW - 40; k += 20) { x.beginPath(); x.arc(k, py, 4.2, 0, 7); x.fill(); }
+  const P0 = M + 58, PW0 = CW - 116;
+  // faixa: rótulo e nomes das premissas
+  x.fillStyle = '#fff3df'; x.font = `800 26px ${CON}`; x.fillText('🎞️  MEU PERFIL CINEMATOGRÁFICO', P0, top0 + 70);
+  const nomes = [pk, ...R.premK.filter((z) => z !== pk)].slice(0, 2).map((z) => (PRM[z] || '').replace(/^\S+\s/, '').toUpperCase());
+  x.font = `800 48px ${CON}`; x.fillStyle = '#fff6e6'; let ny = top0 + BAND - 96; nomes.forEach((n, ix) => { x.font = ix ? `800 36px ${CON}` : `800 50px ${CON}`; x.fillStyle = ix ? 'rgba(255,240,215,.85)' : '#fff6e6'; x.fillText((ix ? '+ ' : '') + n, P0, ny); ny += ix ? 44 : 52; });
+  const fyLim = top0 + CH - 150;
   const corpo = (S, desenha) => {
-    x.save(); x.translate(P0, top0 + 88); x.scale(S, S); const P = 0, PW = PW0 / S; let y = 0;
-    const real = x.fillText.bind(x), realF = x.fill.bind(x), realS = x.stroke.bind(x), realA = x.arc.bind(x);
-    if (!desenha) { x.fillText = () => {}; x.fill = () => {}; x.stroke = () => {}; }
-  x.fillStyle = '#a93424'; x.font = `800 26px ${CON}`; x.fillText('🎞️  MEU PERFIL CINEMATOGRÁFICO', P, y); y += 66;
-    x.fillStyle = '#7a0d1e'; x.font = `italic 700 64px ${SER}`; x.fillText('@' + R.nick, P, y); y += 34;
+    x.save(); x.translate(P0, py + 96); x.scale(S, S); const P = 0, PW = PW0 / S; let y = 0;
+    const real = x.fillText.bind(x), rf = x.fill.bind(x), rs = x.stroke.bind(x), rd = x.drawImage.bind(x);
+    if (!desenha) { x.fillText = () => {}; x.fill = () => {}; x.stroke = () => {}; x.drawImage = () => {}; }
     const wrap = (txt, font, max, lines) => { x.font = font; const ws = String(txt).split(/\s+/); const out = []; let l = ''; for (const w of ws) { const t = l ? l + ' ' + w : w; if (x.measureText(t).width > max && l) { out.push(l); l = w; } else l = t; } if (l) out.push(l); if (out.length > lines) { out.length = lines; out[lines - 1] = out[lines - 1].replace(/\s*\S*$/, '') + '…'; } return out; };
-    if (R.resumo) { y += 26; wrap(R.resumo, `italic 400 34px ${SER}`, PW, 2).forEach((l) => { x.fillStyle = '#4a2a24'; x.font = `italic 400 34px ${SER}`; x.fillText(l, P, y + 10); y += 46; }); }
-    // faixa picotada
-    y += 22; x.fillStyle = '#e8d5b0'; for (let k = P; k < P + PW; k += 18) { x.beginPath(); x.arc(k, y, 3.4, 0, 7); x.fill(); } y += 46;
+    let nf = 68; x.font = `700 ${nf}px ${SER}`; while (x.measureText('@' + R.nick).width > PW && nf > 40) { nf -= 4; x.font = `700 ${nf}px ${SER}`; }
+    x.fillStyle = INK; x.fillText('@' + R.nick, P, y + 10); y += 30;
+    if (R.resumo && o.resumo !== false) { y += 30; wrap(R.resumo, `italic 400 33px ${SER}`, PW, 2).forEach((l) => { x.fillStyle = SOFT; x.font = `italic 400 33px ${SER}`; x.fillText(l, P, y + 8); y += 44; }); }
+    // Grau de feijão como nos cards: feijão, número e fileira de 10 feijões
+    if (R.gnum) { y += 28; const g = Math.round(R.gnum); if (PFBEAN) x.drawImage(PFBEAN, P, y - 6, 44, 53);
+      x.fillStyle = INK; x.font = `800 58px ${CON}`; x.fillText(String(g), P + 60, y + 42); const wN = x.measureText(String(g)).width; x.font = `800 30px ${CON}`; x.fillText('/10', P + 62 + wN, y + 42);
+      let bx = P + 62 + wN + x.measureText('/10').width + 22; for (let k = 0; k < 10; k++) { x.save(); x.translate(bx + k * 26, y + 26); x.rotate(-.28); x.beginPath(); x.ellipse(0, 0, 9, 13, 0, 0, 7); x.fillStyle = k < g ? '#f0c43c' : (esc0 ? '#4a4036' : '#e8d9bd'); x.fill(); x.restore(); }
+      x.fillStyle = SOFT; x.font = `600 24px ${SAN}`; x.fillText((R.grau || '').replace(/^\S+\s/, ''), P + 60, y + 78); y += 100; }
     const chips = (label, items, kind) => {
-      if (!items.length) return; x.fillStyle = '#a93424'; x.font = `800 24px ${CON}`; x.fillText(label.toUpperCase(), P, y); y += 22;
+      if (!items.length) return; y += 16; x.fillStyle = esc0 ? '#ff9a85' : '#a93424'; x.font = `800 24px ${CON}`; x.fillText(label.toUpperCase(), P, y); y += 20;
       let cx = P, cy = y;
       for (const it of items) { const t = Array.isArray(it) ? it[0] : it, n = Array.isArray(it) ? it[1] : 0;
-        const f = kind === 'tag' ? `500 26px ${SAN}` : `600 28px ${SAN}`; x.font = f; const dots = n ? '  ' + '•'.repeat(n) : ''; const w = x.measureText(t).width + (n ? x.measureText('  •••').width : 0) + 44, h = kind === 'tag' ? 48 : 58;
+        const f = kind === 'tag' ? `500 25px ${SAN}` : `600 27px ${SAN}`; x.font = f; const w = x.measureText(t).width + (n ? x.measureText('  •••').width : 0) + 44, h = kind === 'tag' ? 48 : 56;
         if (cx + w > P + PW) { cx = P; cy += h + 12; }
         rr(cx, cy, w, h, h / 2);
-        if (kind === 'grau') { x.fillStyle = '#7a0d1e'; x.fill(); x.fillStyle = '#ffe9b0'; }
-        else if (kind === 'tag') { x.fillStyle = '#f3ebdd'; x.fill(); x.fillStyle = '#6b5d52'; }
-        else if (kind === 'film') { x.fillStyle = '#fff3d6'; x.fill(); x.strokeStyle = '#ecc766'; x.lineWidth = 2; x.stroke(); x.fillStyle = '#2a1216'; }
-        else { x.fillStyle = '#ffffff'; x.fill(); x.strokeStyle = '#e5d3b3'; x.lineWidth = 2; x.stroke(); x.fillStyle = '#2a1216'; }
+        if (kind === 'tag') { x.fillStyle = esc0 ? '#3a332c' : '#f3ebdd'; x.fill(); x.fillStyle = SOFT; }
+        else if (kind === 'film') { x.fillStyle = esc0 ? '#3a2a12' : '#fff3d6'; x.fill(); x.strokeStyle = esc0 ? '#6b5420' : '#ecc766'; x.lineWidth = 2; x.stroke(); x.fillStyle = INK; }
+        else { x.fillStyle = esc0 ? '#221e1b' : '#ffffff'; x.fill(); x.strokeStyle = esc0 ? '#4a4036' : '#e5d3b3'; x.lineWidth = 2; x.stroke(); x.fillStyle = INK; }
         x.font = f; x.fillText(t, cx + 22, cy + h / 2 + 10);
-        if (n) { const dx = cx + 22 + x.measureText(t + '  ').width; x.fillStyle = '#c99a1c'; x.fillText('•'.repeat(n), dx, cy + h / 2 + 10); x.fillStyle = '#e8d9bd'; x.fillText('•'.repeat(3 - n), dx + x.measureText('•'.repeat(n)).width, cy + h / 2 + 10); }
-        cx += w + 12; if (kind === 'film') { cx = P; cy += h + 12; } }
-      y = (kind === 'film' ? cy : cy + (kind === 'tag' ? 48 : 58)) + 40; };
-    chips('Premissas favoritas', R.prem, 'chip');
-    chips('Emoções principais', R.emo, 'chip');
-    chips('Meu Grau de feijão', R.grau ? [R.grau] : [], 'grau');
-    chips('O que eu evito', R.evita, 'tag');
-    chips('Filmes que definem meu gosto', R.filmes.slice(0, 3).map((t) => '🎬 ' + t), 'film');
-    x.fillText = real; x.fill = realF; x.stroke = realS; x.restore();
-    return top0 + 88 + y * S;
+        if (n) { const dx = cx + 22 + x.measureText(t + '  ').width; x.fillStyle = '#c99a1c'; x.fillText('•'.repeat(n), dx, cy + h / 2 + 10); x.fillStyle = esc0 ? '#4a4036' : '#e8d9bd'; x.fillText('•'.repeat(3 - n), dx + x.measureText('•'.repeat(n)).width, cy + h / 2 + 10); }
+        cx += w + 12; }
+      y = cy + (kind === 'tag' ? 48 : 56) + 24; };
+    y += 10; chips('Emoções principais', R.emo, 'chip');
+    if (o.evita !== false) chips('O que eu evito', R.evita, 'tag');
+    if (o.filmes !== false) chips('Filmes que definem meu gosto', R.filmes.slice(0, 3).map((t) => '🎬 ' + t), 'film');
+    x.fillText = real; x.fill = rf; x.stroke = rs; x.drawImage = rd; x.restore();
+    return py + 96 + y * S;
   };
-  let S = 1; while (S > 0.6 && corpo(S, false) > fyLim) S -= 0.04;
+  let S = fmt === 'story' ? 1.3 : 1; while (S > 0.6 && corpo(S, false) > fyLim) S -= 0.04;
   corpo(S, true);
-  // rodapé editorial com o feijão
-  const P = P0, PW = PW0;
-  const fy = top0 + CH - 64; x.strokeStyle = '#ecdcbf'; x.lineWidth = 2; x.beginPath(); x.moveTo(P, fy - 44); x.lineTo(P + PW, fy - 44); x.stroke();
-  try { const img = new Image(); img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(BEAN.replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" width="40" height="48" ')); await img.decode(); x.drawImage(img, P, fy - 30, 34, 41); } catch (e) {}
-  x.fillStyle = '#7a0d1e'; x.font = `800 26px ${CON}`; x.fillText('PIPOCA COM FEIJÃO', P + 48, fy - 4); x.fillStyle = '#8a7a6c'; x.font = `500 24px ${SAN}`; x.fillText('pipocacomfeijao.com.br', P + 48, fy + 26);
+  // rodapé editorial
+  const fy = top0 + CH - 70; x.strokeStyle = LINE; x.lineWidth = 2; x.beginPath(); x.moveTo(P0, fy - 48); x.lineTo(P0 + PW0, fy - 48); x.stroke();
+  if (PFBEAN) x.drawImage(PFBEAN, P0, fy - 34, 34, 41);
+  x.fillStyle = esc0 ? '#ffd76a' : '#7a0d1e'; x.font = `800 26px ${CON}`; x.fillText('PIPOCA COM FEIJÃO', P0 + 48, fy - 8); x.fillStyle = SOFT; x.font = `500 24px ${SAN}`; x.fillText('pipocacomfeijao.com.br', P0 + 48, fy + 22);
   return new Promise((ok) => c.toBlob((b) => ok(b), 'image/png'));
 }
+let PFBEAN = null;
+const pfBean = async () => { if (PFBEAN) return; try { const im = new Image(); im.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(BEAN.replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" width="80" height="96" ')); await im.decode(); PFBEAN = im; } catch (e) {} };
+let PFOPT = { tema: 'claro', evita: true, filmes: true, prem: '' };
 function pfShareOpen() {
+  const R = pfResumo(PF.perfil), PRM = pfOpts('prem'); if (!PFOPT.prem || !PRM[PFOPT.prem]) PFOPT.prem = R.premK[0] || 'E';
   let d = $('dPfSh'); if (!d) { d = document.createElement('dialog'); d.id = 'dPfSh'; d.className = 'md pfshd'; document.body.append(d);
     d.addEventListener('click', async (e) => { if (e.target === d || e.target.closest('[data-x]')) { d.close(); return; }
-      const b = e.target.closest('[data-fmt]'); if (b) { d.querySelectorAll('[data-fmt]').forEach((z) => z.setAttribute('aria-pressed', String(z === b))); pfShPrev(b.dataset.fmt); return; }
+      const f = e.target.closest('[data-fmt]'); if (f) { PFSH.fmt = f.dataset.fmt; pfShUI(); pfShPrev(); return; }
+      const pr = e.target.closest('[data-pprem]'); if (pr) { PFOPT.prem = pr.dataset.pprem; pfShUI(); pfShPrev(); return; }
+      const te = e.target.closest('[data-tema]'); if (te) { PFOPT.tema = te.dataset.tema; pfShUI(); pfShPrev(); return; }
       if (e.target.closest('[data-dl]')) { const bl = PFSH.blob; if (!bl) return; const a = document.createElement('a'); a.href = URL.createObjectURL(bl); a.download = `meu-perfil-cinematografico-${PFSH.fmt === 'story' ? 'stories' : 'feed'}.png`; document.body.append(a); a.click(); a.remove(); track('perfil_share', 1); return; }
-      if (e.target.closest('[data-sh]')) { const bl = PFSH.blob; if (!bl) return; const f = new File([bl], 'meu-perfil-cinematografico.png', { type: 'image/png' });
-        try { await navigator.share({ files: [f], title: 'Meu Perfil Cinematográfico', text: 'Meu Perfil Cinematográfico no Pipoca com Feijão 🎬 pipocacomfeijao.com.br' }); track('perfil_share', 2); } catch (er) {} } }); }
+      if (e.target.closest('[data-sh]')) { const bl = PFSH.blob; if (!bl) return; const fl = new File([bl], 'meu-perfil-cinematografico.png', { type: 'image/png' });
+        try { await navigator.share({ files: [fl], title: 'Meu Perfil Cinematográfico', text: 'Meu Perfil Cinematográfico no Pipoca com Feijão 🎬 pipocacomfeijao.com.br' }); track('perfil_share', 2); } catch (er) {} } });
+    d.addEventListener('change', (e) => { const c = e.target.closest('[data-opt]'); if (c) { PFOPT[c.dataset.opt] = c.checked; pfShPrev(); } }); }
   const podeShare = !!(navigator.canShare && navigator.canShare({ files: [new File([''], 'x.png', { type: 'image/png' })] }));
-  d.innerHTML = '<button type="button" class="mdx" data-x aria-label="Fechar">×</button><p class="pfk">📤 Compartilhar meu perfil</p><h3>Escolha o formato</h3>'
-    + '<div class="pffmt"><button type="button" data-fmt="feed" aria-pressed="true">Feed / WhatsApp · 4:5</button><button type="button" data-fmt="story" aria-pressed="false">Stories · 9:16</button></div>'
+  const ordem = [...R.premK, ...Object.keys(PRM).filter((k) => !R.premK.includes(k))];
+  d.innerHTML = '<button type="button" class="mdx" data-x aria-label="Fechar">×</button><p class="pfk">📤 Compartilhar meu perfil</p><h3>Monte o seu card</h3>'
     + '<div class="pfprev"><p class="msg">Montando a imagem…</p></div>'
+    + '<p class="pfsk">Formato</p><div class="pfseg"><button type="button" data-fmt="feed">Feed / WhatsApp · 4:5</button><button type="button" data-fmt="story">Stories · 9:16</button></div>'
+    + `<p class="pfsk">Premissa da faixa</p><div class="pfseg pfprems">${ordem.map((k) => `<button type="button" data-pprem="${k}" style="--pc:${(PREM[k] || PREM.E)[0]}">${esc(PRM[k] || k)}</button>`).join('')}</div>`
+    + '<p class="pfsk">Tema</p><div class="pfseg"><button type="button" data-tema="claro">☀️ Claro</button><button type="button" data-tema="escuro">🌙 Escuro</button></div>'
+    + `<div class="pfopts"><label><input type="checkbox" data-opt="evita"${PFOPT.evita ? ' checked' : ''}> Mostrar o que eu evito</label><label><input type="checkbox" data-opt="filmes"${PFOPT.filmes ? ' checked' : ''}> Mostrar meus filmes</label></div>`
     + `<div class="pfa2">${podeShare ? '<button type="button" class="ok" data-sh>Compartilhar</button>' : ''}<button type="button" class="ok${podeShare ? ' pfsec2' : ''}" data-dl>Baixar PNG</button></div>`;
-  openD(d); pfShPrev('feed');
+  openD(d); pfShUI(); pfShPrev();
 }
-let PFSH = { fmt: 'feed', blob: null };
-async function pfShPrev(fmt) {
-  const d = $('dPfSh'); if (!d || !PF || !PF.perfil) return; PFSH = { fmt, blob: null };
-  const bl = await pfImagem(pfResumo(PF.perfil), fmt); if (PFSH.fmt !== fmt) return; PFSH.blob = bl;
-  const box = d.querySelector('.pfprev'); if (box) box.innerHTML = `<img alt="Prévia do seu Perfil Cinematográfico" src="${URL.createObjectURL(bl)}">`;
+let PFSH = { fmt: 'feed', blob: null, n: 0 };
+function pfShUI() { const d = $('dPfSh'); if (!d) return; d.querySelectorAll('[data-fmt]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.fmt === PFSH.fmt))); d.querySelectorAll('[data-pprem]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.pprem === PFOPT.prem))); d.querySelectorAll('[data-tema]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.tema === PFOPT.tema))); }
+async function pfShPrev() {
+  const d = $('dPfSh'); if (!d || !PF || !PF.perfil) return; const n = ++PFSH.n; PFSH.blob = null; await pfBean();
+  const bl = await pfImagem(pfResumo(PF.perfil), PFSH.fmt, PFOPT); if (n !== PFSH.n) return; PFSH.blob = bl;
+  const box = d.querySelector('.pfprev'); if (box) box.innerHTML = `<img alt="Prévia do seu card de perfil" src="${URL.createObjectURL(bl)}">`;
 }
 function pfDraw(msg = '') {
   const b = $('pfBody'), j = PF;
@@ -2131,20 +2159,21 @@ function pfDraw(msg = '') {
       + (j.pouco ? pfFalta(j.falta) : `<p class="msg">${j.motivo === 'limite' ? 'Seu perfil já foi atualizado hoje. Amanhã ele se atualiza de novo com as suas conversas.' : 'Não consegui montar o seu perfil agora. Tente de novo em instantes.'}</p>`
       + `<div class="pfa"><button type="button" data-pfchat>💬 Conversar com o curador</button><button type="button" data-pfup>🔄 Tentar de novo</button></div>`) + PFIND(); pfIndFill(); return;
   }
-  // 13/12/2026 (André): resumo visual escaneável; os controles de confirmar/corrigir/descartar ficam em "Ajustar hipóteses"
-  const R = pfResumo(P);
-  let h = `<p class="pfnick">@${esc(R.nick)}</p>`;
-  if (R.resumo) h += `<p class="pfres2">${esc(R.resumo)}</p>`;
-  h += `<button type="button" class="pfadj" data-pfadj aria-expanded="${PFADJ}">${PFADJ ? 'Fechar ajustes' : 'Ajustar hipóteses'}</button>`;
-  h += pfResumoHTML(R);
+  // 13/12/2026 (André): página curta e visual: o resumo em chips e, no máximo, UM texto de análise do curador, que a pessoa
+  // aprova, recusa, melhora ou completa com nuances. As hipóteses item a item saíram da tela (continuam guardadas).
+  const R = pfResumo(P), RN = P.resumoNota;
+  let h = `<p class="pfnick">@${esc(R.nick)}</p>` + pfResumoHTML(R);
+  if (P.resumo) {
+    const st = RN ? (RN.s === 'ok' ? '<p class="pfst ok">✓ Você aprovou este texto. <button type="button" data-pfr="">desfazer</button></p>'
+      : RN.s === 'no' ? '<p class="pfst no">✕ Você recusou. O curador escreve outro na próxima atualização. <button type="button" data-pfr="">desfazer</button></p>'
+      : `<p class="pfst fix">✎ Sua versão: “${esc(RN.txt)}” <button type="button" data-pfr="">desfazer</button></p>`) : '';
+    const ed = PFEDIT === 'resumo' ? '<textarea id="pfFix" maxlength="300" placeholder="Como você descreveria o seu gosto? Ex.: gosto do absurdo levado a sério, sem violência gráfica"></textarea><div class="pfa"><button type="button" data-pfrsave>Salvar</button><button type="button" data-pfcancel>Cancelar</button></div>'
+      : PFEDIT === 'nuance' ? '<textarea id="pfNu" maxlength="300" placeholder="Ex.: gosto de estranheza, mas não de violência gráfica"></textarea><div class="pfa"><button type="button" data-pfnu>Salvar nuance</button><button type="button" data-pfcancel>Cancelar</button></div>'
+      : `<div class="pfa pfact">${RN ? '' : '<button type="button" data-pfr="ok">✓ Aprovar</button><button type="button" data-pfedit="resumo">✎ Melhorar</button><button type="button" data-pfr="no">✕ Recusar</button>'}<button type="button" data-pfedit="nuance">＋ Nuance</button></div>`;
+    h += `<div class="pfcur"><p class="pfsk">🎬 Análise do curador</p><p class="pfres3">${esc(P.resumo)}</p>${P.nuances.length ? `<p class="pfnus">${P.nuances.slice(-3).map((n) => `<span>“${esc(n.txt)}”</span>`).join('')}</p>` : ''}${st}${ed}</div>`;
+  }
   h += '<div class="pfsh"><button type="button" class="ok" data-pfshare>📤 Compartilhar meu perfil</button></div>';
-  let a = '<p class="pfint">São hipóteses feitas a partir das suas conversas, avaliações, lista e resenhas: confirme, corrija ou descarte o que não for você.</p>';
-  for (const [c, nome] of PF_CATS) { const L = P.itens.filter((i) => i.cat === c); if (L.length) a += `<h4>${nome}</h4>` + L.map(pfItem).join(''); }
-  if (P.referencias.length) a += `<h4>🎬 Filmes que ajudam a explicar seu perfil</h4><ul class="pfref">${P.referencias.map((r) => `<li><b>${esc(r.t)}</b>${r.por ? ' — ' + esc(r.por) : ''}</li>`).join('')}</ul>`;
-  a += `<h4>✍️ Quer acrescentar alguma nuance?</h4>${P.nuances.length ? `<ul class="pfref">${P.nuances.map((n) => `<li>“${esc(n.txt)}”</li>`).join('')}</ul>` : ''}<textarea id="pfNu" maxlength="300" placeholder="Ex.: gosto de estranheza, mas não de violência gráfica"></textarea><div class="pfa"><button type="button" data-pfnu>Salvar nuance</button></div>`;
-  if (P.rejeitados.length) a += `<p class="pfx">Você descartou: ${P.rejeitados.map((r) => `${esc(r.t)} <button type="button" data-pf="" data-id="${esc(r.id)}">desfazer</button>`).join(' · ')}</p>`;
-  a += `<div class="pfft"><span>Atualizado em ${pfWhen(j.updated_at)}. ${j.pendente ? 'Suas respostas entram na próxima atualização.' : 'Ele se atualiza sozinho conforme você conversa.'}</span><button type="button" class="ok" data-pfup>🔄 Atualizar agora</button><button type="button" class="pfdel" data-pfdel>Apagar meu perfil</button></div>`;
-  h += `<div class="pfadjbox"${PFADJ ? '' : ' hidden'}>${a}</div>`;
+  h += `<p class="pfft2">Atualizado em ${pfWhen(j.updated_at)}${j.pendente ? ' · suas respostas entram na próxima atualização' : ''} · <button type="button" data-pfup>Atualizar</button> · <button type="button" class="pfdel" data-pfdel>Apagar</button></p>`;
   if (msg) h += `<p class="msg" role="status">${esc(msg)}</p>`;
   b.innerHTML = h + PFIND(); pfIndFill();
 }
@@ -2171,6 +2200,8 @@ const pfPost = async (body) => { try { const r = await api('/api/perfil', { meth
 $('pfBody').addEventListener('click', async (e) => {
   const b = e.target.closest('button'); if (!b) return;
   if (b.hasAttribute('data-pfchat')) { dPerf.close(); openChat(); return; }
+  if (b.hasAttribute('data-pfr')) { b.disabled = true; const s0 = b.dataset.pfr; const ok = await pfPost({ action: 'resumo', s: s0 }); pfDraw(!ok ? 'Não consegui salvar. Tente de novo.' : s0 === 'ok' ? 'Anotado: esse texto representa o seu gosto.' : s0 === 'no' ? 'Anotado: o curador escreve outro texto na próxima atualização.' : 'Desfeito.'); return; }
+  if (b.hasAttribute('data-pfrsave')) { const t = $('pfFix').value.trim(); if (t.length < 3) { $('pfFix').focus(); return; } b.disabled = true; const ok = await pfPost({ action: 'resumo', s: 'fix', txt: t }); PFEDIT = null; pfDraw(ok ? 'Sua versão foi anotada. Ela já vale para o chat e entra na próxima atualização.' : 'Não consegui salvar. Tente de novo.'); return; }
   if (b.hasAttribute('data-pfadj')) { PFADJ = !PFADJ; pfDraw(); if (PFADJ) { const x = document.querySelector('.pfadjbox'); if (x) x.scrollIntoView({ behavior: 'smooth', block: 'start' }); } return; }
   if (b.hasAttribute('data-pfmais')) { PFMAIS = !PFMAIS; pfDraw(); return; }
   if (b.hasAttribute('data-pfshare')) { pfShareOpen(); return; }
@@ -2179,11 +2210,11 @@ $('pfBody').addEventListener('click', async (e) => {
   if (b.hasAttribute('data-pfcat')) { dPerf.close(); const bar = $('bar'); if (bar) bar.scrollIntoView({ behavior: 'smooth' }); return; }
   if (b.hasAttribute('data-pfticket')) { dPerf.close(); openTrilha(); return; }
   if (b.hasAttribute('data-trilha')) { dPerf.close(); return; } // a trilha abre pelo atalho geral
-  if (b.hasAttribute('data-pfedit')) { PFEDIT = b.dataset.pfedit; pfDraw(); const t = $('pfFix'); if (t) t.focus(); return; }
+  if (b.hasAttribute('data-pfedit')) { PFEDIT = b.dataset.pfedit; pfDraw(); const t = $('pfFix') || $('pfNu'); if (t) t.focus(); return; }
   if (b.hasAttribute('data-pfcancel')) { PFEDIT = null; pfDraw(); return; }
   if (b.hasAttribute('data-pfsave')) { const t = $('pfFix').value.trim(); if (t.length < 3) { $('pfFix').focus(); return; } b.disabled = true; const ok = await pfPost({ action: 'item', id: b.dataset.pfsave, s: 'fix', txt: t }); PFEDIT = null; pfDraw(ok ? 'Correção anotada. Ela entra na próxima atualização do perfil e já vale para o chat.' : 'Não consegui salvar. Tente de novo.'); return; }
   if (b.hasAttribute('data-pf')) { b.disabled = true; const s0 = b.dataset.pf; const ok = await pfPost({ action: 'item', id: b.dataset.id, s: s0 }); pfDraw(!ok ? 'Não consegui salvar. Tente de novo.' : s0 === 'ok' ? 'Anotado: isso fica no seu perfil.' : s0 === 'no' ? 'Descartado: não vamos mais usar essa leitura.' : 'Desfeito.'); return; }
-  if (b.hasAttribute('data-pfnu')) { const t = $('pfNu').value.trim(); if (t.length < 3) { $('pfNu').focus(); return; } b.disabled = true; const ok = await pfPost({ action: 'nuance', txt: t }); pfDraw(ok ? 'Nuance anotada. Ela já vale para o chat e entra na próxima atualização.' : 'Não consegui salvar. Tente de novo.'); return; }
+  if (b.hasAttribute('data-pfnu')) { const t = $('pfNu').value.trim(); if (t.length < 3) { $('pfNu').focus(); return; } b.disabled = true; const ok = await pfPost({ action: 'nuance', txt: t }); PFEDIT = null; pfDraw(ok ? 'Nuance anotada. Ela já vale para o chat e entra na próxima atualização.' : 'Não consegui salvar. Tente de novo.'); return; }
   if (b.hasAttribute('data-pfup')) { b.disabled = true; b.textContent = 'Atualizando…'; const before = PF && PF.updated_at; await pfLoad(true);
     pfDraw(PF && PF.gerado ? 'Perfil atualizado.' : PF && PF.motivo === 'limite' ? 'Seu perfil já foi atualizado hoje. Volte amanhã para uma nova atualização!' : PF && PF.motivo === 'igual' ? 'Nada novo desde a última atualização: converse mais com o curador ou responda ao perfil.' : before ? 'Não consegui atualizar agora. Tente de novo.' : ''); return; }
   if (b.hasAttribute('data-pfdel')) { if (!b.dataset.sure) { b.dataset.sure = '1'; b.textContent = 'Toque de novo para apagar'; return; }

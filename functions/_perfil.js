@@ -76,6 +76,7 @@ export function evidencia(ev, notas = {}) {
   if (ok.length) L.push('ELA CONFIRMOU: ' + ok.map((n) => n.t).join('; '));
   if (no.length) L.push('ELA REJEITOU (não repita): ' + no.map((n) => n.t).join('; '));
   if (fx.length) L.push('CORREÇÕES DELA: ' + fx.map((n) => `${n.t} → "${n.txt}"`).join('; '));
+  if (notas.resumo) L.push(notas.resumo.s === 'ok' ? 'ELA APROVOU ESTE TEXTO DE ANÁLISE (mantenha a essência): "' + notas.resumo.de + '"' : notas.resumo.s === 'no' ? 'ELA RECUSOU ESTE TEXTO DE ANÁLISE (escreva outro, diferente): "' + notas.resumo.de + '"' : 'ELA PEDIU PARA MELHORAR O TEXTO DE ANÁLISE "' + notas.resumo.de + '" ASSIM: "' + notas.resumo.txt + '"');
   if ((notas.nuances || []).length) L.push('NUANCES QUE ELA ACRESCENTOU: ' + notas.nuances.map((x) => '"' + x.txt + '"').join('; '));
   return L.join('\n\n');
 }
@@ -112,7 +113,7 @@ export function paraTela(perfil, notas = {}) {
   const N = notas.itens || {};
   const itens = (perfil.itens || []).filter((i) => !(N[i.id] && N[i.id].s === 'no')).map((i) => ({ ...i, ...(N[i.id] ? { s: N[i.id].s, ...(N[i.id].txt ? { txt: N[i.id].txt } : {}) } : {}) }));
   const rejeitados = Object.entries(N).filter(([, n]) => n.s === 'no').map(([id, n]) => ({ id, t: n.t }));
-  return { resumo: perfil.resumo, itens, referencias: perfil.referencias || [], rejeitados, nuances: notas.nuances || [] };
+  return { resumo: perfil.resumo, itens, referencias: perfil.referencias || [], rejeitados, nuances: notas.nuances || [], resumoNota: notas.resumo && notas.resumo.de === perfil.resumo ? { s: notas.resumo.s, txt: notas.resumo.txt || '' } : null };
 }
 
 // Resposta da pessoa a um item: ok (confirmar), fix (corrigir, com texto), no (rejeitar), '' (desfazer).
@@ -125,6 +126,14 @@ export function anotar(notas = {}, perfil, { id, s, txt } = {}) {
   else if (s === 'fix') { const t2 = cut(txt, PERFIL.NOTA_CHARS); if (t2.length < 3) return null; N[id] = { s, t: item ? item.t : N[id].t, txt: t2, at: new Date().toISOString() }; }
   else return null;
   return { ...notas, itens: N };
+}
+// 13/12/2026 (André): a pessoa aprova, recusa ou melhora o texto de análise do curador (o resumo do perfil).
+export function notaResumo(notas = {}, perfil, { s, txt } = {}) {
+  const de = (perfil && perfil.resumo) || ''; if (!de) return null;
+  if (!s) { const n = { ...notas }; delete n.resumo; return n; }
+  if (s === 'ok' || s === 'no') return { ...notas, resumo: { s, de, at: new Date().toISOString() } };
+  if (s === 'fix') { const t = cut(txt, PERFIL.NOTA_CHARS); if (t.length < 3) return null; return { ...notas, resumo: { s, de, txt: t, at: new Date().toISOString() } }; }
+  return null;
 }
 export function nuance(notas = {}, txt) {
   const t = cut(txt, PERFIL.NOTA_CHARS); if (t.length < 3) return null;
@@ -141,6 +150,7 @@ export function perfilParaChat(row) {
   if (ok.length) L.push('Ela CONFIRMOU no perfil: ' + ok.join('; '));
   if (no.length) L.push('Ela REJEITOU estas leituras (não use): ' + no.join('; '));
   if (fx.length) L.push('Correções dela: ' + fx.join('; '));
+  if (notas.resumo && notas.resumo.s === 'fix') L.push('Como ela descreve o próprio gosto: "' + notas.resumo.txt + '"');
   if ((notas.nuances || []).length) L.push('Nuances que ela escreveu: ' + notas.nuances.slice(-5).map((x) => '"' + x.txt + '"').join('; '));
   return L.join('\n');
 }
