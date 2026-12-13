@@ -6,6 +6,8 @@ const SB_LIB = () => import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@
 if (location.hostname.endsWith('.pages.dev')) location.replace('https://pipocacomfeijao.com.br' + location.pathname + location.search + location.hash);
 // 6F: ao atualizar a página, ela começa no topo (o navegador não devolve a rolagem antiga).
 try { if ('scrollRestoration' in history) history.scrollRestoration = 'manual'; } catch (e) {}
+// 13/12/2026 (André): a página abre sempre do topo
+try { scrollTo(0, 0); addEventListener('load', () => { if (!location.hash || location.hash.startsWith('#comunidade')) scrollTo(0, 0); }, { once: true }); } catch (e) {}
 if (!location.hash) scrollTo(0, 0);
 addEventListener('pageshow', (e) => { if (e.persisted && !location.hash) scrollTo(0, 0); });
 // 10/12/2026 (André, D6): zoom liberado por acessibilidade (antes o gesto de pinça era cancelado aqui).
@@ -2344,6 +2346,7 @@ async function cLoad(q) {
   if (!r.ok) throw Object.assign(new Error('c'), { s: r.status, j });
   return j;
 }
+let C_BOOT = location.hash.startsWith('#comunidade'); // só a 1ª rota de quem abriu a página já na comunidade
 async function cRoute() {
   const h = location.hash;
   if (!h.startsWith('#comunidade')) { if (document.body.classList.contains('cmode')) { document.body.classList.remove('cmode'); cview.hidden = true; render(); } return; }
@@ -2363,6 +2366,8 @@ async function cRoute() {
   } catch (e) {
     cview.innerHTML = `<div class="chead"><a href="#comunidade" class="cbk">← Comunidade</a></div><p class="cwait">${e.s === 404 ? 'Não encontramos esta página.' : e.s === 403 ? 'A comunidade é exclusiva para assinantes.' : 'A comunidade não carregou agora. Tente de novo em instantes.'}</p>`;
   }
+  // 13/12/2026 (André): ao carregar/recarregar a página, ela sempre começa do topo (antes pulava para a comunidade, no fim)
+  if (C_BOOT) { C_BOOT = false; scrollTo(0, 0); return; }
   if (cview.getBoundingClientRect().top < 0 || cview.getBoundingClientRect().top > innerHeight) cview.scrollIntoView();
 }
 function cDraw() {
