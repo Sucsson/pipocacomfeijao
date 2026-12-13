@@ -33,7 +33,8 @@ export const REWARDS = {
   REVIEW: 0,          // 12/12/2026 (André): só a 1ª resenha (FIRST_REVIEW) rende créditos; antes 1 e depois 2. Cada resenha publicada (uma por filme), confirmada depois de REVIEW_HOLD_H horas no ar (André, 09/12/2026)
   REVIEW_DESAFIO: 0,  // 12/12/2026 (André): o Desafio do mês não tem nada a ver com resenha; só a 1ª resenha (de qualquer filme do catálogo) rende
   QUIZ_HIT: 1, QUIZ_MISS: 1, // quiz do Desafio do mês: +1 por acerto, -1 por erro (saldo nunca negativo)
-  ANUAL: 5,           // escolheu o plano ANUAL: +5 de bônus além do presente de assinante (uma vez por pessoa; 12/12/2026, André: era 10)
+  ANUAL: 5,
+  ANUAL_H: 24,        // 13/12/2026 (André): o bônus do Anual só vale assinando em até 24 h depois de completar a Maratona           // escolheu o plano ANUAL: +5 de bônus além do presente de assinante (uma vez por pessoa; 12/12/2026, André: era 10)
   MENSAL: CHAT_MENSAL, // todo mês de assinatura ativa (chave 'mensal:AAAA-MM'; André, 11/12/2026). Concedido em chatStatus (_lib.js).
   DIA1: 0,            // 12/12/2026 (André): desligado; o bônus de +5 é o do plano Anual (era +5 para quem assinava até DIA1_H horas depois da trilha)
   DIA1_H: 24,
@@ -44,7 +45,7 @@ export const PUBLIC_RULES = [
   ...(REWARDS.GIFT > 0 ? [{ k: 'presente', i: '🎁', v: REWARDS.GIFT, s: 'Ao assinar', t: `🎁 Presente de assinante: +${REWARDS.GIFT} créditos ao assinar` }] : []),
   { k: 'mensal', i: '📆', v: REWARDS.MENSAL, s: 'Todo mês (valem até o fim do mês)', t: `📆 Todo mês de assinatura ativa: +${REWARDS.MENSAL} créditos, que valem até o fim do mês (não acumulam)` },
   ...(REWARDS.DIA1 > 0 ? [{ k: 'dia1', i: '⚡', v: REWARDS.DIA1, s: `Assinou até ${REWARDS.DIA1_H} h depois da trilha`, t: `⚡ Assinou até ${REWARDS.DIA1_H} horas depois de fazer a trilha: +${REWARDS.DIA1} créditos extras (uma vez)` }] : []),
-  { k: 'anual', i: '📅', v: REWARDS.ANUAL, s: 'Bônus ao assinar o Anual', t: `📅 Plano Anual: +${REWARDS.ANUAL} créditos de bônus ao assinar (uma vez)` },
+  { k: 'anual', i: '📅', v: REWARDS.ANUAL, s: `Anual em até ${REWARDS.ANUAL_H} h após a Maratona`, t: `📅 Plano Anual: +${REWARDS.ANUAL} créditos de bônus assinando em até ${REWARDS.ANUAL_H} h depois de completar a Maratona (uma vez)` },
   ...(REWARDS.FIRST_REVIEW > 0 ? [{ k: 'resenha', i: '✍️', v: REWARDS.FIRST_REVIEW, s: `Sua 1ª resenha (mín. ${REWARDS.FIRST_REVIEW_LINHAS} linhas)`, t: `✍️ Sua primeira resenha na comunidade, com no mínimo ${REWARDS.FIRST_REVIEW_LINHAS} linhas: +${REWARDS.FIRST_REVIEW} créditos` }] : []),
   ...(REWARDS.REVIEW > 0 ? [{ k: 'resenhas', i: '📝', v: REWARDS.REVIEW, s: 'Cada resenha publicada', t: `📝 Cada resenha publicada (uma por filme): +${REWARDS.REVIEW} créditos` }] : []),
   ...(CONVERSA ? [{ k: 'discussao', i: '💬', v: REWARDS.DISCUSSION, s: `Discussão sua com ${REWARDS.DISCUSSION_PEOPLE} pessoas comentando`, t: `💬 Cada discussão sua que receber comentários de ${REWARDS.DISCUSSION_PEOPLE} pessoas diferentes: +${REWARDS.DISCUSSION} créditos` }] : []), // 10/12/2026: sem discussões por enquanto (CONVERSA em _comunidade.js)
@@ -202,7 +203,12 @@ export async function rewardDia1(env, email, agora = Date.now()) {
   if (!r || !r[0] || !dentroDia1(r[0].created_at, agora)) return -1;
   return rpc(env, 'grant_credits', { p_email: email, p_qty: REWARDS.DIA1, p_kind: 'dia1', p_key: 'dia1', p_note: `Bônus por assinar até ${REWARDS.DIA1_H} h depois da trilha`, p_seen: false }).catch(() => -1);
 }
-export async function rewardAnnual(env, email) {
+// 13/12/2026 (André): o bônus do Anual só vale para quem assina em até ANUAL_H horas depois de completar a Maratona
+// (promo_credits.maratona_at, gravado pelo servidor). Sem exceções: nem renovação nem troca de plano.
+export const dentroAnual = (maratonaAt, quando = Date.now()) => { const t = maratonaAt ? new Date(maratonaAt).getTime() : NaN; return Number.isFinite(t) && quando - t >= 0 && quando - t <= REWARDS.ANUAL_H * 3600e3; };
+export async function rewardAnnual(env, email, opts = {}) {
+  const r = await db(env, `promo_credits?email=eq.${E(String(email).toLowerCase())}&select=maratona_at&limit=1`).catch(() => null);
+  if (!r || !r[0] || !dentroAnual(r[0].maratona_at, opts.quando || Date.now())) return -1;
   return rpc(env, 'grant_credits', { p_email: email, p_qty: REWARDS.ANUAL, p_kind: 'anual', p_key: 'anual', p_note: 'Bônus por escolher o plano Anual', p_seen: false }).catch(() => -1);
 }
 

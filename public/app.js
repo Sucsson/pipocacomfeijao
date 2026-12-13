@@ -496,7 +496,7 @@ let PREV = LS.get('fdc:prev', null); // última prévia bloqueada da conta grát
 const pl = (n, a, b) => (n === 1 ? a : b);
 const PK = () => (ME && ME.picks) || {};
 const extraPicks = () => (PK().paid || 0) + (PK().chat_credits || 0); // compradas antes da Etapa 1: valem no chat
-const BENEFITS = ['Acesso ao catálogo e às informações completas dos filmes.', 'Atendimento personalizado pelo chat, com 3 créditos todo mês (e 5 de bônus no plano Anual).', 'Bastidores e curiosidades cinematográficas.', 'Possibilidade de salvar filmes na sua lista.', 'Funcionalidades de avaliação.', 'Acesso à comunidade.', 'Publicação de resenhas sobre os filmes do catálogo.', 'HYPAR e reconhecimento pelas suas contribuições.', 'Créditos para o chat ao publicar sua primeira resenha e ao indicar amigos que assinam.'];
+const BENEFITS = ['Acesso ao catálogo e às informações completas dos filmes.', 'Atendimento personalizado pelo chat, com 3 créditos todo mês.', 'Bastidores e curiosidades cinematográficas.', 'Possibilidade de salvar filmes na sua lista.', 'Funcionalidades de avaliação.', 'Acesso à comunidade.', 'Publicação de resenhas sobre os filmes do catálogo.', 'HYPAR e reconhecimento pelas suas contribuições.', 'Créditos para o chat ao publicar sua primeira resenha e ao indicar amigos que assinam.'];
 const SOON = []; // recompensas e créditos entraram na Etapa 3B (estão em BENEFITS)
 // 10/12/2026 (André): mensagem depois das 3 indicações grátis = texto da Ordem de Execução; benefícios antes do preço; CTA "Quero descobrir sem limites".
 const PAY_BEN = ['🎲 Descobertas sem limite', '🎬 Catálogo completo', '💬 Chat com o curador', '🎞️ Seu Perfil Cinematográfico'];
@@ -506,7 +506,8 @@ const DIA1 = 0, DIA1_H = 24; // 12/12/2026 (André): bônus de 1º dia desligado
 const dia1Ate = () => { if (!DIA1) return 0; const t = Number(LS.get('pcf:trilhaAt', 0)) || 0, ate = t + DIA1_H * 3600e3; return t && !FULL() && Date.now() < ate ? ate : 0; };
 const dia1HTML = () => { const ate = dia1Ate(); if (!ate) return ''; const d = new Date(ate), hoje = d.toDateString() === new Date().toDateString(); return `<p class="dia1">⚡ Assinando até ${hoje ? 'hoje' : 'amanhã'} às ${d.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })}, você ganha <b>+${DIA1} créditos extras</b> para conversar com o curador.</p>`; };
 // semTopo (conclusão da Maratona, que já tem o próprio título): sem a frase "Você já descobriu três filmes…" (12/12/2026, vídeo de teste)
-const paywallHTML = (semTopo) => `<div class="fbp">${semTopo ? '' : '<p><b>Você já descobriu três filmes fora do óbvio. Mas o acervo tem muito mais esperando por você.</b></p>'}<p>Com a assinatura, suas descobertas não têm limite: explore o catálogo completo, converse com nosso curador e encontre seu próximo filme sempre que quiser.</p><ul class="fbben">${PAY_BEN.map((b) => `<li>${esc(b)}</li>`).join('')}</ul><button type="button" class="ok" data-paywall>Quero descobrir sem limites</button><p class="fbpr">Planos a partir de R$ 9,99/mês no Anual (R$ 119,90 por ano, à vista).</p>${dia1HTML()}</div>`;
+// 13/12/2026 (André): na Maratona completa, a chamada (lead) vem logo acima do botão, sem o parágrafo explicativo
+const paywallHTML = (semTopo, lead) => `<div class="fbp">${semTopo ? '' : '<p><b>Você já descobriu três filmes fora do óbvio. Mas o acervo tem muito mais esperando por você.</b></p>'}${lead ? '' : '<p>Com a assinatura, suas descobertas não têm limite: explore o catálogo completo, converse com nosso curador e encontre seu próximo filme sempre que quiser.</p>'}<ul class="fbben">${PAY_BEN.map((b) => `<li>${esc(b)}</li>`).join('')}</ul>${lead ? `<p class="mprox">${lead}</p>` : ''}<button type="button" class="ok" data-paywall>Quero descobrir sem limites</button><p class="fbpr">Planos a partir de R$ 9,99/mês no Anual (R$ 119,90 por ano, à vista).</p>${dia1HTML()}</div>`;
 function showQuota() {
   quotaEl.classList.remove('fb');
   rollG.hidden = !FULL();
@@ -514,7 +515,7 @@ function showQuota() {
   if (!FULL() && !SORTEIO_GRATIS) pickEl.hidden = true;
   if (FULL()) { quotaEl.hidden = !ME.active || ME.admin; rollB.disabled = false;
     if (ME.active && !ME.admin && ME.until) quotaEl.innerHTML = `⭐ Assinante do acervo completo até <b>${new Date(ME.until).toLocaleDateString('pt-BR')}</b>`
-      + (ME.migrar ? '<button type="button" class="qmig" id="qMig"><span class="qmsh" aria-hidden="true"></span><span class="qmi" aria-hidden="true">🔄</span><span class="qmt"><b>Renove sua assinatura</b><small>Sem cobrança agora · leva 1 minuto</small></span><span class="qmg">🎁 +5 créditos<small>no plano Anual</small></span><span class="qma" aria-hidden="true">›</span></button>' : '');
+      + (ME.migrar ? '<button type="button" class="qmig" id="qMig"><span class="qmsh" aria-hidden="true"></span><span class="qmi" aria-hidden="true">🔄</span><span class="qmt"><b>Renove sua assinatura</b><small>Sem cobrança agora · leva 1 minuto</small></span><span class="qma" aria-hidden="true">›</span></button>' : '');
     if (ME.migrar && $('qMig')) $('qMig').onclick = () => openApoio(false, ME.migrar);
     try { ppDraw(); } catch (e) {} return; }
   rollB.disabled = false;
@@ -550,9 +551,10 @@ var MDESC = -1; // vaga em descoberta enquanto o chat ou os filtros da Maratona 
 const n2 = (i) => '0' + (i + 1);
 const MVAZ = ['Encontre pelo Quiz', 'Encontre conversando no Chat', 'Encontre cruzando os Filtros'];
 const MBTN = ['Resgatar primeiro ingresso', 'Resgatar segundo ingresso', 'Resgatar terceiro ingresso'];
+// 13/12/2026 (André): o ingresso resgatado no design horizontal (canhoto "Maratona PCF"); abaixo, só as ações do card
 function mtkHTML(i, f, st, extra = '') {
   const ic = st === 'resg' ? '✓ ' : st === 'bloq' ? '🔒 ' : st === 'desc' ? '<i class="mdot" aria-hidden="true"></i>' : '';
-  const body = f ? `<ul class="qcards mtkc">${item(qRow(f), true)}</ul>` : `<div class="mtkv"><span aria-hidden="true">🎟️</span><small>${MVAZ[i]}</small>${extra}</div>`;
+  const body = f ? `${tkvTicket(f, 'Maratona PCF', ' mtkt2')}<ul class="qcards mtkc mtkt">${item(qRow(f), true)}</ul>` : `<div class="mtkv"><span aria-hidden="true">🎟️</span><small>${MVAZ[i]}</small>${extra}</div>`;
   return `<div class="mtk st-${st}" data-i="${i}"><div class="mtkh"><b class="mtkn">${n2(i)}</b><span class="mtki" aria-hidden="true">${MTOOL_I[i]}</span><span class="mtko">${MTOOL[i].toUpperCase()}</span><span class="mtkst">${ic}${MSTAT[st]}</span></div><div class="mtkb">${body}</div></div>`;
 }
 // Progressão sempre à vista (no celular fica presa no topo enquanto a pessoa rola os ingressos): 1/3 → 2/3 → 3/3 e o próximo passo.
@@ -617,11 +619,19 @@ function promoChegada() {
   setTimeout(() => { const el = $('mpromo'); if (el && el.scrollIntoView) el.scrollIntoView({ behavior: 'smooth', block: 'center' }); }, 400);
 }
 // Conclusão: os 3 ingressos juntos (acima), o selo MARATONA COMPLETA e o convite com o componente comercial que já existe.
+// 13/12/2026 (André): até quando o Anual dá o bônus (24 h depois de completar a Maratona; o servidor confere de novo ao assinar).
+// Vem do /api/me (anualAte); logo depois de completar, antes do /api/me atualizar, usa a hora da comemoração guardada no aparelho.
+const ANUAL_H = 24;
+function anualAte() {
+  if (FULL()) return 0; const agora = Date.now(), m = ME && ME.anualAte ? Date.parse(ME.anualAte) : 0; if (m > agora) return m;
+  const c = Number(LS.get(QIND_K() + ':cele', 0)) || 0, a = c ? c + ANUAL_H * 3600e3 : 0; return a > agora ? a : 0;
+}
+const ateTxt = (ms) => { const d = new Date(ms), hoje = d.toDateString() === new Date().toDateString(); return `${hoje ? 'hoje' : 'amanhã'} às ${d.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })}`; };
 function mfimHTML() {
   const cele = !LS.get(QIND_K() + ':cele', 0); if (cele) LS.set(QIND_K() + ':cele', Date.now());
   return `<div class="mfim2${cele ? ' cele' : ''}"><p class="mstamp" aria-hidden="true"><span>Maratona completa</span></p><h3>Você desbloqueou seu fim de semana sem perder horas caçando o que assistir!</h3>`
-    + '<p>Sua Maratona Pipoca com Feijão está completa.</p><p class="m3"><b>Três descobertas. Três filmes. Três maneiras de encontrar o que assistir.</b></p><p class="mprox">Para não perder os próximos que virão…</p>'
-    + `${paywallHTML(true)}</div>`;
+    // 13/12/2026 (André): só os textos em vermelho, a oferta e o botão
+    + `<div class="fbp"><p class="mprox">Para não perder os próximos que virão…</p><button type="button" class="ok" data-paywall>Quero descobrir sem limites</button></div></div>`;
 }
 const maraEl = () => quotaEl.querySelector('.mara');
 // 12/12/2026 (André): no celular os 3 ingressos ficam lado a lado e dá para ir de um a outro arrastando, pelas setas, pelos pontinhos
@@ -897,7 +907,12 @@ document.addEventListener('click', (e) => {
   const fr = $('mfres').querySelector('.mtk'), rect0 = fr ? fr.getBoundingClientRect() : null; if (fr) fr.classList.add('stamp'); b.disabled = true;
   setTimeout(() => { const rect = fr ? fr.getBoundingClientRect() : rect0; mfSair(); track('trilha_passo', 5); mFly(rect, 2); }, 380);
 });
-function qLoad(k = QIND_K()) { QIND_LOAD = k; api('/api/trilha').then((r) => r.json()).then((j) => { const l = (j.films && j.films.length ? j.films : j.film ? [j.film] : []).concat(j.outras || []).filter((x, i, a) => x && a.findIndex((y) => y.t === x.t) === i).slice(0, 3); QIND_DONE = k; if (l.length) LS.set(QIND_K(), l); showQuota(); }).catch(() => { QIND_DONE = k; showQuota(); }); }
+// 13/12/2026 (André): ao atualizar a página, a resposta pode chegar incompleta (sessão ainda carregando) e a vaga mostrava
+// "Não consegui mostrar este filme" por um instante. Agora tenta de novo em silêncio (até 4 vezes) antes de mostrar o erro.
+let QIND_TRY = 0;
+function qLoad(k = QIND_K()) { if (QIND_LOAD !== k) QIND_TRY = 0; QIND_LOAD = k; const need = 3 - (+String(k).split('|')[1] || 0);
+  const fim = (l) => { if (l.length) LS.set(QIND_K(), l); if (l.length < need && QIND_TRY < 4 && QIND_LOAD === k) { QIND_TRY++; setTimeout(() => { if (QIND_LOAD === k && QIND_DONE !== k) qLoad(k); }, 700 * QIND_TRY); return; } QIND_DONE = k; showQuota(); };
+  api('/api/trilha').then((r) => r.ok ? r.json() : {}).then((j) => { const l = (j.films && j.films.length ? j.films : j.film ? [j.film] : []).concat(j.outras || []).filter((x, i, a) => x && a.findIndex((y) => y.t === x.t) === i).slice(0, 3); if (l.length) { LS.set(QIND_K(), l); showQuota(); } fim(l); }).catch(() => fim([])); }
 // Os 3 filmes da conta grátis (GET /api/trilha), guardados neste aparelho para a página abrir já com eles.
 const QIND_K = () => 'pcf:qind:' + (SESSION && SESSION.user ? SESSION.user.id : '');
 let QIND_LOAD = '', QIND_DONE = '';
@@ -1447,8 +1462,10 @@ function openApoio(paywall, mig) { track('assinar'); $('subMsg').textContent = '
   { const fund = !!(MIG && MIG.fundador), pf = document.querySelector('#dApoio .pl-fund'); if (pf) pf.hidden = !fund; document.querySelector('#dApoio .pl-mensal').hidden = fund;
     const n = $('migNota'); n.hidden = !MIG;
     if (MIG) { const d = MIG.ate ? new Date(new Date(MIG.ate).getTime() - 3 * 864e5) : null; const quando = d && d > Date.now() ? d.toLocaleDateString('pt-BR') : 'hoje';
-      n.innerHTML = `🔄 <b>Renovação da sua assinatura</b> (o Pipoca com Feijão agora recebe pela conta da empresa). <b>Nada é cobrado agora:</b> a nova assinatura começa em <b>${esc(quando)}</b>, quando a atual renovaria, e a atual é cancelada sozinha. Seu acesso continua igual.<br>🎁 <b>Escolhendo o Anual, você ganha +5 créditos no chat.</b>`; }
-    document.querySelector('#dApoio .pl-anual .plg').textContent = MIG ? '🎁 +5 créditos' : '🎁 +5 créditos'; $('anualBon').hidden = !!MIG; }
+      n.innerHTML = `🔄 <b>Renovação da sua assinatura</b> (o Pipoca com Feijão agora recebe pela conta da empresa). <b>Nada é cobrado agora:</b> a nova assinatura começa em <b>${esc(quando)}</b>, quando a atual renovaria, e a atual é cancelada sozinha. Seu acesso continua igual.`; }
+    // 13/12/2026 (André): o +5 do Anual só vale assinando em até 24 h depois de completar a Maratona (sem exceções)
+    { const ate = anualAte(), pg = document.querySelector('#dApoio .pl-anual .plg'), ab = $('anualBon'); pg.textContent = `🎁 +${RWD.anual || 5} créditos`; pg.hidden = !ate;
+      ab.hidden = !ate; if (ate) ab.innerHTML = `🎁 Assine o Plano Anual em até 24h e ganhe <b>+${RWD.anual || 5} créditos</b> para usar no chat`; } }
   { const an = document.querySelector('#dApoio input[name="plano"][value="anual"]'); if (an) { an.checked = true; mostraPlano(); } } // abre sempre com o Anual marcado
   { const me = $('subMpEmail'); if (!me.value && SESSION && SESSION.user && SESSION.user.email) me.value = SESSION.user.email; me.placeholder = SESSION ? 'E-mail da sua conta do Mercado Pago' : 'E-mail da sua conta do Mercado Pago';
     // O campo do e-mail do Mercado Pago fica recolhido: só aparece para quem toca em "usa outro e-mail?" (ou já tinha trocado antes).
@@ -1944,7 +1961,7 @@ async function openWallet() {
   // 12/12/2026 (André): os créditos do mês valem até o fim do mês (não acumulam); os outros não expiram
   if (j.doMes > 0 && j.mes) { const [yy, mm] = j.mes.split('-').map(Number), ult = new Date(Date.UTC(yy, mm, 0)).getUTCDate(); h += `<p class="msg wmes">📆 ${j.doMes} ${j.doMes === 1 ? 'crédito do mês vale' : 'créditos do mês valem'} até ${ult}/${String(mm).padStart(2, '0')} (são usados primeiro). Os outros não expiram.</p>`; }
   h += `<p class="msg" style="margin:0">Seus créditos são conquistados aqui dentro${(j.packs || []).length ? ' (e, se tiver pressa, dá para comprar um pacote)' : ''}. Cada filme indicado pelo chat usa 1 crédito; perguntas e dúvidas não gastam. Os créditos do mês valem até o fim do mês; os outros não expiram.</p>`;
-  if (!j.sub) h += `<div class="wref"><p><b>Ganhar créditos é um benefício de assinante.</b> Assinando, você recebe ${RWD.mensal || 3} créditos todo mês${RWD.anual ? ` (e ${RWD.anual} de bônus no plano Anual)` : ''} e passa a ganhar mais participando.</p><button type="button" class="ok wide" data-paywall>⭐ Conhecer a assinatura</button></div>`;
+  if (!j.sub) h += `<div class="wref"><p><b>Ganhar créditos é um benefício de assinante.</b> Assinando, você recebe ${RWD.mensal || 3} créditos todo mês e passa a ganhar mais participando.</p><button type="button" class="ok wide" data-paywall>⭐ Conhecer a assinatura</button></div>`;
   h += `<h4>Como ganhar créditos</h4><ul class="wrules">${j.rules.map((r) => r.v ? `<li title="${esc(r.t)}"><i aria-hidden="true">${r.i || ''}</i><b>+${r.v}</b><span>${esc(r.s)}</span></li>` : `<li class="wrt"><span>${esc(r.t)}</span></li>`).join('')}<li class="wsoon"><i aria-hidden="true">✨</i><b>Em breve</b><span>novas formas de ganhar</span></li></ul>`;
   h += `<p class="msg wmuda" style="margin:6px 0 0;font-size:12.5px">ℹ️ As regras e os valores para ganhar créditos podem mudar. Créditos que você já ganhou continuam na sua carteira.</p>`;
   if (j.ref) {
@@ -2787,18 +2804,22 @@ function tkvCabe() {
   fit(); requestAnimationFrame(fit); setTimeout(fit, 350); try { document.fonts.ready.then(fit); } catch (e) {} if (!window.__tkvR) { window.__tkvR = 1; addEventListener('resize', () => { if (dTrilha.classList.contains('tramigo')) tkvCabe(); }); }
 }
 function amigoHTML(f) {
-  const n = String(hsh(f.t) % 900000 + 100000), ps = [...(f.p || 'E')].filter((c) => PREM[c]); if (!ps.length) ps.push('E');
-  const c1 = PREM[ps[0]][0], c2 = PREM[ps[1] || ps[0]][0], gd = []; gd[22] = f.fe; const g = grauHTML(gd);
-  const m = [f.c, f.g, f.m ? durTxt([0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, f.m]) : '', f.r != null ? 'IMDb ' + Number(f.r).toFixed(1).replace('.', ',') : ''].filter(Boolean).join(' · ');
-  const o = f.o && !sameT(base(f.t), f.o) ? `<span class="tor">${esc(f.o)}</span>` : '';
   const pe = FULL() ? '<p>Ele está no acervo completo: procure pelo nome no catálogo.</p><button type="button" class="trgo gold" data-close-tr>Explorar o acervo</button>'
     : '<p><b>E o seu próximo filme?</b> 3 indicações grátis</p><button type="button" class="trgo gold" data-trstart>Descobrir os meus filmes</button>';
   // 13/12/2026 (André): na horizontal, como os ingressos do site (canhoto à direita), com assinatura própria: canhoto dourado,
   // selo "Para você" e o carimbo de quem indica (a curadoria do Pipoca com Feijão)
-  return `<p class="tkvk">Te mandaram uma indicação 🎟️</p><p class="tkvq">Um filme que foge do óbvio</p>`
-    + `<div class="tkv pop-in" style="--c1:${c1};--c2:${c2}"><div class="tkvm">${filmArt(f.t, f.p, f.y, f.l, false, false)}<div class="tkvb"><p class="tkk">Uma indicação do Pipoca com Feijão</p><h4>${esc(base(f.t))}${f.y ? ` <small>(${f.y})</small>` : ''}</h4>${o || g ? `<div class="gfr">${o}${g}</div>` : ''}<p class="sy">${esc(f.s || '')}</p>${f.cu ? `<p class="cu"><b>Por que indicamos:</b> ${esc(f.cu)}</p>` : ''}<p class="m">${esc(m)}</p></div></div>`
-    + `<div class="tkvs2" aria-hidden="true"><span class="tkvselo"><i>Para</i>você</span><b>Indicação especial</b><small>Nº ${n}</small></div></div>`
+  return `<p class="tkvq">Um filme que foge do óbvio</p>` // 13/12/2026 (André): sem o "Te mandaram uma indicação"
+    + tkvTicket(f, 'Indicação especial', ' pop-in')
     + `<div class="tkvs">${pe}</div>`;
+}
+// 13/12/2026 (André): o ingresso horizontal (canhoto dourado à direita) serve à indicação recebida e aos 3 ingressos da Maratona
+function tkvTicket(f, stub, cls = '') {
+  const n = String(hsh(f.t) % 900000 + 100000), ps = [...(f.p || 'E')].filter((c) => PREM[c]); if (!ps.length) ps.push('E');
+  const c1 = PREM[ps[0]][0], c2 = PREM[ps[1] || ps[0]][0], gd = []; gd[22] = f.fe; const g = grauHTML(gd);
+  const m = [f.c, f.g, f.m ? durTxt([0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, f.m]) : '', f.r != null ? 'IMDb ' + Number(f.r).toFixed(1).replace('.', ',') : ''].filter(Boolean).join(' · ');
+  const o = f.o && !sameT(base(f.t), f.o) ? `<span class="tor">${esc(f.o)}</span>` : '';
+  return `<div class="tkv${cls}" style="--c1:${c1};--c2:${c2}"><div class="tkvm">${filmArt(f.t, f.p, f.y, f.l, false, false)}<div class="tkvb"><p class="tkk">Uma indicação do Pipoca com Feijão</p><h4>${esc(base(f.t))}${f.y ? ` <small>(${f.y})</small>` : ''}</h4>${o || g ? `<div class="gfr">${o}${g}</div>` : ''}<p class="sy">${esc(f.s || '')}</p>${f.cu ? `<p class="cu"><b>Por que indicamos:</b> ${esc(f.cu)}</p>` : ''}<p class="m">${esc(m)}</p></div></div>`
+    + `<div class="tkvs2" aria-hidden="true"><span class="tkvselo"><i>Para</i>você</span><b>${esc(stub)}</b><small>Nº ${n}</small></div></div>`;
 }
 function ticketHTML(f, why, full, demo, k) {
   const d = [f.t, '', 0, '', f.y], n = String(hsh(f.t) % 900000 + 100000);
@@ -2876,7 +2897,7 @@ function trNextHTML(nf = 1) {
   const P = PK(), n = (P.chat_left || 0) + extraPicks();
   if (nf > 1 && !P.chat_left) return `<div class="trnext trpay">${paywallHTML()}</div>`;
   return n ? `<div class="trnext">Você ainda tem <b>${n} ${pl(n, 'indicação', 'indicações')}</b> pelo chat: conte o que está a fim de ver e receba uma indicação sob medida.<button type="button" class="ok" data-tr-chat>💬 Pedir minha próxima indicação</button></div>`
-    : `<div class="trnext">Quer mais? Com a assinatura, você tem indicações ilimitadas e o catálogo completo.<button type="button" class="ok" data-paywall>⭐ Conhecer a assinatura</button></div>`;
+    : ''; // 13/12/2026 (André): sem o "Conhecer a assinatura" depois do 1º ingresso (a Maratona conduz ao próximo)
 }
 // ---------- 12/12/2026 (André, funil da Maratona): cada ingresso por uma ferramenta ----------
 // 1º pelo Quiz (trilha de 7 perguntas) → 2º pelo Chat (conversa em 2 seções: entender o momento e refinar) →
