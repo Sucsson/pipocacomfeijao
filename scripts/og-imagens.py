@@ -43,11 +43,8 @@ COMPOE = """async (row) => {
   c.beginPath(); c.roundRect(x, y, cw, hh, 10 * 2.55 * s); c.fill(); c.restore();
   // 13/12/2026 (André): card com um leve desfoque, para instigar a abrir o link; no meio, o convite para descobrir
   c.save(); c.beginPath(); c.roundRect(x, y, cw, hh, 10 * 2.55 * s); c.clip(); c.filter = 'blur(2.2px)'; c.drawImage(img, r.X, r.Y, r.CW, r.CH, x - 4, y - 4, cw + 8, hh + 8); c.filter = 'none';
-  c.fillStyle = 'rgba(18,11,9,.22)'; c.fillRect(x, y, cw, hh); c.restore();
-  { c.font = '800 28px "Barlow Condensed"'; c.letterSpacing = '1.5px'; const t = 'ABRA E DESCUBRA O FILME  ›', tw = c.measureText(t).width + 56, th = 58, tx = x + (cw - tw) / 2, ty = y + (hh - th) / 2;
-    c.save(); c.shadowColor = 'rgba(0,0,0,.5)'; c.shadowBlur = 24; c.shadowOffsetY = 8; c.beginPath(); c.roundRect(tx, ty, tw, th, th / 2);
-    const gg = c.createLinearGradient(tx, ty, tx + tw, ty + th); gg.addColorStop(0, '#ffd76a'); gg.addColorStop(1, '#e0a526'); c.fillStyle = gg; c.fill(); c.restore();
-    c.fillStyle = '#4a1a05'; c.fillText(t, tx + 28, ty + 39); c.letterSpacing = '0px'; }
+  c.fillStyle = 'rgba(18,11,9,.12)'; c.fillRect(x, y, cw, hh); c.restore();
+  // (13/12/2026: sem selo por cima; só o desfoque)
   const L = 54, TW = x - L - 30;
   c.fillStyle = '#f6e7cf'; c.font = 'italic 800 64px "Barlow Condensed"'; c.fillText('PIPOCA', L, 200);
   c.fillStyle = '#f1c27d'; c.fillText('COM FEIJÃO', L, 262);
