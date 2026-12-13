@@ -10,7 +10,7 @@ const as = H.slice(H.indexOf('<section class="vsec assin"'), H.indexOf('</sectio
 const mes = brl(Math.ceil((PLANOS.anual.valor / 12) * 100) / 100);
 
 ok(as.includes(`<b>R$ ${mes}</b>/mês`) && as.includes(`Cobrado <b>R$ ${brl(PLANOS.anual.valor)}</b> uma vez por ano`), `Anual com R$ ${mes}/mês em destaque e o total à vista logo abaixo`);
-ok(/Melhor custo-benefício · Economize 35%/.test(as) && !/Mais escolhido/.test(as), 'selo do Anual sem afirmar "mais escolhido" (não há dado para isso)');
+ok(/Melhor custo-benefício · Economize 33%/.test(as) && !/Mais escolhido/.test(as), 'selo do Anual sem afirmar "mais escolhido" (não há dado para isso)');
 ok(as.includes(`Assinar o Anual · R$ ${brl(PLANOS.anual.valor)}/ano`) && as.includes(`Assinar o Mensal · R$ ${brl(PLANOS.mensal.valor)}/mês`), 'botões dizem o plano e o valor cobrado');
 ok(/3 créditos de atendimento personalizado com o curador todo mês \+ 5 de bônus ao assinar/.test(as) && /3 créditos de atendimento personalizado com o curador todo mês</.test(as), 'créditos como atendimento com o curador: 3 por mês, +5 de bônus no Anual (12/12/2026)');
 ok(/<b>3 créditos todo mês<\/b> de assinatura e, no Anual, <b>5 de bônus<\/b>/.test(as) && /ganha créditos de graça ao publicar resenhas e indicar amigos/.test(as) && /Cada filme indicado pelo curador usa 1 crédito/.test(as), 'créditos como bônus, sem esconder a regra de 1 por filme indicado');

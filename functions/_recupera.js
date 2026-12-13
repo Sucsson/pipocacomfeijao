@@ -72,7 +72,7 @@ export function textoRecup(n, f) {
     cta: ['Conhecer o acervo completo', `${f.site}/assinatura${utm()}`],
   };
   return {
-    subject: `Menos de R$ 8,50 por mês para nunca mais travar na escolha do filme`,
+    subject: `Por R$ 10 por mês para nunca mais travar na escolha do filme`,
     titulo: '⭐ Seu próximo filme sem depender de sorte',
     paras: [
       'Quando o seu tempo livre da semana é curto, errar a escolha de um filme pode custar seu único momento de lazer.',

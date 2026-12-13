@@ -742,3 +742,4 @@ A Maratona (jornada dos 3 ingressos) é só o mecanismo de aquisição, coleta d
 - 13/12/2026: Comunidade: filtro Em destaque · Recentes · Por filme; Por filme lista só os filmes que já têm resenha (lista completa vinda do servidor), com a quantidade.
 - 13/12/2026: ao carregar ou recarregar, a página começa do topo (antes, com #comunidade no endereço, pulava para o fim).
 - 13/12/2026: indicação de amigo passou de 10 para 5 créditos (REWARDS.REFERRAL; carteira, perguntas frequentes, Termos e testes).
+- 13/12/2026: novos preços: Mensal R$ 14,90/mês e Anual R$ 119,90/ano (R$ 10,00/mês arredondado para cima, economia de 33%, R$ 58,90/ano). Assinaturas já existentes continuam no valor gravado no Mercado Pago. Pacotes de créditos (5 por 9,90; 10 por 12,90) não mudaram.

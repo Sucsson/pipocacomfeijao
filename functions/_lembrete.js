@@ -6,8 +6,8 @@ const brData = (t) => { try { return new Date(t).toLocaleDateString('pt-BR', { t
 export const ASSUNTO = 'Sua assinatura do Pipoca com Feijão: renove na nossa nova conta (sem cobrança agora)';
 export function textoLembrete({ fundador, ate }) {
   const planos = fundador
-    ? 'Como fundador, você escolhe entre manter o Mensal de fundador (R$ 9,99 por mês) ou passar para o Anual (R$ 99,90 por ano).'
-    : 'Você escolhe entre o Mensal (R$ 12,90 por mês) e o Anual (R$ 99,90 por ano).';
+    ? 'Como fundador, você escolhe entre manter o Mensal de fundador (R$ 9,99 por mês) ou passar para o Anual (R$ 119,90 por ano).'
+    : 'Você escolhe entre o Mensal (R$ 14,90 por mês) e o Anual (R$ 119,90 por ano).';
   const quando = ate ? ` (${brData(ate)})` : '';
   return [
     'Olá!',

@@ -62,7 +62,7 @@ ok(Math.abs(ini - (Date.now() + 17 * D)) < 60e3 && r.j.inicio, 'a nova só come�
 ok(T.subscriptions.find((s) => s.email === 'fund@ex.com').status === 'authorized' && lib.subActive(T.subscriptions.find((s) => s.email === 'fund@ex.com')), 'abrir o checkout não mexe no acesso do fundador');
 r = await call({ plano: 'anual' }, 'tokF');
 const novaA = [...CONTAS.NOVA.values()].pop();
-ok(r.s === 200 && novaA.auto_recurring.transaction_amount === 99.9 && novaA.auto_recurring.frequency === 12 && novaA.auto_recurring.start_date, 'ou escolhe o Anual (R$ 99,90), também começando na data da renovação');
+ok(r.s === 200 && novaA.auto_recurring.transaction_amount === 119.9 && novaA.auto_recurring.frequency === 12 && novaA.auto_recurring.start_date, 'ou escolhe o Anual (R$ 119,90), também começando na data da renovação');
 ok(CONTAS.NOVA.get(nova.id).status === 'cancelled', 'o checkout anterior não pago é cancelado (só vale o último)');
 
 // 4. Pagou na conta nova: a antiga é cancelada sozinha, sem perder o acesso
@@ -98,8 +98,8 @@ ok((await hook.onRequestPost({ request: await hreq('segantiga'), env })).status 
 ok((await hook.onRequestPost({ request: await hreq('outro'), env })).status === 401, 'aviso com assinatura falsa: recusado');
 
 // 7b. Novos assinantes: Anual ganha +10; Mensal não
-CONTAS.NOVA.set('NA1', { id: 'NA1', status: 'authorized', external_reference: 'anual@ex.com', payer_email: 'anual@ex.com', next_payment_date: iso(Date.now() + 365 * D), auto_recurring: { frequency: 12, frequency_type: 'months', transaction_amount: 99.9 } });
-CONTAS.NOVA.set('NM1', { id: 'NM1', status: 'authorized', external_reference: 'mensal@ex.com', payer_email: 'mensal@ex.com', next_payment_date: iso(Date.now() + 30 * D), auto_recurring: { frequency: 1, frequency_type: 'months', transaction_amount: 12.9 } });
+CONTAS.NOVA.set('NA1', { id: 'NA1', status: 'authorized', external_reference: 'anual@ex.com', payer_email: 'anual@ex.com', next_payment_date: iso(Date.now() + 365 * D), auto_recurring: { frequency: 12, frequency_type: 'months', transaction_amount: 119.9 } });
+CONTAS.NOVA.set('NM1', { id: 'NM1', status: 'authorized', external_reference: 'mensal@ex.com', payer_email: 'mensal@ex.com', next_payment_date: iso(Date.now() + 30 * D), auto_recurring: { frequency: 1, frequency_type: 'months', transaction_amount: 14.9 } });
 await lib.syncPreapproval(env, 'NA1'); await lib.syncPreapproval(env, 'NM1'); await lib.syncPreapproval(env, 'NA1');
 ok(cred('anual@ex.com') === 5, 'novo assinante no Anual ganha +5 créditos (além dos 5 de boas-vindas), uma vez só');
 ok(cred('mensal@ex.com') === 0, 'novo assinante no Mensal não ganha o bônus do Anual');

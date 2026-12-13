@@ -123,7 +123,7 @@ export function projecaoPlanos(B, agendadas = [], meses = 12) {
     premissas: [
       `Churn mensal: ${pct(c)}% (cancelamentos dos últimos 90 dias: ${ch.cancelamentos}). Mensal e fundador: a cada cobrança, ${pct(1 - c)}% de chance de continuar. Anual: só sai na renovação, com ${pct(fica12)}% de chance de renovar.`,
       `Novos assinantes por mês: ${String(NV.porMes).replace('.', ',')} (média dos últimos 90 dias: ${NV.n}), ${pct(NV.pct.mensal)}% no Mensal e ${pct(NV.pct.anual)}% no Anual (como chegaram nesses 90 dias${NV.n ? '' : '; sem novos, conta tudo como Mensal'}). O plano de fundador não é vendido a quem chega.`,
-      `Caixa bruto (sem as taxas do Mercado Pago): o Anual entra inteiro (R$ 99,90) no mês da cobrança. ${C.agendadas ? `Inclui ${C.agendadas} ${C.agendadas === 1 ? 'renovação já agendada' : 'renovações já agendadas'} na conta do CNPJ, a partir da data da 1ª cobrança nova.` : 'Nenhuma renovação agendada na conta do CNPJ considerada.'}`,
+      `Caixa bruto (sem as taxas do Mercado Pago): o Anual entra inteiro (R$ 119,90) no mês da cobrança. ${C.agendadas ? `Inclui ${C.agendadas} ${C.agendadas === 1 ? 'renovação já agendada' : 'renovações já agendadas'} na conta do CNPJ, a partir da data da 1ª cobrança nova.` : 'Nenhuma renovação agendada na conta do CNPJ considerada.'}`,
       'Sem reajuste de preço, sem sazonalidade e sem campanhas novas. É uma estimativa, não receita garantida.',
     ],
     confianca: Object.keys(B.first).length >= 30 ? 'media' : 'baixa',
