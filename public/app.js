@@ -2837,7 +2837,8 @@ if (window.__FILME && window.__FILME.t) {
   setTimeout(() => { try { TR = { i: 0, ph: 'amigo', a: [], film: window.__FILME }; openD(dTrilha); trDraw(); track('filme_link', 0, window.__FILME.t); } catch (e) {} }, 0);
   try { history.replaceState(null, '', '/' + location.search + location.hash); } catch (e) {}
 }
-document.querySelectorAll('[data-demo]').forEach((el) => { try { el.innerHTML = ticketHTML(DEMO.f, DEMO.why, false, true); } catch (e) {} });
+// 13/12/2026 (André): o exemplo da página inicial segue a regra geral dos ingressos (horizontal, canhoto "Maratona PCF")
+document.querySelectorAll('[data-demo]').forEach((el) => { try { el.innerHTML = tkvTicket({ ...DEMO.f, cu: 'Experimento psicológico, um clássico e cinema latino-americano.' }, 'Maratona PCF', ' tkdemo'); } catch (e) {} });
 // 11/12/2026 (Plano do funil, seção 8): prova social REAL (trechos de resenhas da comunidade, functions/_provas.js).
 // Sem resenhas suficientes, a seção continua escondida. Assinantes não veem (CSS: body:not(.guest)).
 (async () => {
