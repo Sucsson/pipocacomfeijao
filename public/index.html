@@ -2255,16 +2255,19 @@ dialog.md.trilha .trbody{padding:0 18px}
 @media(prefers-reduced-motion:reduce){.trfj i{animation:none!important}}
 /* 13/12/2026 (André): sorteio pelo meu gosto volta a ter a moldura dourada em destaque */
 .pick.gosto,.pick.gosto.g-jao{border:3px solid #f0c43c!important;box-shadow:0 0 0 4px rgba(240,196,60,.28),0 0 28px rgba(240,196,60,.35),0 14px 34px rgba(0,0,0,.35)!important}
-/* 13/12/2026 (André): botões do card padronizados: 1ª linha só os círculos (👍 👎 🎬 💬 📤) com o ✏️ de corrigir no canto direito;
-   2ª linha Salvar e Onde assistir (Onde assistir no tamanho atual) */
+/* 13/12/2026 (André): botões do card: 1ª linha 👍 👎 Salvar · 2ª linha Onde assistir e Resenhas · 3ª linha bolinhas 🎬 📤 e o ✏️ de
+   corrigir no canto direito. Onde assistir no tamanho atual. */
 .acts{align-items:center;column-gap:8px!important;row-gap:10px!important}
-.acts>.ico{order:1!important}.acts>.bsb{order:2!important}.acts>.cmb{order:3!important}.acts>.shb{order:4!important}
-.acts>.corr{order:5!important;margin-left:auto!important}
-.acts>.brk{order:6!important;flex-basis:100%!important;height:0!important;display:block!important}
-.acts>.save{order:7!important}.acts>.watch{order:8!important}
-.acts>.ico,.acts>.bsb,.acts>.cmb,.acts>.shb,.acts>.corr{flex:0 0 44px!important;width:44px!important;height:44px!important;min-width:0!important;min-height:0!important;padding:0!important;display:inline-grid!important;place-items:center;border-radius:50%!important}
-.acts>.save{flex:0 0 auto!important;min-height:40px!important}
-.mtkc .acts{column-gap:6px!important}.mtkc .acts>.ico,.mtkc .acts>.bsb,.mtkc .acts>.cmb,.mtkc .acts>.shb,.mtkc .acts>.corr{flex-basis:40px!important;width:40px!important;height:40px!important}
+.acts>.ico{order:1!important}.acts>.save{order:3!important;flex:0 0 auto!important;min-height:40px!important}
+.acts>.brk{order:4!important;flex-basis:100%!important;height:0!important;display:block!important}
+.acts>.watch{order:5!important}.acts>.cmb{order:6!important}
+.acts>.brk2{order:7!important}
+.acts>.bsb{order:8!important}.acts>.shb{order:9!important}
+.acts>.corr{order:10!important;margin-left:auto!important}
+.acts>.ico,.acts>.bsb,.acts>.shb,.acts>.corr{flex:0 0 42px!important;width:42px!important;height:42px!important;min-width:0!important;min-height:0!important;padding:0!important;display:inline-grid!important;place-items:center;border-radius:50%!important}
+.acts>.cmb{flex:0 0 auto!important;width:auto!important;min-width:0!important;min-height:34px!important;height:auto!important;padding:0 12px!important;border-radius:999px!important;display:inline-flex!important;align-items:center;gap:6px;font:600 12.5px Inter,sans-serif!important}
+.acts>.cmb:not(.has)::after{content:"Resenhas"}
+.acts>.brk2:last-child,.acts>.brk2:nth-last-child(1){display:none!important}
 </style>
 </head>
 <body class="guest visitor"><script>/* 10/12/2026: /assinatura mostra só a página de vendas */if(/^\/assinatura\/?$/.test(location.pathname)){document.body.classList.add("salespage");document.title="Assinatura e planos · Pipoca com Feijão";}</script><script>/* 08/12/2026: aplica o último login salvo antes do primeiro desenho da tela (sem piscar "Entrar" ao atualizar) */try{var t=0;for(var i=0;i<localStorage.length;i++)if(/^sb-.*-auth-token$/.test(localStorage.key(i)))t=1;var m=t&&JSON.parse(localStorage.getItem("fdc:me")||"null");if(m&&m.loggedIn){var b=document.body;b.classList.remove("visitor");if(m.admin||m.active)b.classList.remove("guest");b.classList.add("pre");}}catch(e){}</script><script>/* 11/12/2026 (André): 1ª página de quem nunca resgatou um ingresso (e de quem vem do Instagram): só a marca, o título, o botão e o microtexto. Depois do 1º ingresso, a página completa. */try{var ua=navigator.userAgent||"",B=document.body,ig=/Instagram|FBAN|FBAV|FB_IAB|FBIOS|Threads|TikTok|musical_ly|Bytedance/i.test(ua)||/[?&]utm_source=instagram\b/i.test(location.search),ja=!!localStorage.getItem("pcf:resgatou")||/"pv"/.test(localStorage.getItem("fdc:trilha")||"");if(B.classList.contains("visitor")&&!B.classList.contains("salespage")&&!/[?&](trilha|ref|creditos|renovar|v)=|^\/f\//.test(location.search+location.pathname)&&(ig||!ja)){B.classList.add("entrada");if(ig)B.classList.add("igmode");}}catch(e){}</script>
@@ -2465,5 +2468,5 @@ dialog.md.trilha .trbody{padding:0 18px}
 <p class="legal">Ao entrar, você concorda com os <a href="/termos.html" target="_blank">Termos de Uso e a Política de Privacidade</a>.</p>
 <p class="msg" id="lgMsg" role="status"></p>
 <div class="mdsp" aria-hidden="true"></div></dialog>
-<script type="module" src="/app.js?v=20261213o"></script>
+<script type="module" src="/app.js?v=20261213p"></script>
 </body></html>
