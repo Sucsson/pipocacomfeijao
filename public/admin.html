@@ -540,9 +540,9 @@ function drawAI(ch, act) {
     if (r.ok) { ch.credito = { ...r.credito, usd: null }; ch.saldo = r.saldo; drawAI(ch, act); drawAvisos(); } else document.getElementById('aiMsg').textContent = 'Confira os valores (mês e comprados em US$, dia de 1 a 28).'; };
 }
 // Custos em % e por usuário (este mês, sem os testes do dono): de onde vem o custo, quanto cada tipo de conta custa
-// em média e quanto isso pesa na mensalidade (plano mensal vigente, R$ 12,90). Valores em reais (aiCost já converte com o dólar USD).
-// A receita do mês usa o MRR da Visão geral (soma do valor mensal de cada pagante: mensal 12,90 · anual 99,90 ÷ 12 · fundador 9,99) quando ele já carregou.
-const MENS = 12.90;
+// em média e quanto isso pesa na mensalidade (plano mensal vigente, R$ 14,90). Valores em reais (aiCost já converte com o dólar USD).
+// A receita do mês usa o MRR da Visão geral (soma do valor mensal de cada pagante: mensal 14,90 · anual 119,90 ÷ 12 · fundador 9,99) quando ele já carregou.
+const MENS = 14.90;
 function aiShare(rows, act) {
   const pct = (a, b) => (b ? (a / b * 100).toLocaleString('pt-BR', { maximumFractionDigits: 1 }) + '%' : '—');
   const r$ = (v) => 'R$ ' + v.toLocaleString('pt-BR', { minimumFractionDigits: v < 1 ? 3 : 2, maximumFractionDigits: v < 1 ? 3 : 2 });
@@ -745,7 +745,7 @@ function drawBizCharts(j) {
   const box = (t, h, note) => `<div><h3>${t}</h3>${h}${note ? `<p class="mnote">${note}</p>` : ''}</div>`;
   document.getElementById('bizCharts').innerHTML = `<h2>Evolução mês a mês</h2><p class="msg">O mês atual aparece mais apagado (vai até hoje). Passe o dedo ou o mouse nas barras para ver o valor. A tabela com todos os números está no Financeiro.</p><div class="chg">
     ${box('Receita recebida (bruto)', bars(M, [{ key: 'bruto', label: 'Recebido', color: C1 }], (v) => 'R$ ' + nf(v)))}
-    ${box('Recebido × previsto', bars(M, [{ key: 'bruto', label: 'Recebido', color: C1 }, { key: 'previsto', label: 'Previsto', color: C2 }], (v) => 'R$ ' + nf(v)), 'Previsto = MRR no começo do mês (mensal R$ 12,90, fundador R$ 9,99, anual R$ 99,90 ÷ 12) (o que deveria entrar). Não é receita recebida.')}
+    ${box('Recebido × previsto', bars(M, [{ key: 'bruto', label: 'Recebido', color: C1 }, { key: 'previsto', label: 'Previsto', color: C2 }], (v) => 'R$ ' + nf(v)), 'Previsto = MRR no começo do mês (mensal R$ 14,90, fundador R$ 9,99, anual R$ 119,90 ÷ 12) (o que deveria entrar). Não é receita recebida.')}
     ${box('Assinantes pagantes (fim do mês)', bars(M, [{ key: 'pagantes', label: 'Pagantes', color: C1 }]))}
     ${box('Novos assinantes × cancelamentos', bars(M, [{ key: 'novos', label: 'Novos', color: C1 }, { key: 'cancelamentos', label: 'Cancelamentos', color: C2 }]))}
     ${box('Cadastros', bars(M, [{ key: 'cadastros', label: 'Cadastros', color: C1 }]))}
@@ -1518,7 +1518,7 @@ async function drawPlanos() {
   (globalThis.PD ||= {}).planos = j; const T = j.hoje, M = j.meses || [], low = j.jaPagaram < 30;
   const chip = { mensal: 'ok', anual: 'soon', fundador: 'pend' };
   const row = (x) => `<tr><td>${esc(x.email)}</td><td><span class="chip ${chip[x.plano] || 'pend'}">${esc(PLN[x.plano] || x.plano)}</span></td><td>${brl(x.valor)}${x.plano === 'anual' ? '<small class="msg"> /ano</small>' : '<small class="msg"> /mês</small>'}</td><td>${dd(x.desde)}</td><td>${x.agendada && x.agendada.quando ? dd(x.agendada.quando) : dd(x.proxima)}${x.atrasada ? ' <small class="msg">(atrasada)</small>' : ''}</td><td>${x.agendada ? `🔄 ${esc(PLN[x.agendada.plano] || x.agendada.plano)} · ${brl(x.agendada.valor)}${x.agendada.quando ? ' a partir de ' + dd(x.agendada.quando) : ''}` : '—'}</td></tr>`;
-  el.innerHTML = `<div class="tot">${[[nf(T.n.mensal), 'no Mensal (R$ 12,90)'], [nf(T.n.anual), 'no Anual (R$ 99,90)'], [nf(T.n.fundador), 'fundadores (R$ 9,99)'], [pc(T.pctAnual), 'da base no Anual'], [brl(T.mrrTotal), 'MRR (anual ÷ 12)'], [brl(T.arr), 'ARR']].map(([v, l]) => `<div><b>${v}</b><span>${l}</span></div>`).join('')}</div>
+  el.innerHTML = `<div class="tot">${[[nf(T.n.mensal), 'no Mensal (R$ 14,90)'], [nf(T.n.anual), 'no Anual (R$ 119,90)'], [nf(T.n.fundador), 'fundadores (R$ 9,99)'], [pc(T.pctAnual), 'da base no Anual'], [brl(T.mrrTotal), 'MRR (anual ÷ 12)'], [brl(T.arr), 'ARR']].map(([v, l]) => `<div><b>${v}</b><span>${l}</span></div>`).join('')}</div>
   <table class="dt"><tr><th>Plano</th><th>Pagantes</th><th>MRR</th><th>% do MRR</th></tr>${['mensal', 'anual', 'fundador'].map((k) => `<tr><td>${PLN[k]}</td><td>${nf(T.n[k])}</td><td>${brl(T.mrr[k])}</td><td>${T.mrrTotal ? pc(Math.round((T.mrr[k] / T.mrrTotal) * 1000) / 10) : '—'}</td></tr>`).join('')}<tr><td><b>Total</b></td><td><b>${nf(T.total)}</b></td><td><b>${brl(T.mrrTotal)}</b></td><td></td></tr></table>
   <h2 style="margin-top:16px">Quem está em cada plano</h2><p class="msg">Pagantes agora (contas do dono fora). "Próxima cobrança": 1 mês depois da última no Mensal e no de fundador, 12 meses no Anual. 🔄 = renovação já feita na conta do CNPJ, que troca o plano a partir daquela data.${j.agendadasOk ? '' : ' <span class="low">não consegui consultar o Mercado Pago: renovações agendadas fora</span>'}</p>
   <div style="overflow-x:auto"><table class="dt lst" style="min-width:620px"><tr><th>E-mail</th><th>Plano</th><th>Valor</th><th>Desde</th><th>Próxima cobrança</th><th>Renovação no CNPJ</th></tr>${T.lista.map(row).join('') || '<tr><td colspan="6">Ninguém pagando agora.</td></tr>'}</table></div>
@@ -1552,7 +1552,7 @@ async function drawMig() {
     const P = await fetch('/api/admin/migracao', { method: 'POST', headers: { ...H, 'content-type': 'application/json' }, body: JSON.stringify({ acao: 'previa' }) }).then((x) => x.json()).catch(() => null);
     if (!P || !P.para) { out.innerHTML = `<p class="msg">${esc((P && P.msg) || 'Não consegui montar a prévia.')}</p>`; return; }
     const vao = P.para.filter((x) => !x.pula);
-    out.innerHTML = `<div class="mnote" style="margin-top:10px;padding:12px 14px;border:1px solid var(--line);border-radius:12px"><p><b>Assunto:</b> ${esc(P.assunto)}</p>${P.texto.map((t) => `<p>${esc(t)}</p>`).join('')}<p>[ botão <b>Renovar minha assinatura</b>: entra na conta e abre a renovação ]</p><p><small>O texto dos planos muda para quem não é fundador (Mensal R$ 12,90 ou Anual R$ 99,90), e a data é a de cada pessoa.</small></p></div>
+    out.innerHTML = `<div class="mnote" style="margin-top:10px;padding:12px 14px;border:1px solid var(--line);border-radius:12px"><p><b>Assunto:</b> ${esc(P.assunto)}</p>${P.texto.map((t) => `<p>${esc(t)}</p>`).join('')}<p>[ botão <b>Renovar minha assinatura</b>: entra na conta e abre a renovação ]</p><p><small>O texto dos planos muda para quem não é fundador (Mensal R$ 14,90 ou Anual R$ 119,90), e a data é a de cada pessoa.</small></p></div>
       <p class="msg"><b>Vai para ${vao.length} ${vao.length === 1 ? 'pessoa' : 'pessoas'}</b>, um e-mail para cada (ninguém vê o endereço dos outros):</p><ul>${P.para.map((x) => `<li>${x.fundador ? '⭐ ' : ''}${esc(x.email)}${x.pula ? ' · <i>pula: recebeu há menos de 3 dias</i>' : ''}</li>`).join('')}</ul>
       ${vao.length ? `<button type="button" class="b" id="migLemGo">Enviar agora para ${vao.length}</button>` : '<p class="msg">Ninguém para enviar agora.</p>'}`;
     const go = document.getElementById('migLemGo');
@@ -2061,9 +2061,9 @@ const TOTDET = [
 ];
 // Como cada número é calculado (rótulo → explicação). Vale para qualquer aba onde o rótulo aparecer.
 const TOTEXP = [
-  [/^(no Mensal|no Anual|fundadores)/, 'Pagantes agora em cada plano: assinatura ativa no cartão com acesso válido. O plano vem do valor da última cobrança aprovada (R$ 99,90 = Anual; R$ 9,99 = fundador; o resto = Mensal).'],
+  [/^(no Mensal|no Anual|fundadores)/, 'Pagantes agora em cada plano: assinatura ativa no cartão com acesso válido. O plano vem do valor da última cobrança aprovada (R$ 119,90 = Anual; R$ 9,99 = fundador; o resto = Mensal).'],
   [/^da base no Anual/, 'Pagantes no Anual ÷ todos os pagantes agora.'],
-  [/^MRR/, 'Receita recorrente mensal: soma do que cada pagante paga por mês. O Anual entra como R$ 99,90 ÷ 12. É o contratado, não o que já caiu na conta.'],
+  [/^MRR/, 'Receita recorrente mensal: soma do que cada pagante paga por mês. O Anual entra como R$ 119,90 ÷ 12. É o contratado, não o que já caiu na conta.'],
   [/^ARR/, 'Receita recorrente anual: MRR × 12.'],
   [/^ARPU/, 'Receita média por assinante no período: valor cobrado ÷ assinantes-mês (uma cobrança anual conta como 12 assinantes-mês).'],
   [/^LTV/, 'Quanto um assinante deixa, em média, durante toda a assinatura: ARPU ÷ churn mensal. É estimativa e muda muito com poucos assinantes.'],

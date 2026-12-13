@@ -14,7 +14,7 @@ ok(/Como funciona/.test(como) && (como.match(/<li>/g) || []).length === 3 && !/d
 ok(!/id="alem"/.test(H) && !/id="pilares"/.test(H) && /Com a assinatura, você desbloqueia o catálogo completo e o curador no chat/.test(como), 'o que a assinatura inclui fica no passo 3 (pilares juntados ao Como funciona, 11/12/2026; Perfil é da conta grátis desde 12/12/2026)');
 ok(!/class="fa\b|<li class=""><div class="fa/.test(como + alem), 'sem vitrine de filmes na página inicial (D1)');
 ok(/Você nunca mais precisa depender de sorte para encontrar um bom filme\./.test(as), 'promessa comercial como título da assinatura');
-ok(as.includes(`R$ ${brl(PLANOS.anual.valor)}`) && as.includes(`R$ ${brl(PLANOS.mensal.valor)}`) && as.includes('R$ 8,33') && as.includes('35%'), 'preços dos planos iguais ao código (Anual, Mensal, R$ 8,33, 35%)');
+ok(as.includes(`R$ ${brl(PLANOS.anual.valor)}`) && as.includes(`R$ ${brl(PLANOS.mensal.valor)}`) && as.includes('R$ 10,00') && as.includes('33%'), 'preços dos planos iguais ao código (Anual, Mensal, R$ 10,00, 33%)');
 ok(!/9,99/.test(as), 'Mensal de fundador fora da página pública');
 ok(REWARDS.GIFT === 0 && as.includes(`${REWARDS.MENSAL} créditos de atendimento personalizado com o curador todo mês + ${REWARDS.ANUAL} de bônus ao assinar`), 'sem presente ao assinar: 3 por mês e, no Anual, 5 de bônus (12/12/2026)');
 ok(as.includes(`${PACOTES.c10.qty} por R$ ${brl(PACOTES.c10.valor)}`) && /class="aextra sp-only"/.test(as), 'pacotes de créditos numa linha secundária, com os preços do código');

@@ -506,7 +506,7 @@ const DIA1 = 0, DIA1_H = 24; // 12/12/2026 (André): bônus de 1º dia desligado
 const dia1Ate = () => { if (!DIA1) return 0; const t = Number(LS.get('pcf:trilhaAt', 0)) || 0, ate = t + DIA1_H * 3600e3; return t && !FULL() && Date.now() < ate ? ate : 0; };
 const dia1HTML = () => { const ate = dia1Ate(); if (!ate) return ''; const d = new Date(ate), hoje = d.toDateString() === new Date().toDateString(); return `<p class="dia1">⚡ Assinando até ${hoje ? 'hoje' : 'amanhã'} às ${d.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })}, você ganha <b>+${DIA1} créditos extras</b> para conversar com o curador.</p>`; };
 // semTopo (conclusão da Maratona, que já tem o próprio título): sem a frase "Você já descobriu três filmes…" (12/12/2026, vídeo de teste)
-const paywallHTML = (semTopo) => `<div class="fbp">${semTopo ? '' : '<p><b>Você já descobriu três filmes fora do óbvio. Mas o acervo tem muito mais esperando por você.</b></p>'}<p>Com a assinatura, suas descobertas não têm limite: explore o catálogo completo, converse com nosso curador e encontre seu próximo filme sempre que quiser.</p><ul class="fbben">${PAY_BEN.map((b) => `<li>${esc(b)}</li>`).join('')}</ul><button type="button" class="ok" data-paywall>Quero descobrir sem limites</button><p class="fbpr">Planos a partir de R$ 8,33/mês no Anual (R$ 99,90 por ano, à vista).</p>${dia1HTML()}</div>`;
+const paywallHTML = (semTopo) => `<div class="fbp">${semTopo ? '' : '<p><b>Você já descobriu três filmes fora do óbvio. Mas o acervo tem muito mais esperando por você.</b></p>'}<p>Com a assinatura, suas descobertas não têm limite: explore o catálogo completo, converse com nosso curador e encontre seu próximo filme sempre que quiser.</p><ul class="fbben">${PAY_BEN.map((b) => `<li>${esc(b)}</li>`).join('')}</ul><button type="button" class="ok" data-paywall>Quero descobrir sem limites</button><p class="fbpr">Planos a partir de R$ 10,00/mês no Anual (R$ 119,90 por ano, à vista).</p>${dia1HTML()}</div>`;
 function showQuota() {
   quotaEl.classList.remove('fb');
   rollG.hidden = !FULL();
@@ -1416,10 +1416,10 @@ async function subscribe() {
   } catch (e) { msg.textContent = 'Não consegui abrir o pagamento agora. Tente de novo em instantes. (' + String(e && e.message || e).slice(0, 120) + ')'; }
   btn.classList.remove('busy');
 }
-// Planos (dez/2026): mensal R$ 12,90 todo mês · anual R$ 99,90 cobrado de uma vez a cada 12 meses (≈ R$ 8,33/mês só para comparar).
+// Planos (dez/2026): mensal R$ 14,90 todo mês · anual R$ 119,90 cobrado de uma vez a cada 12 meses (≈ R$ 10,00/mês só para comparar).
 const PLANO_TXT = {
-  mensal: { nota: 'No cartão · R$ 12,90 cobrados todo mês · cancele quando quiser', btn: 'Mensal · R$ 12,90 por mês no cartão' },
-  anual: { nota: 'No cartão · R$ 99,90 cobrados de uma vez agora e renovados a cada 12 meses · não é parcelado · cancele quando quiser', btn: 'Anual · R$ 99,90 por ano no cartão' },
+  mensal: { nota: 'No cartão · R$ 14,90 cobrados todo mês · cancele quando quiser', btn: 'Mensal · R$ 14,90 por mês no cartão' },
+  anual: { nota: 'No cartão · R$ 119,90 cobrados de uma vez agora e renovados a cada 12 meses · não é parcelado · cancele quando quiser', btn: 'Anual · R$ 119,90 por ano no cartão' },
   fundador: { nota: 'No cartão · R$ 9,99 cobrados todo mês, o seu preço de fundador · cancele quando quiser', btn: 'Fundador · R$ 9,99 por mês no cartão' },
 };
 const FUND_HTML = () => '<label class="pl pl-fund"><input type="radio" name="plano" value="fundador"><i class="plr" aria-hidden="true"></i><span class="pli"><span class="plk">Mensal de fundador <em class="plt">Seu preço de sempre</em></span><span class="pls">cobrado todo mês</span></span><span class="plp"><span class="plv"><b>R$ 9,99</b>/mês</span></span></label>';
@@ -1428,7 +1428,7 @@ let MIG = null; // migração para a conta do CNPJ: { fundador, ate } (vem do /a
 // 10/12/2026 (Ciclo 1, checkout): resumo com o que é cobrado hoje e a data da renovação.
 const dataBR = (d) => d.toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit', year: 'numeric' });
 const maisMeses = (n) => { const d = new Date(); d.setMonth(d.getMonth() + n); return d; };
-const RESUMO = { mensal: () => `No cartão · R$ 12,90 cobrados hoje · renova todo mês (a próxima em ${dataBR(maisMeses(1))}) · cancele quando quiser`, anual: () => `No cartão · R$ 99,90 cobrados hoje, de uma vez · renova em ${dataBR(maisMeses(12))} · não é parcelado · cancele quando quiser` };
+const RESUMO = { mensal: () => `No cartão · R$ 14,90 cobrados hoje · renova todo mês (a próxima em ${dataBR(maisMeses(1))}) · cancele quando quiser`, anual: () => `No cartão · R$ 119,90 cobrados hoje, de uma vez · renova em ${dataBR(maisMeses(12))} · não é parcelado · cancele quando quiser` };
 function mostraPlano() { const k = planoEscolhido(), t = PLANO_TXT[k]; $('plNota').textContent = MIG ? t.nota.replace(' cobrados de uma vez agora e renovados', ' cobrados de uma vez na data acima e renovados').replace(' cobrados todo mês', ' cobrados todo mês a partir da data acima') : RESUMO[k] ? RESUMO[k]() : t.nota; $('subSmall').textContent = t.btn; $('subMsg').textContent = ''; }
 document.querySelector('#dApoio .planos').addEventListener('change', (e) => { if (e.target.name === 'plano') mostraPlano(); }); // delegado: a opção de fundador é criada depois
 $('mpOutro').addEventListener('click', () => { $('subMp').hidden = false; $('mpOutro').hidden = true; $('mpOutro').setAttribute('aria-expanded', 'true'); const me = $('subMpEmail'); if (SESSION && me.value.trim().toLowerCase() === String(SESSION.user.email || '').toLowerCase()) me.select(); me.focus(); });

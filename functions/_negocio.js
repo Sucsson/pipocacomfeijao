@@ -4,7 +4,7 @@
 //  - Pagamento "cobrado": assinatura com status approved, refunded ou charged_back (o dinheiro entrou, mesmo que depois tenha voltado).
 //  - Pagante numa data t: tem pagamento de assinatura APROVADO (não devolvido) que cobre t: 33 dias para a cobrança mensal
 //    (mensal + 3 dias de folga, a mesma regra do acesso) e 368 dias para a anual (12 meses + 3 dias).
-//  - Planos (dez/2026): mensal R$ 12,90, anual R$ 99,90 (cobrado de uma vez) e fundadores R$ 9,99/mês. O plano de cada cobrança
+//  - Planos (dez/2026): mensal R$ 14,90, anual R$ 119,90 (cobrado de uma vez) e fundadores R$ 9,99/mês. O plano de cada cobrança
 //    sai do valor (≥ R$ 50 = anual). MRR/ARR somam o valor MENSAL EQUIVALENTE de cada pagante (anual ÷ 12).
 //  - Pagantes AGORA (estoque): assinatura authorized com acesso válido (tabela subscriptions), como na auditoria da Fase 1.
 //  - Novo assinante: e-mail cujo PRIMEIRO pagamento de assinatura cobrado caiu no período.
@@ -156,7 +156,7 @@ export function overview(B, per) {
   // ARPU (mensal): receita recorrente líquida dos 30 dias até o fim do período ÷ assinantes-mês cobrados nesses dias.
   // Plano mensal: cada cobrança = 1 assinante por 1 mês. Dividir pela média de pagantes inflaria o valor enquanto a base cresce
   // (quem assina no fim da janela paga o mês inteiro mas quase não entra na média).
-  // Plano anual: 1 cobrança = 12 assinantes-mês (senão o ARPU mensal ficaria inflado pelos R$ 99,90).
+  // Plano anual: 1 cobrança = 12 assinantes-mês (senão o ARPU mensal ficaria inflado pelos R$ 119,90).
   const arpuAt = (tEnd) => { const fl = flow(B, tEnd - 30 * DAY, tEnd); return fl.assMes ? r2((fl.bruto - fl.taxas - fl.reembolsos - fl.estornos) / fl.assMes) : null; };
   const arpu = arpuAt(end + 1), arpuPrev = arpuAt(endPrev + 1);
   // churn mensal (90 dias) para o LTV e as projeções
@@ -251,7 +251,7 @@ export function projecoes(B) {
   });
   return {
     pagantesHoje: pag, out,
-    premissas: [`Valor mensal médio por pagante: R$ ${vm.toFixed(2).replace('.', ',')} (mistura atual de planos: mensal R$ 12,90, anual R$ 99,90 ÷ 12 e fundadores R$ 9,99; bruto, sem taxas). Receita acumulada em regime mensal equivalente (o anual entra de uma vez no caixa).`,
+    premissas: [`Valor mensal médio por pagante: R$ ${vm.toFixed(2).replace('.', ',')} (mistura atual de planos: mensal R$ 14,90, anual R$ 119,90 ÷ 12 e fundadores R$ 9,99; bruto, sem taxas). Receita acumulada em regime mensal equivalente (o anual entra de uma vez no caixa).`,
       `Novos assinantes por mês: ${String(novosMes).replace('.', ',')} (média dos últimos 90 dias: ${novos90}).`,
       `Churn mensal: ${String(Math.round(c.taxa * 1000) / 10).replace('.', ',')}% (cancelamentos dos últimos 90 dias: ${c.cancelamentos}, sobre a média de ${String(c.mediaPagantes).replace('.', ',')} pagantes).`,
       'Sem reajuste de preço, sem sazonalidade e sem campanhas novas. É uma estimativa, não receita garantida.'],

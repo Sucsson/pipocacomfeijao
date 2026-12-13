@@ -1,4 +1,4 @@
-// Planos mensal (R$ 12,90) e anual (R$ 99,90) + fundadores em R$ 9,99 (dez/2026).
+// Planos mensal (R$ 14,90) e anual (R$ 119,90) + fundadores em R$ 9,99 (dez/2026).
 // Supabase, Mercado Pago e Resend simulados: nenhuma cobrança real.
 import fs from 'fs';
 const R = new URL('../functions', import.meta.url).pathname;
@@ -43,21 +43,21 @@ let pass = 0, fail = 0; const ok = (c, name) => { if (c) { pass++; console.log('
 const last = () => pre.get('P' + preN);
 
 // 1. Constantes e classificação
-ok(lib.PLANOS.mensal.valor === 12.9 && lib.PLANOS.mensal.meses === 1 && lib.PLANOS.anual.valor === 99.9 && lib.PLANOS.anual.meses === 12 && lib.PRECO_FUNDADOR === 9.99, 'planos: mensal 12,90 (1 mês), anual 99,90 (12 meses), fundador 9,99');
-ok(Math.round((lib.PLANOS.mensal.valor * 12 - lib.PLANOS.anual.valor) * 100) === 5490 && (lib.PLANOS.anual.valor / 12).toFixed(2) === '8.32' || (lib.PLANOS.anual.valor / 12).toFixed(3) === '8.325', 'economia de R$ 54,90; equivalente mensal 8,325 (exibido R$ 8,33)');
-ok(lib.planoDoValor(99.9).plano === 'anual' && lib.planoDoValor(12.9).plano === 'mensal' && lib.planoDoValor(9.99).plano === 'fundador' && Math.abs(lib.planoDoValor(99.9).mensal - 8.325) < 1e-9, 'classificação pelo valor da cobrança');
-ok(lib.planoDoPreapproval({ auto_recurring: { frequency: 12, frequency_type: 'months', transaction_amount: 99.9 } }).plano === 'anual' && lib.planoDoPreapproval({ auto_recurring: { frequency: 1, frequency_type: 'months', transaction_amount: 9.99 } }).plano === 'fundador', 'classificação pelo preapproval do Mercado Pago');
+ok(lib.PLANOS.mensal.valor === 14.9 && lib.PLANOS.mensal.meses === 1 && lib.PLANOS.anual.valor === 119.9 && lib.PLANOS.anual.meses === 12 && lib.PRECO_FUNDADOR === 9.99, 'planos: mensal 14,90 (1 mês), anual 119,90 (12 meses), fundador 9,99');
+ok(Math.round((lib.PLANOS.mensal.valor * 12 - lib.PLANOS.anual.valor) * 100) === 5890 && (lib.PLANOS.anual.valor / 12).toFixed(2) === '8.32' || (lib.PLANOS.anual.valor / 12).toFixed(3) === '9.992', 'economia de R$ 58,90; equivalente mensal 9,992 (exibido R$ 10,00)');
+ok(lib.planoDoValor(119.9).plano === 'anual' && lib.planoDoValor(14.9).plano === 'mensal' && lib.planoDoValor(9.99).plano === 'fundador' && Math.abs(lib.planoDoValor(119.9).mensal - 119.9 / 12) < 1e-9, 'classificação pelo valor da cobrança');
+ok(lib.planoDoPreapproval({ auto_recurring: { frequency: 12, frequency_type: 'months', transaction_amount: 119.9 } }).plano === 'anual' && lib.planoDoPreapproval({ auto_recurring: { frequency: 1, frequency_type: 'months', transaction_amount: 9.99 } }).plano === 'fundador', 'classificação pelo preapproval do Mercado Pago');
 
 // 2. Checkout mensal e anual
 let r = await call({ email: 'men@ex.com', plano: 'mensal' });
-ok(r.s === 200 && r.j.url && r.j.plano === 'mensal' && r.j.valor === 12.9, 'plano mensal abre checkout');
-ok(last().auto_recurring.frequency === 1 && last().auto_recurring.frequency_type === 'months' && last().auto_recurring.transaction_amount === 12.9 && /Mensal/.test(last().reason), 'mensal: R$ 12,90 a cada 1 mês no Mercado Pago');
+ok(r.s === 200 && r.j.url && r.j.plano === 'mensal' && r.j.valor === 14.9, 'plano mensal abre checkout');
+ok(last().auto_recurring.frequency === 1 && last().auto_recurring.frequency_type === 'months' && last().auto_recurring.transaction_amount === 14.9 && /Mensal/.test(last().reason), 'mensal: R$ 14,90 a cada 1 mês no Mercado Pago');
 r = await call({ email: 'anu@ex.com', plano: 'anual' });
-ok(r.s === 200 && r.j.plano === 'anual' && r.j.valor === 99.9, 'plano anual abre checkout');
-ok(last().auto_recurring.frequency === 12 && last().auto_recurring.frequency_type === 'months' && last().auto_recurring.transaction_amount === 99.9 && /Anual/.test(last().reason), 'anual: R$ 99,90 de uma vez, a cada 12 meses (nunca 12 × 8,33)');
-r = await call({ email: 'sem@ex.com' }); ok(r.s === 200 && last().auto_recurring.transaction_amount === 12.9, 'sem plano informado: mensal');
+ok(r.s === 200 && r.j.plano === 'anual' && r.j.valor === 119.9, 'plano anual abre checkout');
+ok(last().auto_recurring.frequency === 12 && last().auto_recurring.frequency_type === 'months' && last().auto_recurring.transaction_amount === 119.9 && /Anual/.test(last().reason), 'anual: R$ 119,90 de uma vez, a cada 12 meses (nunca 12 × 10,00)');
+r = await call({ email: 'sem@ex.com' }); ok(r.s === 200 && last().auto_recurring.transaction_amount === 14.9, 'sem plano informado: mensal');
 let n0 = preN; r = await call({ email: 'x@ex.com', plano: 'vitalicio' }); ok(r.s === 400 && r.j.error === 'plano' && preN === n0, 'plano inventado: recusado, nada criado no Mercado Pago');
-r = await call({ email: 'x@ex.com', plano: 'anual', valor: 1, transaction_amount: 1 }); ok(last().auto_recurring.transaction_amount === 99.9, 'valor vindo do navegador é ignorado (o servidor define o preço)');
+r = await call({ email: 'x@ex.com', plano: 'anual', valor: 1, transaction_amount: 1 }); ok(last().auto_recurring.transaction_amount === 119.9, 'valor vindo do navegador é ignorado (o servidor define o preço)');
 
 // 3. Mercado Pago gravou outro valor: cancela e não deixa pagar
 MPAMOUNT = 1; puts = [];
@@ -88,13 +88,13 @@ const pa = [...pre.values()].find((p) => p.payer_email === 'anu@ex.com'); pa.sta
 mails = []; await lib.syncPreapproval(env, pa.id);
 const sa = T.subscriptions.find((s) => s.email === 'anu@ex.com');
 ok(sa.status === 'authorized' && Math.abs(new Date(sa.until) - (Date.now() + 368 * D)) < 60e3, 'anual aprovado: acesso até a próxima cobrança anual + 3 dias');
-ok(T.events.some((e) => e.kind === 'assinatura_nova' && /plano anual, R\$ 99,90 por ano/.test(e.detail)), 'aviso ao dono diz o plano e o valor');
+ok(T.events.some((e) => e.kind === 'assinatura_nova' && /plano anual, R\$ 119,90 por ano/.test(e.detail)), 'aviso ao dono diz o plano e o valor');
 // aviso atrasado de outra assinatura (cancelada) da mesma pessoa não derruba a atual
-pre.set('PX', { id: 'PX', status: 'cancelled', external_reference: 'anu@ex.com', payer_email: 'anu@ex.com', auto_recurring: { frequency: 1, frequency_type: 'months', transaction_amount: 12.9 } });
+pre.set('PX', { id: 'PX', status: 'cancelled', external_reference: 'anu@ex.com', payer_email: 'anu@ex.com', auto_recurring: { frequency: 1, frequency_type: 'months', transaction_amount: 14.9 } });
 await lib.syncPreapproval(env, 'PX');
 ok(T.subscriptions.find((s) => s.email === 'anu@ex.com').status === 'authorized' && T.subscriptions.find((s) => s.email === 'anu@ex.com').preapproval_id === pa.id, 'aviso atrasado de outra assinatura cancelada não derruba o acesso');
 // duas assinaturas autorizadas ao mesmo tempo: avisa o dono
-pre.set('PY', { id: 'PY', status: 'authorized', external_reference: 'anu@ex.com', payer_email: 'anu@ex.com', next_payment_date: iso(Date.now() + 30 * D), auto_recurring: { frequency: 1, frequency_type: 'months', transaction_amount: 12.9 } });
+pre.set('PY', { id: 'PY', status: 'authorized', external_reference: 'anu@ex.com', payer_email: 'anu@ex.com', next_payment_date: iso(Date.now() + 30 * D), auto_recurring: { frequency: 1, frequency_type: 'months', transaction_amount: 14.9 } });
 await lib.syncPreapproval(env, 'PY');
 ok(T.events.some((e) => e.kind === 'assinatura_trocada' && /anu@ex.com/.test(e.detail)) && pre.get(pa.id).status === 'cancelled', 'duas assinaturas ativas: a anterior é cancelada sozinha (sem cobrança dupla) e o dono é avisado');
 ok(new Date(T.subscriptions.find((s) => s.email === 'anu@ex.com').until) >= Date.now() + 367 * D, 'o acesso já pago do anual não encolhe');
@@ -108,41 +108,41 @@ ok(sm.status === 'cancelled' && sm.until === until1 && lib.subActive(sm), 'cance
 
 // 8. Webhook: cobranças aprovada (anual), recusada e pendente
 const hreq = (q) => new Request('https://site.test/api/mp-webhook?' + q, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({}) });
-AP.a1 = { preapproval_id: pa.id, transaction_amount: 99.9, payment: { status: 'approved' } };
+AP.a1 = { preapproval_id: pa.id, transaction_amount: 119.9, payment: { status: 'approved' } };
 let wr = await hook.onRequestPost({ request: hreq('type=subscription_authorized_payment&data.id=a1'), env });
-ok(T.events.some((e) => e.kind === 'cobranca_paga' && /99,90 \(plano anual, vale 12 meses\)/.test(e.detail)), 'webhook: pagamento anual aprovado identificado como anual');
-AP.a2 = { preapproval_id: pa.id, transaction_amount: 99.9, payment: { status: 'rejected', status_detail: 'cc_rejected_insufficient_amount' } };
+ok(T.events.some((e) => e.kind === 'cobranca_paga' && /119,90 \(plano anual, vale 12 meses\)/.test(e.detail)), 'webhook: pagamento anual aprovado identificado como anual');
+AP.a2 = { preapproval_id: pa.id, transaction_amount: 119.9, payment: { status: 'rejected', status_detail: 'cc_rejected_insufficient_amount' } };
 await hook.onRequestPost({ request: hreq('type=subscription_authorized_payment&data.id=a2'), env });
 ok(T.events.some((e) => e.kind === 'cobranca_recusada' && /plano anual/.test(e.detail)), 'webhook: recusa avisada com o plano');
 const nEv = T.events.length;
 await hook.onRequestPost({ request: hreq('type=subscription_authorized_payment&data.id=a2'), env });
 ok(T.events.length === nEv, 'webhook repetido não avisa duas vezes');
-AP.a3 = { preapproval_id: pa.id, transaction_amount: 99.9, payment: { status: 'pending' } };
+AP.a3 = { preapproval_id: pa.id, transaction_amount: 119.9, payment: { status: 'pending' } };
 const r3 = await hook.onRequestPost({ request: hreq('type=subscription_authorized_payment&data.id=a3'), env });
 ok(r3.status === 200 && T.subscriptions.find((s) => s.email === 'anu@ex.com').status === 'authorized', 'webhook: pagamento pendente não derruba nem libera nada além do que o Mercado Pago diz');
 
 // 9. Painel: anual conta como pagante por 12 meses; MRR pelo valor mensal equivalente
 const now = Date.now();
 const pay = (id, email, t, amount) => ({ id, kind: 'assinatura', email, preapproval_id: 'P-' + email, status: 'approved', amount, fee: 0, net: amount, refunded: 0, date_created: iso(t), date_approved: iso(t), date_updated: iso(t) });
-const B = N.base({ now, pays: [pay('1', 'fund@x', now - 10 * D, 9.99), pay('2', 'men@x', now - 5 * D, 12.9), pay('3', 'anu@x', now - 200 * D, 99.9)],
+const B = N.base({ now, pays: [pay('1', 'fund@x', now - 10 * D, 9.99), pay('2', 'men@x', now - 5 * D, 14.9), pay('3', 'anu@x', now - 200 * D, 119.9)],
   subs: ['fund@x', 'men@x', 'anu@x'].map((e) => ({ email: e, status: 'authorized', until: iso(now + 20 * D) })) });
 ok(N.payingAt(B, now).size === 3, 'anual pago há 200 dias continua pagante (33 dias valem só para o mensal)');
-ok(Math.abs(N.mrrDe(B, N.payingNow(B)) - 31.21) < 0.011, 'MRR = 9,99 + 12,90 + 99,90 ÷ 12');
+ok(Math.abs(N.mrrDe(B, N.payingNow(B)) - (9.99 + 14.9 + 119.9 / 12)) < 0.011, 'MRR = 9,99 + 14,90 + 119,90 ÷ 12');
 const K = N.overview(B, N.period('30', now));
 ok(K.mrr.mix && K.mrr.mix.fundador === 1 && K.mrr.mix.mensal === 1 && K.mrr.mix.anual === 1 && Math.abs(K.arr.v - K.mrr.v * 12) < 0.02, 'Visão geral: mistura de planos e ARR = MRR × 12');
 const fl = N.flow(B, now - 30 * D, now + 1);
 ok(fl.assMes === 2 && fl.cobrancas === 2, 'ARPU: cada cobrança mensal = 1 assinante-mês (o anual de 200 dias atrás fica fora da janela)');
-const B2 = N.base({ now, pays: [pay('9', 'a@y', now - 3 * D, 99.9)], subs: [] });
+const B2 = N.base({ now, pays: [pay('9', 'a@y', now - 3 * D, 119.9)], subs: [] });
 ok(N.flow(B2, now - 30 * D, now + 1).assMes === 12, 'cobrança anual = 12 assinantes-mês');
 ok(N.payingAt(B2, now + 360 * D).size === 1 && N.payingAt(B2, now + 370 * D).size === 0, 'anual cobre 12 meses + 3 dias de folga, e não mais');
 
 // 10. Telas e textos: o que aparece é o que se cobra
 const H = fs.readFileSync(P + '/index.html', 'utf8'), A = fs.readFileSync(P + '/app.js', 'utf8'), TM = fs.readFileSync(P + '/termos.html', 'utf8');
-ok(/value="anual" checked/.test(H) && H.indexOf('value="anual"') < H.indexOf('value="mensal"') && /an\.checked = true; mostraPlano\(\)/.test(A) && /<b>R\$ 12,90<\/b>\/mês/.test(H) && /<b>8,33<\/b>\/mês/.test(H) && /total R\$(&nbsp;| )99,90\/ano/.test(H) && /à vista, 1 vez por ano/.test(H) && /Economize 35%/.test(H) && H.indexOf('class="curnote curtop"') > H.indexOf('class="legal"'), 'janela de assinatura: anual primeiro e marcado ao abrir, mensal 12,90/mês, anual em destaque R$ 8,33/mês com R$ 99,90 por ano à vista (10/12/2026), economia de 35% e aviso da curadoria no rodapé (13/12/2026)');
+ok(/value="anual" checked/.test(H) && H.indexOf('value="anual"') < H.indexOf('value="mensal"') && /an\.checked = true; mostraPlano\(\)/.test(A) && /<b>R\$ 14,90<\/b>\/mês/.test(H) && /<b>10,00<\/b>\/mês/.test(H) && /total R\$(&nbsp;| )119,90\/ano/.test(H) && /à vista, 1 vez por ano/.test(H) && /Economize 33%/.test(H) && H.indexOf('class="curnote curtop"') > H.indexOf('class="legal"'), 'janela de assinatura: anual primeiro e marcado ao abrir, mensal 14,90/mês, anual em destaque R$ 10,00/mês com R$ 119,90 por ano à vista (10/12/2026), economia de 33% e aviso da curadoria no rodapé (13/12/2026)');
 ok(!/R\$ 9,99|fundador/i.test(H) && !/R\$ 9,99/.test(A.replace(/fundador: \{ nota:[^\n]*/, '').replace(/^const FUND_HTML = [^\n]*/m, '')), 'preço antigo só aparece no plano de fundador (escondido, só para fundadores na migração)');
-ok(/R\$ 99,90 cobrados de uma vez agora e renovados a cada 12 meses · não é parcelado/.test(A) && /body\.plano = planoEscolhido\(\)/.test(A), 'anual explica que é cobrado de uma vez (não parcelado) e o plano escolhido vai ao servidor');
-ok(/R\$ 12,90 cobrados todo mês/.test(TM) && /R\$ 99,90 cobrados de uma vez/.test(TM) && /não é parcelado/.test(TM) && !/Assinantes fundadores/.test(TM) && !/Indicações compradas antes/.test(TM), 'Termos: dois planos e anual de uma vez (sem os itens de fundadores e de indicações compradas antes, a pedido do André)');
-ok(/R\$ 12,90 por mês/.test(FDC_TEXT) && /R\$ 99,90 por ano, cobrado DE UMA VEZ/.test(FDC_TEXT) && /R\$ 8,33 por mês/.test(FDC_TEXT) && /R\$ 54,90/.test(FDC_TEXT) && !/9,99/.test(FDC_TEXT) && /Não fale de planos, preços ou ofertas de fundador/.test(FDC_TEXT), 'chat explica os dois planos oficiais e não fala de fundador (11/12/2026)');
+ok(/R\$ 119,90 cobrados de uma vez agora e renovados a cada 12 meses · não é parcelado/.test(A) && /body\.plano = planoEscolhido\(\)/.test(A), 'anual explica que é cobrado de uma vez (não parcelado) e o plano escolhido vai ao servidor');
+ok(/R\$ 14,90 cobrados todo mês/.test(TM) && /R\$ 119,90 cobrados de uma vez/.test(TM) && /não é parcelado/.test(TM) && !/Assinantes fundadores/.test(TM) && !/Indicações compradas antes/.test(TM), 'Termos: dois planos e anual de uma vez (sem os itens de fundadores e de indicações compradas antes, a pedido do André)');
+ok(/R\$ 14,90 por mês/.test(FDC_TEXT) && /R\$ 119,90 por ano, cobrado DE UMA VEZ/.test(FDC_TEXT) && /R\$ 10,00 por mês/.test(FDC_TEXT) && /R\$ 58,90/.test(FDC_TEXT) && !/9,99/.test(FDC_TEXT) && /Não fale de planos, preços ou ofertas de fundador/.test(FDC_TEXT), 'chat explica os dois planos oficiais e não fala de fundador (11/12/2026)');
 
 ok(/<div class="subwho" id="subMp" hidden>/.test(H) && /id="mpOutro"[^>]*>Seu Mercado Pago usa outro e-mail\? Informe aqui/.test(H) && /\$\('mpOutro'\)\.addEventListener\('click'/.test(A), 'e-mail do Mercado Pago recolhido atrás de "usa outro e-mail?"');
 ok(!/Renovação automática mensal/.test(H) && /todo mês no plano Mensal; a cada 12 meses no Anual/.test(H), 'texto legal da janela vale para os dois planos');

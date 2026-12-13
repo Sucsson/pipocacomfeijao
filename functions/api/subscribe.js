@@ -18,7 +18,7 @@ const handle = async ({ request, env }) => {
   const body = await request.json().catch(() => ({}));
   const email = user ? user.email : lower(body.email);
   if (!user && !EMAIL_RE.test(email)) return json({ error: 'email', msg: 'Digite um e-mail válido.' }, 400);
-  // Plano escolhido na tela: 'mensal' (R$ 12,90 por mês) ou 'anual' (R$ 99,90 por ano, cobrado inteiro). Sem plano = mensal.
+  // Plano escolhido na tela: 'mensal' (R$ 14,90 por mês) ou 'anual' (R$ 119,90 por ano, cobrado inteiro). Sem plano = mensal.
   const plano = planoValido(body.plano || 'mensal');
   if (!plano) return json({ error: 'plano', msg: 'Escolha o plano mensal ou o anual.' }, 400);
   // Plano de fundador (R$ 9,99): só para quem já pagou esse valor, logado.
@@ -62,7 +62,7 @@ const handle = async ({ request, env }) => {
       payer_email: payerEmail,
       back_url: back,
       status: 'pending',
-      // mensal: 12,90 a cada 1 mês · anual: 99,90 a cada 12 meses (cobrado de uma vez, renova todo ano)
+      // mensal: 14,90 a cada 1 mês · anual: 119,90 a cada 12 meses (cobrado de uma vez, renova todo ano)
       auto_recurring: { frequency: plano.meses, frequency_type: 'months', transaction_amount: plano.valor, currency_id: 'BRL', ...(inicio ? { start_date: inicio } : {}) },
     });
     const alt = env.PAGES_URL || 'https://filmesforadacaixa.pages.dev';
