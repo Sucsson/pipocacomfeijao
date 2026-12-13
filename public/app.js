@@ -2881,7 +2881,7 @@ function trNextHTML(nf = 1) {
   const P = PK(), n = (P.chat_left || 0) + extraPicks();
   if (nf > 1 && !P.chat_left) return `<div class="trnext trpay">${paywallHTML()}</div>`;
   return n ? `<div class="trnext">Você ainda tem <b>${n} ${pl(n, 'indicação', 'indicações')}</b> pelo chat: conte o que está a fim de ver e receba uma indicação sob medida.<button type="button" class="ok" data-tr-chat>💬 Pedir minha próxima indicação</button></div>`
-    : `<div class="trnext">Quer mais? Com a assinatura, você tem indicações ilimitadas e o catálogo completo.<button type="button" class="ok" data-paywall>⭐ Conhecer a assinatura</button></div>`;
+    : ''; // 13/12/2026 (André): sem o "Conhecer a assinatura" depois do 1º ingresso (a Maratona conduz ao próximo)
 }
 // ---------- 12/12/2026 (André, funil da Maratona): cada ingresso por uma ferramenta ----------
 // 1º pelo Quiz (trilha de 7 perguntas) → 2º pelo Chat (conversa em 2 seções: entender o momento e refinar) →
