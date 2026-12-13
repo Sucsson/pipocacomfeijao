@@ -2093,6 +2093,24 @@ li>.fa .fwhy{bottom:18px}li>.fa.dupla .fwhy{bottom:17px}
   linear-gradient(102deg,color-mix(in oklab,var(--c1) 48%,var(--card)) 0,color-mix(in oklab,var(--c1) 40%,var(--card)) 58%,color-mix(in oklab,var(--c2) 42%,var(--card)) 72%,color-mix(in oklab,var(--c2) 50%,var(--card)) 100%)!important}
 .pick.gosto,.pick.gosto.g-jao{border:0;box-shadow:0 18px 40px rgba(20,4,6,.45)}
 .pick.gosto .k,.pick.gosto.g-jao .k{color:light-dark(#9c0f27,#ff9aa9)!important}
+/* 13/12/2026 (André, vídeo de teste): ingresso colado na moldura, seta chamando para o próximo e caixa do próximo ingresso
+   só quando a pessoa pede; no 3º, a página tem espaço para a barra de filtros subir (antes a tela parecia travar) */
+.mtk.mcola{animation:mcola 1.2s cubic-bezier(.2,.8,.2,1);position:relative}
+@keyframes mcola{0%{transform:scale(1.12) rotate(-3deg);box-shadow:0 30px 50px -18px rgba(0,0,0,.7)}
+  45%{transform:scale(.97) rotate(.6deg);box-shadow:0 4px 10px -6px rgba(0,0,0,.5)}
+  65%{transform:scale(1.01) rotate(0)}100%{transform:none;box-shadow:0 0 0 0 rgba(255,215,106,0),0 10px 24px -14px rgba(0,0,0,.6)}}
+.mtk.mcola::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:5;
+  background:linear-gradient(105deg,transparent 30%,rgba(255,236,170,.55) 48%,transparent 66%) -120% 0/250% 100% no-repeat;animation:mbrilho 1.1s .45s ease-out both}
+@keyframes mbrilho{to{background-position:120% 0}}
+.mnb.mchama,.mpgo.mchama{position:relative;animation:mchama 1.2s ease-in-out infinite;border-color:#ffd76a!important}
+.mnb.mchama{background:#ffd76a!important;color:#5a0816!important}
+@keyframes mchama{0%,100%{box-shadow:0 0 0 0 rgba(255,215,106,.85)}60%{box-shadow:0 0 0 12px rgba(255,215,106,0)}}
+.mnb.mchama::after{content:"Próximo ingresso";position:absolute;left:50%;top:calc(100% + 8px);transform:translateX(-50%);white-space:nowrap;
+  padding:4px 10px;border-radius:999px;background:#ffd76a;color:#5a0816;font:800 11px var(--cond);letter-spacing:1.2px;text-transform:uppercase;pointer-events:none}
+.mnav:has(.mchama){margin-bottom:34px}
+.mbox.in{animation:mtip .35s ease-out}
+body.mfilt #mfres,body.mfilt #mfres:empty{display:block;min-height:calc(100svh - 90px)}
+@media(prefers-reduced-motion:reduce){.mtk.mcola,.mtk.mcola::before,.mnb.mchama,.mpgo.mchama,.mbox.in{animation:none!important}}
 </style>
 </head>
 <body class="guest visitor"><script>/* 10/12/2026: /assinatura mostra só a página de vendas */if(/^\/assinatura\/?$/.test(location.pathname)){document.body.classList.add("salespage");document.title="Assinatura e planos · Pipoca com Feijão";}</script><script>/* 08/12/2026: aplica o último login salvo antes do primeiro desenho da tela (sem piscar "Entrar" ao atualizar) */try{var t=0;for(var i=0;i<localStorage.length;i++)if(/^sb-.*-auth-token$/.test(localStorage.key(i)))t=1;var m=t&&JSON.parse(localStorage.getItem("fdc:me")||"null");if(m&&m.loggedIn){var b=document.body;b.classList.remove("visitor");if(m.admin||m.active)b.classList.remove("guest");b.classList.add("pre");}}catch(e){}</script><script>/* 11/12/2026 (André): 1ª página de quem nunca resgatou um ingresso (e de quem vem do Instagram): só a marca, o título, o botão e o microtexto. Depois do 1º ingresso, a página completa. */try{var ua=navigator.userAgent||"",B=document.body,ig=/Instagram|FBAN|FBAV|FB_IAB|FBIOS|Threads|TikTok|musical_ly|Bytedance/i.test(ua)||/[?&]utm_source=instagram\b/i.test(location.search),ja=!!localStorage.getItem("pcf:resgatou")||/"pv"/.test(localStorage.getItem("fdc:trilha")||"");if(B.classList.contains("visitor")&&!B.classList.contains("salespage")&&!/[?&](trilha|ref|creditos|renovar|v)=|^\/f\//.test(location.search+location.pathname)&&(ig||!ja)){B.classList.add("entrada");if(ig)B.classList.add("igmode");}}catch(e){}</script>
@@ -2293,5 +2311,5 @@ li>.fa .fwhy{bottom:18px}li>.fa.dupla .fwhy{bottom:17px}
 <p class="legal">Ao entrar, você concorda com os <a href="/termos.html" target="_blank">Termos de Uso e a Política de Privacidade</a>.</p>
 <p class="msg" id="lgMsg" role="status"></p>
 <div class="mdsp" aria-hidden="true"></div></dialog>
-<script type="module" src="/app.js?v=20261215h"></script>
+<script type="module" src="/app.js?v=20261213a"></script>
 </body></html>

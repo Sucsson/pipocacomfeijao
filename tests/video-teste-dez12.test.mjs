@@ -52,7 +52,9 @@ ok(/body\.guest:not\(\.mfilt\) \.bar\{display:none!important\}/.test(css) && /bo
   ok(d.getElementById('walBtn').hidden, 'conta grátis sem saldo antigo: sem botão Carteira');
   const q = d.getElementById('quota');
   const vaga = q.querySelector('.mtk[data-i="1"]');
-  ok(vaga && !vaga.querySelector('[data-ticket]') && q.querySelector('.mbox [data-ticket]'), 'vaga do 2º sem botão repetido (o botão fica na caixa de condução)');
+  ok(vaga && vaga.querySelector('[data-mbox]') && !q.querySelector('.mbox'), 'vaga do 2º abre a caixa de condução (fechada até a pessoa pedir)');
+  vaga.querySelector('[data-mbox]').click(); await sleep(60);
+  ok(q.querySelector('.mbox [data-ticket]') && !q.querySelector('.mtk[data-i="1"] [data-mbox]'), 'com a caixa aberta, a vaga não repete o botão');
   d.getElementById('chatFab').click(); await sleep(100);
   ok(d.getElementById('dChat').open && d.getElementById('dChat').classList.contains('mchat') && /Que bom ter você por aqui!/.test(d.getElementById('chLog').textContent), '2º pendente: o botão do chat abre o Chat da Maratona (ingresso 02)');
 }
