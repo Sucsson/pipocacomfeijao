@@ -542,6 +542,7 @@ function showQuota() {
 // FILTROS) e estado (Disponível · Em descoberta · Resgatado). Cada etapa usa a ferramenta original do site: o 2º sai no chat
 // (Pergunte ao PCF) e o 3º na barra de filtros (Premissa · Emoção · Grau de feijão), com um passo a passo no próprio lugar.
 const MTOOL = ['Quiz', 'Chat', 'Filtros'];
+const MTOOL_I = ['🧩', '💬', '🎛️']; // 12/12/2026: ícone de cada ferramenta no cabeçalho do ingresso
 const MSTAT = { disp: 'Disponível', desc: 'Em descoberta', resg: 'Resgatado', bloq: 'Bloqueado' };
 var MDESC = -1; // vaga em descoberta enquanto o chat ou os filtros da Maratona estão abertos
 const n2 = (i) => '0' + (i + 1);
@@ -550,12 +551,12 @@ const MBTN = ['Resgatar primeiro ingresso', 'Resgatar segundo ingresso', 'Resgat
 function mtkHTML(i, f, st, extra = '') {
   const ic = st === 'resg' ? '✓ ' : st === 'bloq' ? '🔒 ' : st === 'desc' ? '<i class="mdot" aria-hidden="true"></i>' : '';
   const body = f ? `<ul class="qcards mtkc">${item(qRow(f), true)}</ul>` : `<div class="mtkv"><span aria-hidden="true">🎟️</span><small>${MVAZ[i]}</small>${extra}</div>`;
-  return `<div class="mtk st-${st}" data-i="${i}"><div class="mtkh"><b class="mtkn">${n2(i)}</b><span class="mtko">${MTOOL[i].toUpperCase()}</span><span class="mtkst">${ic}${MSTAT[st]}</span></div><div class="mtkb">${body}</div></div>`;
+  return `<div class="mtk st-${st}" data-i="${i}"><div class="mtkh"><b class="mtkn">${n2(i)}</b><span class="mtki" aria-hidden="true">${MTOOL_I[i]}</span><span class="mtko">${MTOOL[i].toUpperCase()}</span><span class="mtkst">${ic}${MSTAT[st]}</span></div><div class="mtkb">${body}</div></div>`;
 }
 // Progressão sempre à vista (no celular fica presa no topo enquanto a pessoa rola os ingressos): 1/3 → 2/3 → 3/3 e o próximo passo.
 function mprogHTML(got) {
   const up = got > (LS.get(QIND_K() + ':got', 0) || 0); LS.set(QIND_K() + ':got', got);
-  return `<div class="mprog${up ? ' up' : ''}" role="status" aria-label="${got} de 3 ingressos resgatados"><b class="mpn"><span>${got}</span>/3</b><ol>${[0, 1, 2].map((i) => `<li class="${i < got ? 'ok' : i === got ? 'cur' : ''}"><i>${i < got ? '✓' : n2(i)}</i>${MTOOL[i]}</li>`).join('')}</ol>`
+  return `<div class="mprog${up ? ' up' : ''}" role="status" aria-label="${got} de 3 ingressos resgatados"><b class="mpn"><span>${got}</span>/3</b><ol>${[0, 1, 2].map((i) => `<li class="${i < got ? 'ok' : i === got ? 'cur' : ''}" data-mi="${i}" role="button" tabindex="0" aria-label="Ver o ingresso ${i + 1}"><i>${i < got ? '✓' : n2(i)}</i>${MTOOL[i]}</li>`).join('')}</ol>`
     + (got < 3 ? `<button type="button" class="mpgo" data-ticket>${MDESC === got ? 'Em descoberta…' : `Próximo: ${MTOOL[got]} ›`}</button>` : '') + '</div>';
 }
 const MARA_BOX = {
@@ -580,7 +581,7 @@ function maraHTML(pend) {
   const B = MARA_BOX[pend];
   const box = B && MDESC < 0 ? `<div class="mbox"><p><b>${B[0]}</b></p><p>${B[1]}</p><button type="button" class="y" data-ticket>🎟️ ${B[2]}</button></div>` : B ? '' : promoHTML() + mfimHTML();
   return `<section class="mara qind${pend ? '' : ' mdone'}" aria-label="Maratona Pipoca com Feijão"><p class="mk">🎟️ Maratona Pipoca com Feijão</p>${mprogHTML(got)}`
-    + `<div class="mtks">${[0, 1, 2].map(tk).join('')}</div>${box}</section>`;
+    + `<div class="mtks">${[0, 1, 2].map(tk).join('')}</div><div class="mnav" aria-label="Navegar entre os ingressos"><button type="button" class="mnb" data-mgo="-1" aria-label="Ingresso anterior">‹</button><span class="mdots">${[0, 1, 2].map((k) => `<i class="${k === 0 ? 'on' : ''}" data-mi="${k}"></i>`).join('')}</span><button type="button" class="mnb" data-mgo="1" aria-label="Próximo ingresso">›</button></div>${box}</section>`;
 }
 // 12/12/2026 (crédito de recuperação, functions/_promo.js): quem completou a Maratona e não assinou em 5 dias ganha UMA vez
 // 1 crédito para um sorteio personalizado (válido por 7 dias). Aparece aqui, acima da conclusão; depois de usado, fica o filme.
@@ -621,6 +622,18 @@ function mfimHTML() {
     + `${paywallHTML(true)}</div>`;
 }
 const maraEl = () => quotaEl.querySelector('.mara');
+// 12/12/2026 (André): no celular os 3 ingressos ficam lado a lado e dá para ir de um a outro arrastando, pelas setas, pelos pontinhos
+// ou tocando em Quiz/Chat/Filtros na barra de progresso.
+const mtksEl = () => quotaEl.querySelector('.mtks');
+const mAtual = (s) => { const w = s.children[0] ? s.children[0].getBoundingClientRect().width + 14 : 1; return Math.max(0, Math.min(2, Math.round(s.scrollLeft / w))); };
+function mIr(i) {
+  const s = mtksEl(); const t = s && s.children[i]; if (!t) return;
+  const rm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (s.scrollWidth > s.clientWidth + 4) s.scrollTo({ left: t.getBoundingClientRect().left - s.getBoundingClientRect().left + s.scrollLeft, behavior: rm ? 'auto' : 'smooth' });
+  else if (t.scrollIntoView) t.scrollIntoView({ behavior: rm ? 'auto' : 'smooth', block: 'nearest' });
+}
+document.addEventListener('click', (e) => { const b = e.target.closest('.mara [data-mgo], .mara [data-mi]'); if (!b) return; const s = mtksEl(); if (!s) return; e.preventDefault(); mIr(b.dataset.mi != null ? +b.dataset.mi : mAtual(s) + +b.dataset.mgo); });
+document.addEventListener('scroll', (e) => { const s = e.target; if (!s.classList || !s.classList.contains('mtks')) return; const i = mAtual(s); const m = s.closest('.mara'); if (m) m.querySelectorAll('.mdots i').forEach((d, k) => d.classList.toggle('on', k === i)); }, true);
 function maraVer() { showQuota(); const m = maraEl(); if (m && m.scrollIntoView) m.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
 // Próxima etapa: 2º no chat original, 3º nos filtros originais.
 function maraProx() { const P = PK(); if (P.pend === 2) mcOpen(); else if (P.pend === 1) mfStart(); else maraVer(); }

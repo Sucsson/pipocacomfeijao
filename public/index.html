@@ -1966,6 +1966,39 @@ li:has(>.fa.dupla){background-image:linear-gradient(to bottom,transparent 0,tran
   color-mix(in oklab,var(--card) 55%,transparent) calc(var(--fdT) + 120px),color-mix(in oklab,var(--card) 78%,transparent) 60%,
   color-mix(in oklab,var(--card) 93%,transparent) 76%,var(--card) 90%),
   linear-gradient(102deg,color-mix(in oklab,var(--c1) 42%,var(--card)) 0,color-mix(in oklab,var(--c1) 36%,var(--card)) 58%,color-mix(in oklab,var(--c2) 38%,var(--card)) 72%,color-mix(in oklab,var(--c2) 44%,var(--card)) 100%)!important}
+/* 12/12/2026 (André): ingressos da Maratona redesenhados para conversar com os cards. Sem a moldura creme grossa: um canhoto
+   moderno em cima (número, ícone e nome da ferramenta, estado), separado do card pelo MESMO picote de furos dos cards, e o card
+   logo abaixo, formando uma peça só. Claro e escuro acompanham o tema. No celular, arrastar, setas, pontinhos ou a barra de progresso. */
+.mtk{--nt:auto;background:none;padding:0;box-shadow:0 14px 30px -18px rgba(0,0,0,.65);border-radius:18px;-webkit-mask:none;mask:none;overflow:visible}
+.mtkh{position:relative;height:52px;gap:10px;padding:0 12px 0 14px;border:1px solid light-dark(#ecd9b4,#3b302a);border-bottom:0;border-radius:18px 18px 0 0;
+  background:linear-gradient(180deg,light-dark(#fffaf1,#2a2224),light-dark(#fff3dc,#221c1e));color:light-dark(#3b1a12,#f3e7cf)}
+.mtkh::after{content:"";position:absolute;left:12px;right:12px;bottom:-1px;height:7px;pointer-events:none;
+  background:radial-gradient(circle at 50% 50%,#8e0b22 0 1.55px,color-mix(in oklab,#8e0b22 70%,#000) 1.9px,rgba(0,0,0,.16) 2.25px,transparent 2.8px) center/8px 7px repeat-x}
+.mtkh .mtkn{font:italic 800 26px/1 var(--cond);letter-spacing:.3px;color:light-dark(#b3122e,#ffd76a)!important;-webkit-text-fill-color:currentColor;background:none}
+.mtki{font-size:16px;line-height:1}
+.mtko{font:800 13px var(--cond);letter-spacing:2.2px;color:light-dark(#7a2a1a,#e9c98d)}
+.mtkh .mtkst{margin-left:auto;padding:5px 11px;border-radius:999px;font:700 11.5px Inter,sans-serif;letter-spacing:.2px;background:light-dark(#f4ead8,#332a2c);color:light-dark(#6b4a3a,#cdbfa8)}
+.mtk.st-resg .mtkh .mtkst{background:linear-gradient(135deg,#ffd76a,#e0a526);color:#4a1a05;box-shadow:0 2px 8px -3px rgba(224,165,38,.7)}
+.mtk.st-desc .mtkh{background:linear-gradient(180deg,light-dark(#fff3d0,#3a2a12),light-dark(#ffe9b0,#2e2210))}.mtk.st-desc .mtkh .mtkst{background:#9c0f27;color:#ffd76a}
+.mtk.st-disp .mtkh .mtkst{background:transparent;box-shadow:inset 0 0 0 1.5px #e0a526;color:light-dark(#8a5a00,#ffd76a)}
+.mtk.st-disp,.mtk.st-bloq{background:none;box-shadow:0 14px 30px -18px rgba(0,0,0,.65)}.mtk.st-disp .mtkh,.mtk.st-bloq .mtkh{color:light-dark(#3b1a12,#f3e7cf);background:linear-gradient(180deg,light-dark(#fffaf1,#2a2224),light-dark(#fff3dc,#221c1e))}
+.mtk.st-disp{box-shadow:0 0 0 2px rgba(255,215,106,.75),0 14px 30px -18px rgba(0,0,0,.65)}
+.mtk.st-bloq{opacity:.72}.mtk.st-bloq .mtkn{filter:grayscale(.6)}
+.mtkb{padding:0;border:1px solid light-dark(#ecd9b4,#3b302a);border-top:0;border-radius:0 0 18px 18px;overflow:hidden;background:var(--card)}
+.mtkc>li{border-radius:0!important;box-shadow:none!important;border:0!important}
+.mtk li:has(>.fa){--pkc:#8e0b22}
+.mtkv{min-height:260px;color:light-dark(#6b4a3a,#cdbfa8);background:repeating-linear-gradient(135deg,transparent 0 14px,light-dark(rgba(224,165,38,.06),rgba(255,215,106,.04)) 14px 28px);margin:10px;border:1.5px dashed light-dark(#e2c88f,#5a4a2e);border-radius:14px}
+.mtk.st-resg .mtkv,.mtk.st-desc .mtkv{color:light-dark(#6b4a3a,#cdbfa8)}
+.mtks{touch-action:pan-x pan-y;overscroll-behavior-x:contain;scroll-padding:0 2px;padding:6px 2px 6px}
+.mnav{display:none}
+@media(max-width:899px){
+  .mtks>.mtk{flex:0 0 min(86%,330px)}
+  .mnav{display:flex;align-items:center;justify-content:center;gap:14px;margin:4px 0 10px}
+  .mnb{width:36px;height:36px;border-radius:50%;border:1px solid rgba(255,215,106,.55);background:rgba(30,4,8,.35);color:#ffd76a;font:700 22px/1 Inter,sans-serif;display:grid;place-items:center;padding:0 0 3px;cursor:pointer}
+  .mdots{display:flex;gap:8px}.mdots i{width:8px;height:8px;border-radius:999px;background:rgba(255,215,106,.35);cursor:pointer;transition:width .25s}
+  .mdots i.on{width:22px;background:#ffd76a}
+}
+.mprog li[data-mi]{cursor:pointer}
 </style>
 </head>
 <body class="guest visitor"><script>/* 10/12/2026: /assinatura mostra só a página de vendas */if(/^\/assinatura\/?$/.test(location.pathname)){document.body.classList.add("salespage");document.title="Assinatura e planos · Pipoca com Feijão";}</script><script>/* 08/12/2026: aplica o último login salvo antes do primeiro desenho da tela (sem piscar "Entrar" ao atualizar) */try{var t=0;for(var i=0;i<localStorage.length;i++)if(/^sb-.*-auth-token$/.test(localStorage.key(i)))t=1;var m=t&&JSON.parse(localStorage.getItem("fdc:me")||"null");if(m&&m.loggedIn){var b=document.body;b.classList.remove("visitor");if(m.admin||m.active)b.classList.remove("guest");b.classList.add("pre");}}catch(e){}</script><script>/* 11/12/2026 (André): 1ª página de quem nunca resgatou um ingresso (e de quem vem do Instagram): só a marca, o título, o botão e o microtexto. Depois do 1º ingresso, a página completa. */try{var ua=navigator.userAgent||"",B=document.body,ig=/Instagram|FBAN|FBAV|FB_IAB|FBIOS|Threads|TikTok|musical_ly|Bytedance/i.test(ua)||/[?&]utm_source=instagram\b/i.test(location.search),ja=!!localStorage.getItem("pcf:resgatou")||/"pv"/.test(localStorage.getItem("fdc:trilha")||"");if(B.classList.contains("visitor")&&!B.classList.contains("salespage")&&!/[?&](trilha|ref|creditos|renovar|v)=|^\/f\//.test(location.search+location.pathname)&&(ig||!ja)){B.classList.add("entrada");if(ig)B.classList.add("igmode");}}catch(e){}</script>
@@ -2166,5 +2199,5 @@ li:has(>.fa.dupla){background-image:linear-gradient(to bottom,transparent 0,tran
 <p class="legal">Ao entrar, você concorda com os <a href="/termos.html" target="_blank">Termos de Uso e a Política de Privacidade</a>.</p>
 <p class="msg" id="lgMsg" role="status"></p>
 <div class="mdsp" aria-hidden="true"></div></dialog>
-<script type="module" src="/app.js?v=20261214t"></script>
+<script type="module" src="/app.js?v=20261214v"></script>
 </body></html>
