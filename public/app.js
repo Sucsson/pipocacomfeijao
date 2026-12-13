@@ -2115,8 +2115,10 @@ async function pfImagem(R, fmt, o = {}) {
   // rodapé editorial
   const fy = top0 + CH - 70; x.strokeStyle = LINE; x.lineWidth = 2; x.beginPath(); x.moveTo(P0, fy - 48); x.lineTo(P0 + PW0, fy - 48); x.stroke();
   if (PFBEAN) x.drawImage(PFBEAN, P0, fy - 34, 34, 41);
-  x.fillStyle = esc0 ? '#ffd76a' : '#7a0d1e'; x.font = `800 26px ${CON}`; x.fillText('PIPOCA COM FEIJÃO', P0 + 48, fy - 8); x.fillStyle = SOFT; x.font = `500 24px ${SAN}`; x.fillText('pipocacomfeijao.com.br', P0 + 48, fy + 22);
-  x.textAlign = 'right'; x.fillStyle = SOFT; x.font = `500 22px ${SAN}`; x.fillText('Siga', P0 + PW0, fy - 8); x.fillStyle = esc0 ? '#ffd76a' : '#7a0d1e'; x.font = `700 26px ${SAN}`; x.fillText('@pipocacomfeijao1', P0 + PW0, fy + 22); x.textAlign = 'left';
+  // rodapé: feijãozinho + "Siga @pipocacomfeijao1" (e o site embaixo)
+  x.fillStyle = SOFT; x.font = `500 26px ${SAN}`; x.fillText('Siga', P0 + 48, fy - 6); const ws = x.measureText('Siga ').width;
+  x.fillStyle = esc0 ? '#ffd76a' : '#7a0d1e'; x.font = `700 28px ${SAN}`; x.fillText('@pipocacomfeijao1', P0 + 48 + ws, fy - 6);
+  x.fillStyle = SOFT; x.font = `500 22px ${SAN}`; x.fillText('pipocacomfeijao.com.br', P0 + 48, fy + 24);
   return new Promise((ok) => c.toBlob((b) => ok(b), 'image/png'));
 }
 let PFBEAN = null;
