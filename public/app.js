@@ -2390,7 +2390,8 @@ function cDraw() {
   // Área de Resenhas (página inicial da comunidade)
   const filmRow = (x, extra) => `<li><a href="${fhash(x.film)}">${esc(ctitle(x.film))}</a><small>${extra(x)}</small></li>`;
   cview.innerHTML = `<div class="chead">${out}</div><div class="chero"><h2>Comunidade PCF</h2><p>A experiência continua depois dos créditos.</p>`
-    + (j.me.nick ? `<p class="cmeL">Você participa como <a href="${ahash(j.me.nick)}">@${esc(j.me.nick)}</a> · ${j.me.reviews} ${pl(j.me.reviews, 'resenha', 'resenhas')} · 🔥 ${j.me.hypes} HYPAR ${pl(j.me.hypes, 'recebido', 'recebidos')}</p>` : '') + '</div>'
+    // 13/12/2026 (André): quem participa, organizado: inicial, @nome e os números (resenhas · HYPAR recebidos) em blocos
+    + (j.me.nick ? `<div class="cme2"><a class="cav" href="${ahash(j.me.nick)}" aria-hidden="true" tabindex="-1">${esc(String(j.me.nick).charAt(0).toUpperCase())}</a><div class="cme2n"><small>Você participa como</small><a href="${ahash(j.me.nick)}">@${esc(j.me.nick)}</a></div><div class="cme2s"><span><b>${j.me.reviews}</b>${pl(j.me.reviews, 'resenha', 'resenhas')}</span><span><b>🔥 ${j.me.hypes}</b>HYPAR ${pl(j.me.hypes, 'recebido', 'recebidos')}</span></div></div>` : '') + '</div>'
     + tabsHTML('res') + '<div id="cDes"></div>' + onboardHTML(j)
     + (canWrite(j) ? '<p class="cjump"><button type="button" class="cbt" data-cwrite>✍️ Escrever uma resenha</button></p>' : '')
     + (j.relevant.length ? `<section class="cbox"><h3>🔥 Resenhas em destaque</h3>${SPOILER_NOTE}${j.relevant.map((p) => postHTML(p, { film: true, cut: true })).join('')}</section>` : '')
