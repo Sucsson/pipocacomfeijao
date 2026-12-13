@@ -13,6 +13,6 @@ ok(!/Poca|Jão/.test(C.MODO_UNICO), 'a IA não recebe nomes de personagem');
 const html = fs.readFileSync(ROOT + 'public/index.html', 'utf8'), app = fs.readFileSync(ROOT + 'public/app.js', 'utf8');
 ok(!/id="chModo"/.test(html) && !/MODO_TX|setModo|drawModo/.test(app), 'sem o seletor de modo no chat');
 ok(/function FAB_IMG\(\) \{ return '\/cena\/fab-curador\.webp(\?v=\d+)?'; \}/.test(app) && /#chatFab img, #chatShow img/.test(app), 'a bolinha do chat é sempre o feijão');
-ok(!fs.existsSync(ROOT + 'public/cena/fab-poca.webp') && !fs.existsSync(ROOT + 'public/cena/pipoca.webp') && fs.existsSync(ROOT + 'public/cena/fab-jao.webp') && fs.existsSync(ROOT + 'public/cena/feijao-solo.webp'), 'desenhos da pipoca removidos; o feijão fica');
+ok(!fs.existsSync(ROOT + 'public/cena/fab-poca.webp') && !fs.existsSync(ROOT + 'public/cena/pipoca.webp') && fs.existsSync(ROOT + 'public/cena/fab-curador.webp') && fs.existsSync(ROOT + 'public/cena/curador-ingresso.webp') && !fs.existsSync(ROOT + 'public/cena/feijao-solo.webp'), 'desenhos da pipoca e do feijão antigo removidos; fica o curador novo (13/12/2026)');
 ok(!/fab-poca|pipoca\.webp|class="cpp"|cpPoca/.test(html + app), 'nenhuma referência ao desenho da pipoca no site');
 console.log(`\n${f ? f + ' falharam' : 'todos ok'}`); process.exit(f ? 1 : 0);

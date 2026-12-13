@@ -664,7 +664,7 @@ dialog.md.chatd{background:light-dark(#fdf8ee,#1f1c19);color:light-dark(#25221f,
 /* Capa: título e subtítulo com o mascote (feijão) ao lado (computador: ao lado dos dois; celular: ao lado do subtítulo) */
 .hd>div:has(>.capa){display:grid;grid-template-columns:auto auto;grid-template-areas:"t m" "s m";column-gap:clamp(12px,2vw,28px);align-items:center;justify-content:start}
 .hd>div:has(>.capa)>.logo{grid-area:t}.hd>div:has(>.capa)>.sub{grid-area:s;align-self:start}
-.capa{grid-area:m;position:relative;display:block;width:clamp(84px,7.5vw,130px);aspect-ratio:362/518;align-self:center;pointer-events:none;background:radial-gradient(closest-side at 50% 52%,rgba(255,176,80,.42),rgba(240,130,50,.16) 62%,transparent)}
+.capa{grid-area:m;position:relative;display:block;width:clamp(84px,7.5vw,130px);aspect-ratio:722/960;align-self:center;pointer-events:none;background:radial-gradient(closest-side at 50% 52%,rgba(255,176,80,.42),rgba(240,130,50,.16) 62%,transparent)}
 .capa img{position:absolute;inset:0;width:100%;height:100%;-webkit-user-drag:none}
 /* 10/12/2026 (André): só o feijão (Jão) como identidade visual; balança de leve e as faíscas brilham em volta do rolo de filme */
 .capa .cpf{transform-origin:50% 96%;animation:cpJao 6s ease-in-out infinite}
@@ -2079,7 +2079,7 @@ li>.fa .fwhy{bottom:18px}li>.fa.dupla .fwhy{bottom:17px}
   /* 13/12/2026 (André): logado no celular, o feijão fica à direita, ocupando a altura do nome e do subtítulo (sem buraco embaixo dele) */
   /* 13/12/2026 (André): o feijão ocupa o espaço livre à direita do nome e do subtítulo, centralizado, com a altura desse bloco */
   body:not(.visitor) .hd>div:has(>.capa){grid-template-columns:auto minmax(0,1fr);grid-template-areas:"t m" "s m";justify-content:stretch;align-items:center;column-gap:10px;width:100%}
-  body:not(.visitor) .capa{width:auto;height:var(--capah,92px);max-width:100%;aspect-ratio:362/518;justify-self:center;align-self:center;margin:0}
+  body:not(.visitor) .capa{width:auto;height:var(--capah,92px);max-width:100%;aspect-ratio:722/960;justify-self:center;align-self:center;margin:0}
   /* 13/12/2026 (André): subtítulo um pouco menor que o nome do site; nome maior */
   body:not(.visitor) .hd>div:has(>.capa)>.logo{font-size:min(8.3vw,40px)!important}
   body:not(.visitor) .hd>div:has(>.capa)>.sub{font-size:min(15px,3.85vw)!important;margin-top:8px}
@@ -2651,7 +2651,7 @@ dialog.md.trilha.tramigo .mdx{position:absolute!important;z-index:6;background:#
 <header>
   <button type="button" class="hent vis-only" data-entrar>Entrar</button>
   <div class="hd"><div><h1 class="logo" aria-label="Pipoca com Feijão"><span aria-hidden="true"><span class="l1">Pipoca</span> <span class="l2"><em>c<svg class="reel" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="currentColor"/><circle cx="20" cy="20" r="3.4" fill="#6c0f16"/><circle cx="20" cy="9.5" r="5" fill="#6c0f16"/><circle cx="20" cy="30.5" r="5" fill="#6c0f16"/><circle cx="9.5" cy="20" r="5" fill="#6c0f16"/><circle cx="30.5" cy="20" r="5" fill="#6c0f16"/></svg>m</em> Feijão</span></span><svg class="brush" viewBox="0 0 300 14" preserveAspectRatio="none" aria-hidden="true"><path d="M4 9C60 4 150 2 296 6C220 8 120 10 30 12" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/></svg></h1>
-  <p class="sub"><span>Critério na curadoria</span> <span>e caos na combinação</span></p><span class="capa" role="img" aria-label="O mascote do Pipoca com Feijão: o feijão de cachecol segurando um rolo de filme"><i class="csh csh-f" aria-hidden="true"></i><img class="cpf" src="/cena/feijao-solo.webp?v=2" alt="" width="362" height="518"><i class="spk s1" aria-hidden="true">✦</i><i class="spk s2" aria-hidden="true">✦</i><i class="spk s3" aria-hidden="true">✧</i></span></div></div>
+  <p class="sub"><span>Critério na curadoria</span> <span>e caos na combinação</span></p><span class="capa" role="img" aria-label="O curador do Pipoca com Feijão: um feijão de óculos e jaqueta segurando um ingresso de cinema"><img class="cpf" src="/cena/curador-ingresso.webp?v=2" alt="" width="722" height="960"><i class="spk s1" aria-hidden="true">✦</i><i class="spk s2" aria-hidden="true">✦</i><i class="spk s3" aria-hidden="true">✧</i></span></div></div>
   <div class="acctbar"><span class="acct" id="acct" hidden></span><a class="adm" id="adminLink" href="/admin.html" hidden>Painel de Controle</a><button type="button" class="ent walb pfb" id="pfBtn" data-perfil hidden aria-label="Meu Perfil Cinematográfico">🎞️<span class="wt"> Meu perfil</span></button><button type="button" class="ent walb" id="walBtn" data-wallet hidden aria-label="Carteira de créditos">🪙<span class="wt"> Carteira</span></button><a class="ent plb" href="/assinatura">Conheça os Planos</a><button type="button" class="ent tema" id="tema" aria-label="Mudar para o modo claro" title="Mudar para o modo claro">☀️</button><button type="button" class="ent" id="entrar">Entrar</button></div>
   <div class="stats" id="stats"></div>
   <a class="desmini" id="desMini" href="#comunidade" hidden aria-label="Desafio do Mês: em breve. Abrir a Comunidade"><span class="dsbadge">Em breve</span><b>🎬 Desafio do Mês</b><small>Filmes escolhidos pela curadoria e um quiz para cada um. Em breve por aqui.</small></a>
@@ -2851,5 +2851,5 @@ dialog.md.trilha.tramigo .mdx{position:absolute!important;z-index:6;background:#
 <p class="legal">Ao entrar, você concorda com os <a href="/termos.html" target="_blank">Termos de Uso e a Política de Privacidade</a>.</p>
 <p class="msg" id="lgMsg" role="status"></p>
 <div class="mdsp" aria-hidden="true"></div></dialog>
-<script type="module" src="/app.js?v=20261215n"></script>
+<script type="module" src="/app.js?v=20261215o"></script>
 </body></html>
