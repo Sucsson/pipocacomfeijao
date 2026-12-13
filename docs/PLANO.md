@@ -733,3 +733,4 @@ A Maratona (jornada dos 3 ingressos) é só o mecanismo de aquisição, coleta d
 - 13/12/2026: Meu Perfil enxuto: chips + um único texto de análise do curador (Aprovar, Melhorar, Recusar, + Nuance; o servidor guarda e usa na próxima atualização e no chat); hipóteses item a item saíram da tela. Card de compartilhar no molde dos cards PCF (faixa da premissa com a cor dela, picote e chanfros, Grau de feijão com a fileira), personalizável: premissa da faixa, tema claro/escuro, mostrar evito/filmes; 4:5 ou 9:16.
 - 13/12/2026: card do perfil com 'Siga @pipocacomfeijao1' no rodapé e campo 'Seu nome no card' (nome livre, guardado no aparelho; em branco usa o @ do site).
 - 13/12/2026: no card do perfil, título MEU PERFIL CINEMATOGRÁFICO maior, premissas da faixa menores abaixo dele.
+- 13/12/2026: rodapé do card do perfil: feijãozinho + Siga @pipocacomfeijao1, com o site embaixo.
