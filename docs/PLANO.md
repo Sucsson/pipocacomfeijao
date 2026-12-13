@@ -717,3 +717,4 @@ A Maratona (jornada dos 3 ingressos) é só o mecanismo de aquisição, coleta d
 - 13/12/2026: no card do sorteio, Onde assistir do mesmo tamanho dos outros botões (em contorno).
 - 13/12/2026: no Chat do 2º ingresso a pessoa responde 3 vezes antes da revelação: o que quer assistir, o refinamento (Grau de feijão ou tempo) e o que quer evitar ou um filme que amou (texto livre ou atalhos).
 - 13/12/2026: as 3 molduras da Maratona com o mesmo tamanho (acompanham a mais alta); o card preenche a moldura e os botões ficam alinhados embaixo.
+- 13/12/2026: janela da assinatura (Quero descobrir sem limites) enxuta: 3 benefícios principais em lista e o resto em Ver tudo o que está incluído; sem a frase repetida do topo e sem a nota do bônus (já está no selo +5 créditos); garantias numa linha; aviso de curadoria no rodapé. Preço, renovação, cancelamento e arrependimento intactos.
