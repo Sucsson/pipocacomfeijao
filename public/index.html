@@ -1921,6 +1921,18 @@ li:has(>.fa.dupla)::before,li:has(>.fa.dupla)::after{top:86px}
 .mtk li:has(>.fa){--pkc:#ffedc2}
 .mpromo li:has(>.fa){--pkc:#fff6e6}
 li:has(>.fa)>.fa{border-bottom:2px dashed color-mix(in oklab,var(--c1) 55%,var(--ink))}
+/* 12/12/2026 (André): picote realista. Em vez de uma linha tracejada (parecia desenhada), uma fileira de furos redondos
+   perfurados no papel, mostrando o que está atrás do card (--pkc), com a borda do furo levemente sombreada e um vinco
+   suave na dobra. Os chanfros laterais ficam centralizados na fileira de furos. */
+li:has(>.fa)>.fa,.pick .fa,.chf .fa,.fa{border-bottom:0!important}
+.fa{--pkh:var(--pkc,var(--bg))}
+.fa::after{content:"";position:absolute;left:14px;right:14px;bottom:0;height:7px;pointer-events:none;z-index:1;
+ background:radial-gradient(circle at 50% 50%,var(--pkh) 0 1.55px,color-mix(in oklab,var(--pkh) 70%,#000) 1.9px,rgba(0,0,0,.16) 2.25px,transparent 2.8px) center/8px 7px repeat-x,
+ linear-gradient(to bottom,transparent 3px,rgba(0,0,0,.07) 3.5px,rgba(255,255,255,.35) 4.2px,transparent 4.8px)}
+.pick .fa{--pkh:#8e0b22}.chf .fa{--pkh:light-dark(#ece3d6,#2a2622)}
+li:has(>.fa)::before,li:has(>.fa)::after{top:60.5px}
+li:has(>.fa.dupla)::before,li:has(>.fa.dupla)::after{top:82.5px}
+#list li.rvopen:has(>.fa.dupla)::before,#list li.rvopen:has(>.fa.dupla)::after{top:38.5px}
 </style>
 </head>
 <body class="guest visitor"><script>/* 10/12/2026: /assinatura mostra só a página de vendas */if(/^\/assinatura\/?$/.test(location.pathname)){document.body.classList.add("salespage");document.title="Assinatura e planos · Pipoca com Feijão";}</script><script>/* 08/12/2026: aplica o último login salvo antes do primeiro desenho da tela (sem piscar "Entrar" ao atualizar) */try{var t=0;for(var i=0;i<localStorage.length;i++)if(/^sb-.*-auth-token$/.test(localStorage.key(i)))t=1;var m=t&&JSON.parse(localStorage.getItem("fdc:me")||"null");if(m&&m.loggedIn){var b=document.body;b.classList.remove("visitor");if(m.admin||m.active)b.classList.remove("guest");b.classList.add("pre");}}catch(e){}</script><script>/* 11/12/2026 (André): 1ª página de quem nunca resgatou um ingresso (e de quem vem do Instagram): só a marca, o título, o botão e o microtexto. Depois do 1º ingresso, a página completa. */try{var ua=navigator.userAgent||"",B=document.body,ig=/Instagram|FBAN|FBAV|FB_IAB|FBIOS|Threads|TikTok|musical_ly|Bytedance/i.test(ua)||/[?&]utm_source=instagram\b/i.test(location.search),ja=!!localStorage.getItem("pcf:resgatou")||/"pv"/.test(localStorage.getItem("fdc:trilha")||"");if(B.classList.contains("visitor")&&!B.classList.contains("salespage")&&!/[?&](trilha|ref|creditos|renovar|v)=|^\/f\//.test(location.search+location.pathname)&&(ig||!ja)){B.classList.add("entrada");if(ig)B.classList.add("igmode");}}catch(e){}</script>
@@ -2121,5 +2133,5 @@ li:has(>.fa)>.fa{border-bottom:2px dashed color-mix(in oklab,var(--c1) 55%,var(-
 <p class="legal">Ao entrar, você concorda com os <a href="/termos.html" target="_blank">Termos de Uso e a Política de Privacidade</a>.</p>
 <p class="msg" id="lgMsg" role="status"></p>
 <div class="mdsp" aria-hidden="true"></div></dialog>
-<script type="module" src="/app.js?v=20261214n"></script>
+<script type="module" src="/app.js?v=20261214o"></script>
 </body></html>

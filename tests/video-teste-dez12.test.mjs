@@ -108,7 +108,7 @@ ok(/body\.mfilt header>\.saved,body\.mfilt header>\.follow/.test(css), '3º ingr
   const { d } = await abre({ pend: 2, me: { nick: null } });
   ok(!d.getElementById('dNome').open, 'conta grátis sem nome: a janela "Escolha seu nome de usuário" não interrompe a Maratona');
 }
-ok(/\.fa\{--card:#fffaf0;--ink:#2a1a16;/.test(css) && /\.fa\{[^}]*border-bottom:2px dashed/.test(css) && /li:has\(>\.fa\)::before/.test(css), 'faixa da premissa com papel próprio (não some no tema escuro) e picote preservado');
+ok(/\.fa\{--card:#fffaf0;--ink:#2a1a16;/.test(css) && /\.fa::after\{content:"";position:absolute;[^}]*repeat-x/.test(css) && /li:has\(>\.fa\)::before/.test(css), 'faixa da premissa com papel próprio (não some no tema escuro) e picote preservado');
 ok(/li:has\(>\.fa\)\{position:relative;overflow:hidden;--pkc:var\(--bg\)\}/.test(css) && /\.mtk li:has\(>\.fa\)\{--pkc:#ffedc2\}/.test(css), 'design de ingresso (picote + chanfros) em todo card com faixa, inclusive no computador e nos ingressos da Maratona');
 console.log(f ? `\n${f} falha(s)` : '\nTudo certo');
 process.exit(f ? 1 : 0);
