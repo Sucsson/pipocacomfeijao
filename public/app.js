@@ -554,7 +554,8 @@ const MBTN = ['Resgatar primeiro ingresso', 'Resgatar segundo ingresso', 'Resgat
 // 13/12/2026 (André): o ingresso resgatado no design horizontal (canhoto "Maratona PCF"); abaixo, só as ações do card
 function mtkHTML(i, f, st, extra = '') {
   const ic = st === 'resg' ? '✓ ' : st === 'bloq' ? '🔒 ' : st === 'desc' ? '<i class="mdot" aria-hidden="true"></i>' : '';
-  const body = f ? `${tkvTicket(f, 'Maratona PCF', ' mtkt2')}<ul class="qcards mtkc mtkt">${item(qRow(f), true)}</ul>` : `<div class="mtkv"><span aria-hidden="true">🎟️</span><small>${MVAZ[i]}</small>${extra}</div>`;
+  const body = f ? `${tkvTicket(f, 'Maratona PCF', ' mtkt2')}` : // 13/12/2026 (André): só o ingresso, sem a área de ações embaixo
+ `<div class="mtkv"><span aria-hidden="true">🎟️</span><small>${MVAZ[i]}</small>${extra}</div>`;
   return `<div class="mtk st-${st}" data-i="${i}"><div class="mtkh"><b class="mtkn">${n2(i)}</b><span class="mtki" aria-hidden="true">${MTOOL_I[i]}</span><span class="mtko">${MTOOL[i].toUpperCase()}</span><span class="mtkst">${ic}${MSTAT[st]}</span></div><div class="mtkb">${body}</div></div>`;
 }
 // Progressão sempre à vista (no celular fica presa no topo enquanto a pessoa rola os ingressos): 1/3 → 2/3 → 3/3 e o próximo passo.
@@ -2837,7 +2838,8 @@ if (window.__FILME && window.__FILME.t) {
   setTimeout(() => { try { TR = { i: 0, ph: 'amigo', a: [], film: window.__FILME }; openD(dTrilha); trDraw(); track('filme_link', 0, window.__FILME.t); } catch (e) {} }, 0);
   try { history.replaceState(null, '', '/' + location.search + location.hash); } catch (e) {}
 }
-document.querySelectorAll('[data-demo]').forEach((el) => { try { el.innerHTML = ticketHTML(DEMO.f, DEMO.why, false, true); } catch (e) {} });
+// 13/12/2026 (André): o exemplo da página inicial segue a regra geral dos ingressos (horizontal, canhoto "Maratona PCF")
+document.querySelectorAll('[data-demo]').forEach((el) => { try { el.innerHTML = tkvTicket({ ...DEMO.f, cu: 'Experimento psicológico, um clássico e cinema latino-americano.' }, 'Maratona PCF', ' tkdemo'); } catch (e) {} });
 // 11/12/2026 (Plano do funil, seção 8): prova social REAL (trechos de resenhas da comunidade, functions/_provas.js).
 // Sem resenhas suficientes, a seção continua escondida. Assinantes não veem (CSS: body:not(.guest)).
 (async () => {

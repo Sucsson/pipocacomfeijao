@@ -161,13 +161,13 @@ const snap = (n) => { if (process.env.SNAP) fs.writeFileSync(process.env.SNAP + 
 snap('1');
 // Diretrizes visuais (12/12/2026): o filme aparece no CARD ORIGINAL dentro da moldura do ingresso (01 · QUIZ · estado)
 const fr = body.querySelector('.mtk');
-ok(fr && /01/.test(fr.querySelector('.mtkn').textContent) && /QUIZ/.test(fr.querySelector('.mtko').textContent) && /Em descoberta/.test(fr.querySelector('.mtkst').textContent) && fr.querySelector('.mtkc li .acts'), '1º revelado no card original, na moldura 01 · QUIZ · Em descoberta');
+ok(fr && /01/.test(fr.querySelector('.mtkn').textContent) && /QUIZ/.test(fr.querySelector('.mtko').textContent) && /Em descoberta/.test(fr.querySelector('.mtkst').textContent) && fr.querySelector('.tkv.mtkt2'), '1º revelado no card original, na moldura 01 · QUIZ · Em descoberta');
 ok(body.querySelector('[data-mara]') && /Resgatar meu ingresso/.test(body.querySelector('[data-mara]').textContent), 'ação clara de resgate');
 body.querySelector('[data-mara]').click(); await sleep(900);
 snap('pag1');
 const tks = () => [...quota.querySelectorAll('.mtks>.mtk')];
 const est = () => tks().map((x) => x.className.match(/st-(\w+)/)[1]).join(',');
-ok(!dlg.open && quota.querySelector('.mara') && tks().length === 3 && est() === 'resg,disp,bloq' && tks()[0].querySelector('.mtkc li'), 'Maratona na conta grátis: 01 resgatado (card original), 02 disponível, 03 bloqueado');
+ok(!dlg.open && quota.querySelector('.mara') && tks().length === 3 && est() === 'resg,disp,bloq' && tks()[0].querySelector('.tkv.mtkt2'), 'Maratona na conta grátis: 01 resgatado (card original), 02 disponível, 03 bloqueado');
 ok(/1\/3/.test(quota.querySelector('.mpn').textContent) && /Próximo: Chat/.test(quota.querySelector('.mpgo').textContent), 'progressão 1/3 e o próximo passo à vista');
 ok(!quota.querySelector('.mbox') && quota.querySelector('.mpgo[data-mvai]') && quota.querySelector('.mtk[data-i="1"] [data-mbox]'), 'explicação do 2º fechada; Próximo: Chat leva à moldura');
 quota.querySelector('.mtk[data-i="1"] [data-mbox]').click(); await sleep(80);
@@ -191,7 +191,7 @@ snap('2');
 ok(RESUMO() && posts.some((p) => p.ler === 'sem sustos'), 'o curador resume as três respostas antes de escolher');
 ok(posts.some((p) => p.resgate === 2 && p.ajuste && p.ajuste.k === 'chat' && p.ajuste.d === '+' && p.ajuste.txt === 'algo para dar risada. sem sustos'), 'texto e refinamento vão juntos ao servidor');
 const fr2 = chLog.querySelector('.mtk');
-ok(fr2 && /02/.test(fr2.querySelector('.mtkn').textContent) && /CHAT/.test(fr2.textContent) && fr2.querySelector('.mtkc li') && /Encontrei pelo que você contou/.test(chLog.textContent) && chLog.querySelector('[data-mres]'), '2º no card original, moldura 02 · CHAT, com justificativa e "Resgatar meu ingresso"');
+ok(fr2 && /02/.test(fr2.querySelector('.mtkn').textContent) && /CHAT/.test(fr2.textContent) && fr2.querySelector('.tkv.mtkt2') && /Encontrei pelo que você contou/.test(chLog.textContent) && chLog.querySelector('[data-mres]'), '2º no card original, moldura 02 · CHAT, com justificativa e "Resgatar meu ingresso"');
 chLog.querySelector('[data-mres]').click(); await sleep(900);
 ok(!dChat.open && est() === 'resg,resg,disp' && /2\/3/.test(quota.querySelector('.mpn').textContent) && !quota.querySelector('.mbox') && /Próximo: Filtros/.test(quota.querySelector('.mpgo').textContent) && !d.getElementById('mboxd').open, 'página: 2/3, 02 resgatado, explicação do 3º ainda fechada');
 quota.querySelector('.mtk[data-i="2"] [data-mbox]').click(); await sleep(80);
@@ -215,11 +215,11 @@ const cards = [...d.querySelectorAll('#mfres .mfgrid>li.mblur')];
 ok(posts.some((p) => p.resgate === 3 && p.filtros && p.filtros.p === 'T' && p.filtros.e === 'n' && p.filtros.g === 'a' && p.escolha == null) && cards.length === 5 && cards.every((li) => li.querySelector('.fa') && li.querySelector('.mfpick')) && !CATALOG.some((c) => d.getElementById('mfres').textContent.includes(c[0])), 'seleção: 5 cards originais borrados, sem nenhum título de verdade');
 cards[3].querySelector('.mfpick').click(); await sleep(400);
 const fr3 = d.querySelector('#mfres .mtk');
-ok(posts.some((p) => p.resgate === 3 && p.escolha === 3) && fr3 && /03/.test(fr3.querySelector('.mtkn').textContent) && /FILTROS/.test(fr3.textContent) && fr3.querySelector('.mtkc li') && /reúne as três características/.test(d.getElementById('mfres').textContent), 'card escolhido revelado no design original, moldura 03 · FILTROS');
+ok(posts.some((p) => p.resgate === 3 && p.escolha === 3) && fr3 && /03/.test(fr3.querySelector('.mtkn').textContent) && /FILTROS/.test(fr3.textContent) && fr3.querySelector('.tkv.mtkt2') && /reúne as três características/.test(d.getElementById('mfres').textContent), 'card escolhido revelado no design original, moldura 03 · FILTROS');
 d.querySelector('[data-mfres]').click(); await sleep(900);
 snap('fim');
 ok(!d.body.classList.contains('mfilt') && !tip() && d.getElementById('mfres').innerHTML === '' && d.querySelector('header').nextElementSibling !== d.getElementById('bar'), 'filtros voltam ao lugar e o passo a passo some');
-ok(est() === 'resg,resg,resg' && /3\/3/.test(quota.querySelector('.mpn').textContent) && tks().every((x) => x.querySelector('.mtkc li')), 'os 3 ingressos juntos, com os filmes e as origens');
+ok(est() === 'resg,resg,resg' && /3\/3/.test(quota.querySelector('.mpn').textContent) && tks().every((x) => x.querySelector('.tkv.mtkt2')), 'os 3 ingressos juntos, com os filmes e as origens');
 const fim = quota.querySelector('.mfim2');
 ok(fim && /Maratona completa/i.test(fim.querySelector('.mstamp').textContent) && /Você desbloqueou seu fim de semana sem perder horas caçando o que assistir!/.test(fim.textContent) && !fim.querySelector('.moff') && /Para não perder os próximos que virão…/.test(fim.querySelector('.fbp').textContent) && !/Com a assinatura, suas descobertas/.test(fim.textContent) && fim.querySelector('.fbp [data-paywall]'), 'conclusão: selo MARATONA COMPLETA, textos do documento e o convite comercial que já existe');
 ok(['QUIZ', 'CHAT', 'FILTROS'].every((o, i) => tks()[i].querySelector('.mtko').textContent === o), 'origens QUIZ · CHAT · FILTROS');
@@ -247,6 +247,6 @@ ok(['QUIZ', 'CHAT', 'FILTROS'].every((o, i) => tks()[i].querySelector('.mtko').t
   await sleep(7600);
   ok(!/Carregando/.test(q3.textContent) && q3.querySelector('[data-mrel]'), 'se a busca continua falhando, a vaga não fica em "Carregando…": aparece "Tentar de novo"');
   falha = false; q3.querySelector('[data-mrel]').click(); await sleep(300);
-  ok(q3.querySelectorAll('.mtks>.mtk.st-resg').length === 3 && q3.querySelectorAll('.mtkc li').length === 3 && !/Carregando/.test(q3.textContent), 'depois de buscar de novo, os 3 filmes aparecem nas vagas');
+  ok(q3.querySelectorAll('.mtks>.mtk.st-resg').length === 3 && q3.querySelectorAll('.tkv.mtkt2').length === 3 && !/Carregando/.test(q3.textContent), 'depois de buscar de novo, os 3 filmes aparecem nas vagas');
 }
 console.log(f ? `${f} falharam` : 'todos ok'); process.exit(f ? 1 : 0);

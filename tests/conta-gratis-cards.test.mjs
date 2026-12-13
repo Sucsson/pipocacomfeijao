@@ -29,16 +29,14 @@ w.scrollTo = () => {}; w.HTMLElement.prototype.scrollIntoView = () => {}; w.requ
 w.navigator.sendBeacon = () => true;
 try { w.eval(app); } catch (e) { console.log('erro ao carregar:', e.message); }
 await sleep(700);
-const q = [...d.querySelectorAll('.fb')].find((x) => x.querySelector('.qcards'));
+// 13/12/2026 (André): os 3 ingressos da Maratona são só o ingresso horizontal (canhoto "Maratona PCF"), sem a área de ações
+const q = [...d.querySelectorAll('.fb')].find((x) => x.querySelector('.tkv.mtkt2'));
 if (process.env.SNAP) fs.writeFileSync(process.env.SNAP + '-qind.html', dom.serialize());
-ok(q && q.querySelectorAll('.qcards > li').length === 3, 'os 3 filmes aparecem em cards');
-ok(q && [...q.querySelectorAll('.qcards > li')].every((li) => li.querySelector('.acts [data-v="bom"]') && li.querySelector('.acts [data-v="salvar"]') && li.querySelector('a[data-onde]') && li.querySelector('.sy')), 'mesmo formato do card do assinante (sinopse, 👍/👎, Salvar, Onde assistir)');
-ok(q && !q.querySelector('[data-ticket]') && !q.querySelector('.fbt'), 'sem "Ver minhas indicações" e sem os canhotos');
+ok(q && q.querySelectorAll('.tkv.mtkt2').length === 3, 'os 3 filmes aparecem nos ingressos');
+ok(q && [...q.querySelectorAll('.tkv.mtkt2')].every((t) => t.querySelector('.sy') && /Maratona PCF/.test(t.querySelector('.tkvs2').textContent)) && !q.querySelector('.mtks .acts'), 'ingresso com sinopse e canhoto Maratona PCF, sem a área de ações');
+ok(q && !q.querySelector('[data-ticket]') && !q.querySelector('.fbt'), 'sem "Ver minhas indicações" e sem os canhotos antigos');
 ok(q && q.querySelector('[data-paywall]'), 'oferta continua logo abaixo');
 ok(gets === 1, 'busca os filmes uma vez só');
-q.querySelector('.qcards > li .acts [data-v="salvar"]').click(); await sleep(20);
-const q2 = [...d.querySelectorAll('.fb')].find((x) => x.querySelector('.qcards'));
-ok(q2.querySelector('.qcards > li .acts [data-v="salvar"]').getAttribute('aria-pressed') === 'true', 'Salvar funciona no card');
 const css = fs.readFileSync(ROOT + '/public/index.html', 'utf8');
 ok(/\.qind ul\.qcards\{display:flex;gap:12px;overflow-x:auto/.test(css) && /grid-template-columns:repeat\(3,minmax\(0,1fr\)\)/.test(css), 'lado a lado: rolagem horizontal no celular, 3 colunas no computador');
 console.log(f ? `${f} falharam` : 'todos ok'); process.exit(f ? 1 : 0);
