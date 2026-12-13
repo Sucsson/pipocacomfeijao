@@ -631,11 +631,12 @@ let M_INI = '';
 function mInicio(pend) {
   const i = pend ? 3 - pend : 2, k = QIND_K() + '|' + i;
   requestAnimationFrame(() => { const s = mtksEl(); if (!s || s.scrollWidth <= s.clientWidth + 4) return;
-    if (M_INI !== k) { M_INI = k; const t = s.children[i]; if (t) s.scrollLeft = t.getBoundingClientRect().left - s.getBoundingClientRect().left + s.scrollLeft; }
-    else if (M_SCROLL != null) s.scrollLeft = M_SCROLL;
+    if (M_INI !== k) { M_INI = k; M_IDX = i; const t = s.children[i]; if (t) s.scrollLeft = t.getBoundingClientRect().left - s.getBoundingClientRect().left + s.scrollLeft; }
+    else if (M_IDX != null) { const t = s.children[M_IDX]; if (t) s.scrollLeft = t.getBoundingClientRect().left - s.getBoundingClientRect().left + s.scrollLeft; }
+    M_REND = Date.now();
     const m = s.closest('.mara'); if (m) m.querySelectorAll('.mdots i').forEach((d, k2) => d.classList.toggle('on', k2 === mAtual(s))); });
 }
-let M_SCROLL = null;
+let M_SCROLL = null, M_IDX = null, M_REND = 0; // 13/12/2026: o carrossel lembra o INGRESSO em que a pessoa estava (não o pixel)
 const mAtual = (s) => { const w = s.children[0] ? s.children[0].getBoundingClientRect().width + 14 : 1; return Math.max(0, Math.min(2, Math.round(s.scrollLeft / w))); };
 function mIr(i) {
   const s = mtksEl(); const t = s && s.children[i]; if (!t) return;
@@ -644,7 +645,7 @@ function mIr(i) {
   else if (t.scrollIntoView) t.scrollIntoView({ behavior: rm ? 'auto' : 'smooth', block: 'nearest' });
 }
 document.addEventListener('click', (e) => { const b = e.target.closest('.mara [data-mgo], .mara [data-mi]'); if (!b) return; const s = mtksEl(); if (!s) return; e.preventDefault(); mIr(b.dataset.mi != null ? +b.dataset.mi : mAtual(s) + +b.dataset.mgo); });
-document.addEventListener('scroll', (e) => { const s = e.target; if (!s.classList || !s.classList.contains('mtks')) return; M_SCROLL = s.scrollLeft; const i = mAtual(s); const m = s.closest('.mara'); if (m) m.querySelectorAll('.mdots i').forEach((d, k) => d.classList.toggle('on', k === i)); }, true);
+document.addEventListener('scroll', (e) => { const s = e.target; if (!s.classList || !s.classList.contains('mtks')) return; M_SCROLL = s.scrollLeft; const i = mAtual(s); if (Date.now() - M_REND > 400) M_IDX = i; const m = s.closest('.mara'); if (m) m.querySelectorAll('.mdots i').forEach((d, k) => d.classList.toggle('on', k === i)); }, true);
 function maraVer() { showQuota(); const m = maraEl(); if (m && m.scrollIntoView) m.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
 // Próxima etapa: 2º no chat original, 3º nos filtros originais.
 function maraProx() { const P = PK(); if (P.pend === 2) mcOpen(); else if (P.pend === 1) mfStart(); else maraVer(); }
@@ -658,7 +659,7 @@ function mFly(from, i) {
   const rm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const t0 = quotaEl.querySelector(`.mtk[data-i="${i}"]`); if (!t0) return;
   const s = mtksEl();
-  if (s && s.scrollWidth > s.clientWidth + 4) { s.scrollLeft = t0.getBoundingClientRect().left - s.getBoundingClientRect().left + s.scrollLeft; M_SCROLL = s.scrollLeft; }
+  if (s && s.scrollWidth > s.clientWidth + 4) { s.scrollLeft = t0.getBoundingClientRect().left - s.getBoundingClientRect().left + s.scrollLeft; M_SCROLL = s.scrollLeft; } M_IDX = i;
   if (rm) { t0.scrollIntoView({ block: 'center' }); mChama(i); return; }
   t0.classList.add('mvazio');
   try { t0.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) { t0.scrollIntoView(); }
@@ -1213,11 +1214,15 @@ rollG.addEventListener('click', async () => {
 
 // Lista salva no modo grátis
 const savedEl = $('saved');
+// 13/12/2026 (vídeo de teste): na conta grátis logada, "Como funciona" abre pelo menu (#como) e some de novo quando a pessoa
+// volta para cima e a seção sai da tela (antes ficava presa no meio da página)
+addEventListener('scroll', () => { if (location.hash !== '#como' || document.body.classList.contains('visitor')) return; const c = document.getElementById('como'); if (!c) return;
+  if (c.getBoundingClientRect().top > innerHeight + 40) { try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {} } }, { passive: true });
 function showSaved() {
   if (FULL()) { savedEl.hidden = true; return; }
   const L = [...SV].map((t) => SVD[t]).filter(Boolean);
   savedEl.hidden = !L.length; if (!L.length) return;
-  savedEl.innerHTML = '<h4>Seus filmes salvos</h4><ul>' + L.map((d) => `<li><span>${esc(disp(d))}</span><span><a href="${watchUrl(d)}" data-onde="${esc(d[0])}">Onde assistir</a><button type="button" data-rm="${esc(d[0])}" aria-label="Remover">×</button></span></li>`).join('') + '</ul>';
+  savedEl.innerHTML = '<h4>Seus filmes salvos</h4><ul>' + L.map((d) => `<li><span>${esc(base(d[0]))}${d[4] ? ` <small>(${esc(d[4])})</small>` : ''}</span><span><a href="${watchUrl(d)}" data-onde="${esc(d[0])}">Onde assistir</a><button type="button" data-rm="${esc(d[0])}" aria-label="Remover">×</button></span></li>`).join('') + '</ul>';
 }
 savedEl.addEventListener('click', (e) => { const b = e.target.closest('[data-rm]'); if (!b) return; toggleSave(b.dataset.rm); showSaved(); showPick(); });
 
@@ -1719,6 +1724,8 @@ async function openChat() {
   // do chat abre o modo Maratona (ingresso 02); sem trilha, abre a trilha; nos outros casos, o aviso certo (chPayHTML).
   if (!FULL() && !ME.admin) { const P = PK(); if (P.ready && !P.trilha_done && P.trilha_left) { openTrilha(); return; } if (P.pend === 2) { mcOpen(); return; } }
   if (SESSION && !SESSION.access_token) await READY;
+  // 13/12/2026 (vídeo de teste): conta grátis com a Maratona completa não tem indicação no chat; não mostrar o número guardado antes de carregar
+  if (!FULL() && !ME.admin) { const P = PK(); if (P.trilha_done && !P.pend) CH.chat = 0; }
   $('chMsg').textContent = ''; chDrawLog(); chDraw(); openD(dChat); lockPage(); await chLoad();
   if (!CH.on) $('chMsg').textContent = 'O chat está em manutenção. Volte daqui a pouco.';
   else if (CH.chat > 0 || (FREECHAT() && convFilm())) setTimeout(() => chIn.focus({ preventScroll: true }), 60);
@@ -1749,6 +1756,14 @@ async function openChat() {
   fab.addEventListener('pointerup', end); fab.addEventListener('pointercancel', end); fab.addEventListener('lostpointercapture', end);
   fab.addEventListener('click', (e) => { if (moved) { e.preventDefault(); e.stopImmediatePropagation(); moved = false; return; } openChat(); });
   addEventListener('resize', restore); mob.addEventListener('change', restore); if (window.visualViewport) visualViewport.addEventListener('resize', restore); restore();
+})();
+// 13/12/2026 (vídeo de teste): no celular, o feijão do chat sai de cima do conteúdo enquanto a pessoa rola e volta quando ela para;
+// perto do fim da página (onde ficam os botões finais) ele fica recolhido.
+(function fabRola() {
+  const fab = $('chatFab'), mob = matchMedia('(max-width:899px)'); let t = 0;
+  const fim = () => innerHeight + scrollY >= document.documentElement.scrollHeight - 260;
+  addEventListener('scroll', () => { if (!mob.matches) return; fab.classList.add('rolando'); clearTimeout(t);
+    t = setTimeout(() => { fab.classList.toggle('rolando', fim()); }, 900); }, { passive: true });
 })();
 // Esconder o chat da tela: um "×" no botão do chat; escondido, fica só uma abinha 💬 na lateral para trazer de volta.
 (function chatHide() {
@@ -2758,7 +2773,7 @@ function setMode() {
   const nk = SESSION && ME.nick ? ME.nick : '';
   $('acct').innerHTML = !em ? '' : nk
     ? `<span class="who"><span class="emr"><span class="em">${esc(nk)}</span><button type="button" class="emh" data-trocar-nome aria-label="Trocar nome de usuário" title="Trocar nome de usuário">✏️</button>${ptsHTML()}</span><span class="atag">${tag}</span></span>`
-    : `<span class="who"><span class="emr"><span class="em">${oc ? 'Usuário' : esc(em)}</span><button type="button" class="emh" data-ocultar-email aria-pressed="${oc}" aria-label="${oc ? 'Mostrar e-mail' : 'Ocultar e-mail'}" title="${oc ? 'Mostrar e-mail' : 'Ocultar e-mail'}">${oc ? OLHO_FECHADO : OLHO}</button></span><span class="atag">${tag}</span></span>`;
+    : `<span class="who"><span class="emr"><span class="em">${oc ? esc(String(em).replace(/^(.{1,2})[^@]*(@.*)$/, '$1•••$2')) : esc(em)}</span><button type="button" class="emh" data-ocultar-email aria-pressed="${oc}" aria-label="${oc ? 'Mostrar e-mail' : 'Ocultar e-mail'}" title="${oc ? 'Mostrar e-mail' : 'Ocultar e-mail'}">${oc ? OLHO_FECHADO : OLHO}</button></span><span class="atag">${tag}</span></span>`;
   $('acct').closest('.acctbar').classList.toggle('on', !!em);
   $('acct').hidden = !SESSION;
   $('walBtn').hidden = !SESSION || (!full && !extraPicks()); // 12/12/2026: conta grátis não tem créditos (só quem ainda tem saldo comprado antes vê a carteira)

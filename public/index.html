@@ -2180,6 +2180,9 @@ dialog.mboxd[open]{animation:mboxin .32s cubic-bezier(.2,.9,.3,1.2)}
 #dApoio .aptrust li i{font-size:13px!important;margin:0!important;font-style:normal}
 #dApoio .mpq{font-size:12.5px!important;font-weight:600!important;margin:4px auto 0!important;display:block}
 #dApoio .legal{font-size:11.5px!important;line-height:1.45}
+/* 13/12/2026 (vídeo de teste): feijão do chat recolhido enquanto a pessoa rola; filmes salvos com o título limpo */
+@media(max-width:899px){.chatfab{transition:transform .28s ease,opacity .28s ease}.chatfab.rolando{transform:translateX(calc(100% + 24px));opacity:0;pointer-events:none}}
+.saved li>span:first-child small{opacity:.7;font-size:.9em}
 </style>
 </head>
 <body class="guest visitor"><script>/* 10/12/2026: /assinatura mostra só a página de vendas */if(/^\/assinatura\/?$/.test(location.pathname)){document.body.classList.add("salespage");document.title="Assinatura e planos · Pipoca com Feijão";}</script><script>/* 08/12/2026: aplica o último login salvo antes do primeiro desenho da tela (sem piscar "Entrar" ao atualizar) */try{var t=0;for(var i=0;i<localStorage.length;i++)if(/^sb-.*-auth-token$/.test(localStorage.key(i)))t=1;var m=t&&JSON.parse(localStorage.getItem("fdc:me")||"null");if(m&&m.loggedIn){var b=document.body;b.classList.remove("visitor");if(m.admin||m.active)b.classList.remove("guest");b.classList.add("pre");}}catch(e){}</script><script>/* 11/12/2026 (André): 1ª página de quem nunca resgatou um ingresso (e de quem vem do Instagram): só a marca, o título, o botão e o microtexto. Depois do 1º ingresso, a página completa. */try{var ua=navigator.userAgent||"",B=document.body,ig=/Instagram|FBAN|FBAV|FB_IAB|FBIOS|Threads|TikTok|musical_ly|Bytedance/i.test(ua)||/[?&]utm_source=instagram\b/i.test(location.search),ja=!!localStorage.getItem("pcf:resgatou")||/"pv"/.test(localStorage.getItem("fdc:trilha")||"");if(B.classList.contains("visitor")&&!B.classList.contains("salespage")&&!/[?&](trilha|ref|creditos|renovar|v)=|^\/f\//.test(location.search+location.pathname)&&(ig||!ja)){B.classList.add("entrada");if(ig)B.classList.add("igmode");}}catch(e){}</script>
@@ -2380,5 +2383,5 @@ dialog.mboxd[open]{animation:mboxin .32s cubic-bezier(.2,.9,.3,1.2)}
 <p class="legal">Ao entrar, você concorda com os <a href="/termos.html" target="_blank">Termos de Uso e a Política de Privacidade</a>.</p>
 <p class="msg" id="lgMsg" role="status"></p>
 <div class="mdsp" aria-hidden="true"></div></dialog>
-<script type="module" src="/app.js?v=20261213i"></script>
+<script type="module" src="/app.js?v=20261213j"></script>
 </body></html>
