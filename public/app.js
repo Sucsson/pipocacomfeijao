@@ -2784,9 +2784,12 @@ function amigoHTML(f) {
   const o = f.o && !sameT(base(f.t), f.o) ? `<span class="tor">${esc(f.o)}</span>` : '';
   const pe = FULL() ? '<p>Ele está no acervo completo: procure pelo nome no catálogo.</p><button type="button" class="trgo gold" data-close-tr>Explorar o acervo</button>'
     : '<p><b>E o seu próximo filme?</b> 7 perguntas, 3 indicações grátis.</p><button type="button" class="trgo gold" data-trstart>Descobrir os meus filmes</button>';
-  return `<div class="tkv pop-in" style="--c1:${c1};--c2:${c2}"><div class="tkvh"><p class="tkvk">Te mandaram uma indicação</p><p class="tkvq">Um filme que foge do óbvio</p><p class="tkvn"><span>Ingresso · Sessão especial</span><span>Nº ${n}</span></p></div>`
-    + `<div class="tkvp" aria-hidden="true"></div><div class="tkvm">${filmArt(f.t, f.p, f.y, f.l, false, false)}<div class="tkvb"><p class="tkk">Uma indicação do Pipoca com Feijão</p><h4>${esc(base(f.t))}${f.y ? ` <small>(${f.y})</small>` : ''}</h4>${o || g ? `<div class="gfr">${o}${g}</div>` : ''}<p class="sy">${esc(f.s || '')}</p>${f.cu ? `<p class="cu"><b>Por que indicamos:</b> ${esc(f.cu)}</p>` : ''}<p class="m">${esc(m)}</p></div></div>`
-    + `<div class="tkvp" aria-hidden="true"></div><div class="tkvs">${pe}</div></div>`;
+  // 13/12/2026 (André): na horizontal, como os ingressos do site (canhoto à direita), com assinatura própria: canhoto dourado,
+  // selo "Para você" e o carimbo de quem indica (a curadoria do Pipoca com Feijão)
+  return `<p class="tkvk">Te mandaram uma indicação 🎟️</p><p class="tkvq">Um filme que foge do óbvio</p>`
+    + `<div class="tkv pop-in" style="--c1:${c1};--c2:${c2}"><div class="tkvm">${filmArt(f.t, f.p, f.y, f.l, false, false)}<div class="tkvb"><p class="tkk">Uma indicação do Pipoca com Feijão</p><h4>${esc(base(f.t))}${f.y ? ` <small>(${f.y})</small>` : ''}</h4>${o || g ? `<div class="gfr">${o}${g}</div>` : ''}<p class="sy">${esc(f.s || '')}</p>${f.cu ? `<p class="cu"><b>Por que indicamos:</b> ${esc(f.cu)}</p>` : ''}<p class="m">${esc(m)}</p></div></div>`
+    + `<div class="tkvs2" aria-hidden="true"><span class="tkvselo"><i>Para</i>você</span><b>Indicação especial</b><span class="tkvsl">${BEAN}</span><small>Nº ${n}</small></div></div>`
+    + `<div class="tkvs">${pe}</div>`;
 }
 function ticketHTML(f, why, full, demo, k) {
   const d = [f.t, '', 0, '', f.y], n = String(hsh(f.t) % 900000 + 100000);
