@@ -796,3 +796,4 @@ A Maratona (jornada dos 3 ingressos) é só o mecanismo de aquisição, coleta d
 - 13/12/2026: curador do chat atualizado (sobrancelha levantada, óculos mais grossos, contorno creme).
 - 13/12/2026: card do "Sortear pelo meu gosto": o curador de corpo inteiro segurando o ingresso (public/cena/curador-ingresso.webp), à direita do selo "Sorteio personalizado".
 - 13/12/2026: feijão antigo removido do site: topo (visitante e logado) com o curador novo segurando o ingresso (public/cena/curador-ingresso.webp); ícones do site/celular/favicon (busto do curador, gerados de public/icons/fonte.png) e imagem de compartilhamento (compartilhar.jpg e icone.png, curador de corpo inteiro); apagados feijao-solo, feijao, feijao-hd e fab-jao.
+- 13/12/2026: fundo vermelho do topo um pouco mais fechado (vinho #a01c2e → #560c17) e jaqueta do curador um pouco mais clara, para o mascote se destacar (mesmas cores, só o tom).
