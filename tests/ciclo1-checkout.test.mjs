@@ -21,7 +21,7 @@ ok(/json\(\{ url: p\.init_point, id: p\.id,/.test(S), 'o checkout devolve o id d
 ok(/LS\.set\('fdc:checkout', \{ id: j\.id/.test(A) && /async function voltaCheckout/.test(A) && /qs\.get\('preapproval_id'\)/.test(A), 'tela de volta consulta a situação (id da volta ou guardado no navegador)');
 ok(/então a assinatura não foi criada/.test(A) && /Tentar de novo/.test(A) && /Estamos liberando o seu acesso/.test(A), 'mensagens das três situações, com "Tentar de novo"');
 ok(!/situacao[^\n]*(SUB|setActive|upsertSub)/.test(A + fs.readFileSync(ROOT + 'functions/api/checkout.js', 'utf8')), 'a consulta não libera acesso (só o aviso do Mercado Pago libera)');
-ok(/R\$ 119,90 cobrados hoje, de uma vez · renova em \$\{dataBR\(maisMeses\(12\)\)\}/.test(A) && /R\$ 14,90 cobrados hoje · renova todo mês \(a próxima em/.test(A), 'resumo: cobrado hoje e data da renovação (Anual e Mensal)');
+ok(/anual: \(\) => 'Não é parcelado · Cancele quando quiser'/.test(A) && /mensal: \(\) => 'Renova todo mês · Cancele quando quiser'/.test(A), 'resumo enxuto abaixo dos planos (13/12/2026: valor e cobrança ficam no card e no botão)');
 const { PLANOS } = await import(ROOT + 'functions/_lib.js');
 ok(PLANOS.anual.valor === 119.9 && PLANOS.mensal.valor === 14.9, 'valores do resumo iguais ao código');
 console.log(`\n${f ? f + ' falharam' : 'todos ok'}`); process.exit(f ? 1 : 0);

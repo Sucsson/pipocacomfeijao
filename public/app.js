@@ -1432,7 +1432,8 @@ let MIG = null; // migração para a conta do CNPJ: { fundador, ate } (vem do /a
 // 10/12/2026 (Ciclo 1, checkout): resumo com o que é cobrado hoje e a data da renovação.
 const dataBR = (d) => d.toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit', year: 'numeric' });
 const maisMeses = (n) => { const d = new Date(); d.setMonth(d.getMonth() + n); return d; };
-const RESUMO = { mensal: () => `No cartão · R$ 14,90 cobrados hoje · renova todo mês (a próxima em ${dataBR(maisMeses(1))}) · cancele quando quiser`, anual: () => `No cartão · R$ 119,90 cobrados hoje, de uma vez · renova em ${dataBR(maisMeses(12))} · não é parcelado · cancele quando quiser` };
+// 13/12/2026 (André): resumo enxuto (o valor e a forma de cobrança já estão no card do plano e no botão)
+const RESUMO = { mensal: () => 'Renova todo mês · Cancele quando quiser', anual: () => 'Não é parcelado · Cancele quando quiser' };
 function mostraPlano() { const k = planoEscolhido(), t = PLANO_TXT[k]; $('plNota').textContent = MIG ? t.nota.replace(' cobrados de uma vez agora e renovados', ' cobrados de uma vez na data acima e renovados').replace(' cobrados todo mês', ' cobrados todo mês a partir da data acima') : RESUMO[k] ? RESUMO[k]() : t.nota; $('subSmall').textContent = t.btn; $('subMsg').textContent = ''; }
 document.querySelector('#dApoio .planos').addEventListener('change', (e) => { if (e.target.name === 'plano') mostraPlano(); }); // delegado: a opção de fundador é criada depois
 $('mpOutro').addEventListener('click', () => { $('subMp').hidden = false; $('mpOutro').hidden = true; $('mpOutro').setAttribute('aria-expanded', 'true'); const me = $('subMpEmail'); if (SESSION && me.value.trim().toLowerCase() === String(SESSION.user.email || '').toLowerCase()) me.select(); me.focus(); });
