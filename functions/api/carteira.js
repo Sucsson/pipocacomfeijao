@@ -13,7 +13,8 @@ export const onRequestGet = async ({ request, env }) => {
   const sub = isAdmin(user, env) || await canSeeCatalog(user, env);
   // 11/12/2026 (Ciclo 3): ?so=ref devolve só o link de indicação, a recompensa e quantos amigos já assinaram (usado no "Compartilhar" e no Perfil), sem marcar avisos nem checar recompensas.
   if (new URL(request.url).searchParams.get('so') === 'ref') {
-    if (!sub) return json({ ref: null });
+    // 13/12/2026 (André): conta grátis também compartilha os filmes da Maratona (link da página do filme, sem indicação/recompensa)
+    if (!sub) { const t0 = new URL(request.url).searchParams.get('t'), c0 = t0 ? await codigoFilme(env, t0).catch(() => null) : null; const site0 = (env.SITE_URL || new URL(request.url).origin).replace(/\/$/, ''); return json({ ref: null, ...(c0 ? { filme: `${site0}/f/${c0}` } : {}) }); }
     // 11/12/2026: &t=<título> devolve também o link da página do filme compartilhado (/f/<código>?ref=<indicação>).
     const site = (env.SITE_URL || new URL(request.url).origin).replace(/\/$/, '');
     const t = new URL(request.url).searchParams.get('t'), cod = t ? await codigoFilme(env, t) : null;
