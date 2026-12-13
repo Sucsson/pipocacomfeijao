@@ -557,7 +557,7 @@ function mtkHTML(i, f, st, extra = '') {
 function mprogHTML(got) {
   const up = got > (LS.get(QIND_K() + ':got', 0) || 0); LS.set(QIND_K() + ':got', got);
   return `<div class="mprog${up ? ' up' : ''}" role="status" aria-label="${got} de 3 ingressos resgatados"><b class="mpn"><span>${got}</span>/3</b><ol>${[0, 1, 2].map((i) => `<li class="${i < got ? 'ok' : i === got ? 'cur' : ''}" data-mi="${i}" role="button" tabindex="0" aria-label="Ver o ingresso ${i + 1}"><i>${i < got ? '✓' : n2(i)}</i>${MTOOL[i]}</li>`).join('')}</ol>`
-    + (got < 3 ? `<button type="button" class="mpgo" data-ticket>${MDESC === got ? 'Em descoberta…' : `Próximo: ${MTOOL[got]} ›`}</button>` : '') + '</div>';
+    + (got < 3 ? (MDESC === got ? '<button type="button" class="mpgo" data-ticket>Em descoberta…</button>' : `<button type="button" class="mpgo" data-mbox>Próximo: ${MTOOL[got]} ›</button>`) : '') + '</div>';
 }
 const MARA_BOX = {
   2: ['Seu primeiro filme já está escolhido. Mas e se você pudesse simplesmente conversar sobre o que está procurando e deixar a gente encontrar o próximo?', 'Descubra uma segunda maneira de encontrar seu filme.', 'Resgatar segundo ingresso'],
@@ -576,10 +576,11 @@ function maraHTML(pend) {
     }
     if (i === MDESC) return mtkHTML(i, null, 'desc');
     // 12/12/2026 (vídeo de teste): com a caixa de condução logo abaixo, a vaga não repete o botão de resgate
-    return i === got ? mtkHTML(i, null, 'disp', B && MDESC < 0 ? '' : `<button type="button" class="y" data-ticket>${MBTN[i]}</button>`) : mtkHTML(i, null, 'bloq');
+    return i === got ? mtkHTML(i, null, 'disp', B && MDESC < 0 && M_BOX ? '' : `<button type="button" class="y" ${B && MDESC < 0 ? 'data-mbox' : 'data-ticket'}>${MBTN[i]}</button>`) : mtkHTML(i, null, 'bloq');
   };
   const B = MARA_BOX[pend];
-  const box = B && MDESC < 0 ? `<div class="mbox"><p><b>${B[0]}</b></p><p>${B[1]}</p><button type="button" class="y" data-ticket>🎟️ ${B[2]}</button></div>` : B ? '' : promoHTML() + mfimHTML();
+  const box = B && MDESC < 0 ? (!M_BOX ? '' : `<div class="mbox${M_BOX === 2 ? ' in' : ''}" id="mbox"><p><b>${B[0]}</b></p><p>${B[1]}</p><button type="button" class="y" data-ticket>🎟️ ${B[2]}</button></div>`) : B ? '' : promoHTML() + mfimHTML();
+  if (M_BOX === 2) M_BOX = 1;
   return `<section class="mara qind${pend ? '' : ' mdone'}" aria-label="Maratona Pipoca com Feijão"><p class="mk">🎟️ Maratona Pipoca com Feijão</p>${mprogHTML(got)}`
     + `<div class="mtks">${[0, 1, 2].map(tk).join('')}</div><div class="mnav" aria-label="Navegar entre os ingressos"><button type="button" class="mnb" data-mgo="-1" aria-label="Ingresso anterior">‹</button><span class="mdots">${[0, 1, 2].map((k) => `<i class="${k === 0 ? 'on' : ''}" data-mi="${k}"></i>`).join('')}</span><button type="button" class="mnb" data-mgo="1" aria-label="Próximo ingresso">›</button></div>${box}</section>`;
 }
@@ -650,9 +651,11 @@ function maraVer() { showQuota(); const m = maraEl(); if (m && m.scrollIntoView)
 function maraProx() { const P = PK(); if (P.pend === 2) mcOpen(); else if (P.pend === 1) mfStart(); else maraVer(); }
 // O ingresso recém-resgatado "voa" até a sua vaga (breve; nada com movimento reduzido) e a vaga confirma com um brilho.
 function mFly(from, i) {
-  const go = () => { const t = quotaEl.querySelector(`.mtk[data-i="${i}"]`); if (!t) return; t.classList.add('mjust'); setTimeout(() => t.classList.remove('mjust'), 1600);
-    const nx = quotaEl.querySelector(`.mtk[data-i="${i + 1}"]`); if (nx) { nx.classList.add('mnext'); setTimeout(() => nx.classList.remove('mnext'), 2600); } };
+  M_BOX = 0; showQuota();
+  const go = () => { const t = quotaEl.querySelector(`.mtk[data-i="${i}"]`); if (!t) return; t.classList.add('mcola'); setTimeout(() => t.classList.remove('mcola'), 1500);
+    setTimeout(() => mChama(i), matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 1100); };
   const m = maraEl(); if (!m) return;
+  { const s = mtksEl(), t = s && s.children[i]; if (t && s.scrollWidth > s.clientWidth + 4) { s.scrollLeft = t.getBoundingClientRect().left - s.getBoundingClientRect().left + s.scrollLeft; M_SCROLL = s.scrollLeft; } }
   const rm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   m.scrollIntoView({ behavior: rm ? 'auto' : 'smooth', block: 'start' });
   setTimeout(() => {
@@ -666,6 +669,24 @@ function mFly(from, i) {
       .finished.then(() => { g.remove(); t.style.visibility = ''; go(); }, () => { g.remove(); t.style.visibility = ''; go(); });
   }, rm ? 0 : 420);
 }
+// 13/12/2026 (André, vídeo de teste): a caixa que explica o próximo ingresso só abre quando a pessoa toca em "Próximo: …"
+// (ou no botão da vaga). Depois de resgatar, o ingresso é colado na moldura e a seta chama para o próximo.
+var M_BOX = 0;
+function mBoxAbre() {
+  M_BOX = 2; mChamaFim(); showQuota();
+  const b = $('mbox'), rm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (b && b.scrollIntoView) setTimeout(() => b.scrollIntoView({ behavior: rm ? 'auto' : 'smooth', block: 'center' }), 30);
+}
+document.addEventListener('click', (e) => { const b = e.target.closest('[data-mbox]'); if (!b) return; e.preventDefault(); mBoxAbre(); });
+function mChamaFim() { quotaEl.querySelectorAll('.mchama').forEach((x) => x.classList.remove('mchama')); }
+function mChama(i) {
+  const m = maraEl(); if (!m || PK().pend <= 0) return;
+  const s = mtksEl(), nb = m.querySelector('.mnb[data-mgo="1"]');
+  const alvo = s && nb && nb.offsetParent && s.scrollWidth > s.clientWidth + 4 ? nb : m.querySelector('.mpgo[data-mbox]');
+  if (!alvo) return; alvo.classList.add('mchama');
+  if (alvo === nb) { const fim = () => { mChamaFim(); s.removeEventListener('scroll', olha); }; const olha = () => { if (mAtual(s) > i) fim(); }; s.addEventListener('scroll', olha, { passive: true }); }
+}
+document.addEventListener('click', (e) => { if (e.target.closest('.mara .mnb, .mara [data-mi], .mara [data-mbox]')) mChamaFim(); });
 async function mResg(n, body) {
   const r = await api('/api/trilha', { method: 'POST', body: JSON.stringify({ resgate: n, ...body }) }); const j = await r.json().catch(() => ({}));
   if (j.picks) { ME.picks = j.picks; LS.set('fdc:me', ME); }
@@ -687,7 +708,7 @@ const mcChips = (arr) => { chLog.querySelectorAll('.chnext').forEach((x) => x.re
   box.innerHTML = arr.map(([v, l]) => `<button type="button" data-mc="${esc(v)}">${esc(l)}</button>`).join(''); chLog.append(box); chLog.scrollTop = chLog.scrollHeight; };
 function mcOpen() {
   if (!SESSION) { openTrilha(); return; }
-  MCHAT = { step: 0 }; MDESC = 1; showQuota(); dChat.classList.add('mchat');
+  MCHAT = { step: 0 }; MDESC = 1; M_BOX = 0; showQuota(); dChat.classList.add('mchat');
   chLog.innerHTML = ''; $('chMsg').textContent = '';
   chSay('a', 'Que bom ter você por aqui! Vamos encontrar mais um filme para sua maratona?');
   chSay('a', 'Me conta: o que você gostaria de assistir neste momento?');
@@ -746,7 +767,7 @@ const MF_STEP = [['Premissas', 'Que tipo de história você quer encontrar?', 'N
 const mfSel = () => [selPr, selS, selGf];
 function mfStart() {
   if (!SESSION) { openTrilha(); return; }
-  MFIL = { s: 0 }; MDESC = 2; mfSel().forEach((x) => { x.value = ''; }); document.body.classList.add('mfilt'); showQuota();
+  MFIL = { s: 0 }; MDESC = 2; M_BOX = 0; mfSel().forEach((x) => { x.value = ''; }); document.body.classList.add('mfilt'); showQuota();
   // A barra de filtros original sobe para logo abaixo da Maratona enquanto dura o passo a passo (na conta grátis ela fica no fim da página).
   const bar0 = $('bar'); if (!MF_CASA) { MF_CASA = document.createComment('lugar da barra de filtros'); bar0.before(MF_CASA); } document.querySelector('header').after(bar0);
   let r = $('mfres'); if (!r) { r = document.createElement('section'); r.id = 'mfres'; r.className = 'mfres qind'; r.setAttribute('aria-live', 'polite'); } bar0.after(r); r.innerHTML = '';
@@ -760,7 +781,8 @@ function mfPlace() {
   const t = $('mftip'); if (!t || !MFIL) return;
   const el = MFIL.s < 3 ? mfSel()[MFIL.s] : document.querySelector('.fkey'); if (!el) return;
   const r = el.getBoundingClientRect(), w = Math.min(340, innerWidth - 24);
-  t.style.width = w + 'px'; t.style.left = Math.max(12, Math.min(r.left, innerWidth - w - 12)) + 'px'; t.style.top = (r.bottom + 12) + 'px';
+  t.style.width = w + 'px'; t.style.left = Math.max(12, Math.min(r.left, innerWidth - w - 12)) + 'px';
+  const h = t.offsetHeight || 220; let y = r.bottom + 12; if (y + h > innerHeight - 8 && r.top - h - 12 > 8) y = r.top - h - 12; t.style.top = Math.max(8, Math.min(y, innerHeight - h - 8)) + 'px';
 }
 function mfCoach() {
   if (!MFIL) return;
