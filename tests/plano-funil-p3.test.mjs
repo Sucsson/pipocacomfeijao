@@ -112,7 +112,7 @@ ok(/\['nome', '✍️', 'Escolha seu nome de usuário para a Comunidade', 'Escol
 ok(M.cleanEvent({ k: 'boasvindas', s: 5, sid: 'a'.repeat(20) }) && M.cleanEvent({ k: 'compartilhar', s: 3, r: 'Primer (2004)', sid: 'a'.repeat(20) }) && M.cleanEvent({ k: 'indique_convite', s: 0, r: 'Primer (2004)', sid: 'a'.repeat(20) }), 'métricas novas aceitas (nome escolhido, sessão, convite)');
 ok(/if \(nx === 'bom'\) refNudge\(t\);/.test(A) && /NUDGE_DIAS = 3/.test(A) && /\+\$\{r\.reward\} créditos/.test(A), 'depois de um 👍, convite de indicação com o valor real (no máximo a cada 3 dias)');
 ok(/if \(!FULL\(\) \|\| ME\.admin \|\| !SESSION\) return;\n  const last = Number\(LS\.get\('pcf:refnudge'/.test(A), 'convite só para assinante (quem tem link de indicação)');
-ok(/data-sh="sessao"/.test(A) && /Sugestão para a nossa sessão/.test(A) && /Grau de feijão \$\{d\[22\]\}\/10/.test(A) && /Onde ver: \$\{p\.join/.test(A), 'compartilhar tem "Sugerir para a sessão" com Grau e onde ver (só plataformas confirmadas)');
+ok(/data-sh="sessao"/.test(A) && /dataset\.sh === 'sessao'\) \{ try \{ await navigator\.share\(\{ url: link \}\)/.test(A) && !/Sugestão para a nossa sessão/.test(A), 'compartilhar tem "Sugerir para a sessão" (13/12/2026: só o link, sem texto)');
 ok(/'Quero algo para hoje à noite, a dois ou em grupo'/.test(A) && /'Quero algo para hoje à noite, a dois ou em grupo'/.test(fs.readFileSync(ROOT + 'functions/_fdc.js', 'utf8')), 'ponto de partida do chat para sessão a dois ou em grupo');
 
 console.log(f ? `\n${f} falha(s)` : '\nTudo certo.');
