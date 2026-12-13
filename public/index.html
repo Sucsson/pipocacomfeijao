@@ -1142,6 +1142,11 @@ li:has(>.fa)::before{left:-11px}li:has(>.fa)::after{right:-11px}
 }
 /* desenha só os cards perto da tela (o resto é calculado quando a pessoa rola): menos memória no celular */
 #list li{content-visibility:auto;contain-intrinsic-size:auto 560px}
+/* 13/12/2026 (André): assinatura do site no rodapé do card e sem menu de copiar/salvar ao segurar o dedo */
+.pcfsig{display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;margin:10px 0 2px;font:600 11px Inter,sans-serif;letter-spacing:.4px;color:light-dark(rgba(90,20,10,.42),rgba(255,233,184,.38));pointer-events:none}
+.pcfsig b{font:800 11px var(--cond);letter-spacing:1.4px;text-transform:uppercase;color:light-dark(rgba(122,13,30,.55),rgba(255,215,106,.5))}
+#list li,.qcards li{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+#list li :is(input,textarea),.qcards li :is(input,textarea){-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
 
 /* ===== 08/12/2026: resenha leve e moderna: topo limpo com o escritor em destaque e o texto como protagonista ===== */
 .cpost.cr{position:relative;padding:18px 20px 14px;border:1px solid var(--line);border-left:1px solid var(--line);border-radius:18px;background:var(--card);box-shadow:0 1px 0 rgba(0,0,0,.03),0 12px 30px -18px rgba(60,10,20,.35)}
@@ -2809,5 +2814,5 @@ dialog.md.trilha.tramigo .mdx{position:absolute!important;z-index:6;background:#
 <p class="legal">Ao entrar, você concorda com os <a href="/termos.html" target="_blank">Termos de Uso e a Política de Privacidade</a>.</p>
 <p class="msg" id="lgMsg" role="status"></p>
 <div class="mdsp" aria-hidden="true"></div></dialog>
-<script type="module" src="/app.js?v=20261214r"></script>
+<script type="module" src="/app.js?v=20261214s"></script>
 </body></html>
