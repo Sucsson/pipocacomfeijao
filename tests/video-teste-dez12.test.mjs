@@ -110,5 +110,6 @@ ok(/body\.mfilt header>\.saved,body\.mfilt header>\.follow/.test(css), '3º ingr
 }
 ok(/li:has\(>\.fa\)\{background-image:linear-gradient\(to bottom,color-mix\(in oklab,var\(--c1\)/.test(css) && /style="--c1:\$\{lc1\};--c2:\$\{lc2\}"/.test(app) && /\.fa::after\{content:"";position:absolute;[^}]*repeat-x/.test(css) && /li:has\(>\.fa\)::before/.test(css), 'cor da premissa invade o card (faixa e corpo uma peça só, vivo nos dois temas) e picote preservado');
 ok(/li:has\(>\.fa\)\{position:relative;overflow:hidden;--pkc:var\(--bg\)\}/.test(css) && /\.mtk li:has\(>\.fa\)\{--pkc:#ffedc2\}/.test(css), 'design de ingresso (picote + chanfros) em todo card com faixa, inclusive no computador e nos ingressos da Maratona');
+ok(/li:has\(>\.fa\.dupla\)\{background-image:[^}]*var\(--c2\)/.test(css), 'com 2 premissas, as duas cores invadem o card');
 console.log(f ? `\n${f} falha(s)` : '\nTudo certo');
 process.exit(f ? 1 : 0);
