@@ -369,7 +369,7 @@ function item(d, muralArg) { const mural = muralArg === true; // mural: o 💬 l
   const rvo = !mural && RV && RV.t === d[0];
   // 12/12/2026 (André): a cor da premissa invade o card inteiro (faixa e corpo são uma peça só); as cores vão no li
   const ps0 = premOf(d), lc1 = PREM[ps0[0] || 'E'][0], lc2 = PREM[ps0[1] || ps0[0] || 'E'][0];
-  return `<li class="${x}${rvo ? ' rvopen' : ''}" style="--c1:${lc1};--c2:${lc2}">${filmArt(d[0], d[13], d[4], d[14], false, fav)}<div class="t">${dispH(d).replace(/<span class="tor">.*?<\/span>/, '')}${x ? `<span class="st ${x}">${LBL[x]}</span>` : ''}</div>${tab === 'desc' && DESC.has(d[0]) && !mural ? `<p class="dorig">${DESC_LBL[DESC.get(d[0]).o] || ''}${DESC.get(d[0]).at ? ' · ' + new Date(DESC.get(d[0]).at).toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' }) : ''}</p>` : ''}${(() => { const o = (dispH(d).match(/<span class="tor">.*?<\/span>/) || [''])[0], g = grauHTML(d); return o || g ? `<div class="gfr">${o}${g}</div>` : ''; })()}${synOrPrem(d, 'div')}${avisoHTML(d)}<div class="m">${ciHTML(d)}${esc(meta(d))}</div>${nvdHTML(d)}${litHTML(d[18])}${premBtn(d)}${premHTML(d)}${hasB(d) ? bastHTML(d[0], d[19], d[20]) : ''}<div class="acts" data-t="${k}"><button type="button" class="ico" data-v="bom" aria-pressed="${x === 'bom'}" aria-label="Gostei">${THUMB}</button><button type="button" class="ico" data-v="ruim" aria-pressed="${x === 'ruim'}" aria-label="Não gostei">${THUMB.replace('aria-hidden="true"', 'aria-hidden="true" style="transform:scaleY(-1)"')}</button>${SAVEB}<a class="watch" href="${watchUrl(d)}" data-onde="${esc(d[0])}">Onde assistir</a><i class="brk"></i><i class="brk brk2"></i>${hasB(d) ? '<button type="button" class="bsb" data-v="bast" aria-expanded="false" aria-label="Bastidores" title="Bastidores">🎬</button>' : ''}${rvBtn(d[0], mural)}${FULL() ? `<button type="button" class="shb" data-share="${k}" aria-label="Compartilhar este filme" title="Compartilhar este filme">📤</button>` : ''}<button type="button" class="corr" data-corrigir="${k}" aria-label="Sugerir correção" title="Viu algo errado? Sugerir correção">✏️</button></div>${rvo ? `<div class="rvx">${rvInner()}</div>` : ''}</li>`;
+  return `<li class="${x}${rvo ? ' rvopen' : ''}" style="--c1:${lc1};--c2:${lc2}">${filmArt(d[0], d[13], d[4], d[14], false, fav)}<div class="t">${dispH(d).replace(/<span class="tor">.*?<\/span>/, '')}${x ? `<span class="st ${x}">${LBL[x]}</span>` : ''}</div>${tab === 'desc' && DESC.has(d[0]) && !mural ? `<p class="dorig">${DESC_LBL[DESC.get(d[0]).o] || ''}${DESC.get(d[0]).at ? ' · ' + new Date(DESC.get(d[0]).at).toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' }) : ''}</p>` : ''}${(() => { const o = (dispH(d).match(/<span class="tor">.*?<\/span>/) || [''])[0], g = grauHTML(d); return o || g ? `<div class="gfr">${o}${g}</div>` : ''; })()}${synOrPrem(d, 'div')}${avisoHTML(d)}<div class="m">${ciHTML(d)}${esc(meta(d))}</div>${nvdHTML(d)}${litHTML(d[18])}${premBtn(d)}${premHTML(d)}${hasB(d) ? bastHTML(d[0], d[19], d[20]) : ''}<div class="acts" data-t="${k}"><button type="button" class="ico" data-v="bom" aria-pressed="${x === 'bom'}" aria-label="Gostei">${THUMB}</button><button type="button" class="ico" data-v="ruim" aria-pressed="${x === 'ruim'}" aria-label="Não gostei">${THUMB.replace('aria-hidden="true"', 'aria-hidden="true" style="transform:scaleY(-1)"')}</button>${SAVEB}<a class="watch" href="${watchUrl(d)}" data-onde="${esc(d[0])}">Onde assistir</a><i class="brk"></i><i class="brk brk2"></i>${hasB(d) ? '<button type="button" class="bsb" data-v="bast" aria-expanded="false" aria-label="Bastidores" title="Bastidores">🎬</button>' : ''}${rvBtn(d[0], mural)}${FULL() || d.qsh ? `<button type="button" class="shb" data-share="${k}" aria-label="Compartilhar este filme" title="Compartilhar este filme">📤</button>` : ''}<button type="button" class="corr" data-corrigir="${k}" aria-label="Sugerir correção" title="Viu algo errado? Sugerir correção">✏️</button></div>${rvo ? `<div class="rvx">${rvInner()}</div>` : ''}</li>`;
 }
 
 function stats() {
@@ -506,7 +506,7 @@ const DIA1 = 0, DIA1_H = 24; // 12/12/2026 (André): bônus de 1º dia desligado
 const dia1Ate = () => { if (!DIA1) return 0; const t = Number(LS.get('pcf:trilhaAt', 0)) || 0, ate = t + DIA1_H * 3600e3; return t && !FULL() && Date.now() < ate ? ate : 0; };
 const dia1HTML = () => { const ate = dia1Ate(); if (!ate) return ''; const d = new Date(ate), hoje = d.toDateString() === new Date().toDateString(); return `<p class="dia1">⚡ Assinando até ${hoje ? 'hoje' : 'amanhã'} às ${d.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })}, você ganha <b>+${DIA1} créditos extras</b> para conversar com o curador.</p>`; };
 // semTopo (conclusão da Maratona, que já tem o próprio título): sem a frase "Você já descobriu três filmes…" (12/12/2026, vídeo de teste)
-const paywallHTML = (semTopo) => `<div class="fbp">${semTopo ? '' : '<p><b>Você já descobriu três filmes fora do óbvio. Mas o acervo tem muito mais esperando por você.</b></p>'}<p>Com a assinatura, suas descobertas não têm limite: explore o catálogo completo, converse com nosso curador e encontre seu próximo filme sempre que quiser.</p><ul class="fbben">${PAY_BEN.map((b) => `<li>${esc(b)}</li>`).join('')}</ul><button type="button" class="ok" data-paywall>Quero descobrir sem limites</button><p class="fbpr">Planos a partir de R$ 10,00/mês no Anual (R$ 119,90 por ano, à vista).</p>${dia1HTML()}</div>`;
+const paywallHTML = (semTopo) => `<div class="fbp">${semTopo ? '' : '<p><b>Você já descobriu três filmes fora do óbvio. Mas o acervo tem muito mais esperando por você.</b></p>'}<p>Com a assinatura, suas descobertas não têm limite: explore o catálogo completo, converse com nosso curador e encontre seu próximo filme sempre que quiser.</p><ul class="fbben">${PAY_BEN.map((b) => `<li>${esc(b)}</li>`).join('')}</ul><button type="button" class="ok" data-paywall>Quero descobrir sem limites</button><p class="fbpr">Planos a partir de R$ 9,99/mês no Anual (R$ 119,90 por ano, à vista).</p>${dia1HTML()}</div>`;
 function showQuota() {
   quotaEl.classList.remove('fb');
   rollG.hidden = !FULL();
@@ -901,7 +901,8 @@ function qLoad(k = QIND_K()) { QIND_LOAD = k; api('/api/trilha').then((r) => r.j
 // Os 3 filmes da conta grátis (GET /api/trilha), guardados neste aparelho para a página abrir já com eles.
 const QIND_K = () => 'pcf:qind:' + (SESSION && SESSION.user ? SESSION.user.id : '');
 let QIND_LOAD = '', QIND_DONE = '';
-const qRow = (f) => { const d = [f.t, '', 0, '', f.y, f.c, '', f.s, f.g, f.r, f.o, f.m, '', f.p, f.l, '', '', '', f.a, f.b, null, '', f.fe]; d.length = 25; return d; };
+const QSH = new Map(); // 13/12/2026 (André): filmes da Maratona (conta grátis) que podem ser compartilhados
+const qRow = (f) => { const d = [f.t, '', 0, '', f.y, f.c, '', f.s, f.g, f.r, f.o, f.m, '', f.p, f.l, '', '', '', f.a, f.b, null, '', f.fe]; d.length = 25; d.qsh = true; if (f.t) QSH.set(f.t, d); return d; };
 function qIndHTML() {
   const fs = LS.get(QIND_K(), null);
   if (QIND_LOAD !== QIND_K()) qLoad();
@@ -1181,7 +1182,7 @@ function shEscolha(d, link, text, file, btn) {
   openD(dlg);
 }
 async function shareFilm(t, btn) {
-  const d = D.find((x) => x[0] === t); if (!d || !FULL()) return;
+  const d = D.find((x) => x[0] === t) || QSH.get(t); if (!d || !(FULL() || d.qsh)) return; // 13/12/2026: também os ingressos da Maratona
   const old = btn && btn.textContent; if (btn) { btn.disabled = true; btn.textContent = '⏳'; }
   try {
     const [blob, link] = await Promise.all([shImage(d), shFilmLink(d[0])]);
@@ -1419,7 +1420,7 @@ async function subscribe() {
   } catch (e) { msg.textContent = 'Não consegui abrir o pagamento agora. Tente de novo em instantes. (' + String(e && e.message || e).slice(0, 120) + ')'; }
   btn.classList.remove('busy');
 }
-// Planos (dez/2026): mensal R$ 14,90 todo mês · anual R$ 119,90 cobrado de uma vez a cada 12 meses (≈ R$ 10,00/mês só para comparar).
+// Planos (dez/2026): mensal R$ 14,90 todo mês · anual R$ 119,90 cobrado de uma vez a cada 12 meses (≈ R$ 9,99/mês só para comparar).
 const PLANO_TXT = {
   mensal: { nota: 'No cartão · R$ 14,90 cobrados todo mês · cancele quando quiser', btn: 'Mensal · R$ 14,90 por mês no cartão' },
   anual: { nota: 'No cartão · R$ 119,90 cobrados de uma vez agora e renovados a cada 12 meses · não é parcelado · cancele quando quiser', btn: 'Anual · R$ 119,90 por ano no cartão' },
@@ -1431,7 +1432,8 @@ let MIG = null; // migração para a conta do CNPJ: { fundador, ate } (vem do /a
 // 10/12/2026 (Ciclo 1, checkout): resumo com o que é cobrado hoje e a data da renovação.
 const dataBR = (d) => d.toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit', year: 'numeric' });
 const maisMeses = (n) => { const d = new Date(); d.setMonth(d.getMonth() + n); return d; };
-const RESUMO = { mensal: () => `No cartão · R$ 14,90 cobrados hoje · renova todo mês (a próxima em ${dataBR(maisMeses(1))}) · cancele quando quiser`, anual: () => `No cartão · R$ 119,90 cobrados hoje, de uma vez · renova em ${dataBR(maisMeses(12))} · não é parcelado · cancele quando quiser` };
+// 13/12/2026 (André): resumo enxuto (o valor e a forma de cobrança já estão no card do plano e no botão)
+const RESUMO = { mensal: () => 'Renova todo mês · Cancele quando quiser', anual: () => 'Não é parcelado · Cancele quando quiser' };
 function mostraPlano() { const k = planoEscolhido(), t = PLANO_TXT[k]; $('plNota').textContent = MIG ? t.nota.replace(' cobrados de uma vez agora e renovados', ' cobrados de uma vez na data acima e renovados').replace(' cobrados todo mês', ' cobrados todo mês a partir da data acima') : RESUMO[k] ? RESUMO[k]() : t.nota; $('subSmall').textContent = t.btn; $('subMsg').textContent = ''; }
 document.querySelector('#dApoio .planos').addEventListener('change', (e) => { if (e.target.name === 'plano') mostraPlano(); }); // delegado: a opção de fundador é criada depois
 $('mpOutro').addEventListener('click', () => { $('subMp').hidden = false; $('mpOutro').hidden = true; $('mpOutro').setAttribute('aria-expanded', 'true'); const me = $('subMpEmail'); if (SESSION && me.value.trim().toLowerCase() === String(SESSION.user.email || '').toLowerCase()) me.select(); me.focus(); });
@@ -2692,7 +2694,7 @@ function trDraw() {
   if (TR.ph === 'q') {
     const novo = TR.qv !== TR.i + ':' + TR.ph; h = `<div class="trqz${novo ? ' novo' : ''}" data-q="${TR.i}"><p class="trk"><span class="trclap" aria-hidden="true"></span>Pergunta ${TR.i + 1} de 7 · ${esc(Q.k)}</p>${trEixos()}${TR.i ? `<p class="trmic">${TRMIC[TR.i]}</p>` : ''}${TR.i === 0 ? '<p class="trbr">O cinema é a sétima arte. Sua descoberta começa com sete perguntas.</p>' : ''}<h3 class="trq">${esc(Q.q)}</h3>${Q.dica ? `<p class="trdica">${esc(Q.dica)}</p>` : ''}<div class="tro">`
       + Q.o.map(([c, e, l, sm], k) => `<button type="button" data-a="${c}" style="--i:${k}" aria-pressed="${(TR.a[TR.i] || '').includes(c)}"><span class="e" aria-hidden="true">${e}</span><span class="tl">${esc(l)}${sm ? `<small>${esc(sm)}</small>` : ''}${TR.i === 2 ? trFeij(c) : ''}</span><i class="tck" aria-hidden="true">✓</i></button>`).join('') + '</div>'
-      + (Q.multi ? `<button type="button" class="trgo" data-cont${TR.a[TR.i] ? '' : ' disabled'}>Continuar ›${TR.a[TR.i] && Q.multi < 5 ? ` <small class="trcnt">${TR.a[TR.i].length} de ${Q.multi}</small>` : ''}</button>` : '') + '</div>';
+      + `<button type="button" class="trgo" data-cont${TR.a[TR.i] ? '' : ' disabled'}>Continuar ›${Q.multi && TR.a[TR.i] && Q.multi < 5 ? ` <small class="trcnt">${TR.a[TR.i].length} de ${Q.multi}</small>` : ''}</button>` + '</div>';
   } else if (TR.ph === 'b') {
     const B = Q.b;
     // 13/12/2026 (André): tela entre perguntas modernizada: a resposta "carimbada" em chips, o benefício como um ingresso
@@ -2953,16 +2955,12 @@ trBody.addEventListener('click', (e) => {
       TR.a[TR.i] = [...cur].sort((x, y) => Q.o.findIndex((o) => o[0] === x) - Q.o.findIndex((o) => o[0] === y)).join('');
       TR.a.length = Math.max(TR.a.length, TR.i + 1); LS.set('fdc:trilha', { p: TR.a, at: Date.now() }); try { if (navigator.vibrate) navigator.vibrate(8); } catch (x) {} trDraw(); { const nb = trBody.querySelector(`[data-a="${c}"]`); if (nb && nb.getAttribute('aria-pressed') === 'true') nb.classList.add('just'); } return;
     }
-    if (TR.lock) return;
-    TR.a[TR.i] = c; TR.a.length = Math.max(TR.a.length, TR.i + 1); LS.set('fdc:trilha', { p: TR.a, at: Date.now() }); track('trilha_q', TR.i + 1);
-    // 13/12/2026 (André): a escolha "carimba" antes de seguir (no navegador de verdade; nos testes segue direto)
-    const anim = !/jsdom/i.test(navigator.userAgent) && !matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (!anim) { TR.ph = 'b'; trDraw(); return; }
-    TR.lock = true; try { if (navigator.vibrate) navigator.vibrate(12); } catch (x) {}
-    b.closest('.tro').querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b))); b.classList.add('pick'); b.closest('.tro').classList.add('escolheu');
-    // 13/12/2026 (André): tempo para ver o carimbo da escolha (~0,9 s) e uma saída suave antes da próxima tela
-    setTimeout(() => { const qz = trBody.querySelector('.trqz'); if (qz) qz.classList.add('sai'); }, 900);
-    setTimeout(() => { TR.lock = false; TR.ph = 'b'; trDraw(); trBody.scrollTop = 0; }, 1180); return;
+    // 13/12/2026 (André): resposta única também marca e espera o "Continuar" (dá para mudar de ideia antes de confirmar);
+    // nos testes (jsdom) segue direto, como antes
+    TR.a[TR.i] = c; TR.a.length = Math.max(TR.a.length, TR.i + 1); LS.set('fdc:trilha', { p: TR.a, at: Date.now() });
+    if (/jsdom/i.test(navigator.userAgent)) { track('trilha_q', TR.i + 1); TR.ph = 'b'; trDraw(); return; }
+    try { if (navigator.vibrate) navigator.vibrate(10); } catch (x) {}
+    trDraw(); { const nb = trBody.querySelector(`[data-a="${c}"]`); if (nb) nb.classList.add('just'); } return;
   }
   if (b.hasAttribute('data-cont')) { if (!TR.a[TR.i]) return; track('trilha_q', TR.i + 1); TR.ph = 'b'; trDraw(); return; }
   if (b.hasAttribute('data-next')) {

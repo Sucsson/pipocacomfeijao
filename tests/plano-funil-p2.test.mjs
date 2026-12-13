@@ -7,7 +7,7 @@ const { PLANOS } = await import(ROOT + 'functions/_lib.js');
 let f = 0; const ok = (c, m) => { console.log((c ? '✅ ' : '❌ ') + m); if (!c) f++; };
 const brl = (v) => v.toFixed(2).replace('.', ',');
 const as = H.slice(H.indexOf('<section class="vsec assin"'), H.indexOf('</section>', H.indexOf('<section class="vsec assin"')));
-const mes = brl(Math.ceil((PLANOS.anual.valor / 12) * 100) / 100);
+const mes = brl(Math.floor((PLANOS.anual.valor / 12) * 100) / 100);
 
 ok(as.includes(`<b>R$ ${mes}</b>/mês`) && as.includes(`Cobrado <b>R$ ${brl(PLANOS.anual.valor)}</b> uma vez por ano`), `Anual com R$ ${mes}/mês em destaque e o total à vista logo abaixo`);
 ok(/Melhor custo-benefício · Economize 33%/.test(as) && !/Mais escolhido/.test(as), 'selo do Anual sem afirmar "mais escolhido" (não há dado para isso)');
@@ -16,8 +16,8 @@ ok(/3 créditos de atendimento personalizado com o curador todo mês \+ 5 de bô
 ok(/<b>3 créditos todo mês<\/b> de assinatura e, no Anual, <b>5 de bônus<\/b>/.test(as) && /ganha créditos de graça ao publicar resenhas e indicar amigos/.test(as) && /Cada filme indicado pelo curador usa 1 crédito/.test(as), 'créditos como bônus, sem esconder a regra de 1 por filme indicado');
 ok(/<ul class="seals">/.test(as) && /7 dias para desistir/.test(as) && /Cancele quando quiser/.test(as) && /assim que o pagamento é confirmado/.test(as), 'selos de confiança abaixo dos planos (sem prometer o que não acontece)');
 ok(!/incondicional|1 clique/.test(H), 'sem "garantia incondicional" nem "cancele com 1 clique" (o cancelamento é pelo Mercado Pago)');
-ok(!/9,99/.test(as), 'preço de fundador fora da página pública');
-const dlg = H.slice(H.indexOf('<dialog class="md apoio"'), H.indexOf('</dialog>', H.indexOf('<dialog class="md apoio"')));
+ok(!/fundador/i.test(as), 'preço de fundador fora da página pública');
+const dlg = H.slice(H.indexOf('<dialog class="md ap2"'), H.indexOf('</dialog>', H.indexOf('<dialog class="md ap2"')));
 ok((dlg.match(/<li><i aria-hidden="true">/g) || []).length >= 4 && /Cancele quando quiser/.test(dlg), 'janela de assinatura com os 4 selos (seguro, na hora, 7 dias, cancele quando quiser)');
 ok(/Dica rápida:<\/b> use o mesmo e-mail da sua conta do Mercado Pago/.test(dlg) && /Seu Mercado Pago usa outro e-mail\? Informe aqui/.test(dlg), 'dica do e-mail do Mercado Pago em tom amigável');
 

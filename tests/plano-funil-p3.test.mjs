@@ -20,9 +20,9 @@ ok(/O Anjo Exterminador · Coherence · Primer/.test(e1.text) && /Grau de feijã
 ok(!/4ª|quarta indicação|dica extra que ficou de fora|bônus/i.test(e1.text + e1.subject), 'e-mail 1 sem 4ª indicação grátis (continuam exatamente 3)');
 ok(/Premissa, Emoção e Grau de feijão/.test(e2.subject) && /Experimentos psicológicos/.test(e2.text) && /Grau de feijão extremo/.test(e2.text) && /não é nota de qualidade/.test(e2.text) && /7 dias/.test(e2.text), 'e-mail 2 explica a convergência de Premissa, Emoção e Feijão e a garantia de 7 dias (Plano V5)');
 const brl = (v) => v.toFixed(2).replace('.', ',');
-ok(e3.text.includes(`R$ ${brl(PLANOS.anual.valor)}`) && e3.text.includes(`R$ ${brl(PLANOS.mensal.valor)}`) && /R\$ 10,00 por mês/.test(e3.text) && /3 créditos para pedir indicações/.test(e3.text) && /5 de bônus/.test(e3.text) && /plano=anual/.test(e3.text), 'e-mail 3 com os preços de PLANOS, créditos do mês, bônus do Anual e link direto para o Anual');
+ok(e3.text.includes(`R$ ${brl(PLANOS.anual.valor)}`) && e3.text.includes(`R$ ${brl(PLANOS.mensal.valor)}`) && /R\$ 9,99 por mês/.test(e3.text) && /3 créditos para pedir indicações/.test(e3.text) && /5 de bônus/.test(e3.text) && /plano=anual/.test(e3.text), 'e-mail 3 com os preços de PLANOS, créditos do mês, bônus do Anual e link direto para o Anual');
 ok([e1, e2, e3].every((m) => m.html.includes(fx.sair.replace(/&/g, '&amp;')) && m.text.includes(fx.sair) && /Não quero mais receber estes e-mails/.test(m.html)), 'todos com o link para sair da lista');
-ok([e1, e2, e3].every((m) => !/toda semana|9,99/.test(m.text)), 'sem promessa de frequência e sem preço de fundador');
+ok([e1, e2, e3].every((m) => !/toda semana|fundador/i.test(m.text)), 'sem promessa de frequência e sem preço de fundador');
 ok([e1, e2, e3].every((m) => /utm_source=email&utm_medium=recuperacao&utm_campaign=e\d/.test(m.text)), 'links com UTM (aparecem em Aquisição no Painel)');
 
 // ---- rodada com o banco e o Resend simulados
@@ -70,7 +70,7 @@ const para = W.sent.map((s) => s.to[0]).sort();
 ok(JSON.stringify(para) === JSON.stringify(['ana@ex.com', 'edu@ex.com']), `só quem aceitou novidades, não assina, não é o dono e não saiu da lista (${para.join(', ')})`);
 const ana = W.sent.find((s) => s.to[0] === 'ana@ex.com'), edu = W.sent.find((s) => s.to[0] === 'edu@ex.com');
 ok(ana && /Suas indicações estão guardadas/.test(ana.html) && /O Anjo Exterminador · Coherence · Lunar/.test(ana.text), 'Ana (trilha há 3 h) recebe o e-mail 1 com os 3 filmes dela');
-ok(edu && /Por R\$ 10 por mês/.test(edu.subject), 'Edu (trilha há 5 dias) recebe o e-mail 3');
+ok(edu && /Por R\$ 9,99 por mês/.test(edu.subject), 'Edu (trilha há 5 dias) recebe o e-mail 3');
 ok(ana && ana.headers['List-Unsubscribe'].includes('/api/sair?e=ana%40ex.com&s=') && ana.headers['List-Unsubscribe-Post'] === 'List-Unsubscribe=One-Click', 'cabeçalho de "cancelar inscrição" de um clique');
 ok(W.events.filter((e) => e.kind === 'recup_email').length === 2 && W.events.every((e) => !String(e.detail).includes('@')), 'cada envio fica registrado sem o e-mail (só um código)');
 const antes = W.sent.length;
