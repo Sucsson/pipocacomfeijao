@@ -755,3 +755,4 @@ A Maratona (jornada dos 3 ingressos) é só o mecanismo de aquisição, coleta d
 - 13/12/2026: canhoto dourado do ingresso de indicação sem o feijãozinho.
 - 13/12/2026: ingresso de indicação mostra o 'Por que indicamos' sempre na íntegra; para caber, a sinopse cede linhas (mín. 3) e, em tela baixa, a faixa da premissa encolhe.
 - 13/12/2026: Análise do curador depois da escolha: selo (Aprovado por você / Recusado / Sua versão) com Desfazer discreto e uma frase curta; sem a mensagem solta no pé.
+- 13/12/2026: quiz espera ~0,9 s mostrando o carimbo da escolha e sai suave (0,28 s) antes da próxima tela (antes 0,52 s). Ingresso de indicação com texto mais arejado (espaços maiores, 'Por que indicamos' com título em linha própria, canhoto um pouco mais estreito, convite em uma linha).
