@@ -36,7 +36,7 @@ const esc = (s) => String(s).replace(/[&<>"]/g, (ch) => ({ '&': '&amp;', '<': '&
 const base = (t) => t.replace(/\s*\(\d{4}\)\s*$/, '');
 // Imagem da prévia do link (gerada por scripts/og-imagens.py): public/og/<chave>.jpg. Filme sem imagem usa a geral do site.
 // Ao refazer as imagens, suba OG_V: o WhatsApp guarda a imagem pelo endereço.
-export const OG_V = 2;
+export const OG_V = 3; // 13/12/2026: card com leve desfoque e "Abra e descubra o filme"
 export async function ogChave(t) { return hex(await crypto.subtle.digest('SHA-256', enc.encode('pcf-og|' + t))).slice(0, 16); }
 export async function ogImagem(d, origin) { return OG.has(d[0]) ? `${origin}/og/${await ogChave(d[0])}.jpg?v=${OG_V}` : null; }
 export function paginaFilme(html, d, url, img = null) {
