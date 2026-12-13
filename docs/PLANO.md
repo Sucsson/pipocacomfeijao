@@ -709,3 +709,4 @@ A Maratona (jornada dos 3 ingressos) é só o mecanismo de aquisição, coleta d
 - 12/12/2026: "Sugira um filme" abaixo do Instagram, bem menor, à direita (abaixo de 1500px).
 - 12/12/2026: topo no celular: linha amarela do tamanho do nome, feijão ao lado do nome e da linha, subtítulo abaixo.
 - 12/12/2026: sorteio pelo meu gosto: feijão ao lado do selo Sorteio personalizado, fora da premissa.
+- 12/12/2026: os dois sorteios (aleatório e pelo meu gosto) usam o design atual dos cards: cor da premissa na faixa e fade a partir do picote; o pelo gosto mantém só o selo e o feijão, sem moldura dourada.

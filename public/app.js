@@ -985,6 +985,7 @@ function showPick() {
   const d = PICK; if (!d) { pickEl.hidden = true; return; }
   const g = PICKG ? 'jao' : ''; // 10/12/2026: o card do sorteio pelo gosto sempre com o feijão
   pickEl.classList.toggle('gosto', !!g); pickEl.classList.toggle('g-jao', g === 'jao');
+  { const ps = premOf(d); pickEl.style.setProperty('--c1', PREM[ps[0] || 'E'][0]); pickEl.style.setProperty('--c2', PREM[ps[1] || ps[0] || 'E'][0]); } // 12/12/2026: mesmo design dos cards da lista
   pickEl.innerHTML = `${filmArt(d[0], d[13], d[4], d[14], true, FAV.has(d[0]))}<button type="button" class="x" aria-label="Fechar">×</button>${g ? '<div class="pgrow"><p class="pgb">✨ Sorteio personalizado</p><img class="pgm" src="/cena/feijao-solo.webp?v=2" alt="" aria-hidden="true"></div>' : ''}<p class="k">Hoje você vai assistir…</p><h3>${dispH(d)}</h3>${synOrPrem(d, 'p')}<p class="m">${grauHTML(d)}${ciHTML(d)}${esc(meta(d))}</p>${avisoHTML(d)}${litHTML(d[18])}${premBtn(d)}${premHTML(d)}${hasB(d) ? bastHTML(d[0], d[19], d[20]) : ''}<div class="row"><button type="button" class="sv" aria-pressed="${SV.has(d[0])}">${SV.has(d[0]) ? 'Salvo na lista' : 'Salvar na lista'}</button><a class="go" href="${watchUrl(d)}" data-onde="${esc(d[0])}">Onde assistir</a>${hasB(d) ? '<button type="button" class="bs" aria-expanded="false">🎬 Bastidores</button>' : ''}<a class="go" href="${fhash(d[0])}">💬 Resenhas</a><button type="button" class="bs" data-share="${esc(d[0])}">📤 Compartilhar</button></div>`;
   pickEl.hidden = false;
 }
