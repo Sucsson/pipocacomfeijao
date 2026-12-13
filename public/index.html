@@ -2070,6 +2070,9 @@ li>.fa .fwhy{bottom:18px}li>.fa.dupla .fwhy{bottom:17px}
   .hd>div:has(>.capa)>.logo .brush{width:0;min-width:100%}
   .hd>div:has(>.capa)>.sub{align-self:start;margin-top:6px}
   .capa{width:min(15vw,62px);margin:0;align-self:center}
+  /* 13/12/2026 (André): logado no celular, o feijão fica à direita, ocupando a altura do nome e do subtítulo (sem buraco embaixo dele) */
+  body:not(.visitor) .hd>div:has(>.capa){grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"t m" "s m";justify-content:stretch;width:100%}
+  body:not(.visitor) .capa{width:min(24vw,96px);justify-self:end;align-self:center;margin:0 2px 0 0}
   .rolls:has(>#rollG:not([hidden])){display:grid;grid-template-columns:1fr 1fr;gap:10px}
   .rolls:has(>#rollG:not([hidden]))>.roll{width:100%;min-height:60px;padding:6px 10px;justify-content:center;text-align:center;white-space:normal;line-height:1.05;gap:6px}
   .rolls:has(>#rollG:not([hidden]))>.rollg{flex-direction:column;gap:4px;padding:6px 8px}
@@ -2829,5 +2832,5 @@ dialog.md.trilha.tramigo .mdx{position:absolute!important;z-index:6;background:#
 <p class="legal">Ao entrar, você concorda com os <a href="/termos.html" target="_blank">Termos de Uso e a Política de Privacidade</a>.</p>
 <p class="msg" id="lgMsg" role="status"></p>
 <div class="mdsp" aria-hidden="true"></div></dialog>
-<script type="module" src="/app.js?v=20261214y"></script>
+<script type="module" src="/app.js?v=20261214z"></script>
 </body></html>
