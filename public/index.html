@@ -317,6 +317,7 @@ body.guest .gx2{display:flex}
 .md .card.busy{opacity:.7;pointer-events:none}
 .md form input{width:100%;min-height:48px;border-radius:12px;border:1.5px solid #c9b8b0;padding:0 14px;font:500 16px Inter,sans-serif;margin:4px 0 10px;box-sizing:border-box;background:#fff;color:#2a1216;color-scheme:light}
 .md .ok.wide{width:100%;min-height:48px}
+.md a.ok.wide{display:flex;align-items:center;justify-content:center;text-align:center;text-decoration:none;box-sizing:border-box} /* 13/12/2026: link para a página de planos no chat */
 
 .acts .brk{flex-basis:100%;height:0}
 .acts .bsb,.acts .watch{flex:1 1 0;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 10px;font:600 14px Inter,sans-serif;margin-left:0;white-space:nowrap}
@@ -2095,6 +2096,7 @@ li>.fa .fwhy{bottom:18px}li>.fa.dupla .fwhy{bottom:17px}
   .acctbar.on #pfBtn{order:1}.acctbar.on #walBtn{order:2}.acctbar.on .plb{order:2}.acctbar.on .tema{order:3;grid-column:3}
   .acctbar.on:has(#walBtn:not([hidden])) .plb{order:5;grid-column:1/-1}
   .acctbar.on:has(#walBtn[hidden]):has(.plb[hidden]) #pfBtn,body:not(.guest) .acctbar.on:has(#walBtn[hidden]) #pfBtn{grid-column:1/3}
+  .acctbar.on:has(#pfBtn[hidden]) .plb{grid-column:1/3}
   .acctbar.on .adm{order:4;grid-column:1/-1}
   .acctbar.on .plb,.acctbar.on #pfBtn{white-space:nowrap;padding:0 8px;font-size:13px}
   .acctbar.on .walb .wt,body.admin .acctbar.on .walb .wt{display:inline!important}
@@ -2845,5 +2847,5 @@ dialog.md.trilha.tramigo .mdx{position:absolute!important;z-index:6;background:#
 <p class="legal">Ao entrar, você concorda com os <a href="/termos.html" target="_blank">Termos de Uso e a Política de Privacidade</a>.</p>
 <p class="msg" id="lgMsg" role="status"></p>
 <div class="mdsp" aria-hidden="true"></div></dialog>
-<script type="module" src="/app.js?v=20261215e"></script>
+<script type="module" src="/app.js?v=20261215g"></script>
 </body></html>

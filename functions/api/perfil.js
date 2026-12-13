@@ -2,7 +2,7 @@ import { json, getUser, db, canSeeCatalog, isAdmin } from '../_lib.js';
 import { TETO, tetoDoDia } from '../_teto_ia.js';
 import { PERFIL, INSTR, evidencia, limpar, paraTela, anotar, nuance, notaResumo, baseOf, temBase, deveGerar, falta } from '../_perfil.js';
 // Etapa 6D: Meu Perfil Cinematográfico (área privada; nunca gasta créditos).
-// Decisão do André (08/12/2026): fica disponível na CONTA GRÁTIS também. Não exigir assinatura aqui (teste em tests/etapa6d-perfil.test.mjs).
+// 13/12/2026 (André): só para assinantes (antes, desde 08/12/2026, também na conta grátis). Conta grátis recebe 403 (assinatura); apagar continua liberado.
 // GET  (?force=1): devolve o perfil; gera/atualiza com a IA quando há histórico novo (processamento interno, sem cobrança).
 // POST { action: 'item', id, s: 'ok'|'fix'|'no'|'', txt } ou { action: 'nuance', txt }: respostas da pessoa ao perfil.
 // DELETE: apaga o perfil e as respostas (direito do titular, LGPD).
@@ -48,11 +48,12 @@ export const onRequestGet = async ({ request, env }) => {
   const user = await getUser(request, env);
   if (!user) return json({ error: 'login' }, 401);
   let row; try { row = await getRow(env, user.email); } catch (e) { return json({ ready: false }); }
+  const gratis = !isAdmin(user, env) && !(await canSeeCatalog(user, env).catch(() => false));
+  if (gratis) return json({ error: 'assinatura' }, 403);
   const ev = await loadEv(env, user), base = baseOf(ev);
   if (!temBase(base)) return out(row, { pouco: true, falta: falta(base) });
   const force = new URL(request.url).searchParams.get('force') === '1';
   // 08/12/2026: conta grátis gera no máximo 1 vez por dia e pausa quando o site passa do teto diário de gasto com IA
-  const gratis = !isAdmin(user, env) && !(await canSeeCatalog(user, env).catch(() => false));
   const d = deveGerar(row, base, { force, notasMudaram: notasNovas(row), ...(gratis ? { maxDia: TETO.PERFIL_GRATIS_DIA } : {}) });
   if (!d.gerar || !env.ANTHROPIC_API_KEY) return out(row, { motivo: env.ANTHROPIC_API_KEY ? d.motivo : 'desligado' });
   if (gratis && (await tetoDoDia(env).catch(() => ({ atingido: false }))).atingido) return out(row, { motivo: 'limite' });
@@ -68,6 +69,7 @@ export const onRequestGet = async ({ request, env }) => {
 export const onRequestPost = async ({ request, env }) => {
   const user = await getUser(request, env);
   if (!user) return json({ error: 'login' }, 401);
+  if (!isAdmin(user, env) && !(await canSeeCatalog(user, env).catch(() => false))) return json({ error: 'assinatura' }, 403);
   const b = await request.json().catch(() => ({}));
   let row; try { row = await getRow(env, user.email); } catch (e) { return json({ ready: false }, 503); }
   const notas = (row && row.notas) || {};

@@ -785,3 +785,5 @@ A Maratona (jornada dos 3 ingressos) é só o mecanismo de aquisição, coleta d
 - 13/12/2026: topo logado no celular: nome do site maior, subtítulo um pouco menor que ele e feijão ao lado, à direita.
 - 13/12/2026: título "Maratona Pipoca com Feijão" da conta grátis um pouco maior (15px).
 - 13/12/2026: topo logado no celular: feijão ao lado do nome, com a mesma altura dele (48px), nunca maior que o título.
+- 13/12/2026: Meu Perfil Cinematográfico passa a ser exclusivo de assinantes (substitui a decisão de 08/12/2026): sem o botão na conta grátis (nem no topo nem no chat); quem tentar abrir vai para a assinatura; o servidor responde 403 (apagar continua liberado). No painel da conta grátis, "Conheça os Planos" ocupa o lugar.
+- 13/12/2026: no chat da conta grátis com a Maratona completa, "Conhecer a assinatura · mensal ou anual" leva à página de planos (/assinatura).

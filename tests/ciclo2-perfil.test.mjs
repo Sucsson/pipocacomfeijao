@@ -46,5 +46,5 @@ ok(box.querySelector('[data-pfchat].ppb') && box.querySelector('[data-pfcat]'), 
 FALTA = { m: 0, msgs: 2, av: 0, avs: 3 };
 ({ d } = await abrir({ loggedIn: true, active: false, email: 'g@ex.com', picks: { ready: true, used: 1, left: 2, trilha_left: 0, chat_left: 2, trilha_done: true } }));
 d.querySelector('[data-perfil]').click(); await sleep(200);
-ok(d.getElementById('pfBody').querySelector('[data-pfticket]'), 'conta grátis que fez a trilha: atalho "Avaliar meu ingresso"');
+ok(!d.getElementById('dPerf').open && d.getElementById('dApoio').open, 'conta grátis: Meu Perfil leva à assinatura (13/12/2026: exclusivo de assinantes)');
 console.log(`\n${f ? f + ' falharam' : 'todos ok'}`); process.exit(f ? 1 : 0);
