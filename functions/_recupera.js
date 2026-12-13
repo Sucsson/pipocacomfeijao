@@ -44,7 +44,7 @@ export function etapaDevida(horas, enviados = new Set()) {
 
 // Textos. f = { titulos: [até 3], grau: Grau de feijão publicado da 1ª (0 = sem), site, sair }
 export function textoRecup(n, f) {
-  const anual = PLANOS.anual.valor, mes = Math.ceil((anual / 12) * 100) / 100, mensal = PLANOS.mensal.valor;
+  const anual = PLANOS.anual.valor, mes = Math.floor((anual / 12) * 100) / 100, mensal = PLANOS.mensal.valor;
   const t = (f.titulos || []).map(base);
   const utm = (c) => `?utm_source=email&utm_medium=recuperacao&utm_campaign=e${n}${c || ''}`;
   if (n === 1) return {
@@ -72,7 +72,7 @@ export function textoRecup(n, f) {
     cta: ['Conhecer o acervo completo', `${f.site}/assinatura${utm()}`],
   };
   return {
-    subject: `Por R$ 10 por mês para nunca mais travar na escolha do filme`,
+    subject: `Por R$ 9,99 por mês para nunca mais travar na escolha do filme`,
     titulo: '⭐ Seu próximo filme sem depender de sorte',
     paras: [
       'Quando o seu tempo livre da semana é curto, errar a escolha de um filme pode custar seu único momento de lazer.',
