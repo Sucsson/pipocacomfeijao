@@ -75,9 +75,9 @@ ok(CONTAS.ANTIGA.get('OLD1').status === 'cancelled' && PUTS.some(([t, id]) => t 
 ok(new Date(s.until) >= new Date(ateAntes), 'o acesso já pago não encolhe');
 ok(T.events.some((e) => e.kind === 'assinatura_trocada'), 'dono avisado da troca');
 const cred = (e) => (T.credit_ledger || []).filter((x) => x.email === e && x.kind === 'anual').reduce((a, x) => a + x.delta, 0);
-ok(cred('fund@ex.com') === 5, 'fundador que renova no Anual ganha +5 créditos (as boas-vindas ele já tinha)');
+ok(cred('fund@ex.com') === 0, '13/12/2026: fundador que renova no Anual não ganha o bônus (só vale em até 24 h depois da Maratona)');
 const cr = await import(R + '/_creditos.js');
-ok(await cr.rewardAnnual(env, 'fund@ex.com') === -1 && cred('fund@ex.com') === 5, 'os +5 do Anual são dados uma vez só');
+ok(await cr.rewardAnnual(env, 'fund@ex.com') === -1 && cred('fund@ex.com') === 0, 'sem Maratona recente, o Anual não dá bônus');
 ok(cr.REWARDS.ANUAL === 5 && cr.PUBLIC_RULES.some((x) => x.k === 'anual' && /\+5 créditos de bônus/.test(x.t)), 'regra pública: +5 de bônus no Anual (12/12/2026)');
 r = await me.onRequestGet({ request: req(null, 'tokF', 'GET'), env }); j = await r.json();
 ok(!j.migrar, 'depois de migrado, o aviso some');
@@ -111,6 +111,6 @@ ok(cred('mensal@ex.com') === 0, 'novo assinante no Mensal não ganha o bônus do
 const H = fs.readFileSync(P + '/index.html', 'utf8'), A = fs.readFileSync(P + '/app.js', 'utf8');
 ok(!/<label class="pl pl-fund"/.test(H) && /const FUND_HTML = \(\) => '<label class="pl pl-fund"><input type="radio" name="plano" value="fundador">/.test(A) && /id="migNota" hidden/.test(H) && /class="pl pl-mensal"/.test(H), 'janela: plano de fundador escondido por padrão e aviso de renovação');
 ok(/ME\.migrar \? '<button type="button" class="qmig"/.test(A) && /openApoio\(false, ME\.migrar\)/.test(A) && /Nada é cobrado agora:/.test(A), 'assinante a migrar vê o botão de renovação, sem cobrança agora');
-ok(/🎁 \+5 créditos<small>no plano Anual/.test(A) && /class="plt plg">🎁 \+5 créditos/.test(H) && /Escolhendo o Anual, você ganha \+5 créditos/.test(A) && /@keyframes qmPulse/.test(H), 'botão chamativo do fundador com +5 créditos no Anual');
-ok(/id="anualBon" hidden/.test(H) && /Assine o Plano Anual em até 24h e ganhe <b>\+\$\{RWD\.anual \|\| 5\} créditos<\/b> para usar no chat/.test(A) && /pg\.hidden = !\(MIG \|\| ate\)/.test(A), 'janela anuncia o bônus de 5 no Anual (12/12/2026: sem presente ao assinar)');
+ok(!/no plano Anual<\/small>/.test(A) && /class="plt plg" hidden>🎁 \+5 créditos/.test(H) && !/Escolhendo o Anual, você ganha/.test(A) && /@keyframes qmPulse/.test(H), '13/12/2026: botão do fundador sem prometer +5 (o bônus é só em até 24 h depois da Maratona)');
+ok(/id="anualBon" hidden/.test(H) && /Assine o Plano Anual em até 24h e ganhe <b>\+\$\{RWD\.anual \|\| 5\} créditos<\/b> para usar no chat/.test(A) && /pg\.hidden = !ate;/.test(A), 'janela só anuncia o bônus de 5 do Anual dentro das 24 h depois da Maratona');
 console.log(`\n${pass} ok, ${fail} falharam`); if (fail) process.exit(1);

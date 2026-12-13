@@ -204,13 +204,11 @@ export async function rewardDia1(env, email, agora = Date.now()) {
   return rpc(env, 'grant_credits', { p_email: email, p_qty: REWARDS.DIA1, p_kind: 'dia1', p_key: 'dia1', p_note: `Bônus por assinar até ${REWARDS.DIA1_H} h depois da trilha`, p_seen: false }).catch(() => -1);
 }
 // 13/12/2026 (André): o bônus do Anual só vale para quem assina em até ANUAL_H horas depois de completar a Maratona
-// (promo_credits.maratona_at, gravado pelo servidor). Na renovação dos fundadores (migração) continua valendo.
+// (promo_credits.maratona_at, gravado pelo servidor). Sem exceções: nem renovação nem troca de plano.
 export const dentroAnual = (maratonaAt, quando = Date.now()) => { const t = maratonaAt ? new Date(maratonaAt).getTime() : NaN; return Number.isFinite(t) && quando - t >= 0 && quando - t <= REWARDS.ANUAL_H * 3600e3; };
 export async function rewardAnnual(env, email, opts = {}) {
-  if (!opts.migracao) {
-    const r = await db(env, `promo_credits?email=eq.${E(String(email).toLowerCase())}&select=maratona_at&limit=1`).catch(() => null);
-    if (!r || !r[0] || !dentroAnual(r[0].maratona_at, opts.quando || Date.now())) return -1;
-  }
+  const r = await db(env, `promo_credits?email=eq.${E(String(email).toLowerCase())}&select=maratona_at&limit=1`).catch(() => null);
+  if (!r || !r[0] || !dentroAnual(r[0].maratona_at, opts.quando || Date.now())) return -1;
   return rpc(env, 'grant_credits', { p_email: email, p_qty: REWARDS.ANUAL, p_kind: 'anual', p_key: 'anual', p_note: 'Bônus por escolher o plano Anual', p_seen: false }).catch(() => -1);
 }
 
