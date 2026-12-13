@@ -2111,6 +2111,24 @@ li>.fa .fwhy{bottom:18px}li>.fa.dupla .fwhy{bottom:17px}
 .mbox.in{animation:mtip .35s ease-out}
 body.mfilt #mfres,body.mfilt #mfres:empty{display:block;min-height:calc(100svh - 90px)}
 @media(prefers-reduced-motion:reduce){.mtk.mcola,.mtk.mcola::before,.mnb.mchama,.mpgo.mchama,.mbox.in{animation:none!important}}
+/* 13/12/2026 (André): o ingresso é colado na moldura à vista: vaga tracejada → card desce e é pressionado → selo Resgatado */
+.mtk .mtkb{position:relative}
+.mtk.mvazio .mtkb>*{opacity:0}
+.mtk.mvazio .mtkst{opacity:0}
+.mtk.mvazio .mtkb::after{content:"Seu ingresso vai aqui";position:absolute;inset:10px;z-index:0;display:grid;place-items:center;border-radius:12px;
+  border:1.5px dashed light-dark(#e2c88f,#7a6236);color:light-dark(#6b4a3a,#cdbfa8);font:800 13px var(--cond);letter-spacing:1.6px;text-transform:uppercase;
+  background:repeating-linear-gradient(135deg,transparent 0 14px,light-dark(rgba(224,165,38,.08),rgba(255,215,106,.05)) 14px 28px)}
+@keyframes mvaga{to{opacity:0}}
+@keyframes mcolar{0%{opacity:0;transform:translateY(-46px) scale(1.07) rotate(-4deg);filter:drop-shadow(0 34px 26px rgba(0,0,0,.55))}
+  25%{opacity:1}
+  55%{transform:translateY(0) scale(.965) rotate(.4deg);filter:drop-shadow(0 2px 3px rgba(0,0,0,.4))}
+  72%{transform:scale(1.012) rotate(0)}100%{opacity:1;transform:none;filter:none}}
+.mtk.mcola{animation:mcolaf 2s ease-out}
+@keyframes mcolaf{0%{box-shadow:0 0 0 0 rgba(255,215,106,.9)}100%{box-shadow:0 0 0 22px rgba(255,215,106,0)}}
+.mtk.mcola .mtkst{animation:mselo .45s .05s cubic-bezier(.3,1.6,.5,1) both}
+@keyframes mselo{0%{opacity:0;transform:scale(1.8) rotate(-8deg)}100%{opacity:1;transform:none}}
+.mtk.mcola::before{animation-delay:.1s!important}
+.mghost2 .mtkh{visibility:hidden}.mghost2{border-color:transparent!important;background:none!important;box-shadow:none!important}
 </style>
 </head>
 <body class="guest visitor"><script>/* 10/12/2026: /assinatura mostra só a página de vendas */if(/^\/assinatura\/?$/.test(location.pathname)){document.body.classList.add("salespage");document.title="Assinatura e planos · Pipoca com Feijão";}</script><script>/* 08/12/2026: aplica o último login salvo antes do primeiro desenho da tela (sem piscar "Entrar" ao atualizar) */try{var t=0;for(var i=0;i<localStorage.length;i++)if(/^sb-.*-auth-token$/.test(localStorage.key(i)))t=1;var m=t&&JSON.parse(localStorage.getItem("fdc:me")||"null");if(m&&m.loggedIn){var b=document.body;b.classList.remove("visitor");if(m.admin||m.active)b.classList.remove("guest");b.classList.add("pre");}}catch(e){}</script><script>/* 11/12/2026 (André): 1ª página de quem nunca resgatou um ingresso (e de quem vem do Instagram): só a marca, o título, o botão e o microtexto. Depois do 1º ingresso, a página completa. */try{var ua=navigator.userAgent||"",B=document.body,ig=/Instagram|FBAN|FBAV|FB_IAB|FBIOS|Threads|TikTok|musical_ly|Bytedance/i.test(ua)||/[?&]utm_source=instagram\b/i.test(location.search),ja=!!localStorage.getItem("pcf:resgatou")||/"pv"/.test(localStorage.getItem("fdc:trilha")||"");if(B.classList.contains("visitor")&&!B.classList.contains("salespage")&&!/[?&](trilha|ref|creditos|renovar|v)=|^\/f\//.test(location.search+location.pathname)&&(ig||!ja)){B.classList.add("entrada");if(ig)B.classList.add("igmode");}}catch(e){}</script>
@@ -2311,5 +2329,5 @@ body.mfilt #mfres,body.mfilt #mfres:empty{display:block;min-height:calc(100svh -
 <p class="legal">Ao entrar, você concorda com os <a href="/termos.html" target="_blank">Termos de Uso e a Política de Privacidade</a>.</p>
 <p class="msg" id="lgMsg" role="status"></p>
 <div class="mdsp" aria-hidden="true"></div></dialog>
-<script type="module" src="/app.js?v=20261213a"></script>
+<script type="module" src="/app.js?v=20261213c"></script>
 </body></html>

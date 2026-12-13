@@ -650,24 +650,38 @@ function maraVer() { showQuota(); const m = maraEl(); if (m && m.scrollIntoView)
 // Próxima etapa: 2º no chat original, 3º nos filtros originais.
 function maraProx() { const P = PK(); if (P.pend === 2) mcOpen(); else if (P.pend === 1) mfStart(); else maraVer(); }
 // O ingresso recém-resgatado "voa" até a sua vaga (breve; nada com movimento reduzido) e a vaga confirma com um brilho.
+// 13/12/2026 (André): a pessoa VÊ o ingresso ser colado na moldura. A página leva até a vaga (vazia, tracejada), espera um
+// instante e o card desce sobre a moldura como um adesivo pressionado; o selo vira "Resgatado" e a seta chama para o próximo.
+// Com movimento reduzido, o ingresso só aparece no lugar.
 function mFly(from, i) {
   M_BOX = 0; showQuota();
-  const go = () => { const t = quotaEl.querySelector(`.mtk[data-i="${i}"]`); if (!t) return; t.classList.add('mcola'); setTimeout(() => t.classList.remove('mcola'), 1500);
-    setTimeout(() => mChama(i), matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 1100); };
   const m = maraEl(); if (!m) return;
-  { const s = mtksEl(), t = s && s.children[i]; if (t && s.scrollWidth > s.clientWidth + 4) { s.scrollLeft = t.getBoundingClientRect().left - s.getBoundingClientRect().left + s.scrollLeft; M_SCROLL = s.scrollLeft; } }
   const rm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  m.scrollIntoView({ behavior: rm ? 'auto' : 'smooth', block: 'start' });
+  const t0 = quotaEl.querySelector(`.mtk[data-i="${i}"]`); if (!t0) return;
+  const s = mtksEl();
+  if (s && s.scrollWidth > s.clientWidth + 4) { s.scrollLeft = t0.getBoundingClientRect().left - s.getBoundingClientRect().left + s.scrollLeft; M_SCROLL = s.scrollLeft; }
+  if (rm) { t0.scrollIntoView({ block: 'center' }); mChama(i); return; }
+  t0.classList.add('mvazio');
+  try { t0.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) { t0.scrollIntoView(); }
   setTimeout(() => {
-    const t = quotaEl.querySelector(`.mtk[data-i="${i}"]`);
-    if (!from || !t || rm || !t.animate) { go(); return; }
-    const to = t.getBoundingClientRect(), g = t.cloneNode(true);
-    Object.assign(g.style, { position: 'fixed', left: to.left + 'px', top: to.top + 'px', width: to.width + 'px', height: to.height + 'px', margin: 0, zIndex: 90, pointerEvents: 'none', transformOrigin: 'top left' });
-    g.classList.add('mghost'); document.body.append(g); t.style.visibility = 'hidden';
-    const sx = from.width / to.width, sy = Math.min(from.height / to.height, sx * 1.4);
-    g.animate([{ transform: `translate(${from.left - to.left}px,${from.top - to.top}px) scale(${sx},${sy})`, opacity: 0.85 }, { transform: 'none', opacity: 1 }], { duration: 620, easing: 'cubic-bezier(.2,.7,.2,1)' })
-      .finished.then(() => { g.remove(); t.style.visibility = ''; go(); }, () => { g.remove(); t.style.visibility = ''; go(); });
-  }, rm ? 0 : 420);
+    const t = quotaEl.querySelector(`.mtk[data-i="${i}"]`); if (!t) return;
+    t.classList.add('mvazio');
+    const fim = () => { t.classList.remove('mvazio'); t.classList.add('mcola'); try { if (navigator.vibrate) navigator.vibrate(25); } catch (e) {}
+      setTimeout(() => t.classList.remove('mcola'), 1600); setTimeout(() => mChama(i), 1300); };
+    const r = t.getBoundingClientRect(), mm = maraEl();
+    if (!t.animate || !mm) { fim(); return; }
+    // o ingresso desce de cima da tela, gira um pouco, é pressionado sobre a moldura e fica
+    const g = t.cloneNode(true); g.classList.remove('mvazio'); g.classList.add('mghost2'); g.removeAttribute('data-i');
+    Object.assign(g.style, { position: 'fixed', left: r.left + 'px', top: r.top + 'px', width: r.width + 'px', height: r.height + 'px', margin: 0, zIndex: 60, pointerEvents: 'none' });
+    mm.append(g);
+    const alto = -(r.top + r.height * 0.9);
+    g.animate([
+      { transform: `translateY(${alto}px) rotate(-9deg) scale(1.12)`, filter: 'drop-shadow(0 40px 30px rgba(0,0,0,.55))', offset: 0 },
+      { transform: 'translateY(-18px) rotate(-2deg) scale(1.06)', filter: 'drop-shadow(0 30px 24px rgba(0,0,0,.5))', offset: 0.62 },
+      { transform: 'translateY(0) rotate(0) scale(.97)', filter: 'drop-shadow(0 3px 4px rgba(0,0,0,.45))', offset: 0.82 },
+      { transform: 'none', filter: 'none', offset: 1 }], { duration: 1250, easing: 'cubic-bezier(.3,.7,.3,1)' })
+      .finished.then(() => { g.remove(); fim(); }, () => { g.remove(); fim(); });
+  }, 1000);
 }
 // 13/12/2026 (André, vídeo de teste): a caixa que explica o próximo ingresso só abre quando a pessoa toca em "Próximo: …"
 // (ou no botão da vaga). Depois de resgatar, o ingresso é colado na moldura e a seta chama para o próximo.
