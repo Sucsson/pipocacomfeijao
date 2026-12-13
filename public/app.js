@@ -2081,8 +2081,9 @@ async function pfImagem(R, fmt, o = {}) {
     const real = x.fillText.bind(x), rf = x.fill.bind(x), rs = x.stroke.bind(x), rd = x.drawImage.bind(x);
     if (!desenha) { x.fillText = () => {}; x.fill = () => {}; x.stroke = () => {}; x.drawImage = () => {}; }
     const wrap = (txt, font, max, lines) => { x.font = font; const ws = String(txt).split(/\s+/); const out = []; let l = ''; for (const w of ws) { const t = l ? l + ' ' + w : w; if (x.measureText(t).width > max && l) { out.push(l); l = w; } else l = t; } if (l) out.push(l); if (out.length > lines) { out.length = lines; out[lines - 1] = out[lines - 1].replace(/\s*\S*$/, '') + '…'; } return out; };
-    let nf = 68; x.font = `700 ${nf}px ${SER}`; while (x.measureText('@' + R.nick).width > PW && nf > 40) { nf -= 4; x.font = `700 ${nf}px ${SER}`; }
-    x.fillStyle = INK; x.fillText('@' + R.nick, P, y + 10); y += 30;
+    const nome = String(o.nome || '').trim() || '@' + R.nick;
+    let nf = 68; x.font = `700 ${nf}px ${SER}`; while (x.measureText(nome).width > PW && nf > 40) { nf -= 4; x.font = `700 ${nf}px ${SER}`; }
+    x.fillStyle = INK; x.fillText(nome, P, y + 10); y += 30;
     if (R.resumo && o.resumo !== false) { y += 30; wrap(R.resumo, `italic 400 33px ${SER}`, PW, 2).forEach((l) => { x.fillStyle = SOFT; x.font = `italic 400 33px ${SER}`; x.fillText(l, P, y + 8); y += 44; }); }
     // Grau de feijão como nos cards: feijão, número e fileira de 10 feijões
     if (R.gnum) { y += 28; const g = Math.round(R.gnum); if (PFBEAN) x.drawImage(PFBEAN, P, y - 6, 44, 53);
@@ -2115,11 +2116,12 @@ async function pfImagem(R, fmt, o = {}) {
   const fy = top0 + CH - 70; x.strokeStyle = LINE; x.lineWidth = 2; x.beginPath(); x.moveTo(P0, fy - 48); x.lineTo(P0 + PW0, fy - 48); x.stroke();
   if (PFBEAN) x.drawImage(PFBEAN, P0, fy - 34, 34, 41);
   x.fillStyle = esc0 ? '#ffd76a' : '#7a0d1e'; x.font = `800 26px ${CON}`; x.fillText('PIPOCA COM FEIJÃO', P0 + 48, fy - 8); x.fillStyle = SOFT; x.font = `500 24px ${SAN}`; x.fillText('pipocacomfeijao.com.br', P0 + 48, fy + 22);
+  x.textAlign = 'right'; x.fillStyle = SOFT; x.font = `500 22px ${SAN}`; x.fillText('Siga', P0 + PW0, fy - 8); x.fillStyle = esc0 ? '#ffd76a' : '#7a0d1e'; x.font = `700 26px ${SAN}`; x.fillText('@pipocacomfeijao1', P0 + PW0, fy + 22); x.textAlign = 'left';
   return new Promise((ok) => c.toBlob((b) => ok(b), 'image/png'));
 }
 let PFBEAN = null;
 const pfBean = async () => { if (PFBEAN) return; try { const im = new Image(); im.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(BEAN.replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" width="80" height="96" ')); await im.decode(); PFBEAN = im; } catch (e) {} };
-let PFOPT = { tema: 'claro', evita: true, filmes: true, prem: '' };
+let PFOPT = { tema: 'claro', evita: true, filmes: true, prem: '', nome: LS.get('pcf:pfnome', '') };
 function pfShareOpen() {
   const R = pfResumo(PF.perfil), PRM = pfOpts('prem'); if (!PFOPT.prem || !PRM[PFOPT.prem]) PFOPT.prem = R.premK[0] || 'E';
   let d = $('dPfSh'); if (!d) { d = document.createElement('dialog'); d.id = 'dPfSh'; d.className = 'md pfshd'; document.body.append(d);
@@ -2130,11 +2132,13 @@ function pfShareOpen() {
       if (e.target.closest('[data-dl]')) { const bl = PFSH.blob; if (!bl) return; const a = document.createElement('a'); a.href = URL.createObjectURL(bl); a.download = `meu-perfil-cinematografico-${PFSH.fmt === 'story' ? 'stories' : 'feed'}.png`; document.body.append(a); a.click(); a.remove(); track('perfil_share', 1); return; }
       if (e.target.closest('[data-sh]')) { const bl = PFSH.blob; if (!bl) return; const fl = new File([bl], 'meu-perfil-cinematografico.png', { type: 'image/png' });
         try { await navigator.share({ files: [fl], title: 'Meu Perfil Cinematográfico', text: 'Meu Perfil Cinematográfico no Pipoca com Feijão 🎬 pipocacomfeijao.com.br' }); track('perfil_share', 2); } catch (er) {} } });
+    let tn = 0; d.addEventListener('input', (e) => { const n = e.target.closest('[data-pfnome]'); if (!n) return; PFOPT.nome = n.value.slice(0, 40); LS.set('pcf:pfnome', PFOPT.nome); clearTimeout(tn); tn = setTimeout(pfShPrev, 350); });
     d.addEventListener('change', (e) => { const c = e.target.closest('[data-opt]'); if (c) { PFOPT[c.dataset.opt] = c.checked; pfShPrev(); } }); }
   const podeShare = !!(navigator.canShare && navigator.canShare({ files: [new File([''], 'x.png', { type: 'image/png' })] }));
   const ordem = [...R.premK, ...Object.keys(PRM).filter((k) => !R.premK.includes(k))];
   d.innerHTML = '<button type="button" class="mdx" data-x aria-label="Fechar">×</button><p class="pfk">📤 Compartilhar meu perfil</p><h3>Monte o seu card</h3>'
     + '<div class="pfprev"><p class="msg">Montando a imagem…</p></div>'
+    + `<p class="pfsk">Seu nome no card</p><input type="text" class="pfnome" data-pfnome maxlength="40" autocomplete="name" placeholder="@${esc(R.nick)}" value="${esc(PFOPT.nome || '')}" aria-label="Seu nome no card"><p class="pfdica">Use o seu nome de verdade, se quiser. Em branco, vai o @ do site.</p>`
     + '<p class="pfsk">Formato</p><div class="pfseg"><button type="button" data-fmt="feed">Feed / WhatsApp · 4:5</button><button type="button" data-fmt="story">Stories · 9:16</button></div>'
     + `<p class="pfsk">Premissa da faixa</p><div class="pfseg pfprems">${ordem.map((k) => `<button type="button" data-pprem="${k}" style="--pc:${(PREM[k] || PREM.E)[0]}">${esc(PRM[k] || k)}</button>`).join('')}</div>`
     + '<p class="pfsk">Tema</p><div class="pfseg"><button type="button" data-tema="claro">☀️ Claro</button><button type="button" data-tema="escuro">🌙 Escuro</button></div>'
