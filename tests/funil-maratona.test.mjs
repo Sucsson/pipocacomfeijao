@@ -238,12 +238,14 @@ ok(['QUIZ', 'CHAT', 'FILTROS'].every((o, i) => tks()[i].querySelector('.mtko').t
     if (p.startsWith('/api/config')) return RR({ supabaseUrl: 'x', supabaseAnonKey: 'y' });
     if (p.startsWith('/api/me')) return RR({ loggedIn: true, active: false, email: 'z@ex.com', nick: 'Zé', regras: true, picks: pk(0) });
     if (p.startsWith('/api/catalog')) return RR(CATALOG.slice(0, 5));
-    if (p.startsWith('/api/trilha')) { gets++; return falha && gets === 1 ? RR({ error: 'x' }, 500) : RR({ film: F[0], films: F, pend: 0, picks: pk(0) }); }
+    if (p.startsWith('/api/trilha')) { gets++; return falha ? RR({ error: 'x' }, 500) : RR({ film: F[0], films: F, pend: 0, picks: pk(0) }); }
     return RR({}); };
   try { w3.eval(app); } catch (er) { console.log('erro ao carregar 3:', er.message); }
-  await sleep(700);
+  await sleep(500);
   const q3 = w3.document.getElementById('quota');
-  ok(!/Carregando/.test(q3.textContent) && q3.querySelector('[data-mrel]'), 'se a busca falha, a vaga não fica em "Carregando…": aparece "Tentar de novo"');
+  ok(!q3.querySelector('[data-mrel]'), '13/12/2026: logo depois de uma falha, tenta de novo sozinho (sem piscar "Não consegui mostrar")');
+  await sleep(7600);
+  ok(!/Carregando/.test(q3.textContent) && q3.querySelector('[data-mrel]'), 'se a busca continua falhando, a vaga não fica em "Carregando…": aparece "Tentar de novo"');
   falha = false; q3.querySelector('[data-mrel]').click(); await sleep(300);
   ok(q3.querySelectorAll('.mtks>.mtk.st-resg').length === 3 && q3.querySelectorAll('.mtkc li').length === 3 && !/Carregando/.test(q3.textContent), 'depois de buscar de novo, os 3 filmes aparecem nas vagas');
 }

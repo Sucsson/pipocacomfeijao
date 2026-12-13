@@ -897,7 +897,12 @@ document.addEventListener('click', (e) => {
   const fr = $('mfres').querySelector('.mtk'), rect0 = fr ? fr.getBoundingClientRect() : null; if (fr) fr.classList.add('stamp'); b.disabled = true;
   setTimeout(() => { const rect = fr ? fr.getBoundingClientRect() : rect0; mfSair(); track('trilha_passo', 5); mFly(rect, 2); }, 380);
 });
-function qLoad(k = QIND_K()) { QIND_LOAD = k; api('/api/trilha').then((r) => r.json()).then((j) => { const l = (j.films && j.films.length ? j.films : j.film ? [j.film] : []).concat(j.outras || []).filter((x, i, a) => x && a.findIndex((y) => y.t === x.t) === i).slice(0, 3); QIND_DONE = k; if (l.length) LS.set(QIND_K(), l); showQuota(); }).catch(() => { QIND_DONE = k; showQuota(); }); }
+// 13/12/2026 (André): ao atualizar a página, a resposta pode chegar incompleta (sessão ainda carregando) e a vaga mostrava
+// "Não consegui mostrar este filme" por um instante. Agora tenta de novo em silêncio (até 4 vezes) antes de mostrar o erro.
+let QIND_TRY = 0;
+function qLoad(k = QIND_K()) { if (QIND_LOAD !== k) QIND_TRY = 0; QIND_LOAD = k; const need = 3 - (+String(k).split('|')[1] || 0);
+  const fim = (l) => { if (l.length) LS.set(QIND_K(), l); if (l.length < need && QIND_TRY < 4 && QIND_LOAD === k) { QIND_TRY++; setTimeout(() => { if (QIND_LOAD === k && QIND_DONE !== k) qLoad(k); }, 700 * QIND_TRY); return; } QIND_DONE = k; showQuota(); };
+  api('/api/trilha').then((r) => r.ok ? r.json() : {}).then((j) => { const l = (j.films && j.films.length ? j.films : j.film ? [j.film] : []).concat(j.outras || []).filter((x, i, a) => x && a.findIndex((y) => y.t === x.t) === i).slice(0, 3); if (l.length) { LS.set(QIND_K(), l); showQuota(); } fim(l); }).catch(() => fim([])); }
 // Os 3 filmes da conta grátis (GET /api/trilha), guardados neste aparelho para a página abrir já com eles.
 const QIND_K = () => 'pcf:qind:' + (SESSION && SESSION.user ? SESSION.user.id : '');
 let QIND_LOAD = '', QIND_DONE = '';
