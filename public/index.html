@@ -224,6 +224,9 @@ body:not(.guest) .own.ready{display:block}
 
 .follow{display:inline-flex;align-items:center;gap:8px;margin-top:16px;min-height:44px;color:#fff6e6;font:600 14px Inter,sans-serif;text-decoration:none;opacity:.9}
 .follow:hover{opacity:1;text-decoration:underline}
+/* 13/12/2026 (André): conta grátis: "Siga @pipocacomfeijao1" acima do título da Maratona (o do fim da página some) */
+body.guest header:has(.mara)>.follow{display:none!important}
+.mara>.follow.mfol{margin:0 0 10px;min-height:36px}
 .md .igl{color:#9c0f27;font-weight:700}
 
 .teaser{flex-basis:100%;margin:2px 0 0;font-size:13px;color:#ffe9b8}
@@ -2451,6 +2454,8 @@ dialog.md.trilha .trtop{margin-bottom:10px}
 .gfr .gf .gn,.gfr .gf .gn b{color:var(--ink)!important;text-shadow:none!important}
 .gfr .gf .gb i:not(.on){background:radial-gradient(circle at 128% 50%,transparent 3.4px,light-dark(#d9c7a8,rgba(243,231,207,.22)) 3.8px)!important}
 .gfr .gf .gb i.on{background:radial-gradient(circle at 128% 50%,transparent 3.4px,light-dark(#e0a526,#f0c43c) 3.8px)!important}
+/* 13/12/2026 (André): nos ingressos (corpo claro também no modo escuro) os feijões não completados continuam visíveis */
+.tkv .gf .gb i:not(.on),.tkv .gfr .gf .gb i:not(.on){background:radial-gradient(circle at 128% 50%,transparent 3.4px,#d9c7a8 3.8px)!important}
 /* 13/12/2026: em tela baixa, a faixa da premissa encolhe antes de cortar qualquer texto */
 .tkv.aperta .tkvm>.fa{height:56px!important}.tkv.aperta .tkvb .tkk{display:none}.tkv.aperta2 .tkvb{overflow:auto}
 /* 13/12/2026 (André): ingresso de indicação na horizontal (canhoto à direita), com assinatura própria, inteiro na tela */
@@ -2832,5 +2837,5 @@ dialog.md.trilha.tramigo .mdx{position:absolute!important;z-index:6;background:#
 <p class="legal">Ao entrar, você concorda com os <a href="/termos.html" target="_blank">Termos de Uso e a Política de Privacidade</a>.</p>
 <p class="msg" id="lgMsg" role="status"></p>
 <div class="mdsp" aria-hidden="true"></div></dialog>
-<script type="module" src="/app.js?v=20261214z"></script>
+<script type="module" src="/app.js?v=20261215a"></script>
 </body></html>

@@ -587,7 +587,8 @@ function maraHTML(pend) {
   };
   const B = MARA_BOX[pend];
   const box = B ? '' : promoHTML() + mfimHTML();
-  return `<section class="mara qind${pend ? '' : ' mdone'}" aria-label="Maratona Pipoca com Feijão"><p class="mk">🎟️ Maratona Pipoca com Feijão</p>${mprogHTML(got)}`
+  const fol = (document.querySelector('header>.follow') || {}).outerHTML || ''; // 13/12/2026 (André): "Siga @pipocacomfeijao1" acima do título
+  return `<section class="mara qind${pend ? '' : ' mdone'}" aria-label="Maratona Pipoca com Feijão">${fol.replace('class="follow"', 'class="follow mfol"')}<p class="mk">🎟️ Maratona Pipoca com Feijão</p>${mprogHTML(got)}`
     + `<div class="mtks">${[0, 1, 2].map(tk).join('')}</div><div class="mnav" aria-label="Navegar entre os ingressos"><button type="button" class="mnb" data-mgo="-1" aria-label="Ingresso anterior">‹</button><span class="mdots">${[0, 1, 2].map((k) => `<i class="${k === 0 ? 'on' : ''}" data-mi="${k}"></i>`).join('')}</span><button type="button" class="mnb" data-mgo="1" aria-label="Próximo ingresso">›</button></div>${box}</section>`;
 }
 // 12/12/2026 (crédito de recuperação, functions/_promo.js): quem completou a Maratona e não assinou em 5 dias ganha UMA vez
