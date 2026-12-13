@@ -13,7 +13,7 @@ ok(/Como funciona/.test(como) && (como.match(/<li>/g) || []).length === 3 && !/d
 // 11/12/2026 (André, home enxuta): a seção "além da experiência gratuita" virou 4 cartões curtos junto dos planos
 ok(!/id="alem"/.test(H) && !/id="pilares"/.test(H) && /Com a assinatura, você desbloqueia o catálogo completo e o curador no chat/.test(como), 'o que a assinatura inclui fica no passo 3 (pilares juntados ao Como funciona, 11/12/2026; Perfil é da conta grátis desde 12/12/2026)');
 ok(!/class="fa\b|<li class=""><div class="fa/.test(como + alem), 'sem vitrine de filmes na página inicial (D1)');
-ok(/Chega de rolar o catálogo por horas sem achar nada com a sua cara\./.test(as), 'promessa comercial como título da assinatura (13/12/2026)');
+ok(/Chega de rolar o catálogo por horas sem achar nada com a sua cara<\/h2>/.test(as), 'promessa comercial como título da assinatura (13/12/2026)');
 ok(as.includes(`R$ ${brl(PLANOS.anual.valor)}`) && as.includes(`R$ ${brl(PLANOS.mensal.valor)}`) && as.includes('R$ 9,99') && as.includes('33%'), 'preços dos planos iguais ao código (Anual, Mensal, R$ 9,99, 33%)');
 ok(!/fundador/i.test(as), 'Mensal de fundador fora da página pública');
 ok(REWARDS.GIFT === 0 && as.includes(`Bônus: +${REWARDS.ANUAL} créditos no chat</b> assinando em até ${REWARDS.ANUAL_H} h depois de completar a Maratona`) && as.includes(`${REWARDS.MENSAL} créditos de atendimento personalizado com o curador todo mês`), 'sem presente ao assinar: 3 por mês e, no Anual, 5 de bônus (12/12/2026)');

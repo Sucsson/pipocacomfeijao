@@ -1541,6 +1541,9 @@ body.guest .vsec{display:block}
 /* 13/12/2026 (André): botão Voltar na página de planos */
 .spback{display:inline-flex;align-items:center;gap:4px;min-height:40px;margin:0 0 14px;padding:0 16px;border-radius:999px;border:1.5px solid light-dark(#e5d3b3,#4a4036);background:light-dark(#fff,#221e1b);color:light-dark(#7a0d1e,#ffd76a);font:700 14px Inter,sans-serif;text-decoration:none}
 body.salespage .spback.sp-only{display:inline-flex!important}
+/* 13/12/2026 (André): atalho para os planos no topo da página de planos */
+.vgo{display:inline-flex;align-items:center;min-height:46px;margin:14px 0 22px;padding:0 22px;border-radius:999px;background:#8e1f2c;color:#fff;font:800 15px var(--cond);letter-spacing:1.2px;text-transform:uppercase;text-decoration:none}
+body.salespage .vgo.sp-only{display:inline-flex!important}
 .sp-only{display:none!important}body.salespage .sp-only{display:revert!important}body.salespage .hp-only{display:none!important}
 body.salespage .agrp.sp-only,body.salespage .vcta.sp-only{display:grid!important}body.salespage .vcta.sp-only{display:flex!important}
 body:not(.visitor) .vis-only{display:none!important}
@@ -2658,14 +2661,15 @@ dialog.md.trilha.tramigo .mdx{position:absolute!important;z-index:6;background:#
 <section class="vsec assin" id="assinatura" aria-labelledby="asT">
 <a class="spback sp-only" href="/" data-voltar>‹ Voltar</a>
 <p class="vkick">Assinatura · Acervo Completo</p>
-<h2 id="asT">Chega de rolar o catálogo por horas sem achar nada com a sua cara.</h2>
-<p class="vlead">Com a assinatura, as descobertas não terminam nos três ingressos da Maratona: o acervo completo, o curador e um retrato do seu gosto ficam à sua disposição sempre que você quiser.</p>
+<h2 id="asT">Chega de rolar o catálogo por horas sem achar nada com a sua cara</h2>
+<p class="vlead">Com a assinatura, você tem acesso ao acervo completo, a um curador que conhece o seu gosto e às perspectivas de outros cinéfilos sobre cada filme, sempre que quiser.</p>
+<a class="vgo sp-only" href="#planos">Ver os planos ↓</a>
 
 <div class="agrp sp-only">
-<div><h3>🎲 Descubra sem limites</h3><ul><li>Indicações ilimitadas</li><li>Catálogo completo, com mais de 500 títulos</li><li>Filtros por premissa, emoção e Grau de feijão</li><li>Onde assistir cada filme</li><li>Um acervo em constante descoberta</li></ul></div>
-<div><h3>💬 Tenha um curador à disposição</h3><ul><li><b>Acompanhamento personalizado no Meu Perfil Cinematográfico:</b> o curador analisa o seu gosto, explica essa leitura em detalhes e afina as próximas indicações</li><li>Converse sobre filmes</li><li>Conte o que você gosta e o que procura</li><li>Receba indicações explicadas</li></ul><p class="anote">Atendimento personalizado com o curador: você ganha <b>3 créditos todo mês</b> de assinatura e, no Anual, <b>5 de bônus</b> para quem assina em até 24 h depois de completar a Maratona. Também ganha créditos de graça ao publicar resenhas e indicar amigos, ou recarrega quando quiser. Cada filme indicado pelo curador usa 1 crédito (perguntas e dúvidas não gastam).</p></div>
-<div><h3>🎞️ Construa seu repertório</h3><ul><li>Avaliações 👍/👎 que ensinam o seu gosto</li><li>Sua lista de filmes</li><li>Bastidores e ficha técnica</li></ul></div>
+<div><h3>🎲 Descubra sem limites</h3><ul><li>Indicações ilimitadas</li><li>Catálogo completo, com mais de 500 títulos</li><li>Filtros por Premissa, Emoção e Grau de Feijão</li><li>Onde assistir cada filme</li><li>Um acervo em constante descoberta</li></ul></div>
+<div><h3>💬 Tenha um curador à disposição</h3><ul><li><b>Acompanhamento personalizado no Meu Perfil Cinematográfico:</b> o curador analisa o seu gosto, explica essa leitura em detalhes e afina as próximas indicações</li><li>Converse sobre filmes</li><li>Conte o que você gosta e o que procura</li><li>Receba indicações explicadas</li></ul><p class="anote"><b>3 créditos todo mês</b> para conversar com o curador. Como os créditos funcionam está nas perguntas frequentes.</p></div>
 <div><h3>✍️ Resenhas e comunidade</h3><ul><li><b>Leia as resenhas de outros assinantes</b> e conheça diferentes perspectivas sobre cada filme</li><li>Escreva as suas resenhas</li><li>HYPAR nas melhores resenhas</li><li>Ranking mensal</li><li>Créditos por participar</li></ul></div>
+<div><h3>🎞️ Construa seu repertório</h3><ul><li>Avaliações 👍/👎 que ensinam o seu gosto</li><li>Sua lista de filmes</li><li>Bastidores e ficha técnica</li></ul></div>
 </div>
 <div class="transp"><b>🎬 Somos uma curadoria, não um streaming.</b><p>Mostramos em quais plataformas oficiais cada filme está. Não exibimos os filmes aqui, e a disponibilidade é conferida periodicamente.</p></div>
 <div class="aplans" id="planos">
@@ -2673,7 +2677,6 @@ dialog.md.trilha.tramigo .mdx{position:absolute!important;z-index:6;background:#
 <div class="apl"><h3>Mensal</h3><p class="app"><b>R$ 14,90</b>/mês</p><p class="apm">Cobrado todo mês · cancele quando quiser</p><p class="apg">🎁 3 créditos de atendimento personalizado com o curador todo mês</p><p class="apx">Acesso ilimitado ao catálogo (mais de 500 filmes), aos filtros e à comunidade</p><button type="button" class="ok ghost" data-plano="mensal">Assinar o Mensal · R$ 14,90/mês</button></div>
 </div>
 <ul class="seals"><li>💳 Pagamento seguro no cartão, pelo Mercado Pago</li><li>⚡ Acesso liberado assim que o pagamento é confirmado</li><li>↩️ 7 dias para desistir, com o valor de volta</li><li>✋ Cancele quando quiser</li></ul>
-<p class="apay">💳 No cartão, pelo Mercado Pago. Renovação automática (todo mês no Mensal; a cada 12 meses no Anual). Cancele quando quiser pelo Mercado Pago; o acesso continua até o fim do período pago. Você pode desistir em até 7 dias e receber o valor de volta. O acesso é liberado quando o Mercado Pago confirma o pagamento.</p>
 <p class="aextra sp-only">⚡ Quer mais indicações do curador? Assinantes podem comprar créditos extras na carteira, no cartão: 5 por R$ 9,90 ou 10 por R$ 12,90.</p>
 <div class="faq" aria-labelledby="faqT"><h3 id="faqT">Perguntas frequentes</h3>
 <details><summary>O Pipoca com Feijão exibe os filmes?</summary><p>Não. Somos uma curadoria: indicamos os filmes e mostramos em quais plataformas oficiais eles estão disponíveis.</p></details>
@@ -2821,5 +2824,5 @@ dialog.md.trilha.tramigo .mdx{position:absolute!important;z-index:6;background:#
 <p class="legal">Ao entrar, você concorda com os <a href="/termos.html" target="_blank">Termos de Uso e a Política de Privacidade</a>.</p>
 <p class="msg" id="lgMsg" role="status"></p>
 <div class="mdsp" aria-hidden="true"></div></dialog>
-<script type="module" src="/app.js?v=20261214u"></script>
+<script type="module" src="/app.js?v=20261214v"></script>
 </body></html>
