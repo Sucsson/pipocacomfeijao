@@ -2072,19 +2072,20 @@ async function pfImagem(R, fmt, o = {}) {
   x.fillStyle = esc0 ? '#14110f' : mix(cor, .9); for (let k = M + 46; k < M + CW - 40; k += 20) { x.beginPath(); x.arc(k, py, 4.2, 0, 7); x.fill(); }
   const P0 = M + 58, PW0 = CW - 116;
   // faixa: rótulo e nomes das premissas
-  x.fillStyle = '#fff6e6'; x.font = `800 54px ${CON}`; { let tf = 54; while (x.measureText('MEU PERFIL CINEMATOGRÁFICO').width > CW - 300 && tf > 30) { tf -= 2; x.font = `800 ${tf}px ${CON}`; } } x.fillText('MEU PERFIL CINEMATOGRÁFICO', P0, top0 + 92);
+  // 13/12/2026 (André): a faixa destaca as premissas (como nos cards de filme); o título vai para o lugar do nome
   const nomes = [pk, ...R.premK.filter((z) => z !== pk)].slice(0, 2).map((z) => (PRM[z] || '').replace(/^\S+\s/, '').toUpperCase());
-  x.font = `800 48px ${CON}`; x.fillStyle = '#fff6e6'; let ny = top0 + BAND - 76; nomes.forEach((n, ix) => { x.font = ix ? `700 28px ${CON}` : `700 34px ${CON}`; x.fillStyle = ix ? 'rgba(255,240,215,.8)' : 'rgba(255,246,230,.92)'; x.fillText((ix ? '+ ' : '') + n, P0, ny); ny += ix ? 36 : 40; });
+  { let ny = top0 + BAND - (nomes.length > 1 ? 96 : 60); nomes.forEach((n, ix) => { let fz = ix ? 40 : 64; x.font = `800 ${fz}px ${CON}`; while (x.measureText((ix ? '+ ' : '') + n).width > CW - 330 && fz > 28) { fz -= 2; x.font = `800 ${fz}px ${CON}`; } x.fillStyle = ix ? 'rgba(255,240,215,.88)' : '#fff6e6'; x.fillText((ix ? '+ ' : '') + n, P0, ny); ny += ix ? 46 : 58; }); }
   const fyLim = top0 + CH - 150;
   const corpo = (S, desenha) => {
     x.save(); x.translate(P0, py + 96); x.scale(S, S); const P = 0, PW = PW0 / S; let y = 0;
     const real = x.fillText.bind(x), rf = x.fill.bind(x), rs = x.stroke.bind(x), rd = x.drawImage.bind(x);
     if (!desenha) { x.fillText = () => {}; x.fill = () => {}; x.stroke = () => {}; x.drawImage = () => {}; }
     const wrap = (txt, font, max, lines) => { x.font = font; const ws = String(txt).split(/\s+/); const out = []; let l = ''; for (const w of ws) { const t = l ? l + ' ' + w : w; if (x.measureText(t).width > max && l) { out.push(l); l = w; } else l = t; } if (l) out.push(l); if (out.length > lines) { out.length = lines; out[lines - 1] = out[lines - 1].replace(/\s*\S*$/, '') + '…'; } return out; };
-    const nome = String(o.nome || '').trim() || '@' + R.nick;
-    let nf = 68; x.font = `700 ${nf}px ${SER}`; while (x.measureText(nome).width > PW && nf > 40) { nf -= 4; x.font = `700 ${nf}px ${SER}`; }
-    x.fillStyle = INK; x.fillText(nome, P, y + 10); y += 30;
-    if (R.resumo && o.resumo !== false) { y += 30; wrap(R.resumo, `italic 400 33px ${SER}`, PW, 2).forEach((l) => { x.fillStyle = SOFT; x.font = `italic 400 33px ${SER}`; x.fillText(l, P, y + 8); y += 44; }); }
+    const nome = (String(o.nome || '').trim() || '@' + R.nick).replace(/[,\s]+$/, '');
+    let nf = 68; x.font = `700 ${nf}px ${SER}`; while (x.measureText('Meu Perfil Cinematográfico').width > PW && nf > 40) { nf -= 2; x.font = `700 ${nf}px ${SER}`; }
+    x.fillStyle = esc0 ? '#ffd76a' : '#7a0d1e'; x.font = `italic 700 ${nf}px ${SER}`; x.fillText('Meu Perfil Cinematográfico', P, y + 10); y += 30;
+    y += 44; let nm = 36; x.font = `700 ${nm}px ${SER}`; while (x.measureText(nome + ',').width > PW && nm > 24) { nm -= 2; x.font = `700 ${nm}px ${SER}`; } x.fillStyle = INK; x.fillText(nome + ',', P, y + 8); y += 6;
+    if (R.resumo && o.resumo !== false) { y += 30; wrap(R.resumo.replace(/^(Você|Voce|Estamos|Seu|Sua|Seus|Suas)\b/, (m) => m.toLowerCase()), `italic 400 33px ${SER}`, PW, 2).forEach((l) => { x.fillStyle = SOFT; x.font = `italic 400 33px ${SER}`; x.fillText(l, P, y + 8); y += 44; }); }
     // Grau de feijão como nos cards: feijão, número e fileira de 10 feijões
     if (R.gnum) { y += 28; const g = Math.round(R.gnum); if (PFBEAN) x.drawImage(PFBEAN, P, y - 6, 44, 53);
       x.fillStyle = INK; x.font = `800 58px ${CON}`; x.fillText(String(g), P + 60, y + 42); const wN = x.measureText(String(g)).width; x.font = `800 30px ${CON}`; x.fillText('/10', P + 62 + wN, y + 42);
