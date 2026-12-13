@@ -1183,7 +1183,8 @@ async function shareFilm(t, btn) {
   const old = btn && btn.textContent; if (btn) { btn.disabled = true; btn.textContent = '⏳'; }
   try {
     const [blob, link] = await Promise.all([shImage(d), shFilmLink(d[0])]);
-    const text = `${base(d[0])}${d[4] ? ` (${d[4]})` : ''}: uma indicação do Pipoca com Feijão. Veja o filme e descubra os seus: ${link}`;
+    // 13/12/2026 (André): a mensagem não entrega o filme; é um convite para abrir o link
+    const text = `🎟️ Seu ingresso para a próxima sessão está disponível. Uma indicação do Pipoca com Feijão: ${link}`;
     const file = blob && new File([blob], 'pipoca-com-feijao.png', { type: 'image/png' });
     if (navigator.share) {
       shEscolha(d, link, text, file && navigator.canShare && navigator.canShare({ files: [file] }) ? file : null, btn);
