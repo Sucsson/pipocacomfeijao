@@ -1537,6 +1537,9 @@ body.guest .vsec{display:block}
 .faq details{border-top:1px solid var(--line);padding:2px 0}.faq details:last-child{border-bottom:1px solid var(--line)}
 .faq summary{cursor:pointer;padding:12px 0;font-weight:600;list-style-position:inside}.faq details p{margin:0 0 12px;color:var(--soft);font-size:14.5px;line-height:1.5}
 .asub{margin:16px 0 0;font-weight:600}
+/* 13/12/2026 (André): botão Voltar na página de planos */
+.spback{display:inline-flex;align-items:center;gap:4px;min-height:40px;margin:0 0 14px;padding:0 16px;border-radius:999px;border:1.5px solid light-dark(#e5d3b3,#4a4036);background:light-dark(#fff,#221e1b);color:light-dark(#7a0d1e,#ffd76a);font:700 14px Inter,sans-serif;text-decoration:none}
+body.salespage .spback.sp-only{display:inline-flex!important}
 .sp-only{display:none!important}body.salespage .sp-only{display:revert!important}body.salespage .hp-only{display:none!important}
 body.salespage .agrp.sp-only,body.salespage .vcta.sp-only{display:grid!important}body.salespage .vcta.sp-only{display:flex!important}
 body:not(.visitor) .vis-only{display:none!important}
@@ -2652,6 +2655,7 @@ dialog.md.trilha.tramigo .mdx{position:absolute!important;z-index:6;background:#
 </div>
 <p class="cmf">Os rankings só aparecem quando há participação real, sem resultados inventados. <button type="button" class="lnk" data-paywall>Assine para entrar na comunidade</button></p></section>
 <section class="vsec assin" id="assinatura" aria-labelledby="asT">
+<a class="spback sp-only" href="/" data-voltar>‹ Voltar</a>
 <p class="vkick">Assinatura · Acervo Completo</p>
 <h2 id="asT">Você nunca mais precisa depender de sorte para encontrar um bom filme.</h2>
 <p class="vlead">Com a assinatura, as descobertas não terminam nos três ingressos da Maratona: o acervo completo, o curador e um retrato do seu gosto ficam à sua disposição sempre que você quiser.</p>
@@ -2814,5 +2818,5 @@ dialog.md.trilha.tramigo .mdx{position:absolute!important;z-index:6;background:#
 <p class="legal">Ao entrar, você concorda com os <a href="/termos.html" target="_blank">Termos de Uso e a Política de Privacidade</a>.</p>
 <p class="msg" id="lgMsg" role="status"></p>
 <div class="mdsp" aria-hidden="true"></div></dialog>
-<script type="module" src="/app.js?v=20261214s"></script>
+<script type="module" src="/app.js?v=20261214t"></script>
 </body></html>
