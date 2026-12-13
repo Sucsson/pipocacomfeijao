@@ -2433,6 +2433,38 @@ dialog.md.trilha .trtop{margin-bottom:10px}
 .gfr .gf .gn,.gfr .gf .gn b{color:var(--ink)!important;text-shadow:none!important}
 .gfr .gf .gb i:not(.on){background:radial-gradient(circle at 128% 50%,transparent 3.4px,light-dark(#d9c7a8,rgba(243,231,207,.22)) 3.8px)!important}
 .gfr .gf .gb i.on{background:radial-gradient(circle at 128% 50%,transparent 3.4px,light-dark(#e0a526,#f0c43c) 3.8px)!important}
+/* 13/12/2026 (André): ingresso de indicação na vertical, inteiro na tela */
+.trilha.tramigo{display:flex;flex-direction:column;height:100dvh;overflow:hidden;padding:0}
+dialog.md.trilha.tramigo .trtop,dialog.md.trilha.tramigo .mdsp{display:none!important}
+dialog.md.trilha.tramigo .mdx{position:absolute!important;z-index:6;background:#fff6e6!important;color:#9c0f27!important;box-shadow:0 2px 8px rgba(0,0,0,.25);top:calc(env(safe-area-inset-top) + 8px);right:10px;margin:0;width:38px;height:38px;font-size:22px}
+.trilha.tramigo .trbody{flex:1;min-height:0;display:flex;padding:calc(env(safe-area-inset-top) + 10px) 14px calc(env(safe-area-inset-bottom) + 10px)}
+.trilha.tramigo .trfade{flex:1;min-height:0;display:flex;align-items:center;justify-content:center}
+.tkv{--cut:#fdf8ee;width:100%;max-width:430px;max-height:100%;display:flex;flex-direction:column;background:#fffaf2;border-radius:18px;box-shadow:0 14px 34px rgba(90,50,20,.2),0 0 0 1.5px color-mix(in oklab,var(--c1) 35%,#ecdfc6);overflow:hidden;position:relative}
+.tkvh{flex:none;padding:14px 56px 10px 18px;background:linear-gradient(135deg,#9c0f27,#6c0f16);color:#f3e7cf}
+.tkvk{margin:0;font:800 12px/1 var(--cond);letter-spacing:2.4px;text-transform:uppercase;color:#ffd76a}
+.tkvq{margin:5px 0 0;font:italic 700 clamp(20px,3.2dvh,26px)/1.05 var(--serif);color:#fff6e6}
+.tkvn{margin:8px 0 0;display:flex;justify-content:space-between;gap:8px;font:700 11px/1 var(--cond);letter-spacing:1.6px;text-transform:uppercase;color:rgba(255,215,106,.8)}
+.tkvp{flex:none;height:0;border-top:2.5px dotted color-mix(in oklab,var(--c1) 40%,#d8c6a6);position:relative;margin:0 14px}
+.tkvp::before,.tkvp::after{content:"";position:absolute;top:-12px;width:22px;height:22px;border-radius:50%;background:var(--cut);box-shadow:inset 0 0 0 1.5px color-mix(in oklab,var(--c1) 35%,#ecdfc6)}
+.tkvp::before{left:-26px}.tkvp::after{right:-26px}
+.tkvm{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;background:linear-gradient(180deg,color-mix(in oklab,var(--c1) 18%,#fffaf2),#fffaf2 75%)}
+.tkvm>.fa{flex:none;height:clamp(64px,11dvh,104px)!important;border-radius:0!important;margin:0!important}
+.tkvb{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;padding:10px 18px 12px;overflow:hidden}
+.tkvb .tkk{margin:0;font:800 11.5px/1.1 var(--cond);letter-spacing:1.8px;text-transform:uppercase;color:#a93424}
+.tkvb h4{margin:6px 0 0;font:600 clamp(22px,3.4dvh,28px)/1.1 var(--serif);color:#2b1611}
+.tkvb h4 small{font-weight:500;font-size:.9em;color:#6e5a4c}
+.tkvb .gfr{justify-content:space-between;align-items:center;gap:10px;margin:6px 0 0!important}
+.tkvb .gfr:not(:has(.tor)){justify-content:flex-start}
+.tkvb .gfr .tor{font-style:italic;color:#6e5a4c;font-size:14px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tkvb .gfr .gf{flex:none}
+.tkvb .gfr .gf .gn,.tkvb .gfr .gf .gn b{color:#2b1611!important;text-shadow:none!important}
+.tkvb .sy{margin:10px 0 0;font:400 clamp(15px,2.2dvh,17px)/1.42 Inter,system-ui,sans-serif;color:#2b1611;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:var(--sl,8);overflow:hidden;flex:none}
+.tkvb .cu{margin:8px 0 0;padding-left:10px;border-left:3px solid #e0a526;font-size:13.5px;line-height:1.35;color:#4a3a30;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;flex:none}.tkvb .cu b{font:800 11.5px var(--cond);letter-spacing:1.4px;text-transform:uppercase;color:#a93424}
+.tkvb .m{margin:8px 0 0;font-size:13.5px;color:#6e5a4c;flex:none}
+.tkvs{flex:none;padding:12px 18px 14px;text-align:center;background:repeating-linear-gradient(90deg,transparent 0 6px,rgba(201,154,28,.06) 6px 7px) #fdf3dd}
+.tkvs p{margin:0 0 9px;font-size:14px;color:#6b6157}.tkvs p b{color:#2b1611}
+.tkvs .trgo{margin:0!important;width:100%}
+@media (max-height:640px){.tkvq{font-size:19px}.tkvn{display:none}}
 </style>
 </head>
 <body class="guest visitor"><svg width="0" height="0" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true" focusable="false"><defs><radialGradient id="bnG" cx="32%" cy="26%" r="80%"><stop offset="0" stop-color="#c7484a"/><stop offset=".5" stop-color="#932328"/><stop offset="1" stop-color="#561015"/></radialGradient><radialGradient id="bnH" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#fff3df"/><stop offset="1" stop-color="#e7c9a8"/></radialGradient></defs></svg><script>/* 10/12/2026: /assinatura mostra só a página de vendas */if(/^\/assinatura\/?$/.test(location.pathname)){document.body.classList.add("salespage");document.title="Assinatura e planos · Pipoca com Feijão";}</script><script>/* 08/12/2026: aplica o último login salvo antes do primeiro desenho da tela (sem piscar "Entrar" ao atualizar) */try{var t=0;for(var i=0;i<localStorage.length;i++)if(/^sb-.*-auth-token$/.test(localStorage.key(i)))t=1;var m=t&&JSON.parse(localStorage.getItem("fdc:me")||"null");if(m&&m.loggedIn){var b=document.body;b.classList.remove("visitor");if(m.admin||m.active)b.classList.remove("guest");b.classList.add("pre");}}catch(e){}</script><script>/* 11/12/2026 (André): 1ª página de quem nunca resgatou um ingresso (e de quem vem do Instagram): só a marca, o título, o botão e o microtexto. Depois do 1º ingresso, a página completa. */try{var ua=navigator.userAgent||"",B=document.body,ig=/Instagram|FBAN|FBAV|FB_IAB|FBIOS|Threads|TikTok|musical_ly|Bytedance/i.test(ua)||/[?&]utm_source=instagram\b/i.test(location.search),ja=!!localStorage.getItem("pcf:resgatou")||/"pv"/.test(localStorage.getItem("fdc:trilha")||"");if(B.classList.contains("visitor")&&!B.classList.contains("salespage")&&!/[?&](trilha|ref|creditos|renovar|v)=|^\/f\//.test(location.search+location.pathname)&&(ig||!ja)){B.classList.add("entrada");if(ig)B.classList.add("igmode");}}catch(e){}</script>
@@ -2633,5 +2665,5 @@ dialog.md.trilha .trtop{margin-bottom:10px}
 <p class="legal">Ao entrar, você concorda com os <a href="/termos.html" target="_blank">Termos de Uso e a Política de Privacidade</a>.</p>
 <p class="msg" id="lgMsg" role="status"></p>
 <div class="mdsp" aria-hidden="true"></div></dialog>
-<script type="module" src="/app.js?v=20261213zk"></script>
+<script type="module" src="/app.js?v=20261213zl"></script>
 </body></html>
