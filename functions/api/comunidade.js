@@ -127,6 +127,8 @@ export const onRequestGet = async ({ request, env }) => {
       top: withFilm(topFilms(posts, (hy || []).filter((h) => ids.has(h.post_id)))),
       commented: withFilm(commented(posts)),
       ranking: workRank(led, nicks, banned),
+      // 13/12/2026 (André): filtro "Por filme": só os filmes que já têm resenha, com a quantidade
+      films: Object.entries(posts.filter((p) => p.kind === 'review' && p.film).reduce((o, p) => { o[p.film] = (o[p.film] || 0) + 1; return o; }, {})).map(([film, n]) => ({ film, n })).sort((a, b) => b.n - a.n).slice(0, 200),
       totals: { reviews: posts.filter((p) => p.kind === 'review').length, people: new Set(posts.map((p) => p.email)).size },
     });
   } catch (e) {
