@@ -71,11 +71,12 @@ const hasB = idx(B1) >= 0;
 // 1. Regras puras
 const now = Date.parse('2026-12-08T15:00:00Z');
 ok(P.deveGerar(null, { m: 1 }, { now }).motivo === 'pouco' && P.deveGerar(null, { m: 2 }, { now }).gerar, 'sem histórico suficiente não gera; com 2 mensagens gera a 1ª vez');
-const row0 = { perfil: { itens: [] }, base: { m: 4 }, updated_at: new Date(now - 10 * 60000).toISOString(), gen_day: '2026-12-08', gen_n: 1 };
+const row0 = { perfil: { itens: [], detalhe: '' }, base: { m: 4 }, updated_at: new Date(now - 10 * 60000).toISOString(), gen_day: '2026-12-08', gen_n: 1 };
 ok(!P.deveGerar(row0, { m: 9 }, { now }).gerar && P.deveGerar({ ...row0, updated_at: new Date(now - 40 * 60000).toISOString() }, { m: 7 }, { now }).gerar, 'atualiza sozinho só com histórico novo e depois de 30 min');
 ok(!P.deveGerar({ ...row0, updated_at: new Date(now - 40 * 60000).toISOString() }, { m: 5 }, { now }).gerar, '1 mensagem nova não basta para atualizar sozinho');
 ok(P.deveGerar(row0, { m: 4 }, { now, force: true }).motivo === 'igual' && P.deveGerar(row0, { m: 4 }, { now, force: true, notasMudaram: true }).gerar, '"Atualizar agora": só se houver algo novo (histórico ou respostas)');
 ok(P.deveGerar({ ...row0, gen_n: P.PERFIL.MAX_DIA }, { m: 30 }, { now, force: true }).motivo === 'limite', `no máximo ${P.PERFIL.MAX_DIA} atualizações por dia`);
+ok(P.deveGerar({ ...row0, perfil: { itens: [] } }, { m: 4 }, { now }).gerar, 'perfil de antes da análise detalhada ganha uma atualização (13/12/2026)');
 const ev0 = { rows: [{ role: 'user', content: 'vi Borgman e amei o intruso que ninguém questiona' }, { role: 'assistant', content: 'Veja.', films: ['Dente Canino (2009)'] }], marks: { 'O Lagosta (2015)': 'bom' } };
 const raw = JSON.stringify({ resumo: 'Você parece gostar de intrusos inexplicáveis.', itens: [
   { cat: 'emocao', t: 'Estranheza', d: 'Você falou do intruso.', tipo: 'busca', filmes: ['Borgman', 'Filme Inventado'], forca: 3 },

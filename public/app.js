@@ -2155,6 +2155,25 @@ async function pfImagem(R, fmt, o = {}) {
 let PFBEAN = null;
 const pfBean = async () => { if (PFBEAN) return; try { const im = new Image(); im.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(BEAN.replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" width="80" height="96" ')); await im.decode(); PFBEAN = im; } catch (e) {} };
 let PFOPT = { tema: 'claro', evita: true, filmes: true, prem: '', nome: LS.get('pcf:pfnome', '') };
+// 13/12/2026 (André): análise detalhada do curador: texto mais completo (gerado junto com o perfil, sem gastar créditos) e os
+// sinais que sustentam a leitura, para a pessoa ver a profundidade da análise. No fim, o aviso de que ela melhora com o uso.
+function pfDetOpen() {
+  const P = PF && PF.perfil; if (!P) return;
+  let d = $('dPfDet'); if (!d) { d = document.createElement('dialog'); d.id = 'dPfDet'; d.className = 'md pfdetd'; document.body.append(d);
+    d.addEventListener('click', (e) => { if (e.target === d || e.target.closest('[data-x]')) d.close(); }); }
+  const par = String(P.detalhe || '').split(/\n\s*\n/).filter(Boolean);
+  const txt = par.length ? par.map((x) => `<p>${esc(x)}</p>`).join('')
+    : `${P.resumo ? `<p>${esc(P.resumo)}</p>` : ''}<p class="pfdpend">O texto completo da análise fica pronto na próxima atualização do seu perfil.</p>`;
+  const forca = (n) => `<span class="pfdf" aria-label="sinal ${n === 3 ? 'forte' : n === 2 ? 'médio' : 'fraco'}">${'●'.repeat(n)}${'○'.repeat(3 - n)}</span>`;
+  const cats = PF_CATS.map(([c, lb]) => { const it = (P.itens || []).filter((i) => i.cat === c); if (!it.length) return '';
+    return `<h4>${esc(lb)}</h4><ul>${it.map((i) => `<li><b>${esc(i.t)}</b> ${forca(i.forca || 1)}${i.d ? `<span>${esc(i.d)}</span>` : ''}${i.filmes && i.filmes.length ? `<small>🎬 ${i.filmes.map(esc).join(' · ')}</small>` : ''}</li>`).join('')}</ul>`; }).join('');
+  const refs = (P.referencias || []).length ? `<h4>🎞️ Filmes que revelam o seu gosto</h4><ul>${P.referencias.map((r) => `<li><b>${esc(r.t)}</b>${r.por ? `<span>${esc(r.por)}</span>` : ''}</li>`).join('')}</ul>` : '';
+  d.innerHTML = '<button type="button" class="mdx" data-x aria-label="Fechar">×</button><p class="pfk">🎬 Análise do curador</p><h3>Análise detalhada do seu perfil</h3>'
+    + `<div class="pfdtxt">${txt}</div>`
+    + (cats || refs ? `<div class="pfdsin"><p class="pfsk">Os sinais que o curador leu</p>${cats}${refs}</div>` : '')
+    + '<p class="pfdav">💡 Quanto mais você usa a plataforma, avalia os filmes e conversa com o curador, mais assertiva fica esta análise e melhores serão as próximas sugestões.</p>';
+  openD(d); track('perfil_detalhe', 1);
+}
 function pfShareOpen() {
   // 13/12/2026 (André): a premissa da faixa não é escolhida pela pessoa: vai sempre a que o curador analisou no perfil
   const R = pfResumo(PF.perfil); PFOPT.prem = R.premK[0] || 'E';
@@ -2209,6 +2228,7 @@ function pfDraw(msg = '') {
       : `<div class="pfa pfact">${RN ? '' : '<button type="button" data-pfr="ok">✓ Aprovar</button><button type="button" data-pfedit="resumo">✎ Melhorar</button><button type="button" data-pfr="no">✕ Recusar</button>'}<button type="button" data-pfedit="nuance">＋ Nuance</button></div>`;
     h += `<div class="pfcur"><p class="pfsk">🎬 Análise do curador</p><p class="pfres3">${esc(P.resumo)}</p>${P.nuances.length ? `<p class="pfnus">${P.nuances.slice(-3).map((n) => `<span>“${esc(n.txt)}”</span>`).join('')}</p>` : ''}${st}${ed}</div>`.replace('<div class="pfcur">', `<div class="pfcur${RN ? ' pfdone pfd-' + RN.s : ''}">`);
   }
+  h += '<div class="pfdetb"><button type="button" data-pfdet>🔎 Análise detalhada do curador</button></div>'; // 13/12/2026 (André)
   h += '<div class="pfsh"><button type="button" class="ok" data-pfshare>📤 Compartilhar meu perfil</button></div>';
   h += `<p class="pfft2">Atualizado em ${pfWhen(j.updated_at)}${j.pendente ? ' · suas respostas entram na próxima atualização' : ''} · <button type="button" data-pfup>Atualizar</button> · <button type="button" class="pfdel" data-pfdel>Apagar</button></p>`;
   if (msg) h += `<p class="msg" role="status">${esc(msg)}</p>`;
@@ -2241,6 +2261,7 @@ $('pfBody').addEventListener('click', async (e) => {
   if (b.hasAttribute('data-pfrsave')) { const t = $('pfFix').value.trim(); if (t.length < 3) { $('pfFix').focus(); return; } b.disabled = true; const ok = await pfPost({ action: 'resumo', s: 'fix', txt: t }); PFEDIT = null; pfDraw(ok ? 'Sua versão foi anotada. Ela já vale para o chat e entra na próxima atualização.' : 'Não consegui salvar. Tente de novo.'); return; }
   if (b.hasAttribute('data-pfadj')) { PFADJ = !PFADJ; pfDraw(); if (PFADJ) { const x = document.querySelector('.pfadjbox'); if (x) x.scrollIntoView({ behavior: 'smooth', block: 'start' }); } return; }
   if (b.hasAttribute('data-pfmais')) { PFMAIS = !PFMAIS; pfDraw(); return; }
+  if (b.hasAttribute('data-pfdet')) { pfDetOpen(); return; }
   if (b.hasAttribute('data-pfshare')) { pfShareOpen(); return; }
   if (b.hasAttribute('data-pfindc')) { try { await navigator.clipboard.writeText(REFI.link); b.textContent = 'Copiado!'; } catch (er) { $('pfIndL').select(); } return; }
   if (b.hasAttribute('data-pfinds')) { navigator.share({ title: 'Pipoca com Feijão', text: 'Descubra filmes que fogem do óbvio. Entra pelo meu link:', url: REFI.link }).catch(() => {}); return; }

@@ -766,3 +766,4 @@ A Maratona (jornada dos 3 ingressos) é só o mecanismo de aquisição, coleta d
 - 13/12/2026: conta grátis sem o botão "Sugira um filme com muito feijão"; painel da conta sem "Como funciona" (Planos ocupa a linha).
 - 13/12/2026: Anual na página de planos: bônus (+5 créditos no chat em até 24 h depois da Maratona) numa faixa em destaque, antes dos 3 créditos mensais.
 - 13/12/2026: Maratona ao atualizar: o pedido dos ingressos espera a sessão real (antes ia sem login, falhava e as novas tentativas iam ficando espaçadas, deixando a moldura vazia por segundos).
+- 13/12/2026: Meu Perfil: botão "Análise detalhada do curador" abre uma janela com o texto completo (campo detalhe, gerado junto com o perfil, sem créditos), os sinais lidos por categoria (com força e filmes) e o aviso de que a análise melhora com o uso; perfis antigos sem o campo ganham uma atualização ao abrir.
