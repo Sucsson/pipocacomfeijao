@@ -61,7 +61,8 @@ if (JSDOM) {
   const POSTS = [];
   w.fetch = async (url, o = {}) => { const p = String(url);
     if (p.startsWith('/api/config')) return Rr({ supabaseUrl: 'x', supabaseAnonKey: 'y' });
-    if (p.startsWith('/api/me')) return Rr({ loggedIn: true, active: false, email: 'novo@ex.com', nick: null, regras: false, picks: {} });
+    if (p.startsWith('/api/me')) return Rr({ loggedIn: true, active: true, email: 'novo@ex.com', nick: null, regras: false, picks: {} }); // 12/12/2026: só assinante é perguntado ao abrir o site
+    if (p.startsWith('/api/catalog')) return Rr([]);
     if (p.startsWith('/api/nome')) { const b = JSON.parse(o.body); POSTS.push(b); return b.nick === 'Usado' ? Rr({ error: 'nome', msg: 'Esse nome de usuário já está em uso. Escolha outro.' }, 409) : Rr({ ok: true, nick: b.nick }); }
     return Rr({}); };
   w.HTMLDialogElement.prototype.showModal = function () { this.open = true; }; w.HTMLDialogElement.prototype.close = function () { this.open = false; };

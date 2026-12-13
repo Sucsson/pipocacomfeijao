@@ -185,8 +185,9 @@ async function refreshMe() {
   if (ME.loggedIn) await loadUserState();
   if (ME.loggedIn) { bindRef(); voltaCompra(); }
   setMode();
-  // 10/12/2026: toda conta escolhe um nome de usuário; dá para deixar para depois (aí o pedido volta ao escrever na comunidade)
-  if (ME.loggedIn && ME.email && !ME.nick && !LS.get('pcf:nomeDepois:' + String(ME.email).toLowerCase(), false)) pedirNome(true); // 12/12/2026: "deixar para depois" vale por conta, não pelo aparelho
+  // 10/12/2026: toda conta escolhe um nome de usuário; dá para deixar para depois (aí o pedido volta ao escrever na comunidade).
+  // 12/12/2026 (vídeo de teste): só assinante é perguntado ao abrir o site; o nome serve à Comunidade, e na conta grátis a janela interrompia a Maratona
+  if (ME.loggedIn && ME.email && !ME.nick && FULL() && !LS.get('pcf:nomeDepois:' + String(ME.email).toLowerCase(), false)) pedirNome(true); // 12/12/2026: "deixar para depois" vale por conta, não pelo aparelho
   // Já entrou: a janela "Entrar" (esperando o link do e-mail) não faz mais sentido nesta aba.
   const dl = document.getElementById('dLogin'); if (ME.loggedIn && dl && dl.open) dl.close();
   try { promoChegada(); } catch (e) {}

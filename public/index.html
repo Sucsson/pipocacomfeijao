@@ -1902,6 +1902,13 @@ body.visitor .bar,body.visitor #list,body.visitor #stats,body.visitor #sstats,bo
 body.guest:not(.visitor):not(.salespage) .vsec.como:not(:target),body.guest:not(.visitor):not(.salespage) .vsec.hdemo,body.guest:not(.visitor):not(.salespage) #comu,body.guest:not(.visitor):not(.salespage) .vsec.assin{display:none!important}
 body.guest:not(.mfilt) .bar{display:none!important}
 @media(max-width:899px){.mtks{align-items:flex-start}}
+/* 12/12/2026 (André): a faixa da premissa tem papel próprio, sempre claro e mais vivo, nos dois temas: a cor do card (clara ou escura)
+   não apaga mais o desenho. O picote (linha tracejada embaixo e os recortes laterais do card) continua e fica mais marcado. */
+.fa{--card:#fffaf0;--ink:#2a1a16;background:radial-gradient(90% 160% at 100% 0%,color-mix(in oklab,var(--c1) 44%,var(--card)) 0,color-mix(in oklab,var(--c1) 24%,var(--card)) 55%,color-mix(in oklab,var(--c2) 18%,var(--card)) 100%);border-bottom:2px dashed color-mix(in oklab,var(--c1) 55%,var(--ink))}
+.fa .fstar{background:#fff8e1}
+.pick .fa{border-bottom:2px dashed color-mix(in oklab,var(--c1) 55%,var(--ink))}
+/* 12/12/2026 (vídeo de teste): no 3º ingresso a barra de filtros fica logo abaixo da Maratona (a lista de salvos e o Instagram saem durante o passo a passo) */
+body.mfilt header>.saved,body.mfilt header>.follow,body.mfilt header>.gx2{display:none!important}
 </style>
 </head>
 <body class="guest visitor"><script>/* 10/12/2026: /assinatura mostra só a página de vendas */if(/^\/assinatura\/?$/.test(location.pathname)){document.body.classList.add("salespage");document.title="Assinatura e planos · Pipoca com Feijão";}</script><script>/* 08/12/2026: aplica o último login salvo antes do primeiro desenho da tela (sem piscar "Entrar" ao atualizar) */try{var t=0;for(var i=0;i<localStorage.length;i++)if(/^sb-.*-auth-token$/.test(localStorage.key(i)))t=1;var m=t&&JSON.parse(localStorage.getItem("fdc:me")||"null");if(m&&m.loggedIn){var b=document.body;b.classList.remove("visitor");if(m.admin||m.active)b.classList.remove("guest");b.classList.add("pre");}}catch(e){}</script><script>/* 11/12/2026 (André): 1ª página de quem nunca resgatou um ingresso (e de quem vem do Instagram): só a marca, o título, o botão e o microtexto. Depois do 1º ingresso, a página completa. */try{var ua=navigator.userAgent||"",B=document.body,ig=/Instagram|FBAN|FBAV|FB_IAB|FBIOS|Threads|TikTok|musical_ly|Bytedance/i.test(ua)||/[?&]utm_source=instagram\b/i.test(location.search),ja=!!localStorage.getItem("pcf:resgatou")||/"pv"/.test(localStorage.getItem("fdc:trilha")||"");if(B.classList.contains("visitor")&&!B.classList.contains("salespage")&&!/[?&](trilha|ref|creditos|renovar|v)=|^\/f\//.test(location.search+location.pathname)&&(ig||!ja)){B.classList.add("entrada");if(ig)B.classList.add("igmode");}}catch(e){}</script>
@@ -2102,5 +2109,5 @@ body.guest:not(.mfilt) .bar{display:none!important}
 <p class="legal">Ao entrar, você concorda com os <a href="/termos.html" target="_blank">Termos de Uso e a Política de Privacidade</a>.</p>
 <p class="msg" id="lgMsg" role="status"></p>
 <div class="mdsp" aria-hidden="true"></div></dialog>
-<script type="module" src="/app.js?v=20261214k"></script>
+<script type="module" src="/app.js?v=20261214l"></script>
 </body></html>

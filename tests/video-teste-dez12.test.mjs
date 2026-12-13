@@ -102,5 +102,12 @@ ok(/pcf:nomeDepois:' \+ String\(ME\.email\)/.test(app), '"Escolher depois" do no
   const bp = fs.readFileSync(ROOT + '/curadoria/build.py', 'utf8');
   ok(/if d\[0\] in atual:\s*\n\s*out\[d\[0\]\] = atual\[d\[0\]\]/.test(bp), 'curadoria/build.py só acrescenta filmes novos, nunca regera os que existem');
 }
+// 10. Segundo vídeo (12/12/2026): filtros logo abaixo da Maratona, conta grátis sem a janela do nome, faixa da premissa viva nos dois temas
+ok(/body\.mfilt header>\.saved,body\.mfilt header>\.follow/.test(css), '3º ingresso: salvos e Instagram saem durante o passo a passo (a barra fica logo abaixo da Maratona)');
+{
+  const { d } = await abre({ pend: 2, me: { nick: null } });
+  ok(!d.getElementById('dNome').open, 'conta grátis sem nome: a janela "Escolha seu nome de usuário" não interrompe a Maratona');
+}
+ok(/\.fa\{--card:#fffaf0;--ink:#2a1a16;/.test(css) && /\.fa\{[^}]*border-bottom:2px dashed/.test(css) && /li:has\(>\.fa\)::before/.test(css), 'faixa da premissa com papel próprio (não some no tema escuro) e picote preservado');
 console.log(f ? `\n${f} falha(s)` : '\nTudo certo');
 process.exit(f ? 1 : 0);
