@@ -1168,9 +1168,8 @@ function shEscolha(d, link, text, file, btn) {
   let dlg = $('dShare');
   if (!dlg) { dlg = document.createElement('dialog'); dlg.id = 'dShare'; dlg.className = 'md shd'; dlg.setAttribute('aria-label', 'Compartilhar filme'); document.body.appendChild(dlg); }
   dlg.innerHTML = `<button type="button" class="mdx" data-close aria-label="Fechar">×</button><p class="trk">Compartilhar</p><h3 class="trq">${esc(base(d[0]))}</h3>`
-    + '<button type="button" class="shop" data-sh="link"><b>🔗 Enviar o link</b><small>WhatsApp e mensagens: abre a página do filme</small></button>'
     + (file ? '<button type="button" class="shop" data-sh="img"><b>🖼️ Enviar a imagem</b><small>Stories e redes sociais</small></button>' : '')
-    + '<button type="button" class="shop" data-sh="sessao"><b>👥 Sugerir para a sessão</b><small>Para combinar o filme com quem vai assistir junto</small></button>';
+    + '<button type="button" class="shop" data-sh="sessao"><b>👥 Convidar para a sessão</b><small>Para combinar o filme com quem vai assistir junto</small></button>';
   dlg.onclick = async (e) => {
     const b = e.target.closest('[data-sh],[data-close]'); if (!b) return;
     dlg.close(); if (b.hasAttribute('data-close')) return;
