@@ -748,3 +748,4 @@ A Maratona (jornada dos 3 ingressos) é só o mecanismo de aquisição, coleta d
 - 13/12/2026: prévia do link sem o selo 'Abra e descubra' (André não gostou); fica só o leve desfoque no card. OG_V=4.
 - 13/12/2026: link do filme compartilhado não entrega o filme na prévia (og:title '🎟️ Seu ingresso para a próxima sessão está disponível', descrição sem sinopse) e a mensagem de compartilhar segue o mesmo convite. Grau de feijão legível no tema claro (número na cor do texto, feijões apagados visíveis).
 - 13/12/2026: imagem da prévia do link com desfoque maior (blur 7.5px; título ilegível, formato do card visível); OG_V=5, 510 imagens refeitas.
+- 13/12/2026: "Sugerir para a sessão" compartilha só o link (sem texto do filme).

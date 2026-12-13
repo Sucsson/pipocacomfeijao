@@ -1166,17 +1166,11 @@ function shEscolha(d, link, text, file, btn) {
     const b = e.target.closest('[data-sh],[data-close]'); if (!b) return;
     dlg.close(); if (b.hasAttribute('data-close')) return;
     const ind = REFI ? `Seu link de indicação foi junto. Se um amigo assinar por ele, você ganha +${REFI.reward} créditos.` : '';
-    if (b.dataset.sh === 'sessao') { const tx = await sessaoTexto(d, link); try { await navigator.share({ text: tx }); track('compartilhar', 3, d[0]); } catch (er) {} return; }
+    if (b.dataset.sh === 'sessao') { try { await navigator.share({ url: link }); /* 13/12/2026 (André): só o link, sem texto; a prévia já faz o convite */ track('compartilhar', 3, d[0]); } catch (er) {} return; }
     if (b.dataset.sh === 'link') { try { await navigator.share({ title: `${base(d[0])} · Pipoca com Feijão`, url: link }); /* 11/12/2026 (André): só o link; título e sinopse já vêm na prévia */ track('compartilhar', 2, d[0]); if (ind) shAviso(btn, ind); } catch (er) {} return; }
     try { await navigator.share({ files: [file] }); track('compartilhar', 0, d[0]); } catch (er) {} // 11/12/2026 (André): a imagem vai sozinha, sem texto nem link (o link é a outra opção)
   };
   openD(dlg);
-}
-// 11/12/2026 (Plano de execução do funil, 7.2): sessão a dois ou em grupo. Texto curto para o WhatsApp, com o Grau de feijão
-// publicado e as plataformas com confirmação em dia (as mesmas do "Onde assistir"; sem plataforma, o texto não inventa).
-async function sessaoTexto(d, link) {
-  let p = []; try { const j = await fetch('/api/onde?t=' + encodeURIComponent(d[0])).then((r) => r.json()); if (j && Array.isArray(j.p)) p = j.p; } catch (e) {}
-  return [`🎬 Sugestão para a nossa sessão: ${base(d[0])}${d[4] ? ` (${d[4]})` : ''}`, d[22] ? `🫘 Grau de feijão ${d[22]}/10` : '', p.length ? `▶ Onde ver: ${p.join(', ')}` : '', link].filter(Boolean).join('\n');
 }
 async function shareFilm(t, btn) {
   const d = D.find((x) => x[0] === t); if (!d || !FULL()) return;
