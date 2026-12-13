@@ -36,25 +36,25 @@ COMPOE = """async (row) => {
   const blob = await window.__og.shImage(row); const r = window.__og.last();
   const img = await createImageBitmap(blob);
   const W = 1200, H = 630, cv = document.createElement('canvas'); cv.width = W; cv.height = H; const c = cv.getContext('2d');
-  const g = c.createRadialGradient(W * 0.72, H / 2, 40, W * 0.72, H / 2, 900); g.addColorStop(0, '#2a1d18'); g.addColorStop(1, '#120b09'); c.fillStyle = g; c.fillRect(0, 0, W, H);
+  const g = c.createRadialGradient(W * 0.72, H / 2, 40, W * 0.72, H / 2, 900); g.addColorStop(0, '#fdf8ee'); g.addColorStop(1, '#f1e4cb'); c.fillStyle = g; c.fillRect(0, 0, W, H);
   const pad = 34, s = Math.min((H - 2 * pad - 44) / r.CH, 540 / r.CW);
   const cw = r.CW * s, hh = r.CH * s, x = W - cw - 44, y = (H - hh - 44) / 2;
-  c.save(); c.shadowColor = 'rgba(0,0,0,.55)'; c.shadowBlur = 40; c.shadowOffsetY = 14; c.fillStyle = '#221915';
+  c.save(); c.shadowColor = 'rgba(90,50,20,.25)'; c.shadowBlur = 36; c.shadowOffsetY = 12; c.fillStyle = '#fffaf2';
   c.beginPath(); c.roundRect(x, y, cw, hh, 10 * 2.55 * s); c.fill(); c.restore();
   // 13/12/2026 (André): card com um leve desfoque, para instigar a abrir o link; no meio, o convite para descobrir
   c.save(); c.beginPath(); c.roundRect(x, y, cw, hh, 10 * 2.55 * s); c.clip(); c.filter = 'blur(7.5px)'; c.drawImage(img, r.X, r.Y, r.CW, r.CH, x - 4, y - 4, cw + 8, hh + 8); c.filter = 'none';
-  c.fillStyle = 'rgba(18,11,9,.16)'; c.fillRect(x, y, cw, hh); c.restore();
+  c.fillStyle = 'rgba(253,248,238,.12)'; c.fillRect(x, y, cw, hh); c.restore();
   // (13/12/2026: sem selo por cima; só o desfoque)
   const L = 54, TW = x - L - 30;
-  c.fillStyle = '#f6e7cf'; c.font = 'italic 800 64px "Barlow Condensed"'; c.fillText('PIPOCA', L, 200);
-  c.fillStyle = '#f1c27d'; c.fillText('COM FEIJÃO', L, 262);
-  c.fillStyle = '#b9a68f'; c.font = '400 25px Inter'; c.fillText('Critério na curadoria', L, 312); c.fillText('e caos na combinação', L, 344);
+  c.fillStyle = '#25221f'; c.font = 'italic 800 64px "Barlow Condensed"'; c.fillText('PIPOCA', L, 200);
+  c.fillStyle = '#a51d26'; c.fillText('COM FEIJÃO', L, 262);
+  c.fillStyle = '#6b6157'; c.font = '400 25px Inter'; c.fillText('Critério na curadoria', L, 312); c.fillText('e caos na combinação', L, 344);
   // 11/12/2026 (André): sem a frase de toque (parecia que o filme ia tocar); no lugar, o selo do Instagram, como nos stories
   c.font = '700 26px "Barlow Condensed"'; c.letterSpacing = '1px'; const sg = 'SIGA @PIPOCACOMFEIJAO1', sw = c.measureText(sg).width + 44, sh = 46, sy = 400;
-  c.beginPath(); c.roundRect(L, sy, sw, sh, sh / 2); c.fillStyle = 'rgba(241,194,125,.10)'; c.fill(); c.lineWidth = 2; c.strokeStyle = 'rgba(241,194,125,.75)'; c.stroke();
-  c.fillStyle = '#f1c27d'; c.fillText(sg, L + 22, sy + 32); c.letterSpacing = '0px';
+  c.beginPath(); c.roundRect(L, sy, sw, sh, sh / 2); c.fillStyle = 'rgba(201,154,28,.10)'; c.fill(); c.lineWidth = 2; c.strokeStyle = '#c99a1c'; c.stroke();
+  c.fillStyle = '#8a3a24'; c.fillText(sg, L + 22, sy + 32); c.letterSpacing = '0px';
   // 11/12/2026 (André): o site fica logo abaixo do card, como assinatura dele; sem o @ (a prévia já leva ao site)
-  c.fillStyle = '#f1c27d'; c.font = '700 24px Inter'; c.textAlign = 'right'; c.fillText('pipocacomfeijao.com.br', x + cw, y + hh + 36); c.textAlign = 'left';
+  c.fillStyle = '#a51d26'; c.font = '700 24px Inter'; c.textAlign = 'right'; c.fillText('pipocacomfeijao.com.br', x + cw, y + hh + 36); c.textAlign = 'left';
   return cv.toDataURL('image/jpeg', 0.84);
 }"""
 
@@ -72,6 +72,7 @@ with sync_playwright() as p:
     pg.goto(base + '/', wait_until='load')
     pg.wait_for_function('window.__og')
     pg.evaluate("document.fonts.load('italic 800 40px \"Barlow Condensed\"')")
+    pg.evaluate("Promise.all([document.fonts.load('700 24px Inter'), document.fonts.load('400 25px Inter'), document.fonts.load('700 26px \"Barlow Condensed\"')])")
     for i, row in enumerate(rows):
         url = pg.evaluate(COMPOE, row)
         open(os.path.join(OUT, chave(row[0]) + '.jpg'), 'wb').write(base64.b64decode(url.split(',', 1)[1]))

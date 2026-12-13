@@ -36,7 +36,7 @@ const esc = (s) => String(s).replace(/[&<>"]/g, (ch) => ({ '&': '&amp;', '<': '&
 const base = (t) => t.replace(/\s*\(\d{4}\)\s*$/, '');
 // Imagem da prévia do link (gerada por scripts/og-imagens.py): public/og/<chave>.jpg. Filme sem imagem usa a geral do site.
 // Ao refazer as imagens, suba OG_V: o WhatsApp guarda a imagem pelo endereço.
-export const OG_V = 5; // 13/12/2026: desfoque maior no card
+export const OG_V = 6; // 13/12/2026: card e prévia no padrão claro do site
 export async function ogChave(t) { return hex(await crypto.subtle.digest('SHA-256', enc.encode('pcf-og|' + t))).slice(0, 16); }
 export async function ogImagem(d, origin) { return OG.has(d[0]) ? `${origin}/og/${await ogChave(d[0])}.jpg?v=${OG_V}` : null; }
 export const OG_TIT = '🎟️ Seu ingresso para a próxima sessão está disponível';
