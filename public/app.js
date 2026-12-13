@@ -2458,7 +2458,7 @@ const dTrilha = $('dTrilha'), trBody = $('trBody');
 // Plano V5 (11/12/2026): o microtexto mostra a convergência acontecendo (Emoção na 1ª, Premissa na 2ª, Feijão na 3ª).
 const TRMIC = ['', 'Mapeando a emoção que você quer sentir agora…', 'Cruzando premissas como E se…?, Experimentos psicológicos e Realidades alternativas no acervo curado…', 'Calibrando seu Grau de feijão, do baixo ao extremo…', 'Respeitando o que você prefere evitar…', 'Afinando a época e a origem do seu filme…', 'Convergindo Premissa, Emoção e Grau de feijão para extrair a indicação mais próxima de você…'];
 // Os três eixos acendem conforme as perguntas 1 (Emoção), 2 (Premissa) e 3 (Feijão) são respondidas.
-const trEixos = () => `<p class="trax" aria-label="Eixos da curadoria">${[['Emoção', 0], ['Premissa', 1], ['Grau de feijão', 2]].map(([l, i]) => `<span class="${TR.a[i] ? 'on' : ''}">${TR.a[i] ? '✓ ' : ''}${l}</span>`).join('<i>+</i>')}</p>`;
+const trEixos = () => `<p class="trax" aria-label="Eixos da curadoria">${[['Emoção', 0], ['Premissa', 1], ['Grau de feijão', 2]].map(([l, i]) => `<span class="${TR.a[i] && (TR.ph !== 'q' || i < TR.i) ? 'on' : ''}">${TR.a[i] && (TR.ph !== 'q' || i < TR.i) ? '✓ ' : ''}${l}</span>`).join('<i>+</i>')}</p>`;
 // Curadoria, não streaming (alinhar a expectativa junto dos ingressos).
 const TRNOTE = '<p class="trnote">🎬 Somos uma curadoria: mostramos em quais plataformas oficiais cada filme está. Não exibimos os filmes aqui.</p>';
 // Respostas: uma parte por pergunta ("re-T-l-tv-c-x-m"); a pergunta 1 aceita até 2 e a 4, várias. As 7 letras antigas continuam valendo.
@@ -2488,9 +2488,9 @@ function trDraw() {
   const Q = TQ[TR.i];
   let h = '';
   if (TR.ph === 'q') {
-    h = `<p class="trk">Pergunta ${TR.i + 1} de 7 · ${esc(Q.k)}</p>${trEixos()}${TR.i ? `<p class="trmic">${TRMIC[TR.i]}</p>` : ''}${TR.i === 0 ? '<p class="trbr">O cinema é a sétima arte. Sua descoberta começa com sete perguntas.</p>' : ''}<h3 class="trq">${esc(Q.q)}</h3>${Q.dica ? `<p class="trdica">${esc(Q.dica)}</p>` : ''}<div class="tro">`
-      + Q.o.map(([c, e, l, sm]) => `<button type="button" data-a="${c}" aria-pressed="${(TR.a[TR.i] || '').includes(c)}"><span class="e" aria-hidden="true">${e}</span><span>${esc(l)}${sm ? `<small>${esc(sm)}</small>` : ''}</span></button>`).join('') + '</div>'
-      + (Q.multi ? `<button type="button" class="trgo" data-cont${TR.a[TR.i] ? '' : ' disabled'}>Continuar ›</button>` : '');
+    const novo = TR.qv !== TR.i + ':' + TR.ph; h = `<div class="trqz${novo ? ' novo' : ''}" data-q="${TR.i}"><p class="trk"><span class="trclap" aria-hidden="true"></span>Pergunta ${TR.i + 1} de 7 · ${esc(Q.k)}</p>${trEixos()}${TR.i ? `<p class="trmic">${TRMIC[TR.i]}</p>` : ''}${TR.i === 0 ? '<p class="trbr">O cinema é a sétima arte. Sua descoberta começa com sete perguntas.</p>' : ''}<h3 class="trq">${esc(Q.q)}</h3>${Q.dica ? `<p class="trdica">${esc(Q.dica)}</p>` : ''}<div class="tro">`
+      + Q.o.map(([c, e, l, sm], k) => `<button type="button" data-a="${c}" style="--i:${k}" aria-pressed="${(TR.a[TR.i] || '').includes(c)}"><span class="e" aria-hidden="true">${e}</span><span class="tl">${esc(l)}${sm ? `<small>${esc(sm)}</small>` : ''}</span><i class="tck" aria-hidden="true">✓</i></button>`).join('') + '</div>'
+      + (Q.multi ? `<button type="button" class="trgo" data-cont${TR.a[TR.i] ? '' : ' disabled'}>Continuar ›${TR.a[TR.i] && Q.multi < 5 ? ` <small class="trcnt">${TR.a[TR.i].length} de ${Q.multi}</small>` : ''}</button>` : '') + '</div>';
   } else if (TR.ph === 'b') {
     const B = Q.b;
     h = `<p class="trbr">${esc(Q.br(trLabel(TR.i)))}</p><div class="trben">${B.soon ? '<span class="soon">em breve</span>' : ''}<p class="bk">${esc(B.k)}</p><h3>${esc(B.h)}</h3><p>${esc(B.p)}</p>${B.v ? `<div class="bv">${B.v}</div>` : ''}</div>`
@@ -2543,7 +2543,8 @@ function trDraw() {
     h = (fs.length > 1 ? `<p class="trk">${TR.full ? 'Pelas suas respostas' : 'Suas 3 indicações grátis'} 🎟️</p><h3 class="trq">Três filmes que talvez você nunca encontrasse sozinho</h3>` : '')
       + fs.map((f, i) => ticketHTML(f, f.why, TR.full, false, fs.length > 1 ? i + 1 : 0)).join('') + TRNOTE + trNextHTML(fs.length);
   }
-  trBody.innerHTML = `<div class="trfade">${h}</div>`;
+  const mesma = TR.qv === TR.i + ':' + TR.ph; TR.qv = TR.i + ':' + TR.ph;
+  trBody.innerHTML = `<div class="trfade${mesma ? ' fica' : ''}">${h}</div>`;
   if (TR.ph === 'load') trPrepRun();
   if (TR.ph === 'mail') setTimeout(() => $('trEmail') && $('trEmail').focus(), 60);
   if (TR.ph === 'previa') { LS.set('pcf:resgatou', Date.now()); document.body.classList.remove('entrada', 'igmode'); } // depois do 1º ingresso, a página atrás volta a ser a completa
@@ -2714,9 +2715,16 @@ trBody.addEventListener('click', (e) => {
       else if (Q.so && c === Q.so) cur = c;
       else { cur = cur.replace(Q.so || '#', '') + c; if (cur.length > Q.multi) cur = cur.slice(1); }
       TR.a[TR.i] = [...cur].sort((x, y) => Q.o.findIndex((o) => o[0] === x) - Q.o.findIndex((o) => o[0] === y)).join('');
-      TR.a.length = Math.max(TR.a.length, TR.i + 1); LS.set('fdc:trilha', { p: TR.a, at: Date.now() }); trDraw(); return;
+      TR.a.length = Math.max(TR.a.length, TR.i + 1); LS.set('fdc:trilha', { p: TR.a, at: Date.now() }); try { if (navigator.vibrate) navigator.vibrate(8); } catch (x) {} trDraw(); { const nb = trBody.querySelector(`[data-a="${c}"]`); if (nb && nb.getAttribute('aria-pressed') === 'true') nb.classList.add('just'); } return;
     }
-    TR.a[TR.i] = c; TR.a.length = Math.max(TR.a.length, TR.i + 1); LS.set('fdc:trilha', { p: TR.a, at: Date.now() }); track('trilha_q', TR.i + 1); TR.ph = 'b'; trDraw(); return;
+    if (TR.lock) return;
+    TR.a[TR.i] = c; TR.a.length = Math.max(TR.a.length, TR.i + 1); LS.set('fdc:trilha', { p: TR.a, at: Date.now() }); track('trilha_q', TR.i + 1);
+    // 13/12/2026 (André): a escolha "carimba" antes de seguir (no navegador de verdade; nos testes segue direto)
+    const anim = !/jsdom/i.test(navigator.userAgent) && !matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!anim) { TR.ph = 'b'; trDraw(); return; }
+    TR.lock = true; try { if (navigator.vibrate) navigator.vibrate(12); } catch (x) {}
+    b.closest('.tro').querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b))); b.classList.add('pick'); b.closest('.tro').classList.add('escolheu');
+    setTimeout(() => { TR.lock = false; TR.ph = 'b'; trDraw(); trBody.scrollTop = 0; }, 520); return;
   }
   if (b.hasAttribute('data-cont')) { if (!TR.a[TR.i]) return; track('trilha_q', TR.i + 1); TR.ph = 'b'; trDraw(); return; }
   if (b.hasAttribute('data-next')) {
