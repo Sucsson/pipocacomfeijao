@@ -631,7 +631,7 @@ function mfimHTML() {
   const cele = !LS.get(QIND_K() + ':cele', 0); if (cele) LS.set(QIND_K() + ':cele', Date.now());
   return `<div class="mfim2${cele ? ' cele' : ''}"><p class="mstamp" aria-hidden="true"><span>Maratona completa</span></p><h3>Você desbloqueou seu fim de semana sem perder horas caçando o que assistir!</h3>`
     // 13/12/2026 (André): só os textos em vermelho, a oferta e o botão
-    + `<div class="fbp"><p class="mprox">Para não perder os próximos que virão…</p>${anualAte() ? `<p class="moff">🎁 Assine o Plano Anual em até 24h e ganhe <b>+${RWD.anual || 5} créditos</b> para usar no chat</p>` : ''}<button type="button" class="ok" data-paywall>Quero descobrir sem limites</button></div></div>`;
+    + `<div class="fbp"><p class="mprox">Para não perder os próximos que virão…</p><button type="button" class="ok" data-paywall>Quero descobrir sem limites</button></div></div>`;
 }
 const maraEl = () => quotaEl.querySelector('.mara');
 // 12/12/2026 (André): no celular os 3 ingressos ficam lado a lado e dá para ir de um a outro arrastando, pelas setas, pelos pontinhos
