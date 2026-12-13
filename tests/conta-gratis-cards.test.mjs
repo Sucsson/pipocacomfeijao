@@ -33,7 +33,7 @@ await sleep(700);
 const q = [...d.querySelectorAll('.fb')].find((x) => x.querySelector('.tkv.mtkt2'));
 if (process.env.SNAP) fs.writeFileSync(process.env.SNAP + '-qind.html', dom.serialize());
 ok(q && q.querySelectorAll('.tkv.mtkt2').length === 3, 'os 3 filmes aparecem nos ingressos');
-ok(q && [...q.querySelectorAll('.tkv.mtkt2')].every((t) => t.querySelector('.sy') && /Maratona PCF/.test(t.querySelector('.tkvs2').textContent)) && !q.querySelector('.mtks .acts'), 'ingresso com sinopse e canhoto Maratona PCF, sem a área de ações');
+ok(q && [...q.querySelectorAll('.tkv.mtkt2')].every((t) => t.querySelector('.sy') && /Maratona Pipoca com Feijão/.test(t.querySelector('.tkvs2').textContent)) && !q.querySelector('.mtks .acts'), 'ingresso com sinopse e canhoto Maratona Pipoca com Feijão, sem a área de ações');
 ok(q && !q.querySelector('[data-ticket]') && !q.querySelector('.fbt'), 'sem "Ver minhas indicações" e sem os canhotos antigos');
 ok(q && q.querySelector('[data-paywall]'), 'oferta continua logo abaixo');
 ok(gets === 1, 'busca os filmes uma vez só');
