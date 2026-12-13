@@ -783,3 +783,4 @@ A Maratona (jornada dos 3 ingressos) é só o mecanismo de aquisição, coleta d
 - 13/12/2026: modo escuro: nos ingressos (corpo claro) os feijões não completados do Grau de Feijão continuam visíveis.
 - 13/12/2026: ingressos (Maratona e indicação recebida): corpo escuro no modo escuro (antes ficava creme com cabeçalho escuro), textos ajustados; nome original do filme inteiro, sem reticências (quebra de linha se precisar); feijões não completados do Grau de Feijão visíveis no modo escuro também nos cards do catálogo.
 - 13/12/2026: topo logado no celular: nome do site maior, subtítulo um pouco menor que ele e feijão ao lado, à direita.
+- 13/12/2026: título "Maratona Pipoca com Feijão" da conta grátis um pouco maior (15px).
