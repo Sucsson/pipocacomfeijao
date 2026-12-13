@@ -39,14 +39,17 @@ const base = (t) => t.replace(/\s*\(\d{4}\)\s*$/, '');
 export const OG_V = 4; // 13/12/2026: card com leve desfoque (sem selo)
 export async function ogChave(t) { return hex(await crypto.subtle.digest('SHA-256', enc.encode('pcf-og|' + t))).slice(0, 16); }
 export async function ogImagem(d, origin) { return OG.has(d[0]) ? `${origin}/og/${await ogChave(d[0])}.jpg?v=${OG_V}` : null; }
+export const OG_TIT = '🎟️ Seu ingresso para a próxima sessão está disponível';
+export const OG_DESC = 'Uma indicação do Pipoca com Feijão, escolhida a dedo. Abra e descubra o filme.';
 export function paginaFilme(html, d, url, img = null) {
   const f = cardPublico(d), tit = `${base(d[0])}${d[4] ? ` (${d[4]})` : ''} · uma indicação do Pipoca com Feijão`;
   const desc = esc(d[7] || 'Critério na curadoria e caos na combinação.');
   return html
     .replace(/<title>[^<]*<\/title>/, `<title>${esc(tit)}</title>`)
     .replace(/<meta name="description" content="[^"]*">/, `<meta name="description" content="${desc}"><meta name="robots" content="noindex">`)
-    .replace(/<meta property="og:title" content="[^"]*">/, `<meta property="og:title" content="${esc(tit)}">`)
-    .replace(/<meta property="og:description" content="[^"]*">/, `<meta property="og:description" content="${desc}">`)
+    // 13/12/2026 (André): a prévia do link não entrega o filme: convite para abrir, sem título nem sinopse
+    .replace(/<meta property="og:title" content="[^"]*">/, `<meta property="og:title" content="${esc(OG_TIT)}">`)
+    .replace(/<meta property="og:description" content="[^"]*">/, `<meta property="og:description" content="${esc(OG_DESC)}">`)
     .replace(/<meta property="og:url" content="[^"]*">/, `<meta property="og:url" content="${esc(url)}">`)
     .replace(/<meta property="og:image" content="[^"]*">/, (m) => (img ? `<meta property="og:image" content="${esc(img)}">` : m))
     .replace(/<meta property="og:image:height" content="[^"]*">/, (m) => (img ? '<meta property="og:image:height" content="630">' : m))

@@ -22,7 +22,7 @@ const assets = { fetch: async () => new Response(HTML, { headers: { 'content-typ
 const go = async (path) => MW.onRequest({ request: new Request('https://pipocacomfeijao.com.br' + path), next: async () => new Response('next'), env: { ...env, ASSETS: assets } });
 let r = await go('/f/' + cod + '?ref=abc123'); const page = await r.text();
 ok(r.status === 200 && /<title>Sharknado \(2013\) · uma indicação do Pipoca com Feijão<\/title>/.test(page), 'página do filme com título próprio');
-ok(/og:title" content="Sharknado \(2013\) · uma indicação/.test(page) && page.includes(`og:description" content="${d0[7]}`), 'prévia do WhatsApp com o nome do filme e a sinopse');
+ok(/og:title" content="🎟️ Seu ingresso para a próxima sessão está disponível"/.test(page) && !page.includes(`og:description" content="${d0[7]}`) && /<title>Sharknado \(2013\)/.test(page), 'prévia do WhatsApp sem entregar o filme (13/12/2026: convite para abrir; a aba continua com o nome)');
 ok(/<meta name="robots" content="noindex">/.test(page), 'página do filme fora do Google (sem catálogo público)');
 const fm = /window\.__FILME=(\{.*?\});<\/script>/.exec(page); const card = fm && JSON.parse(fm[1]);
 ok(card && card.t === t && card.s === d0[7] && card.cu && !('pa' in card), 'card público só com o que a imagem de compartilhar já mostra');
