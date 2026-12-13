@@ -1724,7 +1724,7 @@ document.addEventListener('click', (e) => {
 });
 // 10/12/2026 (André): só o feijão como identidade visual; sem a escolha "modo pipoca / modo feijão". O desenho do chat é sempre o feijão.
 function getModo() { return 'jao'; }
-function FAB_IMG() { return '/cena/fab-curador.webp?v=2'; } // 13/12/2026 (André): novo curador (versão com balão) no botão do chat
+function FAB_IMG() { return '/cena/fab-curador.webp?v=3'; } // 13/12/2026 (André): novo curador (versão com balão) no botão do chat
 function fabModo() { const src = FAB_IMG(); document.querySelectorAll('#chatFab img, #chatShow img').forEach((i) => { if (!i.src.endsWith(src)) i.src = src; }); $('chatFab').dataset.modo = 'jao'; }
 fabModo();
 $('chNew').addEventListener('click', () => { CONV = newConv(); CHQ = false; cheSet(null); $('chMsg').textContent = FREECHAT() ? '' : 'Conversa nova: o curador começa do zero, mas continua lembrando do seu gosto.'; chDrawLog(); chDraw(); if (CH.chat > 0) setTimeout(() => chIn.focus({ preventScroll: true }), 60); });
