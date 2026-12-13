@@ -2788,7 +2788,7 @@ function amigoHTML(f) {
   // selo "Para você" e o carimbo de quem indica (a curadoria do Pipoca com Feijão)
   return `<p class="tkvk">Te mandaram uma indicação 🎟️</p><p class="tkvq">Um filme que foge do óbvio</p>`
     + `<div class="tkv pop-in" style="--c1:${c1};--c2:${c2}"><div class="tkvm">${filmArt(f.t, f.p, f.y, f.l, false, false)}<div class="tkvb"><p class="tkk">Uma indicação do Pipoca com Feijão</p><h4>${esc(base(f.t))}${f.y ? ` <small>(${f.y})</small>` : ''}</h4>${o || g ? `<div class="gfr">${o}${g}</div>` : ''}<p class="sy">${esc(f.s || '')}</p>${f.cu ? `<p class="cu"><b>Por que indicamos:</b> ${esc(f.cu)}</p>` : ''}<p class="m">${esc(m)}</p></div></div>`
-    + `<div class="tkvs2" aria-hidden="true"><span class="tkvselo"><i>Para</i>você</span><b>Indicação especial</b><span class="tkvsl">${BEAN}</span><small>Nº ${n}</small></div></div>`
+    + `<div class="tkvs2" aria-hidden="true"><span class="tkvselo"><i>Para</i>você</span><b>Indicação especial</b><small>Nº ${n}</small></div></div>`
     + `<div class="tkvs">${pe}</div>`;
 }
 function ticketHTML(f, why, full, demo, k) {
