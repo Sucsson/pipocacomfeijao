@@ -722,7 +722,7 @@ var MCHAT = null;
 function mcChrome() {
   if (!MCHAT) return;
   $('chBal').textContent = '🎟️ Ingresso 02 · Chat · Em descoberta'; $('chTop').hidden = true; $('chDone').hidden = true; $('chSug').hidden = true;
-  $('chPay').hidden = true; $('chBuy').hidden = true; $('chForm').hidden = MCHAT.step !== 0; const rl = document.querySelector('.chrule'); if (rl) rl.hidden = true;
+  $('chPay').hidden = true; $('chBuy').hidden = true; $('chForm').hidden = MCHAT.step !== 0 && MCHAT.step !== 2; const rl = document.querySelector('.chrule'); if (rl) rl.hidden = true;
   chIn.placeholder = 'Ex.: quero algo leve, para dar risada, sem sustos'; $('chSend').disabled = !!MCHAT.busy;
 }
 const mcChips = (arr) => { chLog.querySelectorAll('.chnext').forEach((x) => x.remove()); const box = document.createElement('div'); box.className = 'chnext';
@@ -752,17 +752,30 @@ async function mcLer(txt) {
   chSay('a', `Para refinar a busca: ${g ? `seu 1º filme tem Grau de feijão ${g}. ` : ''}Quanto você quer fugir do convencional desta vez?`);
   mcChips([['f=', '🫘 Na mesma medida'], ['f-', '🥄 Mais perto do convencional'], ['f+', '🌶️ Mais fora do comum']]);
 }
-async function mcEscolhe(v, label) {
+// 13/12/2026 (André): a pessoa escreve 3 vezes antes de o ingresso 02 ser revelado: (1) o que quer assistir, (2) o refinamento
+// (Grau de feijão ou tempo) e (3) o que quer evitar ou um filme que amou. Só então o curador escolhe.
+const C2_EVITA = ['Nada a evitar', 'Sem sustos', 'Nada muito pesado', 'Nada muito longo'];
+async function mcEscolhe(v, label, livre) {
   if (!MCHAT || MCHAT.busy) return;
   chLog.querySelectorAll('.chnext').forEach((x) => x.remove()); chSay('u', esc(label));
+  if (MCHAT.step === 1) { // 2ª resposta: guarda o refinamento e faz a 3ª pergunta
+    MCHAT.aj = v[0] === 'f' ? { d: v[1] } : { tm: v[1] }; MCHAT.step = 2; mcChrome();
+    await new Promise((ok) => setTimeout(ok, 350)); if (!MCHAT) return;
+    chSay('a', 'Anotado! Última pergunta antes de eu escolher: tem algo que você não quer ver de jeito nenhum? Ou um filme que você amou e quer algo na mesma linha?');
+    mcChips(C2_EVITA.map((t) => ['e:' + t, t]));
+    setTimeout(() => chIn.focus({ preventScroll: true }), 60);
+    return;
+  }
+  if (MCHAT.step !== 2) return;
+  const txt3 = livre ? label : (v.startsWith('e:') ? v.slice(2) : label), txt = [MCHAT.txt || '', txt3 === 'Nada a evitar' ? '' : txt3].filter(Boolean).join('. ');
   MCHAT.busy = true; mcChrome(); const w = chSay('a', 'O curador está escolhendo…', 'w'); const t0 = Date.now();
   let res = null;
-  try { res = await mResg(2, { ajuste: { k: 'chat', txt: MCHAT.txt || '', ...(v[0] === 'f' ? { d: v[1] } : { tm: v[1] }) } }); } catch (e) {}
+  try { res = await mResg(2, { ajuste: { k: 'chat', txt, ...(MCHAT.aj || {}) } }); } catch (e) {}
   if (Date.now() - t0 < 900) await new Promise((ok) => setTimeout(ok, 900 - (Date.now() - t0)));
   if (!MCHAT) return; w.remove(); MCHAT.busy = false;
-  if (!res || !res.r.ok || !res.j.films) { chSay('a', 'Não consegui escolher agora. Nada foi gasto: tente de novo.'); mcChips([[v, label]]); mcChrome(); return; }
-  const fs = res.j.films, f = fs[1] || fs[fs.length - 1]; MCHAT.step = 2; mcChrome();
-  track('trilha_resgate', 2, 'chat' + v.slice(1));
+  if (!res || !res.r.ok || !res.j.films) { chSay('a', 'Não consegui escolher agora. Nada foi gasto: tente de novo.'); mcChips([['e:' + txt3, txt3]]); mcChrome(); return; }
+  const fs = res.j.films, f = fs[1] || fs[fs.length - 1]; MCHAT.step = 3; mcChrome();
+  track('trilha_resgate', 2, 'chat' + ((MCHAT.aj && (MCHAT.aj.d || MCHAT.aj.tm)) || ''));
   const aj = trAjTxt(f); if (aj) chSay('a', esc(aj));
   chSay('a', `<div class="qind mtkwrap mrev">${mtkHTML(1, f, 'desc')}</div><button type="button" class="ok mres" data-mres="2">🎟️ Resgatar meu ingresso</button>`, 'mfilm');
 }
@@ -1824,7 +1837,7 @@ chIn.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.shiftKey) 
 $('chForm').addEventListener('submit', async (e) => {
   e.preventDefault();
   const t = chIn.value.trim(); if (!t) return;
-  if (MCHAT) { if (MCHAT.step === 0 && t.length >= 2) { chIn.value = ''; mcLer(t); } return; } // 2º ingresso da Maratona: sem IA
+  if (MCHAT) { if (MCHAT.step === 0 && t.length >= 2) { chIn.value = ''; mcLer(t); } else if (MCHAT.step === 2 && t.length >= 2) { chIn.value = ''; mcEscolhe('x', t, true); } return; } // 2º ingresso da Maratona: sem IA
   if (!(CH.chat > 0) && !(FREECHAT() && convFilm())) { chDraw(); return; }
   if (chFresh()) chDrawLog();
   if (chPrecisaEscolher()) { chEscolha(t); return; }

@@ -715,3 +715,4 @@ A Maratona (jornada dos 3 ingressos) é só o mecanismo de aquisição, coleta d
 - 13/12/2026: a explicação do próximo ingresso abre no centro da tela só ao tocar em Resgatar … ingresso dentro da moldura; Próximo: Chat/Filtros leva até a moldura e destaca esse botão; nada mais abaixo das 3 molduras.
 - 13/12/2026: Onde assistir discreto (contorno, do tamanho do texto) nos cards do acervo, da Maratona e dos sorteios; no sorteio, Resenhas também deixa de ser o botão vermelho de largura total.
 - 13/12/2026: no card do sorteio, Onde assistir do mesmo tamanho dos outros botões (em contorno).
+- 13/12/2026: no Chat do 2º ingresso a pessoa responde 3 vezes antes da revelação: o que quer assistir, o refinamento (Grau de feijão ou tempo) e o que quer evitar ou um filme que amou (texto livre ou atalhos).
