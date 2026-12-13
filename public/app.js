@@ -501,7 +501,7 @@ const extraPicks = () => (PK().paid || 0) + (PK().chat_credits || 0); // comprad
 const BENEFITS = ['Acesso ao catálogo e às informações completas dos filmes.', 'Atendimento personalizado pelo chat, com 3 créditos todo mês.', 'Bastidores e curiosidades cinematográficas.', 'Possibilidade de salvar filmes na sua lista.', 'Funcionalidades de avaliação.', 'Acesso à comunidade.', 'Publicação de resenhas sobre os filmes do catálogo.', 'HYPAR e reconhecimento pelas suas contribuições.', 'Créditos para o chat ao publicar sua primeira resenha e ao indicar amigos que assinam.'];
 const SOON = []; // recompensas e créditos entraram na Etapa 3B (estão em BENEFITS)
 // 10/12/2026 (André): mensagem depois das 3 indicações grátis = texto da Ordem de Execução; benefícios antes do preço; CTA "Quero descobrir sem limites".
-const PAY_BEN = ['🎲 Descobertas sem limite', '🎬 Catálogo completo', '💬 Chat com o curador', '🎞️ Seu Perfil Cinematográfico'];
+const PAY_BEN = ['🎲 Descobertas sem limite', '🎬 Catálogo completo', '💬 Chat com o curador', '🧭 Acompanhamento personalizado no seu Perfil Cinematográfico', '✍️ Resenhas com outras perspectivas sobre cada filme']; // 13/12/2026 (André): reforço do perfil e das resenhas
 // 11/12/2026 (Plano do funil, 7.3): bônus de 1º dia (+DIA1 créditos para quem assina até 24 h depois da trilha; o servidor
 // confere pelo horário real da trilha, functions/_creditos.js REWARDS.DIA1). Aqui só o aviso, pelo horário guardado neste aparelho.
 const DIA1 = 0, DIA1_H = 24; // 12/12/2026 (André): bônus de 1º dia desligado (o +5 é o do Anual)
@@ -1487,6 +1487,8 @@ function abrirPlano(p) {
 }
 document.addEventListener('click', (e) => { const b = e.target.closest('[data-plano]'); if (b) { e.preventDefault(); abrirPlano(b.dataset.plano); } });
 if (document.body.classList.contains('salespage')) track('assinar');
+// 13/12/2026 (André): Voltar na página de planos: volta para onde a pessoa estava no site; se chegou direto, vai para o início
+document.addEventListener('click', (e) => { const a = e.target.closest('[data-voltar]'); if (!a) return; let interno = false; try { interno = !!document.referrer && new URL(document.referrer).origin === location.origin; } catch (er) {} if (interno && history.length > 1) { e.preventDefault(); history.back(); } });
 // 12/12/2026 (vídeo de teste): o cabeçalho "Você já descobriu três filmes…" só com a Maratona completa (antes aparecia com 1 de 3,
 // porque os ingressos guardados já contam como usados) e nunca quando a pessoa vem da própria conclusão, que já diz isso.
 const openPaywall = (src) => { document.querySelectorAll('dialog[open]').forEach((d) => d.id !== 'dApoio' && d.close()); const P = PK(); openApoio(!!(P.ready && !P.left && !P.pend && P.trilha_done) && !(src && src.closest && src.closest('.mfim2'))); };

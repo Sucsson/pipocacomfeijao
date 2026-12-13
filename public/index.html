@@ -1397,6 +1397,7 @@ dialog.md.apoio::backdrop{background:radial-gradient(80% 60% at 50% 40%,rgba(90,
 .md.apoio .ben.bgrid li.top b{font-size:14px;color:#3b1a05}
 .md.apoio .ben.bgrid li.top span{color:#5a3a10;font-size:12px}
 .md.apoio .ben.bgrid li:last-child{grid-column:span 6}
+.md.apoio .ben.bgrid li.dest{background:light-dark(#fff8e6,#2e2616);border-color:light-dark(#ecc766,#6b5420)} /* 13/12/2026: perfil e resenhas em destaque */
 /* área de assinar */
 .apoio .apgo{margin:0;padding:16px 16px 8px;border-radius:20px;background:#fff;box-shadow:inset 0 0 0 1.5px #f0dfbf,0 8px 22px rgba(122,13,30,.07)}
 .apoio .subwho input[type=email]{border-radius:14px;border-color:#e3c79a;box-shadow:inset 0 1px 2px rgba(0,0,0,.04)}
@@ -1537,6 +1538,9 @@ body.guest .vsec{display:block}
 .faq details{border-top:1px solid var(--line);padding:2px 0}.faq details:last-child{border-bottom:1px solid var(--line)}
 .faq summary{cursor:pointer;padding:12px 0;font-weight:600;list-style-position:inside}.faq details p{margin:0 0 12px;color:var(--soft);font-size:14.5px;line-height:1.5}
 .asub{margin:16px 0 0;font-weight:600}
+/* 13/12/2026 (André): botão Voltar na página de planos */
+.spback{display:inline-flex;align-items:center;gap:4px;min-height:40px;margin:0 0 14px;padding:0 16px;border-radius:999px;border:1.5px solid light-dark(#e5d3b3,#4a4036);background:light-dark(#fff,#221e1b);color:light-dark(#7a0d1e,#ffd76a);font:700 14px Inter,sans-serif;text-decoration:none}
+body.salespage .spback.sp-only{display:inline-flex!important}
 .sp-only{display:none!important}body.salespage .sp-only{display:revert!important}body.salespage .hp-only{display:none!important}
 body.salespage .agrp.sp-only,body.salespage .vcta.sp-only{display:grid!important}body.salespage .vcta.sp-only{display:flex!important}
 body:not(.visitor) .vis-only{display:none!important}
@@ -2652,15 +2656,16 @@ dialog.md.trilha.tramigo .mdx{position:absolute!important;z-index:6;background:#
 </div>
 <p class="cmf">Os rankings só aparecem quando há participação real, sem resultados inventados. <button type="button" class="lnk" data-paywall>Assine para entrar na comunidade</button></p></section>
 <section class="vsec assin" id="assinatura" aria-labelledby="asT">
+<a class="spback sp-only" href="/" data-voltar>‹ Voltar</a>
 <p class="vkick">Assinatura · Acervo Completo</p>
 <h2 id="asT">Você nunca mais precisa depender de sorte para encontrar um bom filme.</h2>
 <p class="vlead">Com a assinatura, as descobertas não terminam nos três ingressos da Maratona: o acervo completo, o curador e um retrato do seu gosto ficam à sua disposição sempre que você quiser.</p>
 
 <div class="agrp sp-only">
 <div><h3>🎲 Descubra sem limites</h3><ul><li>Indicações ilimitadas</li><li>Catálogo completo, com mais de 500 títulos</li><li>Filtros por premissa, emoção e Grau de feijão</li><li>Onde assistir cada filme</li><li>Um acervo em constante descoberta</li></ul></div>
-<div><h3>💬 Tenha um curador à disposição</h3><ul><li>Converse sobre filmes</li><li>Conte o que você gosta e o que procura</li><li>Receba indicações explicadas</li></ul><p class="anote">Atendimento personalizado com o curador: você ganha <b>3 créditos todo mês</b> de assinatura e, no Anual, <b>5 de bônus</b> para quem assina em até 24 h depois de completar a Maratona. Também ganha créditos de graça ao publicar resenhas e indicar amigos, ou recarrega quando quiser. Cada filme indicado pelo curador usa 1 crédito (perguntas e dúvidas não gastam).</p></div>
-<div><h3>🎞️ Construa seu repertório</h3><ul><li>Perfil Cinematográfico</li><li>Avaliações 👍/👎 que ensinam o seu gosto</li><li>Sua lista de filmes</li><li>Bastidores e ficha técnica</li></ul></div>
-<div><h3>✍️ Faça parte da comunidade</h3><ul><li>Resenhas sobre os filmes</li><li>HYPAR nas melhores resenhas</li><li>Ranking mensal</li><li>Créditos por participar</li></ul></div>
+<div><h3>💬 Tenha um curador à disposição</h3><ul><li><b>Acompanhamento personalizado no Meu Perfil Cinematográfico:</b> o curador analisa o seu gosto, explica essa leitura em detalhes e afina as próximas indicações</li><li>Converse sobre filmes</li><li>Conte o que você gosta e o que procura</li><li>Receba indicações explicadas</li></ul><p class="anote">Atendimento personalizado com o curador: você ganha <b>3 créditos todo mês</b> de assinatura e, no Anual, <b>5 de bônus</b> para quem assina em até 24 h depois de completar a Maratona. Também ganha créditos de graça ao publicar resenhas e indicar amigos, ou recarrega quando quiser. Cada filme indicado pelo curador usa 1 crédito (perguntas e dúvidas não gastam).</p></div>
+<div><h3>🎞️ Construa seu repertório</h3><ul><li>Avaliações 👍/👎 que ensinam o seu gosto</li><li>Sua lista de filmes</li><li>Bastidores e ficha técnica</li></ul></div>
+<div><h3>✍️ Resenhas e comunidade</h3><ul><li><b>Leia as resenhas de outros assinantes</b> e conheça diferentes perspectivas sobre cada filme</li><li>Escreva as suas resenhas</li><li>HYPAR nas melhores resenhas</li><li>Ranking mensal</li><li>Créditos por participar</li></ul></div>
 </div>
 <div class="transp"><b>🎬 Somos uma curadoria, não um streaming.</b><p>Mostramos em quais plataformas oficiais cada filme está. Não exibimos os filmes aqui, e a disponibilidade é conferida periodicamente.</p></div>
 <div class="aplans" id="planos">
@@ -2723,10 +2728,12 @@ dialog.md.trilha.tramigo .mdx{position:absolute!important;z-index:6;background:#
 <li class="top"><i aria-hidden="true">🎲</i><span><b>Indicações ilimitadas</b>Sorteie quantos filmes quiser.</span></li>
 <li class="top"><i aria-hidden="true">🎬</i><span><b>Catálogo completo</b>500+ títulos de 40+ países, sempre crescendo.</span></li>
 <li class="top"><i aria-hidden="true">🎛️</i><span><b>Filtros do seu gosto</b>Combine Premissa, Emoção e Grau de feijão.</span></li>
+<li class="dest"><i aria-hidden="true">🧭</i><span><b>Curador que acompanha seu gosto</b>Meu Perfil Cinematográfico com análise detalhada, que afina as próximas indicações.</span></li>
+<li class="dest"><i aria-hidden="true">✍️</i><span><b>Resenhas de outros assinantes</b>Diferentes perspectivas sobre cada filme.</span></li>
 <li><i aria-hidden="true">💬</i><span><b>Pergunte ao PCF</b>Curador no chat: 3 créditos todo mês.</span></li>
 <li><i aria-hidden="true">▶️</i><span><b>Onde assistir</b>As plataformas de cada filme.</span></li>
 <li><i aria-hidden="true">🎞️</i><span><b>Bastidores e sua lista</b>Curiosidades de cada filme, avaliações e lista salva.</span></li>
-<li><i aria-hidden="true">👥</i><span><b>Comunidade</b>Resenhas e HYPAR que rendem créditos.</span></li>
+<li><i aria-hidden="true">👥</i><span><b>Comunidade</b>Escreva resenhas e ganhe HYPAR que rendem créditos.</span></li>
 </ul></div></div>
 <div class="planos" role="radiogroup" aria-label="Escolha o plano"><label class="pl pl-anual"><input type="radio" name="plano" value="anual" checked><i class="plr" aria-hidden="true"></i><span class="plk">Anual</span><em class="plt">Economize 33%</em><span class="plv"><small>R$</small><b>9,99</b><small>/mês</small></span><span class="ple">total R$&nbsp;119,90/ano<br>à vista, 1 vez por ano</span><em class="plt plg" hidden>🎁 +5 créditos</em></label><label class="pl pl-mensal"><input type="radio" name="plano" value="mensal"><i class="plr" aria-hidden="true"></i><span class="plk">Mensal</span><span class="plv"><small>R$</small><b>14,90</b><small>/mês</small></span><span class="ple">cobrado todo mês</span></label></div>
 <p class="apmig" id="migNota" hidden></p><div id="dia1Nota" hidden></div><p class="apbon2" id="anualBon" hidden></p><p class="aps" id="plNota">Não é parcelado · Cancele quando quiser</p><p class="payend" id="payEnd" hidden><b>Continue explorando. Seu próximo filme fora do óbvio está esperando por você.</b></p>
@@ -2814,5 +2821,5 @@ dialog.md.trilha.tramigo .mdx{position:absolute!important;z-index:6;background:#
 <p class="legal">Ao entrar, você concorda com os <a href="/termos.html" target="_blank">Termos de Uso e a Política de Privacidade</a>.</p>
 <p class="msg" id="lgMsg" role="status"></p>
 <div class="mdsp" aria-hidden="true"></div></dialog>
-<script type="module" src="/app.js?v=20261214s"></script>
+<script type="module" src="/app.js?v=20261214u"></script>
 </body></html>
