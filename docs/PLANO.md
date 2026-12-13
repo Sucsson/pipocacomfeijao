@@ -775,3 +775,4 @@ A Maratona (jornada dos 3 ingressos) é só o mecanismo de aquisição, coleta d
 - 13/12/2026: botão "Planos" do painel da conta passou a se chamar "Conheça os Planos".
 - 13/12/2026: página de planos: título sem ponto final; subtítulo "Com a assinatura, você tem acesso ao acervo completo, a um curador que conhece o seu gosto e às perspectivas de outros cinéfilos sobre cada filme, sempre que quiser."; botão "Ver os planos ↓" logo abaixo; bloco do curador com uma linha sobre créditos (detalhes no FAQ); sem o parágrafo de pagamento repetido depois dos selos; "Filtros por Premissa, Emoção e Grau de Feijão" (pedido do André, só nesta linha).
 - 13/12/2026: página de planos: "Resenhas e comunidade" acima de "Construa seu repertório".
+- 13/12/2026: o termo passa a ser "Grau de Feijão" (F maiúsculo) em todo o site, textos da IA, e-mails e Painel (antes "Grau de feijão").

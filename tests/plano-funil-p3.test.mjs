@@ -16,9 +16,9 @@ ok(R.etapaDevida(3, new Set([2])) === 0, 'nunca manda um e-mail anterior depois 
 // ---- textos
 const fx = { titulos: ['O Anjo Exterminador (1962)', 'Coherence (2013)', 'Primer (2004)'], grau: 9, site: 'https://pipocacomfeijao.com.br', sair: 'https://pipocacomfeijao.com.br/api/sair?e=a&s=b' };
 const e1 = R.emailRecup(1, fx), e2 = R.emailRecup(2, fx), e3 = R.emailRecup(3, fx);
-ok(/O Anjo Exterminador · Coherence · Primer/.test(e1.text) && /Grau de feijão 9\/10/.test(e1.text), 'e-mail 1 lembra as 3 indicações e o Grau de feijão da 1ª');
+ok(/O Anjo Exterminador · Coherence · Primer/.test(e1.text) && /Grau de Feijão 9\/10/.test(e1.text), 'e-mail 1 lembra as 3 indicações e o Grau de Feijão da 1ª');
 ok(!/4ª|quarta indicação|dica extra que ficou de fora|bônus/i.test(e1.text + e1.subject), 'e-mail 1 sem 4ª indicação grátis (continuam exatamente 3)');
-ok(/Premissa, Emoção e Grau de feijão/.test(e2.subject) && /Experimentos psicológicos/.test(e2.text) && /Grau de feijão extremo/.test(e2.text) && /não é nota de qualidade/.test(e2.text) && /7 dias/.test(e2.text), 'e-mail 2 explica a convergência de Premissa, Emoção e Feijão e a garantia de 7 dias (Plano V5)');
+ok(/Premissa, Emoção e Grau de Feijão/.test(e2.subject) && /Experimentos psicológicos/.test(e2.text) && /Grau de Feijão extremo/.test(e2.text) && /não é nota de qualidade/.test(e2.text) && /7 dias/.test(e2.text), 'e-mail 2 explica a convergência de Premissa, Emoção e Feijão e a garantia de 7 dias (Plano V5)');
 const brl = (v) => v.toFixed(2).replace('.', ',');
 ok(e3.text.includes(`R$ ${brl(PLANOS.anual.valor)}`) && e3.text.includes(`R$ ${brl(PLANOS.mensal.valor)}`) && /R\$ 9,99 por mês/.test(e3.text) && /3 créditos para pedir indicações/.test(e3.text) && !/5 de bônus/.test(e3.text) && /plano=anual/.test(e3.text), 'e-mail 3 com os preços de PLANOS, créditos do mês (sem o bônus do Anual, que já venceu) e link direto para o Anual');
 ok([e1, e2, e3].every((m) => m.html.includes(fx.sair.replace(/&/g, '&amp;')) && m.text.includes(fx.sair) && /Não quero mais receber estes e-mails/.test(m.html)), 'todos com o link para sair da lista');

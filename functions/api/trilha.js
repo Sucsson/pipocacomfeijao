@@ -18,7 +18,7 @@ async function savedAnswers(env, email) {
   const rows = await db(env, `trail_answers?email=eq.${encodeURIComponent(email)}&select=answers`).catch(() => null);
   return rows && rows[0] ? validAnswers(rows[0].answers) : null;
 }
-// 10/12/2026 (André): o ingresso mostra também o selo do Grau de feijão publicado (fe; 0 = ainda sem revisão, não aparece).
+// 10/12/2026 (André): o ingresso mostra também o selo do Grau de Feijão publicado (fe; 0 = ainda sem revisão, não aparece).
 // 11/12/2026 (briefing do funil): direção (di, da ficha técnica) e a justificativa editorial da curadoria (cu). Nada inventado:
 // sem ficha, sem direção; o texto editorial é o que já está escrito em _curadoria.js.
 const direcao = (t) => ((TEC[t] || {}).di || '').trim();
@@ -29,7 +29,7 @@ export function porQue(t) {
   const f = FICHAS[t] || {}; const cl = (f.cl || '').trim(), pq = (f.pq || '').trim();
   return [cl && cap(cl) + '.', pq && `Indicado para ${pq.replace(/^(quem|fãs)/i, (m) => m.toLowerCase())}.`].filter(Boolean).join(' ') || c[3] || '';
 }
-// Plano V5 (11/12/2026): ex = emoção e pm = premissa que o ingresso mostra no bloco de convergência (com o Grau de feijão).
+// Plano V5 (11/12/2026): ex = emoção e pm = premissa que o ingresso mostra no bloco de convergência (com o Grau de Feijão).
 const card = (d, ans) => { const c = cur(d[0]); return { ...filmCard(d, c), fe: grauPublico(d[0]), di: direcao(d[0]), cu: porQue(d[0]), ...eixos(d[0], ans) }; };
 const ticket = (d, why, picks, extra = {}, ans) => json({ film: card(d, ans), why, picks, ...extra });
 // Vários ingressos (as 3 indicações da trilha). film/why continuam com o 1º, para telas antigas abertas.
@@ -175,7 +175,7 @@ export const onRequestPost = async ({ request, env }) => {
 // ---------- Plano V5 (11/12/2026): resgate do 2º e do 3º ingresso ----------
 // POST { resgate: 2|3, ajuste: { k: 'manter'|'feijao'|'emocao'|'livre', d, s, txt } }. O 3º sempre fecha a maratona com contraste.
 // Só troca o lugar reservado (conv_id 'trilha:N:p'); se outra aba já resgatou, devolve o que está gravado. Nunca gasta nada a mais.
-// 12/12/2026 (André, funil da Maratona): o 2º sai do Chat em 2 seções (k 'chat': texto livre + afinação de Grau de feijão '+'/'-'/'='
+// 12/12/2026 (André, funil da Maratona): o 2º sai do Chat em 2 seções (k 'chat': texto livre + afinação de Grau de Feijão '+'/'-'/'='
 // ou tempo 'c'/'m'/'l') e o 3º sai dos Filtros (POST { resgate: 3, filtros: { p, e, g } } devolve só a quantidade da seleção;
 // com escolha: i, revela e grava o i-ésimo). { resgate: 2, ler: 'texto' } só diz o que o curador entendeu (não grava nada).
 const AJ_K = ['manter', 'feijao', 'emocao', 'livre', 'chat'];

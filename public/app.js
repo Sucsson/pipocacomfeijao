@@ -46,7 +46,7 @@ let DESC = new Map();
 let AVF = ''; // dentro de "avaliados": '' todos, 'bom' 👍, 'ruim' 👎
 const KEEP = new Set();
 const FULL = () => !!SESSION && !!(ME.admin || ME.active); // 12/12/2026 (vídeo de teste): sem sessão nunca é o modo assinante (estado salvo de outra conta não vale)
-// Filtro da curadoria por Grau de feijão: faixas 1–3, 4–6, 7–8, 9–10 (só filmes com grau publicado)
+// Filtro da curadoria por Grau de Feijão: faixas 1–3, 4–6, 7–8, 9–10 (só filmes com grau publicado)
 const GF_FX = { 1: [1, 3], 4: [4, 6], 7: [7, 8], 9: [9, 10] };
 const gfFaixa = (d, v) => { const g = +d[22] || 0, f = GF_FX[v]; return !!f && g >= f[0] && g <= f[1]; };
 // Classificação indicativa: o site mostra SÓ o selo 18 (d[23] = '18' quando confirmado no Brasil). As outras faixas, a pessoa pergunta ao chat.
@@ -355,14 +355,14 @@ const STAR = (w) => `<svg class="ic star${w < 20 ? ' sm' : ''}" viewBox="0 0 24 
 const TICK = '<svg class="tick" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const LBL = { bom: THUMB.replace('width="20" height="20"', 'width="14" height="14"'), ruim: THUMB.replace('width="20" height="20"', 'width="14" height="14" style="transform:scaleY(-1)"') };
 
-// Grau de feijão (d[22], 1 a 10): o quanto o filme foge do convencional. Não é nota de qualidade. 0 = ainda não revisado (não aparece).
-const GF_TIP = 'Grau de feijão: o quanto o filme foge do cinema convencional (1 = mais perto do comum, 10 = extremamente inesperado). Não é nota de qualidade.';
+// Grau de Feijão (d[22], 1 a 10): o quanto o filme foge do convencional. Não é nota de qualidade. 0 = ainda não revisado (não aparece).
+const GF_TIP = 'Grau de Feijão: o quanto o filme foge do cinema convencional (1 = mais perto do comum, 10 = extremamente inesperado). Não é nota de qualidade.';
 // Mascote do feijão: grão vinho em formato de rim, com o "olhinho" claro na curva, olhos grandes e sorriso de lado
 const BEAN = '<svg class="bean" viewBox="0 0 40 48" aria-hidden="true"><defs><radialGradient id="bnG" cx="32%" cy="26%" r="80%"><stop offset="0" stop-color="#c7484a"/><stop offset=".5" stop-color="#932328"/><stop offset="1" stop-color="#561015"/></radialGradient><radialGradient id="bnH" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#fff3df"/><stop offset="1" stop-color="#e7c9a8"/></radialGradient></defs><path d="M19.5 2.5C29.5 2.5 36 9 35.2 16.8c-.4 3.8-3.6 5.6-4.2 8.2-.6 2.7 3.4 5 3.4 10.3C34.4 42.2 28 46 19.6 46 9.8 46 4.2 38.6 4.2 25 4.2 11.2 9.6 2.5 19.5 2.5z" fill="url(#bnG)" stroke="#3d0a0d" stroke-width="1.3" stroke-linejoin="round"/><ellipse cx="30.6" cy="25.2" rx="1.9" ry="4" transform="rotate(8 30.6 25.2)" fill="url(#bnH)" stroke="#5a1014" stroke-width=".8"/><path d="M30.9 22.4v5.6" stroke="#9a5a4a" stroke-width=".7" stroke-linecap="round"/><path d="M10.2 12.5c1.8-4 5-6.2 8.8-6.5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" opacity=".38"/><circle cx="9.1" cy="16.6" r="1.2" fill="#fff" opacity=".38"/><path d="M10.4 15.2c1.7-1.5 3.9-1.8 5.8-.8M20.6 13.6c1.9-1.1 4-1 5.6.4" fill="none" stroke="#2b0608" stroke-width="1.5" stroke-linecap="round"/><ellipse cx="13.6" cy="20.4" rx="3.6" ry="3.9" fill="#fff8ec"/><ellipse cx="23.4" cy="19.6" rx="3.6" ry="3.9" fill="#fff8ec"/><circle cx="14.6" cy="21" r="2" fill="#2b0608"/><circle cx="24.4" cy="20.2" r="2" fill="#2b0608"/><circle cx="15.3" cy="20.2" r=".7" fill="#fff"/><circle cx="25.1" cy="19.4" r=".7" fill="#fff"/><ellipse cx="9.8" cy="27" rx="2.6" ry="1.5" fill="#ff7a7a" opacity=".35"/><ellipse cx="26.6" cy="26.2" rx="2.4" ry="1.4" fill="#ff7a7a" opacity=".35"/><path d="M13.8 28.2c3 2.4 7.6 2.4 10.6-.8" fill="none" stroke="#2b0608" stroke-width="1.6" stroke-linecap="round"/><path d="M23.6 26.6l1.6.9" stroke="#2b0608" stroke-width="1.3" stroke-linecap="round"/></svg>';
-// Selo do Grau de feijão: mascote + nota + medidor de 10 grãos (sem texto: o mascote já diz o que é)
+// Selo do Grau de Feijão: mascote + nota + medidor de 10 grãos (sem texto: o mascote já diz o que é)
 const grauHTML = (d) => { const g = +d[22] || 0; if (!(g >= 1 && g <= 10)) return '';
   const lv = g >= 9 ? 'h' : g >= 6 ? 'm' : 'l';
-  return `<span class="gf g${lv}" title="${GF_TIP}" aria-label="Grau de feijão ${g} de 10"><span class="bw">${BEAN}</span><span class="gn"><b>${g}</b>/10</span><span class="gb" aria-hidden="true">${Array.from({ length: 10 }, (_, i) => `<i${i < g ? ' class="on"' : ''}></i>`).join('')}</span></span>`; };
+  return `<span class="gf g${lv}" title="${GF_TIP}" aria-label="Grau de Feijão ${g} de 10"><span class="bw">${BEAN}</span><span class="gn"><b>${g}</b>/10</span><span class="gb" aria-hidden="true">${Array.from({ length: 10 }, (_, i) => `<i${i < g ? ' class="on"' : ''}></i>`).join('')}</span></span>`; };
 function item(d, muralArg) { const mural = muralArg === true; // mural: o 💬 leva à página do filme (o painel abre só na lista principal)
   const x = st(d), k = esc(d[0]), fav = FAV.has(d[0]);
   const SAVEB = `<button type="button" class="save" data-v="salvar" aria-pressed="${SV.has(d[0])}" aria-label="${SV.has(d[0]) ? 'Salvo na lista. Tocar para remover' : 'Salvar na lista'}">${SV.has(d[0]) ? TICK : 'Salvar'}</button>`;
@@ -545,7 +545,7 @@ function showQuota() {
 // ---------- 12/12/2026 (André, funil da Maratona + diretrizes visuais): página da conta grátis ----------
 // O ingresso é uma MOLDURA de conquista em volta do CARD ORIGINAL do filme: numeração (01 · 02 · 03), origem (QUIZ · CHAT ·
 // FILTROS) e estado (Disponível · Em descoberta · Resgatado). Cada etapa usa a ferramenta original do site: o 2º sai no chat
-// (Pergunte ao PCF) e o 3º na barra de filtros (Premissa · Emoção · Grau de feijão), com um passo a passo no próprio lugar.
+// (Pergunte ao PCF) e o 3º na barra de filtros (Premissa · Emoção · Grau de Feijão), com um passo a passo no próprio lugar.
 const MTOOL = ['Quiz', 'Chat', 'Filtros'];
 const MTOOL_I = ['🧩', '💬', '🎛️']; // 12/12/2026: ícone de cada ferramenta no cabeçalho do ingresso
 const MSTAT = { disp: 'Disponível', desc: 'Em descoberta', resg: 'Resgatado', bloq: 'Bloqueado' };
@@ -765,11 +765,11 @@ async function mcLer(txt) {
   const ent = Array.isArray(j.entendi) ? j.entendi : [], f1 = (LS.get(QIND_K(), null) || [])[0] || {}, g = +f1.fe || 0;
   MCHAT.ent = ent; chSay('a', ent.length ? `Entendi: ${esc(ent.join(' · '))}.` : 'Anotado! Vou buscar algo nessa linha.');
   if (j.feijao) { chSay('a', 'Para refinar a busca: quanto tempo você tem para este filme?'); mcChips([['tc', '⏱️ Até 1h30'], ['tm', '🕑 Até 2h'], ['tl', '🌙 Sem pressa']]); return; }
-  chSay('a', `Para refinar a busca: ${g ? `seu 1º filme tem Grau de feijão ${g}. ` : ''}Quanto você quer fugir do convencional desta vez?`);
+  chSay('a', `Para refinar a busca: ${g ? `seu 1º filme tem Grau de Feijão ${g}. ` : ''}Quanto você quer fugir do convencional desta vez?`);
   mcChips([['f=', '🫘 Na mesma medida'], ['f-', '🥄 Mais perto do convencional'], ['f+', '🌶️ Mais fora do comum']]);
 }
 // 13/12/2026 (André): a pessoa escreve 3 vezes antes de o ingresso 02 ser revelado: (1) o que quer assistir, (2) o refinamento
-// (Grau de feijão ou tempo) e (3) o que quer evitar ou um filme que amou. Só então o curador escolhe.
+// (Grau de Feijão ou tempo) e (3) o que quer evitar ou um filme que amou. Só então o curador escolhe.
 const C2_EVITA = ['Nada a evitar', 'Sem sustos', 'Nada muito pesado', 'Nada muito longo'];
 async function mcEscolhe(v, label, livre) {
   if (!MCHAT || MCHAT.busy) return;
@@ -814,13 +814,13 @@ function mcFim() { if (!MCHAT) return; MCHAT = null; MDESC = -1; dChat.classList
 setTimeout(() => dChat.addEventListener('close', mcFim), 0);
 
 // ---------- 3º ingresso: na barra de filtros ORIGINAL, com passo a passo no próprio lugar ----------
-// Premissa (select #prem) → Emoção (#sent) → Grau de feijão (#feij). Depois, a seleção em cards originais borrados; a pessoa
+// Premissa (select #prem) → Emoção (#sent) → Grau de Feijão (#feij). Depois, a seleção em cards originais borrados; a pessoa
 // toca um, ele se revela no design original, dentro da moldura 03 · FILTROS, e vai para a Maratona.
 var MFIL = null, MF_CASA = null;
 const MF_G = { 1: 'b', 4: 'm', 7: 'a', 9: 'x' };
 const MF_STEP = [['Premissas', 'Que tipo de história você quer encontrar?', 'Nove famílias de ideias que organizam os filmes pelo conceito central da história.'],
   ['Emoções', 'O que você quer sentir?', 'Doze estados que traduzem a experiência que cada filme proporciona.'],
-  ['Grau de feijão', 'O quanto você quer fugir do convencional?', 'De 1 a 10: do familiar ao completamente fora do convencional.']];
+  ['Grau de Feijão', 'O quanto você quer fugir do convencional?', 'De 1 a 10: do familiar ao completamente fora do convencional.']];
 const mfSel = () => [selPr, selS, selGf];
 function mfStart() {
   if (!SESSION) { openTrilha(); return; }
@@ -1148,7 +1148,7 @@ async function shImage(d) {
   tl.forEach((l) => { y += LH; const m = d[4] ? l.lastIndexOf(` (${d[4]})`) : -1;
     if (m >= 0 && m + (` (${d[4]})`).length === l.length) { c.font = `600 ${26 * S}px ${SERIF}`; c.fillStyle = INK; const a = l.slice(0, m); c.fillText(a, X + P, y); const w = c.measureText(a + ' ').width; c.font = `500 ${26 * S}px ${SERIF}`; c.globalAlpha = 0.75; c.fillText(`(${d[4]})`, X + P + w, y); c.globalAlpha = 1; }
     else { c.font = `600 ${26 * S}px ${SERIF}`; c.fillStyle = INK; c.fillText(l, X + P, y); } });
-  // 13/12/2026 (André): como no card do site, título original à esquerda e Grau de feijão à direita, na mesma linha (sem moldura)
+  // 13/12/2026 (André): como no card do site, título original à esquerda e Grau de Feijão à direita, na mesma linha (sem moldura)
   let gRow = 0;
   if (orig || hasG) { y += 34 * S; gRow = y; }
   if (hasG) {
@@ -1597,14 +1597,14 @@ document.addEventListener('click', (e) => {
   const a = e.target.closest('a[data-onde]'); if (!a) return;
   e.preventDefault(); openOnde(a.dataset.onde);
 });
-// ---------- ✏️ Sugerir correção (08/12/2026): Grau de feijão, classificação indicativa ou onde assistir ----------
+// ---------- ✏️ Sugerir correção (08/12/2026): Grau de Feijão, classificação indicativa ou onde assistir ----------
 // Vai para a fila do Painel (Catálogo › Correções); nada muda no site sem a curadoria conferir.
 const dCorr = $('dCorr'); let CR = { t: '', k: '' };
 const CR_CI = [['L', 'L · Livre'], ['10', '10 anos'], ['12', '12 anos'], ['14', '14 anos'], ['16', '16 anos'], ['18', '18 anos'], ['NC', 'Não foi classificado no Brasil']];
 function crFields() {
   document.querySelectorAll('#dCorr [data-ck]').forEach((b) => b.setAttribute('aria-checked', String(b.dataset.ck === CR.k)));
   const d = (D || []).find((x) => x[0] === CR.t) || (PICK && PICK[0] === CR.t ? PICK : null), g = d ? +d[22] || 0 : 0;
-  $('crF').innerHTML = CR.k === 'grau' ? `<p class="cnow">Hoje: ${g ? '🫘 ' + g + '/10' : 'ainda sem Grau de feijão publicado'}. O grau mede o quanto o filme foge do convencional, não se ele é bom.</p><label class="lb" for="crV">Que Grau de feijão ele merece?</label><select id="crV"><option value="">Escolha</option>${Array.from({ length: 10 }, (_, i) => `<option value="${i + 1}">${i + 1}/10${i === 0 ? ' · mais perto do convencional' : i === 9 ? ' · extremamente inesperado' : ''}</option>`).join('')}</select>`
+  $('crF').innerHTML = CR.k === 'grau' ? `<p class="cnow">Hoje: ${g ? '🫘 ' + g + '/10' : 'ainda sem Grau de Feijão publicado'}. O grau mede o quanto o filme foge do convencional, não se ele é bom.</p><label class="lb" for="crV">Que Grau de Feijão ele merece?</label><select id="crV"><option value="">Escolha</option>${Array.from({ length: 10 }, (_, i) => `<option value="${i + 1}">${i + 1}/10${i === 0 ? ' · mais perto do convencional' : i === 9 ? ' · extremamente inesperado' : ''}</option>`).join('')}</select>`
     : CR.k === 'classind' ? `<label class="lb" for="crV">Qual é a classificação indicativa certa no Brasil?</label><select id="crV"><option value="">Escolha</option>${CR_CI.map(([v, l]) => `<option value="${v}">${l}</option>`).join('')}</select>`
     : CR.k === 'onde' ? `<label class="lb" for="crV">Em qual streaming você viu o filme?</label><input id="crV" maxlength="60" autocomplete="off" placeholder="Ex.: MUBI, Prime Video, Looke"><label class="lb" for="crTp">Como está disponível?</label><select id="crTp"><option value="assinatura">Na assinatura</option><option value="aluguel">Para alugar</option><option value="compra">Para comprar</option><option value="gratis">Grátis</option></select>`
     : '<p class="cnow">Escolha acima o que você quer corrigir.</p>';
@@ -1755,7 +1755,7 @@ dChat.addEventListener('close', () => { unlockPage(); fabModo(); });
 // Aviso do chat na conta grátis sem indicação pelo chat: depende de onde a pessoa está na Maratona.
 function chPayHTML() {
   const P = PK();
-  if (P.pend === 1) return '<p><b>Seu 2º ingresso já saiu pelo Chat.</b> O 3º sai pelos Filtros: você cruza Premissa, Emoção e Grau de feijão e escolhe o seu filme.</p><button type="button" class="ok wide" data-mfgo>🎟️ Resgatar terceiro ingresso</button>';
+  if (P.pend === 1) return '<p><b>Seu 2º ingresso já saiu pelo Chat.</b> O 3º sai pelos Filtros: você cruza Premissa, Emoção e Grau de Feijão e escolhe o seu filme.</p><button type="button" class="ok wide" data-mfgo>🎟️ Resgatar terceiro ingresso</button>';
   return '<p><b>Sua Maratona está completa.</b> Conversar com o curador sempre que quiser faz parte do Acervo Completo, com o catálogo inteiro e os filtros.</p><button type="button" class="ok wide" data-paywall>⭐ Conhecer a assinatura · mensal ou anual</button>';
 }
 document.addEventListener('click', (e) => { if (e.target.closest('[data-mfgo]')) { e.preventDefault(); if (dChat.open) dChat.close(); maraVer(); setTimeout(() => mfStart(), 300); } });
@@ -2075,13 +2075,13 @@ function pfResumoHTML(R) {
   return '<div class="pfvis">'
     + sec('Premissas favoritas', R.prem.map((t) => chip(t)).join(''))
     + sec('Emoções principais', R.emo.map(([t, n]) => chip(t, `<i class="pfint3" aria-label="intensidade ${n} de 3">${'•'.repeat(n)}<s>${'•'.repeat(3 - n)}</s></i>`)).join(''))
-    + sec('Seu Grau de feijão', R.grau ? `<span class="pfchip pfgrau">${esc(R.grau)}</span>` : '')
+    + sec('Seu Grau de Feijão', R.grau ? `<span class="pfchip pfgrau">${esc(R.grau)}</span>` : '')
     + sec('O que você evita', R.evita.map((t) => `<span class="pftag">${esc(t)}</span>`).join(''))
     + sec('Filmes que definem seu gosto', vis.map((t) => `<span class="pfpil">🎬 ${esc(t)}</span>`).join('') + (fl.length > 3 ? `<button type="button" class="pfmais" data-pfmais>${PFMAIS ? 'ver menos' : '+ ver mais'}</button>` : ''))
     + '</div>';
 }
 // Imagem para compartilhar (13/12/2026, André): no molde dos cards do Pipoca com Feijão: faixa da premissa com a cor dela, picote
-// com chanfros, @nome, análise em 2 linhas, Grau de feijão com a fileira de feijões, emoções, o que evita e filmes. Personalizável:
+// com chanfros, @nome, análise em 2 linhas, Grau de Feijão com a fileira de feijões, emoções, o que evita e filmes. Personalizável:
 // premissa da faixa, tema claro ou escuro e o que aparece. 4:5 (feed/WhatsApp) ou 9:16 (Stories), PNG 1080 px.
 async function pfImagem(R, fmt, o = {}) {
   const W = 1080, H = fmt === 'story' ? 1920 : 1350, c = document.createElement('canvas'); c.width = W; c.height = H; const x = c.getContext('2d');
@@ -2687,12 +2687,12 @@ const TQ = [
     br: (l) => `${l}. Anotado.`, b: { k: 'Descoberta personalizada', h: 'Começamos pelo que você quer sentir.', p: 'Chega de perder tempo navegando entre catálogos sem conseguir decidir. Aqui, a indicação parte do seu gosto, das suas sensações e do que você espera do filme.' } },
   { k: 'A ideia', q: 'Que tipo de ideia te fisga?', o: [['E', '📦', 'E se…?', 'uma pergunta improvável vira filme'], ['T', '⏳', 'Tempo fora de ordem'], ['R', '🚪', 'Realidades alternativas'], ['M', '⛵', 'Mundos imaginários'], ['I', '🎭', 'Jogos de identidade'], ['X', '🎈', 'O impossível acontece'], ['S', '🧪', 'Experimentos psicológicos'], ['*', '🎲', 'Me surpreenda']],
     br: (l) => (l === 'Me surpreenda' ? 'Surpresa é com a gente.' : `${l}: ótima escolha.`), b: { k: 'Curadoria fora do óbvio', h: 'É exatamente isso que a gente garimpa.', p: 'Nossa curadoria vai além dos filmes populares para encontrar histórias que talvez nunca aparecessem na sua busca convencional.', v: '<span>📦 mais de 500 filmes</span> · <span>🌍 mais de 40 países</span> · <span>🧭 9 tipos de premissa</span>' } },
-  // 11/12/2026 (briefing, seção 3): convencional × experimental, pelo Grau de feijão (antes: "Quanta tensão você topa hoje?")
-  { k: 'Grau de feijão', q: 'Qual Grau de feijão você quer hoje?', dica: 'Quanto maior o Grau de feijão, mais fora do comum', o: [['c', '🥄', 'Grau de feijão baixo', 'algo mais perto do que você conhece'], ['e', '🫘', 'Na medida', 'um pouco fora do comum'], ['x', '🌶️', 'Grau de feijão alto', 'o mais estranho possível']],
+  // 11/12/2026 (briefing, seção 3): convencional × experimental, pelo Grau de Feijão (antes: "Quanta tensão você topa hoje?")
+  { k: 'Grau de Feijão', q: 'Qual Grau de Feijão você quer hoje?', dica: 'Quanto maior o Grau de Feijão, mais fora do comum', o: [['c', '🥄', 'Grau de Feijão baixo', 'algo mais perto do que você conhece'], ['e', '🫘', 'Na medida', 'um pouco fora do comum'], ['x', '🌶️', 'Grau de Feijão alto', 'o mais estranho possível']],
     br: () => 'Cada um tem seu limite, e a gente respeita.', b: { k: 'Ingresso 02 · Chat', h: 'O próximo filme sai de uma conversa.', p: 'Depois deste quiz, seu 2º ingresso vem do Chat: você conta o que quer assistir agora e a curadoria encontra o filme para a sua Maratona.', v: '<span class="bub me">Quero algo para dar risada</span><span class="bub">Entendi: para dar boas risadas. Vamos refinar?</span>' } },
   // 11/12/2026 (briefing do funil): no lugar de "Com quem você vai assistir?", as restrições (várias respostas; letras de functions/_trilha.js)
   { k: 'Evitar', q: 'Tem algo que você prefere evitar?', multi: 5, so: 'n', dica: 'Marque quantas quiser', o: [['t', '😱', 'Sustos e terror'], ['v', '🩸', 'Violência pesada'], ['l', '🐢', 'Ritmo lento'], ['h', '🎨', 'Animação'], ['o', '📼', 'Filmes antigos', 'antes de 1970'], ['n', '✅', 'Topo tudo']],
-    br: () => 'Anotado. A curadoria respeita.', b: { k: 'Ingresso 03 · Filtros', h: 'E o terceiro, do seu jeito.', p: 'No 3º ingresso, você cruza Premissa, Emoção e Grau de feijão e escolhe o seu filme entre os que combinam com tudo isso.', v: '<span>📦 Premissa</span> · <span>🎭 Emoção</span> · <span>🫘 Grau de feijão</span>' } },
+    br: () => 'Anotado. A curadoria respeita.', b: { k: 'Ingresso 03 · Filtros', h: 'E o terceiro, do seu jeito.', p: 'No 3º ingresso, você cruza Premissa, Emoção e Grau de Feijão e escolhe o seu filme entre os que combinam com tudo isso.', v: '<span>📦 Premissa</span> · <span>🎭 Emoção</span> · <span>🫘 Grau de Feijão</span>' } },
   { k: 'Época', q: 'Clássicos ou novidades?', o: [['c', '🎞️', 'Clássicos', 'antes de 2000'], ['m', '📀', 'Dos anos 2000 a 2015'], ['n', '✨', 'Recentes', 'de 2016 para cá'], ['x', '🎬', 'Tanto faz']],
     br: () => 'Toda época tem suas histórias.', b: { k: 'Bastidores e curiosidades', h: 'E por trás de cada filme também.', p: 'Curiosidades de produção, elenco e direção para você conhecer o filme por outro ângulo. Sempre sem spoilers.', v: '🎬 <b>Bastidores</b> · uma curiosidade por filme, direto ao ponto' } },
   { k: 'Origem', q: 'De onde vem seu próximo filme?', o: [['b', '🌎', 'Brasil e América Latina'], ['u', '🇺🇸', 'Estados Unidos'], ['o', '🌍', 'Outros países'], ['x', '🗺️', 'Tanto faz']],
@@ -2700,15 +2700,15 @@ const TQ = [
   { k: 'Tempo', q: 'Quanto tempo você tem?', o: [['c', '⏱️', 'Até 1h30'], ['m', '🕑', 'Até 2h'], ['l', '🌙', 'A noite toda']],
     br: () => 'Pronto: agora é com a curadoria.', b: { k: 'Um universo para explorar', h: 'Encontrar um bom filme é só o começo.', p: 'No Pipoca com Feijão, você descobre novas histórias, conhece outras perspectivas e encontra motivos para continuar explorando o cinema.', v: '🎟️ Seu 1º ingresso sai agora, escolhido pelas suas respostas' } },
 ];
-// 13/12/2026 (André): na pergunta do Grau de feijão, cada opção mostra o contador de feijões preenchido até o topo da faixa (3 · 6 · 10)
+// 13/12/2026 (André): na pergunta do Grau de Feijão, cada opção mostra o contador de feijões preenchido até o topo da faixa (3 · 6 · 10)
 const TR_FX = { c: [1, 3], e: [4, 6], x: [7, 10] };
-const trFeij = (c) => { const f = TR_FX[c]; if (!f) return ''; return `<span class="trfj" aria-label="Grau de feijão de ${f[0]} a ${f[1]}">${Array.from({ length: 10 }, (_, k) => `<i class="${k + 1 <= f[1] ? 'on' : ''}" style="--k:${k}"></i>`).join('')}<b>${f[0]} a ${f[1]}</b></span>`; };
+const trFeij = (c) => { const f = TR_FX[c]; if (!f) return ''; return `<span class="trfj" aria-label="Grau de Feijão de ${f[0]} a ${f[1]}">${Array.from({ length: 10 }, (_, k) => `<i class="${k + 1 <= f[1] ? 'on' : ''}" style="--k:${k}"></i>`).join('')}<b>${f[0]} a ${f[1]}</b></span>`; };
 const dTrilha = $('dTrilha'), trBody = $('trBody');
 // 11/12/2026 (Plano de execução do funil, 5.2): microtexto de progresso em cada pergunta.
 // Plano V5 (11/12/2026): o microtexto mostra a convergência acontecendo (Emoção na 1ª, Premissa na 2ª, Feijão na 3ª).
-const TRMIC = ['', 'Mapeando a emoção que você quer sentir agora…', 'Cruzando premissas como E se…?, Experimentos psicológicos e Realidades alternativas no acervo curado…', 'Calibrando seu Grau de feijão, do baixo ao extremo…', 'Respeitando o que você prefere evitar…', 'Afinando a época e a origem do seu filme…', 'Convergindo Premissa, Emoção e Grau de feijão para extrair a indicação mais próxima de você…'];
+const TRMIC = ['', 'Mapeando a emoção que você quer sentir agora…', 'Cruzando premissas como E se…?, Experimentos psicológicos e Realidades alternativas no acervo curado…', 'Calibrando seu Grau de Feijão, do baixo ao extremo…', 'Respeitando o que você prefere evitar…', 'Afinando a época e a origem do seu filme…', 'Convergindo Premissa, Emoção e Grau de Feijão para extrair a indicação mais próxima de você…'];
 // Os três eixos acendem conforme as perguntas 1 (Emoção), 2 (Premissa) e 3 (Feijão) são respondidas.
-const trEixos = () => `<p class="trax" aria-label="Eixos da curadoria">${[['Emoção', 0], ['Premissa', 1], ['Grau de feijão', 2]].map(([l, i]) => `<span class="${TR.a[i] && (TR.ph !== 'q' || i < TR.i) ? 'on' : ''}">${TR.a[i] && (TR.ph !== 'q' || i < TR.i) ? '✓ ' : ''}${l}</span>`).join('<i>+</i>')}</p>`;
+const trEixos = () => `<p class="trax" aria-label="Eixos da curadoria">${[['Emoção', 0], ['Premissa', 1], ['Grau de Feijão', 2]].map(([l, i]) => `<span class="${TR.a[i] && (TR.ph !== 'q' || i < TR.i) ? 'on' : ''}">${TR.a[i] && (TR.ph !== 'q' || i < TR.i) ? '✓ ' : ''}${l}</span>`).join('<i>+</i>')}</p>`;
 // Curadoria, não streaming (alinhar a expectativa junto dos ingressos).
 const TRNOTE = '<p class="trnote">🎬 Somos uma curadoria: mostramos em quais plataformas oficiais cada filme está. Não exibimos os filmes aqui.</p>';
 // Respostas: uma parte por pergunta ("re-T-l-tv-c-x-m"); a pergunta 1 aceita até 2 e a 4, várias. As 7 letras antigas continuam valendo.
@@ -2766,7 +2766,7 @@ function trDraw() {
   } else if (TR.ph === 'plat') {
     h = '<p class="trk">Antes dos outros 2 ingressos</p><h3 class="trq">Como o Pipoca com Feijão funciona</h3><ul class="trplat">'
       + '<li><i aria-hidden="true">🎬</i><span><b>Curadoria fora do óbvio</b>Mais de 500 filmes de mais de 40 países, escolhidos a dedo. Não é lista de populares.</span></li>'
-      + '<li><i aria-hidden="true">🫘</i><span><b>Grau de feijão</b>De 1 a 10, o quanto cada filme foge do convencional. Não é nota de qualidade.</span></li>'
+      + '<li><i aria-hidden="true">🫘</i><span><b>Grau de Feijão</b>De 1 a 10, o quanto cada filme foge do convencional. Não é nota de qualidade.</span></li>'
       + '<li><i aria-hidden="true">▶️</i><span><b>Onde assistir</b>Mostramos em quais plataformas oficiais o filme está. Não exibimos os filmes aqui.</span></li>'
       + '<li><i aria-hidden="true">⭐</i><span><b>E para quem assina</b>O catálogo completo, um curador no chat e o seu Perfil Cinematográfico.</span></li></ul>'
       + '<button type="button" class="trgo gold" data-prv="resgate">Resgatar os outros 2 ingressos ›</button>';
@@ -2785,7 +2785,7 @@ function trDraw() {
   } else if (TR.ph === 'err') {
     h = `<p class="trk">Ops</p><h3 class="trq">${esc(TR.err || 'Não consegui revelar agora.')}</h3>${TR.pay ? paywallHTML() : '<button type="button" class="trgo" data-retry>Tentar de novo</button>'}`;
   } else if (TR.ph === 'load2') {
-    h = `<p class="trk">Ingresso ${TR.nres} de 3 · ${TR.nres === 3 ? 'Filtros' : 'Chat'}</p><h3 class="trq">${TR.nres === 3 ? 'Revelando o seu ingresso' : 'Encontrando o seu próximo filme'}</h3>${TR.nres === 2 ? trMinis() : ''}<div class="cvb cur typing" aria-label="Escolhendo"><i></i><i></i><i></i></div><p class="trsub">${TR.nres === 3 ? 'Abrindo o card que você escolheu…' : 'Cruzando o que você contou com Premissa, Emoção e Grau de feijão no acervo…'}</p>`;
+    h = `<p class="trk">Ingresso ${TR.nres} de 3 · ${TR.nres === 3 ? 'Filtros' : 'Chat'}</p><h3 class="trq">${TR.nres === 3 ? 'Revelando o seu ingresso' : 'Encontrando o seu próximo filme'}</h3>${TR.nres === 2 ? trMinis() : ''}<div class="cvb cur typing" aria-label="Escolhendo"><i></i><i></i><i></i></div><p class="trsub">${TR.nres === 3 ? 'Abrindo o card que você escolheu…' : 'Cruzando o que você contou com Premissa, Emoção e Grau de Feijão no acervo…'}</p>`;
   } else if (TR.ph === 'ticket' && !TR.full && TR.pend) {
     if (!LS.get('pcf:trilhaAt', 0)) LS.set('pcf:trilhaAt', Date.now());
     h = trProgHTML();
@@ -2811,14 +2811,14 @@ const tkfbHTML = (t) => { const v = MK[t]; return `<div class="tkfb" data-t="${e
 // (O Anjo Exterminador, escolhido por ele). Sem botões nem avaliação; não é outra fonte de indicações grátis.
 const DEMO = { f: {"t": "O Anjo Exterminador (1962)", "o": "El ángel exterminador", "y": 1962, "c": "México", "g": "Drama, Comédia", "m": 95, "r": 8, "s": "Depois de um jantar chique, os convidados simplesmente não conseguem sair da sala, sem nenhum motivo aparente.", "p": "ES", "l": "", "a": null, "b": null, "fe": 9, "ex": "b", "pm": "E"}, why: ["Experimento psicológico", "um clássico", "cinema latino-americano"] };
 // Plano V5 (11/12/2026): bloco de convergência no ingresso: Premissa · Emoção · Feijão (faixas de functions/_trilha.js FAIXA).
-const FAIXA = (g) => (!g ? '' : g <= 3 ? 'Grau de feijão baixo' : g <= 6 ? 'Grau de feijão médio' : g <= 8 ? 'Grau de feijão alto' : 'Grau de feijão extremo'); // 11/12/2026 (André): sempre "Grau de feijão"
+const FAIXA = (g) => (!g ? '' : g <= 3 ? 'Grau de Feijão baixo' : g <= 6 ? 'Grau de Feijão médio' : g <= 8 ? 'Grau de Feijão alto' : 'Grau de Feijão extremo'); // 11/12/2026 (André): sempre "Grau de Feijão"
 const cvLbl = (f) => ({ pm: f.pm && PREM[f.pm] ? PREM[f.pm][1] : '', ex: f.ex && EXPN[f.ex] ? EXPN[f.ex] : '', fx: FAIXA(+f.fe || 0) });
 function cvHTML(f) {
   const L = cvLbl(f); if (!L.pm && !L.ex && !L.fx) return '';
-  return `<div class="tkcv" aria-label="Por que este filme: premissa, emoção e Grau de feijão"><span><small>Premissa</small>${esc(L.pm || '—')}</span><span><small>Emoção</small>${esc(L.ex || '—')}</span><span><small>Grau de feijão</small>${L.fx ? `${esc(L.fx.replace('Grau de feijão ', '').replace(/^./, (c) => c.toUpperCase()))} · ${+f.fe}` : '—'}</span></div>`;
+  return `<div class="tkcv" aria-label="Por que este filme: premissa, emoção e Grau de Feijão"><span><small>Premissa</small>${esc(L.pm || '—')}</span><span><small>Emoção</small>${esc(L.ex || '—')}</span><span><small>Grau de Feijão</small>${L.fx ? `${esc(L.fx.replace('Grau de Feijão ', '').replace(/^./, (c) => c.toUpperCase()))} · ${+f.fe}` : '—'}</span></div>`;
 }
 // 13/12/2026 (André): o ingresso de indicação (link /f/ que um amigo mandou) é especial: um ingresso na vertical, com a
-// mesma lógica do card do site (faixa da premissa, título, título original + Grau de feijão, sinopse, ficha) e que cabe
+// mesma lógica do card do site (faixa da premissa, título, título original + Grau de Feijão, sinopse, ficha) e que cabe
 // inteiro na tela, sem rolar. O canhoto de baixo leva ao quiz (ou ao acervo, para quem assina).
 // o ingresso cabe na tela: se passar da altura, a sinopse perde linhas (no mínimo 3, com reticências)
 function tkvCabe() {
@@ -2885,7 +2885,7 @@ const trResumo = () => `<div class="trres">${TQ.map((Q, i) => trLabel(i) ? `<spa
 const PREP = ['Interpretando suas preferências', 'Identificando estilos cinematográficos', 'Selecionando filmes compatíveis no acervo', 'Preparando seus ingressos'];
 function trPrepHTML() {
   const det = [[0, 2].map(trLabel).filter(Boolean).join(' · '), [1, 4, 5].map(trLabel).filter(Boolean).join(' · '), '', ''];
-  return `<p class="trk">Com base nas suas respostas</p><h3 class="trq">Estamos preparando sua próxima descoberta</h3><p class="trsub">Cruzando Premissa, Emoção e Grau de feijão no acervo para encontrar o encaixe mais próximo do seu momento…</p><ol class="trprep">${PREP.map((t, i) => `<li data-i="${i}"><b>${t}</b>${det[i] ? `<small>${esc(det[i])}</small>` : ''}</li>`).join('')}</ol>`;
+  return `<p class="trk">Com base nas suas respostas</p><h3 class="trq">Estamos preparando sua próxima descoberta</h3><p class="trsub">Cruzando Premissa, Emoção e Grau de Feijão no acervo para encontrar o encaixe mais próximo do seu momento…</p><ol class="trprep">${PREP.map((t, i) => `<li data-i="${i}"><b>${t}</b>${det[i] ? `<small>${esc(det[i])}</small>` : ''}</li>`).join('')}</ol>`;
 }
 // Os 2 primeiros passos só leem as respostas (acontecem de fato no navegador); o 3º fica aberto até o servidor responder.
 function trPrepRun() {
@@ -2931,7 +2931,7 @@ function trNextHTML(nf = 1) {
 }
 // ---------- 12/12/2026 (André, funil da Maratona): cada ingresso por uma ferramenta ----------
 // 1º pelo Quiz (trilha de 7 perguntas) → 2º pelo Chat (conversa em 2 seções: entender o momento e refinar) →
-// 3º pelos Filtros (Premissa · Emoção · Grau de feijão; seleção com cards borrados, a pessoa revela um) → conclusão e assinatura.
+// 3º pelos Filtros (Premissa · Emoção · Grau de Feijão; seleção com cards borrados, a pessoa revela um) → conclusão e assinatura.
 // A escolha é sempre do servidor (sem IA). Documento: docs/funil-maratona.md.
 const trF = () => TR.films || [];
 const trMinis = (fs = trF()) => `<div class="trminis">${fs.map((f, i) => { const L = cvLbl(f); return `<div class="trmini"><small>🎟️ ${i + 1}º ingresso · ${MTOOL[i] || ''}</small><b>${esc(base(f.t))}${f.y ? ` <i>(${f.y})</i>` : ''}</b><span>${[L.pm, L.ex, L.fx && `${L.fx} · ${+f.fe}`].filter(Boolean).map(esc).join(' · ')}</span></div>`; }).join('')}</div>`;
@@ -2940,7 +2940,7 @@ const C2_ATALHOS = ['Algo para dar boas risadas', 'Um filme que me faça pensar 
 function trAjTxt(f) {
   const a = f && f.aj; if (!a) return '';
   if (a.k === 'manter') return 'Mantive a sua linha e busquei outro título que conversa com o 1º.';
-  if (a.k === 'feijao') return 'Ajustei o Grau de feijão como você pediu.';
+  if (a.k === 'feijao') return 'Ajustei o Grau de Feijão como você pediu.';
   if (a.k === 'emocao') return 'Troquei a emoção e busquei uma premissa diferente da do 1º.';
   if (a.k === 'livre' || a.k === 'chat') return a.entendi && a.entendi.length ? `Encontrei pelo que você contou: ${a.entendi.join(' · ')}.` : 'Encontrei um título na linha do que você contou, sem repetir o 1º.';
   if (a.k === 'contraste') return 'Escolhi um contraste com os dois primeiros, para a maratona ter início, meio e virada.';
