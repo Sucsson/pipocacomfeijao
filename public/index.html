@@ -1906,6 +1906,7 @@ body.guest:not(.mfilt) .bar{display:none!important}
    não apaga mais o desenho. O picote (linha tracejada embaixo e os recortes laterais do card) continua e fica mais marcado. */
 .fa{--card:#fffaf0;--ink:#2a1a16;background:radial-gradient(90% 160% at 100% 0%,color-mix(in oklab,var(--c1) 44%,var(--card)) 0,color-mix(in oklab,var(--c1) 24%,var(--card)) 55%,color-mix(in oklab,var(--c2) 18%,var(--card)) 100%);border-bottom:2px dashed color-mix(in oklab,var(--c1) 55%,var(--ink))}
 .fa .fstar{background:#fff8e1}
+li:has(>.fa)>.fa{border-bottom:2px dashed color-mix(in oklab,var(--c1) 55%,var(--ink))} /* picote do celular: tracejado visível sobre o papel claro */
 .pick .fa{border-bottom:2px dashed color-mix(in oklab,var(--c1) 55%,var(--ink))}
 /* 12/12/2026 (vídeo de teste): no 3º ingresso a barra de filtros fica logo abaixo da Maratona (a lista de salvos e o Instagram saem durante o passo a passo) */
 body.mfilt header>.saved,body.mfilt header>.follow,body.mfilt header>.gx2{display:none!important}
@@ -2109,5 +2110,5 @@ body.mfilt header>.saved,body.mfilt header>.follow,body.mfilt header>.gx2{displa
 <p class="legal">Ao entrar, você concorda com os <a href="/termos.html" target="_blank">Termos de Uso e a Política de Privacidade</a>.</p>
 <p class="msg" id="lgMsg" role="status"></p>
 <div class="mdsp" aria-hidden="true"></div></dialog>
-<script type="module" src="/app.js?v=20261214l"></script>
+<script type="module" src="/app.js?v=20261214m"></script>
 </body></html>
