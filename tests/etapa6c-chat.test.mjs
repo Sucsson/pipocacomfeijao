@@ -124,8 +124,8 @@ r = await call({ messages: [{ role: 'user', content: 'quero uma indicação' }],
 ok(r.s === 200 && r.j.clarify && r.j.picks.used === 0 && /MODO CONTA GRÁTIS/.test(sys()), 'conta grátis: pergunta não gasta indicação');
 
 // 7. Interface e textos
-ok(/<h3>Pergunte ao PCF<\/h3>/.test(IDX) && /id="chMore"/.test(IDX) && /id="chHelp" hidden/.test(IDX) && /id="chWal"/.test(IDX), 'chat: título, dúvidas recolhidas e Carteira abaixo do saldo');
-ok(/id="chatShow"[^>]*><img src="\/cena\/fab-jao.webp(\?v=\d+)?"/.test(IDX) && /body\.nochat \.totop\{bottom:calc\(88px/.test(IDX) && /\.chatshow\{position:fixed;right:14px;bottom:calc\(20px/.test(IDX), 'chat escondido: o feijão logo abaixo da seta de voltar ao topo');
+ok(/<h3 class="chh"><img class="chcur"[^>]*>Pergunte ao PCF<\/h3>/.test(IDX) && /id="chMore"/.test(IDX) && /id="chHelp" hidden/.test(IDX) && /id="chWal"/.test(IDX), 'chat: título, dúvidas recolhidas e Carteira abaixo do saldo');
+ok(/id="chatShow"[^>]*><img src="\/cena\/fab-curador.webp(\?v=\d+)?"/.test(IDX) && /body\.nochat \.totop\{bottom:calc\(88px/.test(IDX) && /\.chatshow\{position:fixed;right:14px;bottom:calc\(20px/.test(IDX), 'chat escondido: o feijão logo abaixo da seta de voltar ao topo');
 ok(/k: k \|\| ''/.test(APP) && /j\.k != null/.test(APP), 'app manda e guarda o tipo de cada resposta (pergunta/indicação)');
 ok(/cada filme indicado pelo chat usa 1 crédito/.test(FDC_TEXT) && /Quero especificar mais/.test(FDC_TEXT) && /até 2 rodadas de perguntas/.test(FDC_TEXT), 'base do FDC explica a cobrança e o jeito de conversar');
 
