@@ -754,3 +754,4 @@ A Maratona (jornada dos 3 ingressos) é só o mecanismo de aquisição, coleta d
 - 13/12/2026: ingresso de indicação na horizontal (card do site à esquerda, canhoto dourado à direita com selo 'Para você', 'Indicação especial', feijão e Nº); título da página acima e convite do quiz abaixo; tudo cabe na tela.
 - 13/12/2026: canhoto dourado do ingresso de indicação sem o feijãozinho.
 - 13/12/2026: ingresso de indicação mostra o 'Por que indicamos' sempre na íntegra; para caber, a sinopse cede linhas (mín. 3) e, em tela baixa, a faixa da premissa encolhe.
+- 13/12/2026: Análise do curador depois da escolha: selo (Aprovado por você / Recusado / Sua versão) com Desfazer discreto e uma frase curta; sem a mensagem solta no pé.
