@@ -2114,7 +2114,9 @@ li>.fa .fwhy{bottom:18px}li>.fa.dupla .fwhy{bottom:17px}
 /* 12/12/2026 (André): no sorteio pelo meu gosto, o feijão sai de cima da premissa e fica ao lado do selo */
 .pick.gosto .pgrow{display:flex;align-items:center;gap:10px;margin:0 0 8px}
 .pick.gosto .pgrow .pgb{margin:0}
-.pick.gosto .pgrow .pgm{position:static;width:46px;height:46px;flex:none;margin:-8px 0}
+.pick.gosto .pgrow .pgm{position:static;width:auto;height:46px;flex:none;margin:-8px 0}
+/* 13/12/2026 (André): o curador segurando o ingresso no card do sorteio pelo gosto */
+.pick.gosto .pgrow{justify-content:space-between;align-items:flex-end}.pick.gosto .pgrow .pgm{height:104px;margin:-14px 2px -4px 0;filter:drop-shadow(0 6px 10px rgba(0,0,0,.3))}
 /* 12/12/2026 (André): os dois sorteios usam o mesmo design atual dos cards: cor da premissa nasce na faixa e esmaece a partir do picote;
    o sorteio pelo gosto não tem mais moldura própria (só o selo e o feijão) */
 .pick:not(.lock){--fdT:94px;background-image:linear-gradient(to bottom,
@@ -2849,5 +2851,5 @@ dialog.md.trilha.tramigo .mdx{position:absolute!important;z-index:6;background:#
 <p class="legal">Ao entrar, você concorda com os <a href="/termos.html" target="_blank">Termos de Uso e a Política de Privacidade</a>.</p>
 <p class="msg" id="lgMsg" role="status"></p>
 <div class="mdsp" aria-hidden="true"></div></dialog>
-<script type="module" src="/app.js?v=20261215l"></script>
+<script type="module" src="/app.js?v=20261215m"></script>
 </body></html>

@@ -794,3 +794,4 @@ A Maratona (jornada dos 3 ingressos) é só o mecanismo de aquisição, coleta d
 - 13/12/2026: o feijão do topo continua aparecendo na página de planos; subtítulo do topo logado um pouco menor (15px).
 - 13/12/2026: novo curador (busto de óculos e jaqueta, mandado pelo André): versão com balão "…" no botão flutuante do chat (public/cena/fab-curador.webp) e versão sem balão no cabeçalho do chat "Pergunte ao PCF" (public/cena/chat-curador.webp). O feijão do topo ainda é o antigo.
 - 13/12/2026: curador do chat atualizado (sobrancelha levantada, óculos mais grossos, contorno creme).
+- 13/12/2026: card do "Sortear pelo meu gosto": o curador de corpo inteiro segurando o ingresso (public/cena/curador-ingresso.webp), à direita do selo "Sorteio personalizado".
