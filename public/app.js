@@ -2072,9 +2072,9 @@ async function pfImagem(R, fmt, o = {}) {
   x.fillStyle = esc0 ? '#14110f' : mix(cor, .9); for (let k = M + 46; k < M + CW - 40; k += 20) { x.beginPath(); x.arc(k, py, 4.2, 0, 7); x.fill(); }
   const P0 = M + 58, PW0 = CW - 116;
   // faixa: rótulo e nomes das premissas
-  x.fillStyle = '#fff3df'; x.font = `800 26px ${CON}`; x.fillText('🎞️  MEU PERFIL CINEMATOGRÁFICO', P0, top0 + 70);
+  x.fillStyle = '#fff6e6'; x.font = `800 54px ${CON}`; { let tf = 54; while (x.measureText('MEU PERFIL CINEMATOGRÁFICO').width > CW - 300 && tf > 30) { tf -= 2; x.font = `800 ${tf}px ${CON}`; } } x.fillText('MEU PERFIL CINEMATOGRÁFICO', P0, top0 + 92);
   const nomes = [pk, ...R.premK.filter((z) => z !== pk)].slice(0, 2).map((z) => (PRM[z] || '').replace(/^\S+\s/, '').toUpperCase());
-  x.font = `800 48px ${CON}`; x.fillStyle = '#fff6e6'; let ny = top0 + BAND - 96; nomes.forEach((n, ix) => { x.font = ix ? `800 36px ${CON}` : `800 50px ${CON}`; x.fillStyle = ix ? 'rgba(255,240,215,.85)' : '#fff6e6'; x.fillText((ix ? '+ ' : '') + n, P0, ny); ny += ix ? 44 : 52; });
+  x.font = `800 48px ${CON}`; x.fillStyle = '#fff6e6'; let ny = top0 + BAND - 76; nomes.forEach((n, ix) => { x.font = ix ? `700 28px ${CON}` : `700 34px ${CON}`; x.fillStyle = ix ? 'rgba(255,240,215,.8)' : 'rgba(255,246,230,.92)'; x.fillText((ix ? '+ ' : '') + n, P0, ny); ny += ix ? 36 : 40; });
   const fyLim = top0 + CH - 150;
   const corpo = (S, desenha) => {
     x.save(); x.translate(P0, py + 96); x.scale(S, S); const P = 0, PW = PW0 / S; let y = 0;
