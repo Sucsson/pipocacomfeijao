@@ -12,6 +12,6 @@ ok(/Participar também rende créditos para conversar com o curador\./.test(comu
 ok(!/class="sugb"/.test(IDX) && /data-sugerir/.test(IDX), 'seção de sugestões do fim da página removida (o botão Sugerir continua para quem entra)');
 ok(/body\.visitor header:has\(>\.acctbar:not\(\.on\)\)\{grid-template-rows:[^}]*28px auto;/.test(IDX), 'celular: vão entre a trilha e a Comunidade PCF diminuído');
 ok(/<b>ASSINAR ACERVO COMPLETO<\/b>/.test(IDX) && /id="apoiar">⭐ ASSINAR ACERVO COMPLETO/.test(IDX) && !/ASSINAR AGORA/.test(IDX), 'botões com o texto ASSINAR ACERVO COMPLETO');
-ok(/class="md ap2" id="dApoio"/.test(IDX) && /<ul class="ben bgrid">/.test(IDX) && ((IDX.match(/<ul class="ben bgrid">[\s\S]*?<\/ul>/) || [''])[0].match(/<li[^>]*><i aria-hidden="true">/g) || []).length === 7 && /<h3>Acervo Completo<\/h3>/.test(IDX), 'card de assinatura moderno: cabeçalho com preço e 7 benefícios em cartões');
+ok(/class="md ap2" id="dApoio"/.test(IDX) && /<ul class="ben bgrid">/.test(IDX) && ((IDX.match(/<ul class="ben bgrid">[\s\S]*?<\/ul>/) || [''])[0].match(/<li[^>]*><i aria-hidden="true">/g) || []).length === 9 && /<h3>Acervo Completo<\/h3>/.test(IDX), 'card de assinatura moderno: cabeçalho com preço e 9 benefícios em cartões (13/12/2026: + perfil e resenhas)');
 ok(!/\$\('apoioT'\)\.hidden/.test(APP), 'o preço aparece também no paywall');
 console.log(`\n${pass} ok, ${fail} falharam`); if (fail) process.exit(1);
