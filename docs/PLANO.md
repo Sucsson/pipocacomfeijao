@@ -711,3 +711,4 @@ A Maratona (jornada dos 3 ingressos) é só o mecanismo de aquisição, coleta d
 - 12/12/2026: sorteio pelo meu gosto: feijão ao lado do selo Sorteio personalizado, fora da premissa.
 - 12/12/2026: os dois sorteios (aleatório e pelo meu gosto) usam o design atual dos cards: cor da premissa na faixa e fade a partir do picote; o pelo gosto mantém só o selo e o feijão, sem moldura dourada.
 - 13/12/2026 (vídeo de teste): ao resgatar, o ingresso é colado na moldura e a seta chama para o próximo; a caixa do próximo ingresso só abre ao tocar em Próximo: Chat/Filtros (ou no botão da vaga); no 3º, a barra de filtros sobe ao topo e a dica fica sempre visível (a tela não trava).
+- 13/12/2026: colagem do ingresso à vista: a página centraliza a moldura vazia (Seu ingresso vai aqui), o ingresso desce de cima da tela, é pressionado na moldura, o selo vira Resgatado com brilho e vibração; depois a seta chama para o próximo.
