@@ -1,5 +1,5 @@
 // Funil de aquisição e resgate da Maratona (12/12/2026, docs/funil-maratona.md): 1º ingresso pelo Quiz, 2º pelo Chat
-// (2 seções: entender o momento e refinar), 3º pelos Filtros (Premissa · Emoção · Grau de feijão, cards borrados),
+// (2 seções: entender o momento e refinar), 3º pelos Filtros (Premissa · Emoção · Grau de Feijão, cards borrados),
 // página da Maratona na conta grátis (3 vagas com a ferramenta de origem) e conclusão com a assinatura. Supabase simulado.
 import fs from 'fs';
 import { JSDOM } from 'jsdom';
@@ -73,17 +73,17 @@ for (const p of 'ETRAIXSDM') for (const e of T3.EMO12) for (const g of 'bmax') {
 }
 ok(combos === 432 && vazio === 0, 'as 432 combinações de filtros sempre têm seleção');
 ok(det, 'mesmos filtros = mesma seleção, na mesma ordem (a escolha do card vale entre os dois pedidos)');
-ok(faixa, 'os marcados com as 3 características têm de fato Premissa, Emoção e Grau de feijão pedidos');
+ok(faixa, 'os marcados com as 3 características têm de fato Premissa, Emoção e Grau de Feijão pedidos');
 const c1 = T3.candidatosFiltro({ p: 'T', e: 'n', g: 'a' }, [], null);
 ok(c1.length >= 3 && c1.length <= 6 && c1.every((x) => x.n === 3), 'Tempo fora de ordem + nó na cabeça + Grau alto: até 6, todos com as 3');
 const usados = c1.slice(0, 2).map((x) => x.d[0]);
 ok(!T3.candidatosFiltro({ p: 'T', e: 'n', g: 'a' }, usados, null).some((x) => usados.includes(x.d[0])), 'nunca repete um ingresso já resgatado');
 ok(!T3.candidatosFiltro({ p: 'E', e: 'r', g: 'm' }, [], 're-T-e-v-x-x-m', { pesado: PESADO }).some((x) => PESADO[x.d[0]]), 'quem pediu para evitar violência não recebe filme pesado nos filtros');
-ok(T3.porqueFiltro(c1[0], { p: 'T', e: 'n', g: 'a' }).join('|') === 'premissa Tempo fora de ordem|para dar um nó na cabeça|Grau de feijão alto', 'motivos do ingresso = as características que o filme tem');
+ok(T3.porqueFiltro(c1[0], { p: 'T', e: 'n', g: 'a' }).join('|') === 'premissa Tempo fora de ordem|para dar um nó na cabeça|Grau de Feijão alto', 'motivos do ingresso = as características que o filme tem');
 ok(!T3.filtrosOk({ p: 'Z', e: 'r', g: 'b' }) && !T3.filtrosOk({ p: 'E', e: 'q', g: 'b' }) && !T3.filtrosOk({ p: 'E', e: 'r', g: 'z' }) && T3.filtrosOk({ p: 'E', e: 'r', g: 'b' }), 'filtros inválidos são recusados');
 const ch = T3.ajustar('re-T-e-n-x-x-m', { k: 'chat', txt: 'quero dar risada', d: '+', tm: 'c' });
 ok(ch.A[0] === 'r' && ch.A[2] === 'x' && ch.A[6] === 'c' && ch.fe === '+', 'chat: o texto (seção 1) e o refinamento (seção 2) entram juntos');
-ok(T3.ajustar('re-T-e-n-x-x-m', { k: 'chat', txt: 'algo bem estranho', d: '-' }).A[2] === 'x', 'chat: se o texto já falou do Grau de feijão, vale o que a pessoa escreveu');
+ok(T3.ajustar('re-T-e-n-x-x-m', { k: 'chat', txt: 'algo bem estranho', d: '-' }).A[2] === 'x', 'chat: se o texto já falou do Grau de Feijão, vale o que a pessoa escreveu');
 ok(KINDS.trilha_passo === 5, 'métrica trilha_passo vai até 5 (abriu Filtros · viu a conclusão)');
 
 // 2. Servidor
@@ -206,7 +206,7 @@ const muda = (id, v) => { const el = d.getElementById(id); el.value = v; el.disp
 muda('prem', 'T'); await sleep(10);
 ok(d.getElementById('sent').classList.contains('mfspot') && /Emoções/.test(tip().textContent), 'passo 2: Emoção destacada');
 muda('sent', 'n'); await sleep(10);
-ok(d.getElementById('feij').classList.contains('mfspot') && /Grau de feijão/.test(tip().textContent), 'passo 3: Grau de feijão destacado');
+ok(d.getElementById('feij').classList.contains('mfspot') && /Grau de Feijão/.test(tip().textContent), 'passo 3: Grau de Feijão destacado');
 muda('feij', '7'); await sleep(10);
 ok(/Encontramos o caminho da sua próxima descoberta\./.test(tip().textContent) && tip().querySelector('[data-mfsel]'), 'confirmação e "Mostrar minha seleção"');
 tip().querySelector('[data-mfsel]').click(); await sleep(60);

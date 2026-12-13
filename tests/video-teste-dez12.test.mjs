@@ -91,7 +91,7 @@ ok(/body\.guest:not\(\.mfilt\) \.bar\{display:none!important\}/.test(css) && /bo
 }
 // 7. Textos da página e das janelas
 ok(/Resgate 3 ingressos feitos para você/.test(html) && !/Receba 3 indicações feitas para você/.test(html) && /resgate 3 ingressos grátis/.test(html), 'Como funciona e descrição falam em ingressos');
-ok(/nos três ingressos da Maratona/.test(html) && !/receber 3 indicações personalizadas de uma vez|recebe 3 indicações personalizadas de uma vez/.test(html), 'assinatura e perguntas frequentes atualizadas');
+ok(/você tem acesso ao acervo completo, a um curador que conhece o seu gosto/.test(html) && !/receber 3 indicações personalizadas de uma vez|recebe 3 indicações personalizadas de uma vez/.test(html), 'assinatura e perguntas frequentes atualizadas');
 ok(/pcf:nomeDepois:' \+ String\(ME\.email\)/.test(app), '"Escolher depois" do nome vale por conta (outra conta no mesmo aparelho é perguntada)');
 // 8. Filtros: card borrado com a mesma faixa de premissas do revelado
 {

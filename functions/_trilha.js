@@ -11,7 +11,7 @@ import { vodPublic } from './_vod.js';
 export const Q = [
   'rebpag',     // 1. sensação (até 2): r rir · e se emocionar · b boca aberta · p pensar na vida · a se apaixonar · g roer as unhas
   'ETRMIXS*',   // 2. tipo de ideia (premissas do catálogo) · * me surpreenda
-  'cex',        // 3. quanto feijão (convencional × experimental, pelo Grau de feijão): c pouco · e na medida · x muito
+  'cex',        // 3. quanto feijão (convencional × experimental, pelo Grau de Feijão): c pouco · e na medida · x muito
   'tvlhon',     // 4. o que evitar (várias): t sustos e terror · v violência pesada · l ritmo lento · h animação · o antes de 1970 · n topo tudo
   'cmnx',       // 5. época: c antes de 2000 · m 2000–2015 · n 2016 em diante · x tanto faz
   'buox',       // 6. de onde: b Brasil e América Latina · u EUA · o outros países · x tanto faz
@@ -71,12 +71,12 @@ export function score(d, ans) {
   const sens = [...sen].filter((x) => c[0].includes(x));
   if (sens.length) { s += 6 + (sens.length > 1 ? 4 : 0); why.push('para ' + sens.map((x) => SENT[x]).join(' e ')); }
   if (ide !== '*' && c[1].includes(ide)) { s += 5; why.push('premissa ' + PREM[ide]); }
-  // Quanto feijão (pergunta 3): pelo Grau de feijão publicado (1–10; sem grau, neutro).
+  // Quanto feijão (pergunta 3): pelo Grau de Feijão publicado (1–10; sem grau, neutro).
   const gr = grauPublico(d[0]) || 0;
   if (gr) {
     if (feijao === 'c') { if (gr <= 4) s += 3; else if (gr >= 8) s -= 4; }
     if (feijao === 'e') { if (gr >= 4 && gr <= 7) s += 2; }
-    if (feijao === 'x') { if (gr >= 8) { s += 4; why.push('Grau de feijão alto'); } else if (gr <= 4) s -= 4; }
+    if (feijao === 'x') { if (gr >= 8) { s += 4; why.push('Grau de Feijão alto'); } else if (gr <= 4) s -= 4; }
   }
   void tenso;
   // Primeira experiência: prefere filmes com plataforma confirmada no Brasil (briefing, seção 6). Não é promessa de disponibilidade.
@@ -131,7 +131,7 @@ export function choose3(ans, rnd = Math.random, opts = {}) {
 // ---------- 11/12/2026 (Plano V5): resgate progressivo dos 3 ingressos ----------
 // O 1º sai da trilha; o 2º numa conversa curta com o curador (atalhos ou texto livre); o 3º fecha a maratona com contraste.
 // Tudo aqui é regra, sem IA (sem custo). Eixos: Premissa (pergunta 2), Emoção (pergunta 1) e Feijão (pergunta 3).
-export const FAIXA = (g) => (!g ? '' : g <= 3 ? 'Grau de feijão baixo' : g <= 6 ? 'Grau de feijão médio' : g <= 8 ? 'Grau de feijão alto' : 'Grau de feijão extremo');
+export const FAIXA = (g) => (!g ? '' : g <= 3 ? 'Grau de Feijão baixo' : g <= 6 ? 'Grau de Feijão médio' : g <= 8 ? 'Grau de Feijão alto' : 'Grau de Feijão extremo');
 // Emoção e premissa que o ingresso mostra: a que bateu com o pedido; senão, a principal do filme na curadoria.
 export function eixos(t, ans) {
   const c = CUR[t] || ['', 'E'], A = Array.isArray(ans) ? ans : validAnswers(ans);
@@ -156,8 +156,8 @@ const PISTAS = [
   [/(identidade|sósia|sosia|duplo|troca de corpo|quem (ele|ela|eu) (é|sou))/, { p: 'I' }, 'premissa Jogos de identidade'],
   [/(impossível|impossivel|absurd|surreal|sobrenatural)/, { p: 'X' }, 'premissa O impossível acontece'],
   [/(experimento|sociedade|social|distopi|regras)/, { p: 'S' }, 'premissa Experimentos psicológicos'],
-  [/(mais estranho|estranh|bizarr|doid|malu|insan|ousad|experimental|mais feijão|mais feijao|pirad)/, { f: '+' }, 'Grau de feijão mais alto'],
-  [/(mais leve|levinho|\bleve\b|tranquil|menos estranh|convencional|simples|menos feijão|menos feijao)/, { f: '-' }, 'Grau de feijão mais baixo'],
+  [/(mais estranho|estranh|bizarr|doid|malu|insan|ousad|experimental|mais feijão|mais feijao|pirad)/, { f: '+' }, 'Grau de Feijão mais alto'],
+  [/(mais leve|levinho|\bleve\b|tranquil|menos estranh|convencional|simples|menos feijão|menos feijao)/, { f: '-' }, 'Grau de Feijão mais baixo'],
   [/(sem (terror|susto|medo)|não quero (terror|susto|medo)|nao quero (terror|susto|medo))/, { ev: 't' }, 'sem sustos'],
   [/(sem violência|sem violencia|sem sangue)/, { ev: 'v' }, 'sem violência pesada'],
   [/(curto|curtinho|rápido|rapido|pouco tempo)/, { tm: 'c' }, 'curto'],
@@ -192,7 +192,7 @@ export function ajustar(ans, aj = {}) {
     if (x.f) { fe = x.f; A[2] = ORD_FE[Math.max(0, Math.min(2, ORD_FE.indexOf(A[2]) + (fe === '+' ? 1 : -1)))]; }
     if (x.ev) { const ev = new Set([...(A[3] === 'n' ? '' : A[3]), ...x.ev]); A[3] = [...ev].sort((a, b) => Q[3].indexOf(a) - Q[3].indexOf(b)).join(''); }
     if (x.tm) A[6] = x.tm; if (x.or) A[5] = x.or; if (x.er) A[4] = x.er;
-    // 12/12/2026 (funil da Maratona): na conversa do 2º ingresso, a 2ª seção afina o que o texto não disse (Grau de feijão ou tempo).
+    // 12/12/2026 (funil da Maratona): na conversa do 2º ingresso, a 2ª seção afina o que o texto não disse (Grau de Feijão ou tempo).
     if (k === 'chat') {
       if (!fe && (aj.d === '+' || aj.d === '-')) { fe = aj.d; A[2] = ORD_FE[Math.max(0, Math.min(2, ORD_FE.indexOf(A[2]) + (fe === '+' ? 1 : -1)))]; }
       if (/^[cml]$/.test(aj.tm || '')) A[6] = aj.tm;
@@ -224,12 +224,12 @@ export function chooseNext(ans, used = [], aj = {}, rnd = Math.random, opts = {}
 }
 
 // ---------- 12/12/2026 (André, funil da Maratona): o 3º ingresso sai pelos filtros ----------
-// A pessoa cruza Premissa (9) · Emoção (12) · Grau de feijão (4 faixas). O servidor monta a seleção (até 6), sempre na mesma
+// A pessoa cruza Premissa (9) · Emoção (12) · Grau de Feijão (4 faixas). O servidor monta a seleção (até 6), sempre na mesma
 // ordem para os mesmos filtros: primeiro os filmes com as 3 características; se forem menos de 3, completa com os que têm 2
 // (Premissa + Emoção antes). A tela mostra os cards borrados (só a quantidade sai antes da escolha) e a pessoa revela um.
 export const EMO12 = 'raipnsgdevbc';
 export const FILTRO_G = { b: [1, 3], m: [4, 6], a: [7, 8], x: [9, 10] };
-const T_G = { b: 'Grau de feijão baixo', m: 'Grau de feijão médio', a: 'Grau de feijão alto', x: 'Grau de feijão extremo' };
+const T_G = { b: 'Grau de Feijão baixo', m: 'Grau de Feijão médio', a: 'Grau de Feijão alto', x: 'Grau de Feijão extremo' };
 const EMO_TXT = { r: 'dar boas risadas', a: 'se apaixonar', i: 'sair inspirado', p: 'pensar na vida', n: 'dar um nó na cabeça', s: 'viver reviravoltas insanas', g: 'roer as unhas', d: 'não dormir à noite', e: 'se emocionar', v: 'viajar sem sair do lugar', b: 'ficar de boca aberta', c: 'ver abraçado' };
 export function filtrosOk(f) {
   if (!f || typeof f !== 'object') return null;
@@ -269,7 +269,7 @@ export function trilhaTexto(ans) {
   const [sen, ide, fe, ev, era, ori, tempo] = a, L = [];
   L.push('quer ' + [...sen].map((x) => SENT[x]).join(' e '));
   if (ide !== '*') L.push('premissa que fisga: ' + PREM[ide]); else L.push('premissa: topa ser surpreendida');
-  L.push('Grau de feijão: ' + T_FEIJAO[fe]);
+  L.push('Grau de Feijão: ' + T_FEIJAO[fe]);
   L.push(ev === 'n' ? 'não pediu para evitar nada' : 'prefere evitar: ' + [...ev].map((x) => T_EVITA[x]).join(', '));
   if (T_ERA[era]) L.push('época: ' + T_ERA[era]);
   if (T_ORI[ori]) L.push('origem: ' + T_ORI[ori]);

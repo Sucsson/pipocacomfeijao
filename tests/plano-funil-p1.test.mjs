@@ -10,7 +10,7 @@ const txt = (s) => s.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
 
 // Cabeçalho do visitante: marca, Como funciona, Planos e Entrar (some para quem está logado, como "Planos")
 const bar = H.slice(H.indexOf('<div class="acctbar">'), H.indexOf('</div>', H.indexOf('<div class="acctbar">')));
-ok(!/>Como funciona<\/a>/.test(bar) && /<a class="ent plb" href="\/assinatura">Planos<\/a>/.test(bar), 'painel da conta: só Planos (sem Como funciona, 13/12/2026)');
+ok(!/>Como funciona<\/a>/.test(bar) && /<a class="ent plb" href="\/assinatura">Conheça os Planos<\/a>/.test(bar), 'painel da conta: só Planos (sem Como funciona, 13/12/2026)');
 ok(/body:not\(\.guest\) \.acctbar \.plb\{display:none\}/.test(H), 'Como funciona e Planos somem para quem está logado');
 ok(!/class="[^"]*\bcfl\b[^"]*" href="\/#como"/.test(H), 'link do cabeçalho não reaproveita a classe .cfl da comunidade');
 
@@ -27,8 +27,8 @@ ok(/Somos uma curadoria, não um streaming\./.test(H) && /Não exibimos os filme
 ok(/class="democ tilt" data-demo/.test(H) && (H.match(/data-demo/g) || []).length === 1 && !/class="peek"/.test(H) && /\.democ\.tilt \.tkc\{transform:rotate\(-2deg\)/.test(H) && /prefers-reduced-motion:reduce\)\{\.democ\.tilt \.tkc,\.peek/.test(H), 'inclinação de -2deg, que some com movimento reduzido');
 
 // Trilha: microtextos de progresso, preparação e transparência junto dos ingressos
-ok(/const TRMIC = \['', 'Mapeando a emoção que você quer sentir agora…'/.test(A) && /Calibrando seu Grau de feijão, do baixo ao extremo…/.test(A) && /Convergindo Premissa, Emoção e Grau de feijão/.test(A), 'microtextos de progresso nas perguntas 2 a 7');
-ok(/Cruzando Premissa, Emoção e Grau de feijão no acervo para encontrar o encaixe mais próximo do seu momento…/.test(A), 'tela de preparação com a convergência (Plano V5)');
+ok(/const TRMIC = \['', 'Mapeando a emoção que você quer sentir agora…'/.test(A) && /Calibrando seu Grau de Feijão, do baixo ao extremo…/.test(A) && /Convergindo Premissa, Emoção e Grau de Feijão/.test(A), 'microtextos de progresso nas perguntas 2 a 7');
+ok(/Cruzando Premissa, Emoção e Grau de Feijão no acervo para encontrar o encaixe mais próximo do seu momento…/.test(A), 'tela de preparação com a convergência (Plano V5)');
 ok(/Não exibimos os filmes aqui\.<\/span>/.test(A) && /\.join\(''\) \+ TRNOTE \+ trNextHTML/.test(A), 'aviso de curadoria (não streaming) na página da plataforma e junto das 3 indicações');
 
 // Identidade: só o feijão (nada de pipoca em ícones do site, do chat e do e-mail)

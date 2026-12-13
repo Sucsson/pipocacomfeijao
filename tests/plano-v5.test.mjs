@@ -13,7 +13,7 @@ const { KINDS } = await import(R + '/_metricas.js');
 const { PESADO } = await import(R + '/_pesado.js');
 
 // 1. Regras da escolha (servidor, sem IA)
-ok(FAIXA(2) === 'Grau de feijão baixo' && FAIXA(5) === 'Grau de feijão médio' && FAIXA(7) === 'Grau de feijão alto' && FAIXA(9) === 'Grau de feijão extremo' && FAIXA(0) === '', 'faixas do Grau de feijão: 1–3 · 4–6 · 7–8 · 9–10');
+ok(FAIXA(2) === 'Grau de Feijão baixo' && FAIXA(5) === 'Grau de Feijão médio' && FAIXA(7) === 'Grau de Feijão alto' && FAIXA(9) === 'Grau de Feijão extremo' && FAIXA(0) === '', 'faixas do Grau de Feijão: 1–3 · 4–6 · 7–8 · 9–10');
 const r1 = lerTexto('quero algo bem estranho pra dar risada, sem terror e curtinho');
 ok(r1.aj.s === 'r' && r1.aj.f === '+' && r1.aj.ev === 't' && r1.aj.tm === 'c' && r1.entendi.length === 4, 'texto livre: entende emoção, feijão, o que evitar e tempo');
 ok(lerTexto('pouco tempo hoje').aj.p === undefined, '"pouco tempo" não vira premissa de tempo');
