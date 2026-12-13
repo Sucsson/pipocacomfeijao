@@ -557,7 +557,7 @@ function mtkHTML(i, f, st, extra = '') {
 function mprogHTML(got) {
   const up = got > (LS.get(QIND_K() + ':got', 0) || 0); LS.set(QIND_K() + ':got', got);
   return `<div class="mprog${up ? ' up' : ''}" role="status" aria-label="${got} de 3 ingressos resgatados"><b class="mpn"><span>${got}</span>/3</b><ol>${[0, 1, 2].map((i) => `<li class="${i < got ? 'ok' : i === got ? 'cur' : ''}" data-mi="${i}" role="button" tabindex="0" aria-label="Ver o ingresso ${i + 1}"><i>${i < got ? '✓' : n2(i)}</i>${MTOOL[i]}</li>`).join('')}</ol>`
-    + (got < 3 ? (MDESC === got ? '<button type="button" class="mpgo" data-ticket>Em descoberta…</button>' : `<button type="button" class="mpgo" data-mbox>Próximo: ${MTOOL[got]} ›</button>`) : '') + '</div>';
+    + (got < 3 ? (MDESC === got ? '<button type="button" class="mpgo" data-ticket>Em descoberta…</button>' : `<button type="button" class="mpgo" data-mvai="${got}">Próximo: ${MTOOL[got]} ›</button>`) : '') + '</div>';
 }
 const MARA_BOX = {
   2: ['Seu primeiro filme já está escolhido. Mas e se você pudesse simplesmente conversar sobre o que está procurando e deixar a gente encontrar o próximo?', 'Descubra uma segunda maneira de encontrar seu filme.', 'Resgatar segundo ingresso'],
@@ -576,11 +576,10 @@ function maraHTML(pend) {
     }
     if (i === MDESC) return mtkHTML(i, null, 'desc');
     // 12/12/2026 (vídeo de teste): com a caixa de condução logo abaixo, a vaga não repete o botão de resgate
-    return i === got ? mtkHTML(i, null, 'disp', B && MDESC < 0 && M_BOX ? '' : `<button type="button" class="y" ${B && MDESC < 0 ? 'data-mbox' : 'data-ticket'}>${MBTN[i]}</button>`) : mtkHTML(i, null, 'bloq');
+    return i === got ? mtkHTML(i, null, 'disp', `<button type="button" class="y" ${B && MDESC < 0 ? 'data-mbox' : 'data-ticket'}>${MBTN[i]}</button>`) : mtkHTML(i, null, 'bloq');
   };
   const B = MARA_BOX[pend];
-  const box = B && MDESC < 0 ? (!M_BOX ? '' : `<div class="mbox${M_BOX === 2 ? ' in' : ''}" id="mbox"><p><b>${B[0]}</b></p><p>${B[1]}</p><button type="button" class="y" data-ticket>🎟️ ${B[2]}</button></div>`) : B ? '' : promoHTML() + mfimHTML();
-  if (M_BOX === 2) M_BOX = 1;
+  const box = B ? '' : promoHTML() + mfimHTML();
   return `<section class="mara qind${pend ? '' : ' mdone'}" aria-label="Maratona Pipoca com Feijão"><p class="mk">🎟️ Maratona Pipoca com Feijão</p>${mprogHTML(got)}`
     + `<div class="mtks">${[0, 1, 2].map(tk).join('')}</div><div class="mnav" aria-label="Navegar entre os ingressos"><button type="button" class="mnb" data-mgo="-1" aria-label="Ingresso anterior">‹</button><span class="mdots">${[0, 1, 2].map((k) => `<i class="${k === 0 ? 'on' : ''}" data-mi="${k}"></i>`).join('')}</span><button type="button" class="mnb" data-mgo="1" aria-label="Próximo ingresso">›</button></div>${box}</section>`;
 }
@@ -686,21 +685,29 @@ function mFly(from, i) {
 // 13/12/2026 (André, vídeo de teste): a caixa que explica o próximo ingresso só abre quando a pessoa toca em "Próximo: …"
 // (ou no botão da vaga). Depois de resgatar, o ingresso é colado na moldura e a seta chama para o próximo.
 var M_BOX = 0;
+// 13/12/2026 (André): a explicação do próximo ingresso aparece no centro da tela, só depois de tocar em "Resgatar … ingresso"
+// dentro da moldura. "Próximo: …" no topo leva até a moldura da vez e destaca esse botão.
 function mBoxAbre() {
-  M_BOX = 2; mChamaFim(); showQuota();
-  const b = $('mbox'), rm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (b && b.scrollIntoView) setTimeout(() => b.scrollIntoView({ behavior: rm ? 'auto' : 'smooth', block: 'center' }), 30);
+  const B = MARA_BOX[PK().pend]; if (!B) { maraProx(); return; }
+  mChamaFim(); let d = $('mboxd');
+  if (!d) { d = document.createElement('dialog'); d.id = 'mboxd'; d.className = 'md mboxd'; document.body.append(d);
+    d.addEventListener('click', (e) => { if (e.target === d || e.target.closest('[data-mbx]')) d.close(); else if (e.target.closest('[data-ticket]')) { d.close(); maraProx(); } }); }
+  d.innerHTML = `<button type="button" class="x" data-mbx aria-label="Fechar">×</button><p class="mk">🎟️ Ingresso ${n2(3 - PK().pend)} · ${MTOOL[3 - PK().pend]}</p><p class="mbt"><b>${B[0]}</b></p><p>${B[1]}</p><button type="button" class="y" data-ticket>🎟️ ${B[2]}</button>`;
+  if (!d.open) { try { d.showModal(); } catch (e) { d.setAttribute('open', ''); } }
 }
+document.addEventListener('click', (e) => { const b = e.target.closest('.mara [data-mvai]'); if (!b) return; e.preventDefault(); mChamaFim(); mIr(+b.dataset.mvai);
+  const m = maraEl(); if (m && m.scrollIntoView) m.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  setTimeout(() => { const y = quotaEl.querySelector(`.mtk[data-i="${b.dataset.mvai}"] [data-mbox]`); if (y) y.classList.add('mchama'); }, 450); });
 document.addEventListener('click', (e) => { const b = e.target.closest('[data-mbox]'); if (!b) return; e.preventDefault(); mBoxAbre(); });
 function mChamaFim() { quotaEl.querySelectorAll('.mchama').forEach((x) => x.classList.remove('mchama')); }
 function mChama(i) {
   const m = maraEl(); if (!m || PK().pend <= 0) return;
   const s = mtksEl(), nb = m.querySelector('.mnb[data-mgo="1"]');
-  const alvo = s && nb && nb.offsetParent && s.scrollWidth > s.clientWidth + 4 ? nb : m.querySelector('.mpgo[data-mbox]');
+  const alvo = s && nb && nb.offsetParent && s.scrollWidth > s.clientWidth + 4 ? nb : m.querySelector('.mpgo[data-mvai]');
   if (!alvo) return; alvo.classList.add('mchama');
   if (alvo === nb) { const fim = () => { mChamaFim(); s.removeEventListener('scroll', olha); }; const olha = () => { if (mAtual(s) > i) fim(); }; s.addEventListener('scroll', olha, { passive: true }); }
 }
-document.addEventListener('click', (e) => { if (e.target.closest('.mara .mnb, .mara [data-mi], .mara [data-mbox]')) mChamaFim(); });
+document.addEventListener('click', (e) => { if (e.target.closest('.mara .mnb, .mara [data-mi], .mara [data-mbox], .mara [data-mvai]')) mChamaFim(); });
 async function mResg(n, body) {
   const r = await api('/api/trilha', { method: 'POST', body: JSON.stringify({ resgate: n, ...body }) }); const j = await r.json().catch(() => ({}));
   if (j.picks) { ME.picks = j.picks; LS.set('fdc:me', ME); }

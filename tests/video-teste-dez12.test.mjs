@@ -54,7 +54,8 @@ ok(/body\.guest:not\(\.mfilt\) \.bar\{display:none!important\}/.test(css) && /bo
   const vaga = q.querySelector('.mtk[data-i="1"]');
   ok(vaga && vaga.querySelector('[data-mbox]') && !q.querySelector('.mbox'), 'vaga do 2º abre a caixa de condução (fechada até a pessoa pedir)');
   vaga.querySelector('[data-mbox]').click(); await sleep(60);
-  ok(q.querySelector('.mbox [data-ticket]') && !q.querySelector('.mtk[data-i="1"] [data-mbox]'), 'com a caixa aberta, a vaga não repete o botão');
+  ok(d.getElementById('mboxd') && d.getElementById('mboxd').open && d.querySelector('#mboxd [data-ticket]'), 'o botão da moldura abre a explicação no centro da tela');
+  d.getElementById('mboxd').close();
   d.getElementById('chatFab').click(); await sleep(100);
   ok(d.getElementById('dChat').open && d.getElementById('dChat').classList.contains('mchat') && /Que bom ter você por aqui!/.test(d.getElementById('chLog').textContent), '2º pendente: o botão do chat abre o Chat da Maratona (ingresso 02)');
 }

@@ -2129,6 +2129,17 @@ body.mfilt #mfres,body.mfilt #mfres:empty{display:block;min-height:calc(100svh -
 @keyframes mselo{0%{opacity:0;transform:scale(1.8) rotate(-8deg)}100%{opacity:1;transform:none}}
 .mtk.mcola::before{animation-delay:.1s!important}
 .mghost2 .mtkh{visibility:hidden}.mghost2{border-color:transparent!important;background:none!important;box-shadow:none!important}
+/* 13/12/2026 (André): explicação do próximo ingresso no centro da tela, depois de tocar no botão da moldura */
+dialog.mboxd{max-width:400px;padding:22px 20px 20px;border-radius:18px;background:#fff6e6;color:#2a1216;box-shadow:0 30px 60px -20px rgba(0,0,0,.7)}
+dialog.mboxd::backdrop{background:rgba(18,4,6,.62);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+dialog.mboxd[open]{animation:mboxin .32s cubic-bezier(.2,.9,.3,1.2)}
+@keyframes mboxin{from{opacity:0;transform:translateY(16px) scale(.96)}to{opacity:1;transform:none}}
+.mboxd .x{position:absolute;top:8px;right:8px;width:40px;height:40px;border:0;border-radius:50%;background:transparent;font-size:22px;color:#6b5d60;cursor:pointer}
+.mboxd .mk{margin:0 0 8px;font:800 11.5px var(--cond);letter-spacing:1.6px;text-transform:uppercase;color:#a93424}
+.mboxd p{margin:0 0 8px;font-size:15px;line-height:1.45}.mboxd .mbt b{font-size:17px;color:#2a1216;padding-right:24px;display:block}
+.mboxd .y{display:block;width:100%;margin-top:12px;min-height:50px;border:0;border-radius:999px;background:#9c0f27;color:#ffd76a;font:800 16px var(--cond);letter-spacing:1.4px;text-transform:uppercase;cursor:pointer}
+.mtkv .y.mchama{animation:mchama 1.2s ease-in-out infinite}
+@media(prefers-reduced-motion:reduce){dialog.mboxd[open],.mtkv .y.mchama{animation:none!important}}
 </style>
 </head>
 <body class="guest visitor"><script>/* 10/12/2026: /assinatura mostra só a página de vendas */if(/^\/assinatura\/?$/.test(location.pathname)){document.body.classList.add("salespage");document.title="Assinatura e planos · Pipoca com Feijão";}</script><script>/* 08/12/2026: aplica o último login salvo antes do primeiro desenho da tela (sem piscar "Entrar" ao atualizar) */try{var t=0;for(var i=0;i<localStorage.length;i++)if(/^sb-.*-auth-token$/.test(localStorage.key(i)))t=1;var m=t&&JSON.parse(localStorage.getItem("fdc:me")||"null");if(m&&m.loggedIn){var b=document.body;b.classList.remove("visitor");if(m.admin||m.active)b.classList.remove("guest");b.classList.add("pre");}}catch(e){}</script><script>/* 11/12/2026 (André): 1ª página de quem nunca resgatou um ingresso (e de quem vem do Instagram): só a marca, o título, o botão e o microtexto. Depois do 1º ingresso, a página completa. */try{var ua=navigator.userAgent||"",B=document.body,ig=/Instagram|FBAN|FBAV|FB_IAB|FBIOS|Threads|TikTok|musical_ly|Bytedance/i.test(ua)||/[?&]utm_source=instagram\b/i.test(location.search),ja=!!localStorage.getItem("pcf:resgatou")||/"pv"/.test(localStorage.getItem("fdc:trilha")||"");if(B.classList.contains("visitor")&&!B.classList.contains("salespage")&&!/[?&](trilha|ref|creditos|renovar|v)=|^\/f\//.test(location.search+location.pathname)&&(ig||!ja)){B.classList.add("entrada");if(ig)B.classList.add("igmode");}}catch(e){}</script>
@@ -2329,5 +2340,5 @@ body.mfilt #mfres,body.mfilt #mfres:empty{display:block;min-height:calc(100svh -
 <p class="legal">Ao entrar, você concorda com os <a href="/termos.html" target="_blank">Termos de Uso e a Política de Privacidade</a>.</p>
 <p class="msg" id="lgMsg" role="status"></p>
 <div class="mdsp" aria-hidden="true"></div></dialog>
-<script type="module" src="/app.js?v=20261213c"></script>
+<script type="module" src="/app.js?v=20261213d"></script>
 </body></html>
