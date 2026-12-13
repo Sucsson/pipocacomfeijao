@@ -10,7 +10,7 @@ const txt = (s) => s.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
 
 // Cabeçalho do visitante: marca, Como funciona, Planos e Entrar (some para quem está logado, como "Planos")
 const bar = H.slice(H.indexOf('<div class="acctbar">'), H.indexOf('</div>', H.indexOf('<div class="acctbar">')));
-ok(!/>Como funciona<\/a>/.test(bar) && /<a class="ent plb" href="\/assinatura">Planos<\/a>/.test(bar), 'painel da conta: só Planos (sem Como funciona, 13/12/2026)');
+ok(!/>Como funciona<\/a>/.test(bar) && /<a class="ent plb" href="\/assinatura">Conheça os Planos<\/a>/.test(bar), 'painel da conta: só Planos (sem Como funciona, 13/12/2026)');
 ok(/body:not\(\.guest\) \.acctbar \.plb\{display:none\}/.test(H), 'Como funciona e Planos somem para quem está logado');
 ok(!/class="[^"]*\bcfl\b[^"]*" href="\/#como"/.test(H), 'link do cabeçalho não reaproveita a classe .cfl da comunidade');
 

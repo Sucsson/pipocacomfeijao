@@ -771,3 +771,5 @@ A Maratona (jornada dos 3 ingressos) é só o mecanismo de aquisição, coleta d
 - 13/12/2026: cards do catálogo (e da Maratona) com a assinatura "PIPOCA COM FEIJÃO · pipocacomfeijao.com.br" no rodapé (vai junto nos prints) e sem menu de copiar/salvar ao segurar o dedo ou clicar com o botão direito (campos de texto seguem normais). Marca d'água com o nome do usuário foi avaliada e descartada por ora.
 - 13/12/2026: página de planos (/assinatura) com botão "‹ Voltar" no topo (volta para onde a pessoa estava no site; se chegou direto, vai para o início).
 - 13/12/2026: benefícios da assinatura reforçam o acompanhamento personalizado do curador no Meu Perfil Cinematográfico e as resenhas de outros assinantes (diferentes perspectivas sobre cada filme): página de planos, janela da assinatura e paywall.
+- 13/12/2026: título da página de planos trocado para "Chega de rolar o catálogo por horas sem achar nada com a sua cara." (antes "Você nunca mais precisa depender de sorte para encontrar um bom filme.").
+- 13/12/2026: botão "Planos" do painel da conta passou a se chamar "Conheça os Planos".
