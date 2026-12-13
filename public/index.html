@@ -2290,9 +2290,31 @@ li:has(>.fa)>.m:has(+.acts),li:has(>.fa)>.lit:has(+.acts){margin-bottom:0!import
 .acts>.bsb,.acts>.shb{flex:0 0 auto!important;width:auto!important;height:auto!important;min-height:34px!important;padding:0 12px!important;border-radius:999px!important;display:inline-flex!important;align-items:center;gap:6px;font:600 12.5px Inter,sans-serif!important}
 .acts>.bsb::after{content:"Bastidores"}.acts>.shb::after{content:"Compartilhar"}
 .acts>.shb{opacity:1!important;color:var(--ink)!important}
+/* 13/12/2026 (André): card mais compacto: título original à esquerda e Grau de feijão à direita na mesma linha; botões em 2 colunas
+   iguais, todos no mesmo estilo discreto; ✏️ na 1ª linha, à direita */
+li:has(>.fa)>.gfr{justify-content:space-between;align-items:center;gap:10px;margin:6px 0 0!important}
+li:has(>.fa)>.gfr .tor{display:block;font-style:italic;color:var(--soft);font-size:14px;min-width:0;margin:0}
+li:has(>.fa)>.gfr:not(:has(.tor)){justify-content:flex-end}
+li:has(>.fa)>.gfr .gf{flex:none}
+.acts{row-gap:8px!important;column-gap:8px!important}
+.acts>.corr{order:3!important;margin-left:auto!important}
+.acts>.save{order:2!important}
+.acts>.watch,.acts>.cmb,.acts>.bsb,.acts>.shb{flex:1 1 calc(50% - 4px)!important;max-width:calc(50% - 4px);justify-content:center!important;min-height:40px!important;
+  background:transparent!important;border:1px solid color-mix(in oklab,var(--ink) 22%,transparent)!important;color:var(--ink)!important;opacity:1!important;box-shadow:none!important}
+.acts>.watch::before{border-left-color:#e0677a}
+.acts>.bsb[aria-expanded=true]{border-color:#e0a526!important}
+/* 13/12/2026 (André): Grau de feijão sem moldura: só o feijão, a nota e a fileira de feijões, sem fundo nem borda */
+.gfr .gf{background:none!important;border:0!important;box-shadow:none!important;padding:0!important;border-radius:0!important;gap:6px!important;color:var(--ink)!important}
+.gfr .gf{overflow:visible!important;align-items:center!important}
+.gfr .gf .bw{background:none!important;width:auto!important;height:auto!important;margin:0 2px 0 0!important;overflow:visible!important;display:flex!important;align-items:center}
+.gfr .gf .bean{width:20px!important;height:24px!important;transform:rotate(-8deg);overflow:visible;filter:drop-shadow(0 1px 2px rgba(0,0,0,.5))}
+.gfr .gf .gn b{font-size:24px!important}
+.gfr .gf .gn{color:var(--ink)!important}
+/* 13/12/2026 (André): 2ª linha Bastidores e Onde assistir; 3ª linha Resenhas e Compartilhar */
+.acts>.bsb{order:5!important}.acts>.watch{order:6!important}.acts>.brk2{order:7!important}.acts>.cmb{order:8!important}.acts>.shb{order:9!important}
 </style>
 </head>
-<body class="guest visitor"><script>/* 10/12/2026: /assinatura mostra só a página de vendas */if(/^\/assinatura\/?$/.test(location.pathname)){document.body.classList.add("salespage");document.title="Assinatura e planos · Pipoca com Feijão";}</script><script>/* 08/12/2026: aplica o último login salvo antes do primeiro desenho da tela (sem piscar "Entrar" ao atualizar) */try{var t=0;for(var i=0;i<localStorage.length;i++)if(/^sb-.*-auth-token$/.test(localStorage.key(i)))t=1;var m=t&&JSON.parse(localStorage.getItem("fdc:me")||"null");if(m&&m.loggedIn){var b=document.body;b.classList.remove("visitor");if(m.admin||m.active)b.classList.remove("guest");b.classList.add("pre");}}catch(e){}</script><script>/* 11/12/2026 (André): 1ª página de quem nunca resgatou um ingresso (e de quem vem do Instagram): só a marca, o título, o botão e o microtexto. Depois do 1º ingresso, a página completa. */try{var ua=navigator.userAgent||"",B=document.body,ig=/Instagram|FBAN|FBAV|FB_IAB|FBIOS|Threads|TikTok|musical_ly|Bytedance/i.test(ua)||/[?&]utm_source=instagram\b/i.test(location.search),ja=!!localStorage.getItem("pcf:resgatou")||/"pv"/.test(localStorage.getItem("fdc:trilha")||"");if(B.classList.contains("visitor")&&!B.classList.contains("salespage")&&!/[?&](trilha|ref|creditos|renovar|v)=|^\/f\//.test(location.search+location.pathname)&&(ig||!ja)){B.classList.add("entrada");if(ig)B.classList.add("igmode");}}catch(e){}</script>
+<body class="guest visitor"><svg width="0" height="0" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true" focusable="false"><defs><radialGradient id="bnG" cx="32%" cy="26%" r="80%"><stop offset="0" stop-color="#c7484a"/><stop offset=".5" stop-color="#932328"/><stop offset="1" stop-color="#561015"/></radialGradient><radialGradient id="bnH" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#fff3df"/><stop offset="1" stop-color="#e7c9a8"/></radialGradient></defs></svg><script>/* 10/12/2026: /assinatura mostra só a página de vendas */if(/^\/assinatura\/?$/.test(location.pathname)){document.body.classList.add("salespage");document.title="Assinatura e planos · Pipoca com Feijão";}</script><script>/* 08/12/2026: aplica o último login salvo antes do primeiro desenho da tela (sem piscar "Entrar" ao atualizar) */try{var t=0;for(var i=0;i<localStorage.length;i++)if(/^sb-.*-auth-token$/.test(localStorage.key(i)))t=1;var m=t&&JSON.parse(localStorage.getItem("fdc:me")||"null");if(m&&m.loggedIn){var b=document.body;b.classList.remove("visitor");if(m.admin||m.active)b.classList.remove("guest");b.classList.add("pre");}}catch(e){}</script><script>/* 11/12/2026 (André): 1ª página de quem nunca resgatou um ingresso (e de quem vem do Instagram): só a marca, o título, o botão e o microtexto. Depois do 1º ingresso, a página completa. */try{var ua=navigator.userAgent||"",B=document.body,ig=/Instagram|FBAN|FBAV|FB_IAB|FBIOS|Threads|TikTok|musical_ly|Bytedance/i.test(ua)||/[?&]utm_source=instagram\b/i.test(location.search),ja=!!localStorage.getItem("pcf:resgatou")||/"pv"/.test(localStorage.getItem("fdc:trilha")||"");if(B.classList.contains("visitor")&&!B.classList.contains("salespage")&&!/[?&](trilha|ref|creditos|renovar|v)=|^\/f\//.test(location.search+location.pathname)&&(ig||!ja)){B.classList.add("entrada");if(ig)B.classList.add("igmode");}}catch(e){}</script>
 <header>
   <button type="button" class="hent vis-only" data-entrar>Entrar</button>
   <div class="hd"><div><h1 class="logo" aria-label="Pipoca com Feijão"><span aria-hidden="true"><span class="l1">Pipoca</span> <span class="l2"><em>c<svg class="reel" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="currentColor"/><circle cx="20" cy="20" r="3.4" fill="#6c0f16"/><circle cx="20" cy="9.5" r="5" fill="#6c0f16"/><circle cx="20" cy="30.5" r="5" fill="#6c0f16"/><circle cx="9.5" cy="20" r="5" fill="#6c0f16"/><circle cx="30.5" cy="20" r="5" fill="#6c0f16"/></svg>m</em> Feijão</span></span><svg class="brush" viewBox="0 0 300 14" preserveAspectRatio="none" aria-hidden="true"><path d="M4 9C60 4 150 2 296 6C220 8 120 10 30 12" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/></svg></h1>
@@ -2490,5 +2512,5 @@ li:has(>.fa)>.m:has(+.acts),li:has(>.fa)>.lit:has(+.acts){margin-bottom:0!import
 <p class="legal">Ao entrar, você concorda com os <a href="/termos.html" target="_blank">Termos de Uso e a Política de Privacidade</a>.</p>
 <p class="msg" id="lgMsg" role="status"></p>
 <div class="mdsp" aria-hidden="true"></div></dialog>
-<script type="module" src="/app.js?v=20261213r"></script>
+<script type="module" src="/app.js?v=20261213s"></script>
 </body></html>
