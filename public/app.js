@@ -2960,9 +2960,9 @@ trBody.addEventListener('click', (e) => {
     if (!anim) { TR.ph = 'b'; trDraw(); return; }
     TR.lock = true; try { if (navigator.vibrate) navigator.vibrate(12); } catch (x) {}
     b.closest('.tro').querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b))); b.classList.add('pick'); b.closest('.tro').classList.add('escolheu');
-    // 13/12/2026 (André): tempo para ver o carimbo da escolha (~0,9 s) e uma saída suave antes da próxima tela
-    setTimeout(() => { const qz = trBody.querySelector('.trqz'); if (qz) qz.classList.add('sai'); }, 900);
-    setTimeout(() => { TR.lock = false; TR.ph = 'b'; trDraw(); trBody.scrollTop = 0; }, 1180); return;
+    // 13/12/2026 (André): tempo para ver o carimbo da escolha (~1,6 s, mais calmo) e uma saída suave antes da próxima tela
+    setTimeout(() => { const qz = trBody.querySelector('.trqz'); if (qz) qz.classList.add('sai'); }, 1600);
+    setTimeout(() => { TR.lock = false; TR.ph = 'b'; trDraw(); trBody.scrollTop = 0; }, 2050); return;
   }
   if (b.hasAttribute('data-cont')) { if (!TR.a[TR.i]) return; track('trilha_q', TR.i + 1); TR.ph = 'b'; trDraw(); return; }
   if (b.hasAttribute('data-next')) {
