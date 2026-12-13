@@ -369,7 +369,7 @@ function item(d, muralArg) { const mural = muralArg === true; // mural: o 💬 l
   const rvo = !mural && RV && RV.t === d[0];
   // 12/12/2026 (André): a cor da premissa invade o card inteiro (faixa e corpo são uma peça só); as cores vão no li
   const ps0 = premOf(d), lc1 = PREM[ps0[0] || 'E'][0], lc2 = PREM[ps0[1] || ps0[0] || 'E'][0];
-  return `<li class="${x}${rvo ? ' rvopen' : ''}" style="--c1:${lc1};--c2:${lc2}">${filmArt(d[0], d[13], d[4], d[14], false, fav)}<div class="t">${dispH(d).replace(/<span class="tor">.*?<\/span>/, '')}${x ? `<span class="st ${x}">${LBL[x]}</span>` : ''}</div>${tab === 'desc' && DESC.has(d[0]) && !mural ? `<p class="dorig">${DESC_LBL[DESC.get(d[0]).o] || ''}${DESC.get(d[0]).at ? ' · ' + new Date(DESC.get(d[0]).at).toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' }) : ''}</p>` : ''}${(() => { const o = (dispH(d).match(/<span class="tor">.*?<\/span>/) || [''])[0], g = grauHTML(d); return o || g ? `<div class="gfr">${o}${g}</div>` : ''; })()}${synOrPrem(d, 'div')}${avisoHTML(d)}<div class="m">${ciHTML(d)}${esc(meta(d))}</div>${nvdHTML(d)}${litHTML(d[18])}${premBtn(d)}${premHTML(d)}${hasB(d) ? bastHTML(d[0], d[19], d[20]) : ''}<div class="acts" data-t="${k}"><button type="button" class="ico" data-v="bom" aria-pressed="${x === 'bom'}" aria-label="Gostei">${THUMB}</button><button type="button" class="ico" data-v="ruim" aria-pressed="${x === 'ruim'}" aria-label="Não gostei">${THUMB.replace('aria-hidden="true"', 'aria-hidden="true" style="transform:scaleY(-1)"')}</button>${SAVEB}<a class="watch" href="${watchUrl(d)}" data-onde="${esc(d[0])}">Onde assistir</a><i class="brk"></i><i class="brk brk2"></i>${hasB(d) ? '<button type="button" class="bsb" data-v="bast" aria-expanded="false" aria-label="Bastidores" title="Bastidores">🎬</button>' : ''}${rvBtn(d[0], mural)}${FULL() ? `<button type="button" class="shb" data-share="${k}" aria-label="Compartilhar este filme" title="Compartilhar este filme">📤</button>` : ''}<button type="button" class="corr" data-corrigir="${k}" aria-label="Sugerir correção" title="Viu algo errado? Sugerir correção">✏️</button></div>${rvo ? `<div class="rvx">${rvInner()}</div>` : ''}</li>`;
+  return `<li class="${x}${rvo ? ' rvopen' : ''}" style="--c1:${lc1};--c2:${lc2}">${filmArt(d[0], d[13], d[4], d[14], false, fav)}<div class="t">${dispH(d).replace(/<span class="tor">.*?<\/span>/, '')}${x ? `<span class="st ${x}">${LBL[x]}</span>` : ''}</div>${tab === 'desc' && DESC.has(d[0]) && !mural ? `<p class="dorig">${DESC_LBL[DESC.get(d[0]).o] || ''}${DESC.get(d[0]).at ? ' · ' + new Date(DESC.get(d[0]).at).toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' }) : ''}</p>` : ''}${(() => { const o = (dispH(d).match(/<span class="tor">.*?<\/span>/) || [''])[0], g = grauHTML(d); return o || g ? `<div class="gfr">${o}${g}</div>` : ''; })()}${synOrPrem(d, 'div')}${avisoHTML(d)}<div class="m">${ciHTML(d)}${esc(meta(d))}</div>${nvdHTML(d)}${litHTML(d[18])}${premBtn(d)}${premHTML(d)}${hasB(d) ? bastHTML(d[0], d[19], d[20]) : ''}<div class="acts" data-t="${k}"><button type="button" class="ico" data-v="bom" aria-pressed="${x === 'bom'}" aria-label="Gostei">${THUMB}</button><button type="button" class="ico" data-v="ruim" aria-pressed="${x === 'ruim'}" aria-label="Não gostei">${THUMB.replace('aria-hidden="true"', 'aria-hidden="true" style="transform:scaleY(-1)"')}</button>${SAVEB}<a class="watch" href="${watchUrl(d)}" data-onde="${esc(d[0])}">Onde assistir</a><i class="brk"></i><i class="brk brk2"></i>${hasB(d) ? '<button type="button" class="bsb" data-v="bast" aria-expanded="false" aria-label="Bastidores" title="Bastidores">🎬</button>' : ''}${rvBtn(d[0], mural)}${FULL() || d.qsh ? `<button type="button" class="shb" data-share="${k}" aria-label="Compartilhar este filme" title="Compartilhar este filme">📤</button>` : ''}<button type="button" class="corr" data-corrigir="${k}" aria-label="Sugerir correção" title="Viu algo errado? Sugerir correção">✏️</button></div>${rvo ? `<div class="rvx">${rvInner()}</div>` : ''}</li>`;
 }
 
 function stats() {
@@ -901,7 +901,8 @@ function qLoad(k = QIND_K()) { QIND_LOAD = k; api('/api/trilha').then((r) => r.j
 // Os 3 filmes da conta grátis (GET /api/trilha), guardados neste aparelho para a página abrir já com eles.
 const QIND_K = () => 'pcf:qind:' + (SESSION && SESSION.user ? SESSION.user.id : '');
 let QIND_LOAD = '', QIND_DONE = '';
-const qRow = (f) => { const d = [f.t, '', 0, '', f.y, f.c, '', f.s, f.g, f.r, f.o, f.m, '', f.p, f.l, '', '', '', f.a, f.b, null, '', f.fe]; d.length = 25; return d; };
+const QSH = new Map(); // 13/12/2026 (André): filmes da Maratona (conta grátis) que podem ser compartilhados
+const qRow = (f) => { const d = [f.t, '', 0, '', f.y, f.c, '', f.s, f.g, f.r, f.o, f.m, '', f.p, f.l, '', '', '', f.a, f.b, null, '', f.fe]; d.length = 25; d.qsh = true; if (f.t) QSH.set(f.t, d); return d; };
 function qIndHTML() {
   const fs = LS.get(QIND_K(), null);
   if (QIND_LOAD !== QIND_K()) qLoad();
@@ -1181,7 +1182,7 @@ function shEscolha(d, link, text, file, btn) {
   openD(dlg);
 }
 async function shareFilm(t, btn) {
-  const d = D.find((x) => x[0] === t); if (!d || !FULL()) return;
+  const d = D.find((x) => x[0] === t) || QSH.get(t); if (!d || !(FULL() || d.qsh)) return; // 13/12/2026: também os ingressos da Maratona
   const old = btn && btn.textContent; if (btn) { btn.disabled = true; btn.textContent = '⏳'; }
   try {
     const [blob, link] = await Promise.all([shImage(d), shFilmLink(d[0])]);
