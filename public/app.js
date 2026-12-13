@@ -595,11 +595,11 @@ function maraHTML(pend) {
 // 1 crédito para um sorteio personalizado (válido por 7 dias). Aparece aqui, acima da conclusão; depois de usado, fica o filme.
 function promoHTML() {
   const P = ME && ME.promo; if (!P) return '';
-  if (P.usado) return P.film ? `<div class="mpromo usado" id="mpromo"><p class="mk">🎁 Seu sorteio personalizado</p><ul class="qcards mtkc">${item(qRow(P.film), true)}</ul><p class="mpv">Escolhido a partir do seu Perfil Cinematográfico. Para continuar descobrindo, conheça o acervo completo abaixo.</p></div>` : '';
+  if (P.usado) return P.film ? `<div class="mpromo usado" id="mpromo"><p class="mk">🎁 Seu sorteio personalizado</p><ul class="qcards mtkc">${item(qRow(P.film), true)}</ul><p class="mpv">Escolhido a partir dos três filmes da sua Maratona. Para continuar descobrindo, conheça o acervo completo abaixo.</p></div>` : '';
   const d = new Date(P.ate), ate = d.toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' }) + ' às ' + d.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
   if (!LS.get('pcf:promo:visto', 0)) { LS.set('pcf:promo:visto', Date.now()); track('promo', 1); }
   return `<div class="mpromo" id="mpromo"><p class="mk">🎁 Um presente do Pipoca com Feijão</p><h3>Você ganhou 1 crédito para sortear um filme que combina com você!</h3>`
-    + '<p>O sorteio usa o seu Perfil Cinematográfico, construído a partir dos três filmes que você escolheu na Maratona.</p>'
+    + '<p>O sorteio é feito a partir dos três filmes da sua Maratona.</p>'
     + `<button type="button" class="y" data-promo>🎲 Sortear meu filme</button><p class="mpv">Válido até ${ate} · um sorteio</p><p class="mpm" id="mpromoMsg" hidden></p></div>`;
 }
 async function promoSortear(b) {
