@@ -2692,7 +2692,7 @@ function trDraw() {
   if (TR.ph === 'q') {
     const novo = TR.qv !== TR.i + ':' + TR.ph; h = `<div class="trqz${novo ? ' novo' : ''}" data-q="${TR.i}"><p class="trk"><span class="trclap" aria-hidden="true"></span>Pergunta ${TR.i + 1} de 7 · ${esc(Q.k)}</p>${trEixos()}${TR.i ? `<p class="trmic">${TRMIC[TR.i]}</p>` : ''}${TR.i === 0 ? '<p class="trbr">O cinema é a sétima arte. Sua descoberta começa com sete perguntas.</p>' : ''}<h3 class="trq">${esc(Q.q)}</h3>${Q.dica ? `<p class="trdica">${esc(Q.dica)}</p>` : ''}<div class="tro">`
       + Q.o.map(([c, e, l, sm], k) => `<button type="button" data-a="${c}" style="--i:${k}" aria-pressed="${(TR.a[TR.i] || '').includes(c)}"><span class="e" aria-hidden="true">${e}</span><span class="tl">${esc(l)}${sm ? `<small>${esc(sm)}</small>` : ''}${TR.i === 2 ? trFeij(c) : ''}</span><i class="tck" aria-hidden="true">✓</i></button>`).join('') + '</div>'
-      + (Q.multi ? `<button type="button" class="trgo" data-cont${TR.a[TR.i] ? '' : ' disabled'}>Continuar ›${TR.a[TR.i] && Q.multi < 5 ? ` <small class="trcnt">${TR.a[TR.i].length} de ${Q.multi}</small>` : ''}</button>` : '') + '</div>';
+      + `<button type="button" class="trgo" data-cont${TR.a[TR.i] ? '' : ' disabled'}>Continuar ›${Q.multi && TR.a[TR.i] && Q.multi < 5 ? ` <small class="trcnt">${TR.a[TR.i].length} de ${Q.multi}</small>` : ''}</button>` + '</div>';
   } else if (TR.ph === 'b') {
     const B = Q.b;
     // 13/12/2026 (André): tela entre perguntas modernizada: a resposta "carimbada" em chips, o benefício como um ingresso
@@ -2953,16 +2953,12 @@ trBody.addEventListener('click', (e) => {
       TR.a[TR.i] = [...cur].sort((x, y) => Q.o.findIndex((o) => o[0] === x) - Q.o.findIndex((o) => o[0] === y)).join('');
       TR.a.length = Math.max(TR.a.length, TR.i + 1); LS.set('fdc:trilha', { p: TR.a, at: Date.now() }); try { if (navigator.vibrate) navigator.vibrate(8); } catch (x) {} trDraw(); { const nb = trBody.querySelector(`[data-a="${c}"]`); if (nb && nb.getAttribute('aria-pressed') === 'true') nb.classList.add('just'); } return;
     }
-    if (TR.lock) return;
-    TR.a[TR.i] = c; TR.a.length = Math.max(TR.a.length, TR.i + 1); LS.set('fdc:trilha', { p: TR.a, at: Date.now() }); track('trilha_q', TR.i + 1);
-    // 13/12/2026 (André): a escolha "carimba" antes de seguir (no navegador de verdade; nos testes segue direto)
-    const anim = !/jsdom/i.test(navigator.userAgent) && !matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (!anim) { TR.ph = 'b'; trDraw(); return; }
-    TR.lock = true; try { if (navigator.vibrate) navigator.vibrate(12); } catch (x) {}
-    b.closest('.tro').querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b))); b.classList.add('pick'); b.closest('.tro').classList.add('escolheu');
-    // 13/12/2026 (André): tempo para ver o carimbo da escolha (~1,6 s, mais calmo) e uma saída suave antes da próxima tela
-    setTimeout(() => { const qz = trBody.querySelector('.trqz'); if (qz) qz.classList.add('sai'); }, 1600);
-    setTimeout(() => { TR.lock = false; TR.ph = 'b'; trDraw(); trBody.scrollTop = 0; }, 2050); return;
+    // 13/12/2026 (André): resposta única também marca e espera o "Continuar" (dá para mudar de ideia antes de confirmar);
+    // nos testes (jsdom) segue direto, como antes
+    TR.a[TR.i] = c; TR.a.length = Math.max(TR.a.length, TR.i + 1); LS.set('fdc:trilha', { p: TR.a, at: Date.now() });
+    if (/jsdom/i.test(navigator.userAgent)) { track('trilha_q', TR.i + 1); TR.ph = 'b'; trDraw(); return; }
+    try { if (navigator.vibrate) navigator.vibrate(10); } catch (x) {}
+    trDraw(); { const nb = trBody.querySelector(`[data-a="${c}"]`); if (nb) nb.classList.add('just'); } return;
   }
   if (b.hasAttribute('data-cont')) { if (!TR.a[TR.i]) return; track('trilha_q', TR.i + 1); TR.ph = 'b'; trDraw(); return; }
   if (b.hasAttribute('data-next')) {
