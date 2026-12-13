@@ -2453,9 +2453,9 @@ const TQ = [
   { k: 'Tempo', q: 'Quanto tempo você tem?', o: [['c', '⏱️', 'Até 1h30'], ['m', '🕑', 'Até 2h'], ['l', '🌙', 'A noite toda']],
     br: () => 'Pronto: agora é com a curadoria.', b: { k: 'Um universo para explorar', h: 'Encontrar um bom filme é só o começo.', p: 'No Pipoca com Feijão, você descobre novas histórias, conhece outras perspectivas e encontra motivos para continuar explorando o cinema.', v: '🎟️ Seu 1º ingresso sai agora, escolhido pelas suas respostas' } },
 ];
-// 13/12/2026 (André): na pergunta do Grau de feijão, cada opção mostra o contador de feijões (1 a 3 · 4 a 6 · 7 a 10)
+// 13/12/2026 (André): na pergunta do Grau de feijão, cada opção mostra o contador de feijões preenchido até o topo da faixa (3 · 6 · 10)
 const TR_FX = { c: [1, 3], e: [4, 6], x: [7, 10] };
-const trFeij = (c) => { const f = TR_FX[c]; if (!f) return ''; return `<span class="trfj" aria-label="Grau de feijão de ${f[0]} a ${f[1]}">${Array.from({ length: 10 }, (_, k) => `<i class="${k + 1 >= f[0] && k + 1 <= f[1] ? 'on' : k + 1 < f[0] ? 'ant' : ''}" style="--k:${k}"></i>`).join('')}<b>${f[0]} a ${f[1]}</b></span>`; };
+const trFeij = (c) => { const f = TR_FX[c]; if (!f) return ''; return `<span class="trfj" aria-label="Grau de feijão de ${f[0]} a ${f[1]}">${Array.from({ length: 10 }, (_, k) => `<i class="${k + 1 <= f[1] ? 'on' : ''}" style="--k:${k}"></i>`).join('')}<b>${f[0]} a ${f[1]}</b></span>`; };
 const dTrilha = $('dTrilha'), trBody = $('trBody');
 // 11/12/2026 (Plano de execução do funil, 5.2): microtexto de progresso em cada pergunta.
 // Plano V5 (11/12/2026): o microtexto mostra a convergência acontecendo (Emoção na 1ª, Premissa na 2ª, Feijão na 3ª).
