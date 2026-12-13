@@ -5,7 +5,7 @@ const ROOT = new URL('..', import.meta.url).pathname;
 const A = fs.readFileSync(ROOT + 'public/app.js', 'utf8');
 let f = 0; const ok = (c, m) => { console.log((c ? '✅ ' : '❌ ') + m); if (!c) f++; };
 ok(/\$\{FULL\(\) \? `<button type="button" class="shb" data-share=/.test(A), 'botão 📤 só no card de assinante');
-ok(/data-share="\$\{esc\(d\[0\]\)\}">📤 Compartilhar/.test(A), 'botão também no filme sorteado');
+ok(/class="shb" data-share="\$\{esc\(d\[0\]\)\}" aria-label="Compartilhar este filme">📤/.test(A) && /\.acts>\.shb::after\{content:"Compartilhar"\}/.test(fs.readFileSync(ROOT + 'public/index.html', 'utf8')), 'botão também no filme sorteado');
 ok(/if \(!d \|\| !FULL\(\)\) return;/.test(A), 'compartilhar recusa conta sem assinatura');
 const sh = A.slice(A.indexOf('async function shImage'), A.indexOf('function shAviso'));
 ok(!/<img|poster|tmdb|image\.tmdb/i.test(sh), 'imagem sem cartaz real do filme');

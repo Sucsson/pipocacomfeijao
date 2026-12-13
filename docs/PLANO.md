@@ -728,3 +728,4 @@ A Maratona (jornada dos 3 ingressos) é só o mecanismo de aquisição, coleta d
 - 13/12/2026: card organizado e uniforme: título, Grau de feijão à direita, sinopse, ficha, selos e botões com o mesmo respiro (acervo, Maratona e sorteios).
 - 13/12/2026: só o ✏️ de corrigir em bolinha; Bastidores ao lado de Compartilhar, no tamanho de Onde assistir e Resenhas.
 - 13/12/2026: card final: título original e Grau de feijão (sem moldura, feijãozinho vermelho do tamanho do número) na mesma linha; 1ª linha 👍 👎 Salvar e ✏️ à direita; 2ª Bastidores e Onde assistir; 3ª Resenhas e Compartilhar, em 2 colunas iguais no mesmo estilo discreto. Corrigido o feijãozinho que ficava escuro (gradiente com id repetido).
+- 13/12/2026: cards dos sorteios (aleatório e pelo meu gosto) com os mesmos botões e a mesma linha título original + Grau de feijão do acervo: 👍 👎 Salvar ✏️; Bastidores e Onde assistir; Resenhas e Compartilhar.
