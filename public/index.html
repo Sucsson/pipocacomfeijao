@@ -2268,6 +2268,24 @@ dialog.md.trilha .trbody{padding:0 18px}
 .acts>.cmb{flex:0 0 auto!important;width:auto!important;min-width:0!important;min-height:34px!important;height:auto!important;padding:0 12px!important;border-radius:999px!important;display:inline-flex!important;align-items:center;gap:6px;font:600 12.5px Inter,sans-serif!important}
 .acts>.cmb:not(.has)::after{content:"Resenhas"}
 .acts>.brk2:last-child,.acts>.brk2:nth-last-child(1){display:none!important}
+/* 13/12/2026 (André): card organizado e uniforme: título → Grau de feijão à direita → sinopse → ficha → selos → botões,
+   sempre com o mesmo respiro entre os blocos (acervo, Maratona e sorteios) */
+.gfr{display:flex;justify-content:flex-end;margin:10px 0 0!important}
+.gfr .gf{margin:0!important}
+li:has(>.fa)>.t{margin:14px 0 0!important}
+li:has(>.fa)>.t .tor{display:block;margin-top:3px}
+li:has(>.fa)>.sy{margin:10px 0 0!important}
+li:has(>.fa)>.avp{margin:10px 0 0!important}
+li:has(>.fa)>.m{margin:10px 0 0!important;min-height:0}
+li:has(>.fa)>.nvd{display:block;margin:8px 0 0!important}
+li:has(>.fa)>.lit{margin:10px 0 0!important}
+li:has(>.fa)>.dorig{margin:6px 0 0!important}
+li:has(>.fa)>.acts{margin-top:auto!important;padding-top:16px!important}
+li:has(>.fa)>.m:has(+.acts),li:has(>.fa)>.lit:has(+.acts){margin-bottom:0!important}
+.pick>h3{margin:4px 0 0!important}
+.pick>.gfr{margin:10px 0 0!important}
+.pick>.sy{margin:10px 0 0!important}
+.pick>.m{margin:10px 0 14px!important}
 </style>
 </head>
 <body class="guest visitor"><script>/* 10/12/2026: /assinatura mostra só a página de vendas */if(/^\/assinatura\/?$/.test(location.pathname)){document.body.classList.add("salespage");document.title="Assinatura e planos · Pipoca com Feijão";}</script><script>/* 08/12/2026: aplica o último login salvo antes do primeiro desenho da tela (sem piscar "Entrar" ao atualizar) */try{var t=0;for(var i=0;i<localStorage.length;i++)if(/^sb-.*-auth-token$/.test(localStorage.key(i)))t=1;var m=t&&JSON.parse(localStorage.getItem("fdc:me")||"null");if(m&&m.loggedIn){var b=document.body;b.classList.remove("visitor");if(m.admin||m.active)b.classList.remove("guest");b.classList.add("pre");}}catch(e){}</script><script>/* 11/12/2026 (André): 1ª página de quem nunca resgatou um ingresso (e de quem vem do Instagram): só a marca, o título, o botão e o microtexto. Depois do 1º ingresso, a página completa. */try{var ua=navigator.userAgent||"",B=document.body,ig=/Instagram|FBAN|FBAV|FB_IAB|FBIOS|Threads|TikTok|musical_ly|Bytedance/i.test(ua)||/[?&]utm_source=instagram\b/i.test(location.search),ja=!!localStorage.getItem("pcf:resgatou")||/"pv"/.test(localStorage.getItem("fdc:trilha")||"");if(B.classList.contains("visitor")&&!B.classList.contains("salespage")&&!/[?&](trilha|ref|creditos|renovar|v)=|^\/f\//.test(location.search+location.pathname)&&(ig||!ja)){B.classList.add("entrada");if(ig)B.classList.add("igmode");}}catch(e){}</script>
@@ -2468,5 +2486,5 @@ dialog.md.trilha .trbody{padding:0 18px}
 <p class="legal">Ao entrar, você concorda com os <a href="/termos.html" target="_blank">Termos de Uso e a Política de Privacidade</a>.</p>
 <p class="msg" id="lgMsg" role="status"></p>
 <div class="mdsp" aria-hidden="true"></div></dialog>
-<script type="module" src="/app.js?v=20261213p"></script>
+<script type="module" src="/app.js?v=20261213q"></script>
 </body></html>
