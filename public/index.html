@@ -2390,6 +2390,45 @@ dialog.md.pfshd{max-width:460px;width:calc(100% - 24px)}
 .cfilms li{border:0!important;background:none!important;padding:0!important;margin:0!important;box-shadow:none!important}
 .cfilms a{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"t e" "n e";align-items:center;gap:2px 10px;padding:12px 14px;border-radius:14px;border:1px solid light-dark(#ecdcbf,#3b342d);background:light-dark(#fff,#221e1b);text-decoration:none;color:var(--ink)}
 .cfilms b{grid-area:t;font:700 16px var(--serif)}.cfilms small{grid-area:n;font:600 12px Inter,sans-serif;color:var(--soft)}.cfilms em{grid-area:e;font-style:normal;font-size:20px;color:#e0a526}
+/* 13/12/2026 (André): tela entre perguntas do quiz modernizada */
+.trbz{display:flex;flex-direction:column;justify-content:center;min-height:calc(100dvh - 170px);gap:14px;padding:4px 0 10px}
+@media(min-width:621px){.trbz{min-height:0}}
+.trans{display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+.trstamp{display:inline-flex;align-items:center;padding:5px 12px;border:2px solid #2f8f4e;border-radius:8px;color:#2f8f4e;font:800 13px var(--cond);letter-spacing:2px;text-transform:uppercase;transform:rotate(-3deg);animation:trcarimbo .5s cubic-bezier(.3,1.6,.5,1) both}
+@keyframes trcarimbo{from{opacity:0;transform:rotate(-3deg) scale(1.8)}to{opacity:1;transform:rotate(-3deg) scale(1)}}
+.trch{display:flex;flex-wrap:wrap;gap:6px}
+.trch span{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;background:linear-gradient(160deg,#9c0f27,#c22a3d);color:#fff3d6;font:700 14px Inter,sans-serif;box-shadow:0 8px 16px -10px rgba(156,15,39,.8);animation:trentra .4s cubic-bezier(.2,.8,.2,1) .15s both}
+.trch span i{font-style:normal;font-size:18px}
+.trbz .trbr{margin:0;font-size:14px}
+.trtk{position:relative;padding:0 0 18px!important;overflow:hidden;animation:trentra .5s cubic-bezier(.2,.8,.2,1) .25s both;
+  -webkit-mask:radial-gradient(circle 11px at 0 54px,#0000 96%,#000) left/51% 100% no-repeat,radial-gradient(circle 11px at 100% 54px,#0000 96%,#000) right/51% 100% no-repeat;
+  mask:radial-gradient(circle 11px at 0 54px,#0000 96%,#000) left/51% 100% no-repeat,radial-gradient(circle 11px at 100% 54px,#0000 96%,#000) right/51% 100% no-repeat}
+.trtkh{display:flex;align-items:center;justify-content:space-between;gap:10px;height:54px;padding:0 18px;margin:0 0 16px;background:rgba(0,0,0,.18);
+  background-image:radial-gradient(circle at 50% 100%,#3a0a10 0 2.6px,transparent 3px);background-size:14px 100%;background-repeat:repeat-x}
+.trtkh .bk{margin:0!important}
+.trtkn{font:800 18px var(--cond);letter-spacing:1px;color:#ffd76a}
+.trtk h3,.trtk>p,.trtk .bv{margin-left:18px!important;margin-right:18px!important}
+.trtk h3{margin-top:0!important}
+.trfalta{margin:0;text-align:center;font:600 12.5px Inter,sans-serif;color:#8a6a52}
+.trbz .trgo{margin-top:0;background:linear-gradient(135deg,#ffd76a,#e0a526)!important;color:#4a1a05!important;box-shadow:0 10px 20px -12px rgba(224,165,38,.9),inset 0 -3px 0 #c99a1c}
+@media(prefers-reduced-motion:reduce){.trstamp,.trch span,.trtk{animation:none!important}}
+/* 13/12/2026 (André): quiz cabe inteiro na tela do celular: sem os selos Emoção/Premissa/Grau de feijão e cartões compactos
+   (emoji ao lado do texto) */
+.trqz .trax{display:none!important}
+.trqz .trk{margin:0 0 8px}
+.trqz .trmic,.trqz .trbr{margin:0 0 4px;font-size:12.5px;line-height:1.35}
+.trqz .trq{font-size:clamp(24px,6.4vw,32px);margin:2px 0 4px}
+.trqz .trq::after{width:64px;height:5px;margin-top:6px}
+.trqz .trdica{margin:6px 0 8px}
+.trqz .tro{gap:8px;margin-top:8px}
+.trqz .tro button{flex-direction:row!important;align-items:center!important;justify-content:flex-start!important;gap:10px;min-height:62px;padding:8px 10px;border-radius:14px}
+.trqz .tro button .e{width:38px;height:38px;border-radius:11px;font-size:21px;flex:none}
+.trqz .tro button .tl{font-size:14px;line-height:1.2}
+.trqz .tro button .tl small{font-size:11.5px;margin-top:2px}
+.trqz .tro button .tck{top:6px;right:6px;width:20px;height:20px;font-size:11px}
+.trqz .tro:has(>button:nth-child(3):last-child) button,.trqz .tro:has(>button:nth-child(4):last-child) button{min-height:64px}
+.trqz .trgo{margin-top:12px}
+dialog.md.trilha .trtop{margin-bottom:10px}
 </style>
 </head>
 <body class="guest visitor"><svg width="0" height="0" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true" focusable="false"><defs><radialGradient id="bnG" cx="32%" cy="26%" r="80%"><stop offset="0" stop-color="#c7484a"/><stop offset=".5" stop-color="#932328"/><stop offset="1" stop-color="#561015"/></radialGradient><radialGradient id="bnH" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#fff3df"/><stop offset="1" stop-color="#e7c9a8"/></radialGradient></defs></svg><script>/* 10/12/2026: /assinatura mostra só a página de vendas */if(/^\/assinatura\/?$/.test(location.pathname)){document.body.classList.add("salespage");document.title="Assinatura e planos · Pipoca com Feijão";}</script><script>/* 08/12/2026: aplica o último login salvo antes do primeiro desenho da tela (sem piscar "Entrar" ao atualizar) */try{var t=0;for(var i=0;i<localStorage.length;i++)if(/^sb-.*-auth-token$/.test(localStorage.key(i)))t=1;var m=t&&JSON.parse(localStorage.getItem("fdc:me")||"null");if(m&&m.loggedIn){var b=document.body;b.classList.remove("visitor");if(m.admin||m.active)b.classList.remove("guest");b.classList.add("pre");}}catch(e){}</script><script>/* 11/12/2026 (André): 1ª página de quem nunca resgatou um ingresso (e de quem vem do Instagram): só a marca, o título, o botão e o microtexto. Depois do 1º ingresso, a página completa. */try{var ua=navigator.userAgent||"",B=document.body,ig=/Instagram|FBAN|FBAV|FB_IAB|FBIOS|Threads|TikTok|musical_ly|Bytedance/i.test(ua)||/[?&]utm_source=instagram\b/i.test(location.search),ja=!!localStorage.getItem("pcf:resgatou")||/"pv"/.test(localStorage.getItem("fdc:trilha")||"");if(B.classList.contains("visitor")&&!B.classList.contains("salespage")&&!/[?&](trilha|ref|creditos|renovar|v)=|^\/f\//.test(location.search+location.pathname)&&(ig||!ja)){B.classList.add("entrada");if(ig)B.classList.add("igmode");}}catch(e){}</script>
@@ -2590,5 +2629,5 @@ dialog.md.pfshd{max-width:460px;width:calc(100% - 24px)}
 <p class="legal">Ao entrar, você concorda com os <a href="/termos.html" target="_blank">Termos de Uso e a Política de Privacidade</a>.</p>
 <p class="msg" id="lgMsg" role="status"></p>
 <div class="mdsp" aria-hidden="true"></div></dialog>
-<script type="module" src="/app.js?v=20261213zg"></script>
+<script type="module" src="/app.js?v=20261213zh"></script>
 </body></html>

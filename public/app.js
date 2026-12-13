@@ -2690,8 +2690,14 @@ function trDraw() {
       + (Q.multi ? `<button type="button" class="trgo" data-cont${TR.a[TR.i] ? '' : ' disabled'}>Continuar ›${TR.a[TR.i] && Q.multi < 5 ? ` <small class="trcnt">${TR.a[TR.i].length} de ${Q.multi}</small>` : ''}</button>` : '') + '</div>';
   } else if (TR.ph === 'b') {
     const B = Q.b;
-    h = `<p class="trbr">${esc(Q.br(trLabel(TR.i)))}</p><div class="trben">${B.soon ? '<span class="soon">em breve</span>' : ''}<p class="bk">${esc(B.k)}</p><h3>${esc(B.h)}</h3><p>${esc(B.p)}</p>${B.v ? `<div class="bv">${B.v}</div>` : ''}</div>`
-      + `<button type="button" class="trgo${TR.i === 6 ? ' gold' : ''}" data-next>${TR.i === 6 ? '🎟️ Revelar meu filme' : 'Próxima pergunta ›'}</button>`;
+    // 13/12/2026 (André): tela entre perguntas modernizada: a resposta "carimbada" em chips, o benefício como um ingresso
+    // (faixa, picote e chanfros) e o quanto falta, com entrada animada
+    const esc2 = [...(TR.a[TR.i] || '')].map((c) => Q.o.find((o) => o[0] === c)).filter(Boolean);
+    const falta = 6 - TR.i;
+    h = `<div class="trbz"><div class="trans"><span class="trstamp">✓ Anotado</span><div class="trch">${esc2.map((o) => `<span><i aria-hidden="true">${o[1]}</i>${esc(o[2])}</span>`).join('')}</div><p class="trbr">${esc(Q.br(trLabel(TR.i)))}</p></div>`
+      + `<div class="trben trtk">${B.soon ? '<span class="soon">em breve</span>' : ''}<div class="trtkh"><p class="bk">${esc(B.k)}</p><span class="trtkn" aria-hidden="true">${String(TR.i + 1).padStart(2, '0')}/07</span></div><h3>${esc(B.h)}</h3><p>${esc(B.p)}</p>${B.v ? `<div class="bv">${B.v}</div>` : ''}</div>`
+      + `<p class="trfalta">${falta ? `${TR.i + 1} de 7 respondidas · ${falta === 1 ? 'falta só 1' : `faltam ${falta}`}` : 'Todas respondidas: agora é com a curadoria'}</p>`
+      + `<button type="button" class="trgo gold" data-next>${TR.i === 6 ? '🎟️ Revelar meu filme' : 'Próxima pergunta ›'}</button></div>`;
   } else if (TR.ph === 'mail') {
     // 12/12/2026 (André, funil da Maratona): texto do documento. Sem senha: o link do e-mail cria a conta grátis e revela o filme.
     h = `<p class="trk">Ingresso 1 de 3 · Quiz 🎟️</p><h3 class="trq">Seu primeiro filme está quase pronto!</h3><p class="trbr">Só precisamos do seu e-mail para revelar sua primeira descoberta e guardar seu ingresso da Maratona Pipoca com Feijão.</p>${trResumo()}`
