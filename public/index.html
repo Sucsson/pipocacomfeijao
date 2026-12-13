@@ -1524,6 +1524,9 @@ body.guest .vsec{display:block}
 .aplans{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px;max-width:760px}
 .apl{position:relative;padding:20px 18px 18px;border-radius:16px;background:var(--card);border:1.5px solid var(--line)}
 .apl.best{border-color:#e0a526;box-shadow:0 10px 26px -16px rgba(160,100,0,.7)}
+/* 13/12/2026 (André): Anual em destaque: preço em vermelho e moldura reforçada */
+.apl.best{border-width:3px;border-color:#e0a526;box-shadow:0 0 0 4px light-dark(rgba(224,165,38,.18),rgba(224,165,38,.14)),0 14px 32px -14px rgba(160,100,0,.75)}
+.apl.best .app b{color:light-dark(#a3162b,#ff7a6b)}
 .apl .apb{position:absolute;top:-11px;left:16px;padding:3px 10px;border-radius:999px;background:#e0a526;color:#3b1a05;font:800 12px var(--cond);letter-spacing:1px;text-transform:uppercase}
 .apl h3{margin:0 0 6px;font:italic 700 24px/1.1 var(--serif)}
 .apl .app{margin:0;font-size:15px}.apl .app b{font:800 30px/1 var(--cond)}
@@ -2826,5 +2829,5 @@ dialog.md.trilha.tramigo .mdx{position:absolute!important;z-index:6;background:#
 <p class="legal">Ao entrar, você concorda com os <a href="/termos.html" target="_blank">Termos de Uso e a Política de Privacidade</a>.</p>
 <p class="msg" id="lgMsg" role="status"></p>
 <div class="mdsp" aria-hidden="true"></div></dialog>
-<script type="module" src="/app.js?v=20261214x"></script>
+<script type="module" src="/app.js?v=20261214y"></script>
 </body></html>

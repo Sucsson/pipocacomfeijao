@@ -777,3 +777,4 @@ A Maratona (jornada dos 3 ingressos) é só o mecanismo de aquisição, coleta d
 - 13/12/2026: página de planos: "Resenhas e comunidade" acima de "Construa seu repertório".
 - 13/12/2026: o termo passa a ser "Grau de Feijão" (F maiúsculo) em todo o site, textos da IA, e-mails e Painel (antes "Grau de feijão").
 - 13/12/2026: painel da conta no celular na horizontal: nome e pontos com "Sair" à direita na 1ª linha; Meu perfil | Conheça os Planos (assinante: Carteira) | tema na 2ª.
+- 13/12/2026: página de planos: preço do Anual (R$ 9,99) em vermelho e moldura do Anual reforçada.
