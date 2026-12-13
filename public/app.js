@@ -554,7 +554,7 @@ const MBTN = ['Resgatar primeiro ingresso', 'Resgatar segundo ingresso', 'Resgat
 // 13/12/2026 (André): o ingresso resgatado no design horizontal (canhoto "Maratona PCF"); abaixo, só as ações do card
 function mtkHTML(i, f, st, extra = '') {
   const ic = st === 'resg' ? '✓ ' : st === 'bloq' ? '🔒 ' : st === 'desc' ? '<i class="mdot" aria-hidden="true"></i>' : '';
-  const body = f ? `${tkvTicket(f, 'Maratona Pipoca com Feijão', ' mtkt2')}` : // 13/12/2026 (André): só o ingresso, sem a área de ações embaixo
+  const body = f ? `${tkvTicket(f, 'Maratona Pipoca com Feijão', ' mtkt2')}${(() => { const d = qRow(f); return `<div class="mtka"><a href="${watchUrl(d)}" data-onde="${esc(f.t)}">▶️ Onde assistir</a><button type="button" class="shb" data-share="${esc(f.t)}">📤 Compartilhar</button></div>`; })()}` : // 13/12/2026 (André): embaixo do ingresso, só Onde assistir e Compartilhar, lado a lado
  `<div class="mtkv"><span aria-hidden="true">🎟️</span><small>${MVAZ[i]}</small>${extra}</div>`;
   return `<div class="mtk st-${st}" data-i="${i}"><div class="mtkh"><b class="mtkn">${n2(i)}</b><span class="mtki" aria-hidden="true">${MTOOL_I[i]}</span><span class="mtko">${MTOOL[i].toUpperCase()}</span><span class="mtkst">${ic}${MSTAT[st]}</span></div><div class="mtkb">${body}</div></div>`;
 }
