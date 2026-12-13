@@ -69,9 +69,10 @@ const wb = $('wBody').textContent;
 ok(/16/.test(wb) && /alcançou 10 HYPAR/.test(wb) && $('wLink').value.includes('ref=xyz12345') && /créditos recebidos/.test(wb) && !/2 mensagens/.test(wb) && !/<h4>Histórico/.test(wb), 'carteira: saldo, aviso, link e amigos (sem histórico)');
 // Meu Perfil Cinematográfico (6D)
 w.document.querySelector('[data-perfil]').click(); await sleep(150);
-ok($('dPerf').open && /Você parece gostar de estranheza/.test($('pfBody').textContent) && /Experiências que você procura/.test($('pfBody').textContent) && /você procura/.test($('pfBody').textContent), 'Meu perfil: abre com resumo, categoria e tipo da emoção');
-$('pfBody').querySelector('[data-pf="ok"]').click(); await sleep(100);
-ok(PP.length === 1 && PP[0].action === 'item' && PP[0].s === 'ok' && PP[0].id === 'emocao-estranheza' && /Você confirmou/.test($('pfBody').textContent), 'confirmar uma percepção salva e mostra o estado');
+ok($('dPerf').open && /Você parece gostar de estranheza/.test($('pfBody').textContent) && /Análise do curador/.test($('pfBody').textContent) && $('pfBody').querySelector('.pfvis') && !$('pfBody').querySelector('.pfi'), 'Meu perfil (13/12/2026): resumo visual e um único texto de análise do curador, sem a lista de hipóteses');
+$('pfBody').querySelector('[data-pfr="ok"]').click(); await sleep(100);
+ok(PP.length === 1 && PP[0].action === 'resumo' && PP[0].s === 'ok', 'aprovar o texto do curador salva');
+$('pfBody').querySelector('[data-pfedit="nuance"]').click(); await sleep(50);
 $('pfNu').value = 'sem violência gráfica'; $('pfBody').querySelector('[data-pfnu]').click(); await sleep(100);
 ok(PP.length === 2 && PP[1].action === 'nuance' && PP[1].txt === 'sem violência gráfica', 'acrescentar nuance envia o texto');
 console.log(`\n${pass} ok, ${fail} falharam`); process.exit(fail ? 1 : 0);

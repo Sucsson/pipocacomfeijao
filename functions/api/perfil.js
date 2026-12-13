@@ -1,6 +1,6 @@
 import { json, getUser, db, canSeeCatalog, isAdmin } from '../_lib.js';
 import { TETO, tetoDoDia } from '../_teto_ia.js';
-import { PERFIL, INSTR, evidencia, limpar, paraTela, anotar, nuance, baseOf, temBase, deveGerar, falta } from '../_perfil.js';
+import { PERFIL, INSTR, evidencia, limpar, paraTela, anotar, nuance, notaResumo, baseOf, temBase, deveGerar, falta } from '../_perfil.js';
 // Etapa 6D: Meu Perfil Cinematográfico (área privada; nunca gasta créditos).
 // Decisão do André (08/12/2026): fica disponível na CONTA GRÁTIS também. Não exigir assinatura aqui (teste em tests/etapa6d-perfil.test.mjs).
 // GET  (?force=1): devolve o perfil; gera/atualiza com a IA quando há histórico novo (processamento interno, sem cobrança).
@@ -10,7 +10,7 @@ import { PERFIL, INSTR, evidencia, limpar, paraTela, anotar, nuance, baseOf, tem
 const enc = encodeURIComponent;
 const getRow = async (env, email) => { const r = await db(env, `cine_profiles?email=eq.${enc(email)}&select=*`); return (r && r[0]) || null; }; // lança se a tabela não existe
 const save = (env, row) => db(env, 'cine_profiles?on_conflict=email', { method: 'POST', body: [row], prefer: 'resolution=merge-duplicates' });
-const notasNovas = (row) => !!row && Object.values((row.notas && row.notas.itens) || {}).concat((row.notas && row.notas.nuances) || []).some((n) => n.at && n.at > (row.updated_at || ''));
+const notasNovas = (row) => !!row && Object.values((row.notas && row.notas.itens) || {}).concat((row.notas && row.notas.nuances) || [], row.notas && row.notas.resumo ? [row.notas.resumo] : []).some((n) => n.at && n.at > (row.updated_at || ''));
 import { trilhaTexto } from '../_trilha.js';
 
 async function loadEv(env, user) {
@@ -72,7 +72,8 @@ export const onRequestPost = async ({ request, env }) => {
   let row; try { row = await getRow(env, user.email); } catch (e) { return json({ ready: false }, 503); }
   const notas = (row && row.notas) || {};
   const n2 = b.action === 'item' ? anotar(notas, row && row.perfil, { id: String(b.id || ''), s: b.s || '', txt: b.txt })
-    : b.action === 'nuance' ? nuance(notas, b.txt) : null;
+    : b.action === 'nuance' ? nuance(notas, b.txt)
+    : b.action === 'resumo' ? notaResumo(notas, row && row.perfil, { s: b.s || '', txt: b.txt }) : null;
   if (!n2) return json({ error: 'dados' }, 400);
   const nrow = row ? { ...row, notas: n2 } : { email: user.email, notas: n2, base: {}, perfil: null };
   await save(env, { email: user.email, notas: n2, ...(row ? {} : { base: {} }) });
