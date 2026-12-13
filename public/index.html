@@ -2140,6 +2140,15 @@ dialog.mboxd[open]{animation:mboxin .32s cubic-bezier(.2,.9,.3,1.2)}
 .mboxd .y{display:block;width:100%;margin-top:12px;min-height:50px;border:0;border-radius:999px;background:#9c0f27;color:#ffd76a;font:800 16px var(--cond);letter-spacing:1.4px;text-transform:uppercase;cursor:pointer}
 .mtkv .y.mchama{animation:mchama 1.2s ease-in-out infinite}
 @media(prefers-reduced-motion:reduce){dialog.mboxd[open],.mtkv .y.mchama{animation:none!important}}
+/* 13/12/2026 (André): "Onde assistir" é um caminho para a curiosidade, não o centro do card: botão discreto, do tamanho do texto,
+   em contorno, nos cards do acervo, da Maratona e dos sorteios */
+.acts .watch,#list li.rvopen>.acts .watch,.pick .row .go[data-onde]{flex:0 0 auto!important;min-width:0!important;width:auto!important;min-height:34px!important;padding:0 12px!important;
+  font:600 12.5px Inter,sans-serif!important;gap:6px!important;background:transparent!important;color:light-dark(#9c0f27,#ff9aa9)!important;
+  border:1px solid color-mix(in oklab,currentColor 45%,transparent)!important;box-shadow:none!important;grid-column:auto!important;order:0!important;justify-self:start;align-self:center}
+.acts .watch:hover,.pick .row .go[data-onde]:hover{background:color-mix(in oklab,currentColor 10%,transparent)!important}
+.acts .watch::before,.pick .row .go[data-onde]::before{border-left-width:6px;border-top-width:4px;border-bottom-width:4px}
+.pick .row .go:not([data-onde]){grid-column:auto!important;order:0!important;background:transparent!important;color:var(--ink)!important;border:1.5px solid color-mix(in oklab,var(--ink) 30%,transparent)!important}
+.pick .row .go:not([data-onde])::before{display:none}
 </style>
 </head>
 <body class="guest visitor"><script>/* 10/12/2026: /assinatura mostra só a página de vendas */if(/^\/assinatura\/?$/.test(location.pathname)){document.body.classList.add("salespage");document.title="Assinatura e planos · Pipoca com Feijão";}</script><script>/* 08/12/2026: aplica o último login salvo antes do primeiro desenho da tela (sem piscar "Entrar" ao atualizar) */try{var t=0;for(var i=0;i<localStorage.length;i++)if(/^sb-.*-auth-token$/.test(localStorage.key(i)))t=1;var m=t&&JSON.parse(localStorage.getItem("fdc:me")||"null");if(m&&m.loggedIn){var b=document.body;b.classList.remove("visitor");if(m.admin||m.active)b.classList.remove("guest");b.classList.add("pre");}}catch(e){}</script><script>/* 11/12/2026 (André): 1ª página de quem nunca resgatou um ingresso (e de quem vem do Instagram): só a marca, o título, o botão e o microtexto. Depois do 1º ingresso, a página completa. */try{var ua=navigator.userAgent||"",B=document.body,ig=/Instagram|FBAN|FBAV|FB_IAB|FBIOS|Threads|TikTok|musical_ly|Bytedance/i.test(ua)||/[?&]utm_source=instagram\b/i.test(location.search),ja=!!localStorage.getItem("pcf:resgatou")||/"pv"/.test(localStorage.getItem("fdc:trilha")||"");if(B.classList.contains("visitor")&&!B.classList.contains("salespage")&&!/[?&](trilha|ref|creditos|renovar|v)=|^\/f\//.test(location.search+location.pathname)&&(ig||!ja)){B.classList.add("entrada");if(ig)B.classList.add("igmode");}}catch(e){}</script>
@@ -2340,5 +2349,5 @@ dialog.mboxd[open]{animation:mboxin .32s cubic-bezier(.2,.9,.3,1.2)}
 <p class="legal">Ao entrar, você concorda com os <a href="/termos.html" target="_blank">Termos de Uso e a Política de Privacidade</a>.</p>
 <p class="msg" id="lgMsg" role="status"></p>
 <div class="mdsp" aria-hidden="true"></div></dialog>
-<script type="module" src="/app.js?v=20261213d"></script>
+<script type="module" src="/app.js?v=20261213e"></script>
 </body></html>
