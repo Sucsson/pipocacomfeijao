@@ -1650,7 +1650,7 @@ function chEscolha(t) {
   const n = CH.chat, depois = convMsgs().some((m) => m.role === 'assistant' && m.films && m.films.length);
   const dois = ME.admin || !(n < 2);
   const box = document.createElement('div'); box.className = 'chesc';
-  box.innerHTML = `<p>Como você prefere?</p><div class="chq"><button type="button" data-e="logo">🎯 Quero logo a indicação<small>1 filme · 1 crédito</small></button><button type="button" data-e="conversa">💬 Quero especificar mais<small>${dois ? 'perguntas grátis + 2 filmes · 2 créditos' : 'perguntas grátis + 1 filme · 1 crédito (seu saldo)'}</small></button>${depois ? '<button type="button" data-e="duvida">❓ É só uma dúvida<small>não gasta crédito</small></button>' : ''}</div>`;
+  box.innerHTML = `<p>Como você prefere?</p><div class="chq"><button type="button" data-e="logo">🎯 Quero logo a indicação<small>1 filme · 1 crédito</small></button><button type="button" data-e="conversa">💬 Quero especificar mais<small>${dois ? 'perguntas grátis + 2 filmes · 2 créditos' : 'perguntas grátis + 1 filme · 1 crédito (seu saldo)'}</small></button>${depois ? '<button type="button" data-e="duvida">❓ É só uma dúvida<small>não gasta crédito</small></button>' : ''}<button type="button" data-e="papo" class="chpapo">🎙️ Não quero indicação, quero conversar sobre filmes<small>cada mensagem · 1 crédito · aprofunda a análise do seu perfil</small></button></div>`;
   box.addEventListener('click', (e) => { const b = e.target.closest('button[data-e]'); if (!b || $('chSend').disabled) return;
     box.remove(); cheSet(b.dataset.e); chIn.value = CHPEND; CHPEND = ''; $('chForm').requestSubmit(); });
   chSay('u', esc(t)).classList.add('chpend'); chLog.append(box); chScroll(box);
@@ -1917,6 +1917,7 @@ $('chForm').addEventListener('submit', async (e) => {
       if (!FREECHAT() && ((j.films || []).length || estilo === 'duvida' || estilo === 'logo')) cheSet(null); // o próximo pedido pergunta de novo
       CHM = CHM.slice(-60); LS.set('fdc:chat', CHM.slice(-30));
       if (j.clarify && FREECHAT()) $('chMsg').textContent = 'Essa pergunta para entender seu pedido não gasta indicação.';
+      else if (!FREECHAT() && estilo === 'papo') $('chMsg').textContent = j.usados ? '🎙️ 1 crédito usado · esta conversa fortalece a análise do seu perfil. Para pedir um filme, toque em Nova indicação.' : 'Para pedir um filme, toque em Nova indicação.';
       else if (!FREECHAT() && j.usados > 0) $('chMsg').textContent = `🎬 ${j.usados} ${pl(j.usados, 'filme indicado', 'filmes indicados')} · ${j.usados} ${pl(j.usados, 'crédito usado', 'créditos usados')}.`;
       else if (!FREECHAT() && j.clarify) $('chMsg').textContent = 'Perguntas para entender seu pedido não gastam crédito.';
       else if (!FREECHAT()) $('chMsg').textContent = 'Perguntas e dúvidas não gastam crédito.';
