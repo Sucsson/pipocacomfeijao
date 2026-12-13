@@ -781,3 +781,4 @@ A Maratona (jornada dos 3 ingressos) é só o mecanismo de aquisição, coleta d
 - 13/12/2026: topo logado no celular: o feijão fica à direita, ocupando a altura do nome e do subtítulo (antes ficava colado ao nome, deixando um buraco embaixo).
 - 13/12/2026: conta grátis: "Siga @pipocacomfeijao1" fica acima do título "Maratona Pipoca com Feijão" (sai do fim da página).
 - 13/12/2026: modo escuro: nos ingressos (corpo claro) os feijões não completados do Grau de Feijão continuam visíveis.
+- 13/12/2026: ingressos (Maratona e indicação recebida): corpo escuro no modo escuro (antes ficava creme com cabeçalho escuro), textos ajustados; nome original do filme inteiro, sem reticências (quebra de linha se precisar); feijões não completados do Grau de Feijão visíveis no modo escuro também nos cards do catálogo.
