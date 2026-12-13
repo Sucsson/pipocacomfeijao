@@ -506,7 +506,8 @@ const DIA1 = 0, DIA1_H = 24; // 12/12/2026 (André): bônus de 1º dia desligado
 const dia1Ate = () => { if (!DIA1) return 0; const t = Number(LS.get('pcf:trilhaAt', 0)) || 0, ate = t + DIA1_H * 3600e3; return t && !FULL() && Date.now() < ate ? ate : 0; };
 const dia1HTML = () => { const ate = dia1Ate(); if (!ate) return ''; const d = new Date(ate), hoje = d.toDateString() === new Date().toDateString(); return `<p class="dia1">⚡ Assinando até ${hoje ? 'hoje' : 'amanhã'} às ${d.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })}, você ganha <b>+${DIA1} créditos extras</b> para conversar com o curador.</p>`; };
 // semTopo (conclusão da Maratona, que já tem o próprio título): sem a frase "Você já descobriu três filmes…" (12/12/2026, vídeo de teste)
-const paywallHTML = (semTopo) => `<div class="fbp">${semTopo ? '' : '<p><b>Você já descobriu três filmes fora do óbvio. Mas o acervo tem muito mais esperando por você.</b></p>'}<p>Com a assinatura, suas descobertas não têm limite: explore o catálogo completo, converse com nosso curador e encontre seu próximo filme sempre que quiser.</p><ul class="fbben">${PAY_BEN.map((b) => `<li>${esc(b)}</li>`).join('')}</ul><button type="button" class="ok" data-paywall>Quero descobrir sem limites</button><p class="fbpr">Planos a partir de R$ 9,99/mês no Anual (R$ 119,90 por ano, à vista).</p>${dia1HTML()}</div>`;
+// 13/12/2026 (André): na Maratona completa, a chamada (lead) vem logo acima do botão, sem o parágrafo explicativo
+const paywallHTML = (semTopo, lead) => `<div class="fbp">${semTopo ? '' : '<p><b>Você já descobriu três filmes fora do óbvio. Mas o acervo tem muito mais esperando por você.</b></p>'}${lead ? '' : '<p>Com a assinatura, suas descobertas não têm limite: explore o catálogo completo, converse com nosso curador e encontre seu próximo filme sempre que quiser.</p>'}<ul class="fbben">${PAY_BEN.map((b) => `<li>${esc(b)}</li>`).join('')}</ul>${lead ? `<p class="mprox">${lead}</p>` : ''}<button type="button" class="ok" data-paywall>Quero descobrir sem limites</button><p class="fbpr">Planos a partir de R$ 9,99/mês no Anual (R$ 119,90 por ano, à vista).</p>${dia1HTML()}</div>`;
 function showQuota() {
   quotaEl.classList.remove('fb');
   rollG.hidden = !FULL();
@@ -620,8 +621,8 @@ function promoChegada() {
 function mfimHTML() {
   const cele = !LS.get(QIND_K() + ':cele', 0); if (cele) LS.set(QIND_K() + ':cele', Date.now());
   return `<div class="mfim2${cele ? ' cele' : ''}"><p class="mstamp" aria-hidden="true"><span>Maratona completa</span></p><h3>Você desbloqueou seu fim de semana sem perder horas caçando o que assistir!</h3>`
-    + '<p>Sua Maratona Pipoca com Feijão está completa.</p><p class="m3"><b>Três descobertas. Três filmes. Três maneiras de encontrar o que assistir.</b></p><p class="mprox">Para não perder os próximos que virão…</p>'
-    + `${paywallHTML(true)}</div>`;
+    + '<p class="m3">Quiz, Chat e Filtros: três jeitos de encontrar o que assistir.</p>'
+    + `${paywallHTML(true, 'Para não perder os próximos que virão…')}</div>`;
 }
 const maraEl = () => quotaEl.querySelector('.mara');
 // 12/12/2026 (André): no celular os 3 ingressos ficam lado a lado e dá para ir de um a outro arrastando, pelas setas, pelos pontinhos
@@ -2800,7 +2801,7 @@ function amigoHTML(f) {
     : '<p><b>E o seu próximo filme?</b> 3 indicações grátis</p><button type="button" class="trgo gold" data-trstart>Descobrir os meus filmes</button>';
   // 13/12/2026 (André): na horizontal, como os ingressos do site (canhoto à direita), com assinatura própria: canhoto dourado,
   // selo "Para você" e o carimbo de quem indica (a curadoria do Pipoca com Feijão)
-  return `<p class="tkvk">Te mandaram uma indicação 🎟️</p><p class="tkvq">Um filme que foge do óbvio</p>`
+  return `<p class="tkvq">Um filme que foge do óbvio</p>` // 13/12/2026 (André): sem o "Te mandaram uma indicação"
     + `<div class="tkv pop-in" style="--c1:${c1};--c2:${c2}"><div class="tkvm">${filmArt(f.t, f.p, f.y, f.l, false, false)}<div class="tkvb"><p class="tkk">Uma indicação do Pipoca com Feijão</p><h4>${esc(base(f.t))}${f.y ? ` <small>(${f.y})</small>` : ''}</h4>${o || g ? `<div class="gfr">${o}${g}</div>` : ''}<p class="sy">${esc(f.s || '')}</p>${f.cu ? `<p class="cu"><b>Por que indicamos:</b> ${esc(f.cu)}</p>` : ''}<p class="m">${esc(m)}</p></div></div>`
     + `<div class="tkvs2" aria-hidden="true"><span class="tkvselo"><i>Para</i>você</span><b>Indicação especial</b><small>Nº ${n}</small></div></div>`
     + `<div class="tkvs">${pe}</div>`;
