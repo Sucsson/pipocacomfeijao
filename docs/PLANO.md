@@ -725,3 +725,4 @@ A Maratona (jornada dos 3 ingressos) é só o mecanismo de aquisição, coleta d
 - 13/12/2026: contador de feijões do quiz preenchido de forma acumulada (baixo 3, na medida 6, alto 10).
 - 13/12/2026: sorteio pelo meu gosto volta com a moldura dourada; botões do card padronizados: 1ª linha círculos (👍 👎 🎬 💬 📤) com o ✏️ de corrigir no canto direito, 2ª linha Salvar e Onde assistir (tamanho mantido).
 - 13/12/2026: botões do card (acervo do assinante, Maratona e conta grátis): 1ª linha 👍 👎 Salvar; 2ª Onde assistir e Resenhas; 3ª bolinhas 🎬 📤 e ✏️ de corrigir no canto direito.
+- 13/12/2026: card organizado e uniforme: título, Grau de feijão à direita, sinopse, ficha, selos e botões com o mesmo respiro (acervo, Maratona e sorteios).
