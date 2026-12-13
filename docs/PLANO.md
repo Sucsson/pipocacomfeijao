@@ -707,3 +707,4 @@ A Maratona (jornada dos 3 ingressos) é só o mecanismo de aquisição, coleta d
 - 12/12/2026 (André): chanfros laterais de volta nos ingressos da Maratona, recortados de verdade (mask no .mtkb, centralizados na fileira de furos); estilo ingresso mantido. Se o arrasto no iPhone travar, trocar a mask por círculos (como no catálogo). app.js?v=20261215b.
 - 12/12/2026 (André): nome da premissa mais alto na faixa (longe do picote); no celular: feijão do topo menor e ao lado do nome, subtítulo logo abaixo do nome, 'Sortear um filme' e 'Sortear pelo meu gosto' lado a lado, caixa do usuário em grade (nome; Meu perfil · Carteira · tema; Painel; Como funciona · Planos; Sair). app.js?v=20261215c.
 - 12/12/2026: "Sugira um filme" abaixo do Instagram, bem menor, à direita (abaixo de 1500px).
+- 12/12/2026: topo no celular: linha amarela do tamanho do nome, feijão ao lado do nome e da linha, subtítulo abaixo.

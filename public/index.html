@@ -2047,10 +2047,11 @@ li>.fa .fwhy{bottom:18px}li>.fa.dupla .fwhy{bottom:17px}
 /* 12/12/2026 (André): topo no celular mais proporcional: feijão menor (do tamanho do nome do site), subtítulo logo abaixo do nome,
    botões de sorteio lado a lado e caixa do usuário organizada (nome; Meu perfil · Carteira · tema; Painel; links; Sair) */
 @media(max-width:699px){
-  .hd>div:has(>.capa){grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"t t" "s m";align-items:center;row-gap:0}
-  .hd>div:has(>.capa)>.logo{align-self:end;margin-bottom:4px}
-  .hd>div:has(>.capa)>.sub{align-self:start;margin-top:2px}
-  .capa{width:min(17vw,70px);margin:0;align-self:center}
+  .hd>div:has(>.capa){grid-template-columns:auto auto;grid-template-areas:"t m" "s s";justify-content:start;align-items:center;column-gap:14px;row-gap:0}
+  .hd>div:has(>.capa)>.logo{align-self:center;justify-self:start;margin-bottom:0}
+  .hd>div:has(>.capa)>.logo .brush{width:0;min-width:100%}
+  .hd>div:has(>.capa)>.sub{align-self:start;margin-top:6px}
+  .capa{width:min(15vw,62px);margin:0;align-self:center}
   .rolls:has(>#rollG:not([hidden])){display:grid;grid-template-columns:1fr 1fr;gap:10px}
   .rolls:has(>#rollG:not([hidden]))>.roll{width:100%;min-height:60px;padding:6px 10px;justify-content:center;text-align:center;white-space:normal;line-height:1.05;gap:6px}
   .rolls:has(>#rollG:not([hidden]))>.rollg{flex-direction:column;gap:4px;padding:6px 8px}
@@ -2276,5 +2277,5 @@ li>.fa .fwhy{bottom:18px}li>.fa.dupla .fwhy{bottom:17px}
 <p class="legal">Ao entrar, você concorda com os <a href="/termos.html" target="_blank">Termos de Uso e a Política de Privacidade</a>.</p>
 <p class="msg" id="lgMsg" role="status"></p>
 <div class="mdsp" aria-hidden="true"></div></dialog>
-<script type="module" src="/app.js?v=20261215e"></script>
+<script type="module" src="/app.js?v=20261215f"></script>
 </body></html>
