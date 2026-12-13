@@ -911,7 +911,10 @@ document.addEventListener('click', (e) => {
 // 13/12/2026 (André): ao atualizar a página, a resposta pode chegar incompleta (sessão ainda carregando) e a vaga mostrava
 // "Não consegui mostrar este filme" por um instante. Agora tenta de novo em silêncio (até 4 vezes) antes de mostrar o erro.
 let QIND_TRY = 0;
-function qLoad(k = QIND_K()) { if (QIND_LOAD !== k) QIND_TRY = 0; QIND_LOAD = k; const need = 3 - (+String(k).split('|')[1] || 0);
+function qLoad(k = QIND_K()) { if (QIND_LOAD !== k) QIND_TRY = 0; QIND_LOAD = k;
+  // 13/12/2026 (André): ao atualizar, a sessão real ainda está carregando (só o id da conta lido do aparelho). Pedir agora voltava
+  // sem login e as tentativas ficavam cada vez mais espaçadas, deixando a vaga vazia por segundos: espera a sessão e pede uma vez.
+  if (SESSION && !SESSION.access_token) { setTimeout(() => { if (QIND_LOAD === k && QIND_DONE !== k) { QIND_LOAD = ''; qLoad(k); } }, 120); return; } const need = 3 - (+String(k).split('|')[1] || 0);
   const fim = (l) => { if (l.length) LS.set(QIND_K(), l); if (l.length < need && QIND_TRY < 4 && QIND_LOAD === k) { QIND_TRY++; setTimeout(() => { if (QIND_LOAD === k && QIND_DONE !== k) qLoad(k); }, 700 * QIND_TRY); return; } QIND_DONE = k; showQuota(); };
   api('/api/trilha').then((r) => r.ok ? r.json() : {}).then((j) => { const l = (j.films && j.films.length ? j.films : j.film ? [j.film] : []).concat(j.outras || []).filter((x, i, a) => x && a.findIndex((y) => y.t === x.t) === i).slice(0, 3); if (l.length) { LS.set(QIND_K(), l); showQuota(); } fim(l); }).catch(() => fim([])); }
 // Os 3 filmes da conta grátis (GET /api/trilha), guardados neste aparelho para a página abrir já com eles.
@@ -3051,7 +3054,7 @@ function setMode() {
   $('acct').closest('.acctbar').classList.toggle('on', !!em);
   $('acct').hidden = !SESSION;
   $('walBtn').hidden = !SESSION || (!full && !extraPicks()); // 12/12/2026: conta grátis não tem créditos (só quem ainda tem saldo comprado antes vê a carteira)
-  $('sgrTop').hidden = !SESSION; // 12/12/2026 (André): logado, o "Sugira um filme" vai para baixo do painel do usuário // carteira de créditos, ao lado do e-mail e do Sair
+  $('sgrTop').hidden = !SESSION || !full; // 13/12/2026 (André): conta grátis não vê o "Sugira um filme" // 12/12/2026 (André): logado, o "Sugira um filme" vai para baixo do painel do usuário // carteira de créditos, ao lado do e-mail e do Sair
   { const dm = $('desMini'); if (dm) dm.hidden = true; } // 10/12/2026 (André, D7): sem "Desafio do Mês · Em breve"; o desafio só aparece quando estiver no ar
   $('pfBtn').hidden = !SESSION; // Meu Perfil Cinematográfico (6D)
   $('apoiar').hidden = full;

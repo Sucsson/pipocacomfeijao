@@ -16,7 +16,7 @@ ok(!/class="fa\b|<li class=""><div class="fa/.test(como + alem), 'sem vitrine de
 ok(/Você nunca mais precisa depender de sorte para encontrar um bom filme\./.test(as), 'promessa comercial como título da assinatura');
 ok(as.includes(`R$ ${brl(PLANOS.anual.valor)}`) && as.includes(`R$ ${brl(PLANOS.mensal.valor)}`) && as.includes('R$ 9,99') && as.includes('33%'), 'preços dos planos iguais ao código (Anual, Mensal, R$ 9,99, 33%)');
 ok(!/fundador/i.test(as), 'Mensal de fundador fora da página pública');
-ok(REWARDS.GIFT === 0 && as.includes(`${REWARDS.MENSAL} créditos de atendimento personalizado com o curador todo mês + ${REWARDS.ANUAL} de bônus assinando em até ${REWARDS.ANUAL_H} h depois da Maratona`), 'sem presente ao assinar: 3 por mês e, no Anual, 5 de bônus (12/12/2026)');
+ok(REWARDS.GIFT === 0 && as.includes(`Bônus: +${REWARDS.ANUAL} créditos no chat</b> assinando em até ${REWARDS.ANUAL_H} h depois de completar a Maratona`) && as.includes(`${REWARDS.MENSAL} créditos de atendimento personalizado com o curador todo mês`), 'sem presente ao assinar: 3 por mês e, no Anual, 5 de bônus (12/12/2026)');
 ok(as.includes(`${PACOTES.c10.qty} por R$ ${brl(PACOTES.c10.valor)}`) && /class="aextra sp-only"/.test(as), 'pacotes de créditos numa linha secundária, com os preços do código');
 ok(/Cada filme indicado pelo curador usa 1 crédito/.test(as) && !/chat ilimitado/i.test(as), 'deixa claro que o chat usa créditos (não é ilimitado)');
 ok(!/toda semana/i.test(as), 'sem promessa de frequência');

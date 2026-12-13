@@ -763,3 +763,6 @@ A Maratona (jornada dos 3 ingressos) é só o mecanismo de aquisição, coleta d
 - 13/12/2026: ao atualizar a página, os ingressos da Maratona aparecem na moldura na hora (o id da conta é lido do aparelho no início; antes a moldura ficava vazia por alguns segundos até a sessão carregar).
 - 13/12/2026: Compartilhar meu perfil: saiu a escolha "Premissa da faixa"; a faixa do card usa sempre a premissa principal analisada pelo curador no perfil.
 - 13/12/2026: card do perfil compartilhado mostra o texto do curador completo (sem reticências).
+- 13/12/2026: conta grátis sem o botão "Sugira um filme com muito feijão"; painel da conta sem "Como funciona" (Planos ocupa a linha).
+- 13/12/2026: Anual na página de planos: bônus (+5 créditos no chat em até 24 h depois da Maratona) numa faixa em destaque, antes dos 3 créditos mensais.
+- 13/12/2026: Maratona ao atualizar: o pedido dos ingressos espera a sessão real (antes ia sem login, falhava e as novas tentativas iam ficando espaçadas, deixando a moldura vazia por segundos).

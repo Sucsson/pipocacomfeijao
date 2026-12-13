@@ -1522,6 +1522,8 @@ body.guest .vsec{display:block}
 .apl h3{margin:0 0 6px;font:italic 700 24px/1.1 var(--serif)}
 .apl .app{margin:0;font-size:15px}.apl .app b{font:800 30px/1 var(--cond)}
 .apl .apm{margin:4px 0 0;font-size:13.5px;color:var(--soft)}.apl .apg{margin:8px 0 14px;font-size:14px;font-weight:600}
+/* 13/12/2026 (André): bônus do Anual em destaque, antes dos 3 créditos mensais */
+.apl .apbon{margin:10px 0 0;padding:9px 12px;border-radius:12px;background:light-dark(#fff3d6,#3a2a12);border:1.5px solid light-dark(#e0a526,#8a6a20);color:light-dark(#5a1300,#ffe9b8);font-size:14px;line-height:1.35}.apl .apbon b{color:light-dark(#8e1f2c,#ffd76a)}
 .apl .ok{width:100%;min-height:50px;border:0;border-radius:999px;background:#9c0f27;color:#fff;font:800 17px var(--cond);letter-spacing:1px;text-transform:uppercase;cursor:pointer}
 .apl .ok.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--line)}
 .apay,.aextra{max-width:760px;margin:14px 0 0;font-size:13.5px;color:var(--soft);line-height:1.5}
@@ -2065,7 +2067,7 @@ li>.fa .fwhy{bottom:18px}li>.fa.dupla .fwhy{bottom:17px}
   .acctbar.on #pfBtn{order:1}.acctbar.on #walBtn{order:2}.acctbar.on .tema{order:3;grid-column:3}
   .acctbar.on:has(#walBtn[hidden]) #pfBtn{grid-column:1/3}
   .acctbar.on .adm{order:4;grid-column:1/-1}
-  .acctbar.on .hcf{order:5}.acctbar.on .plb:not(.hcf){order:6;grid-column:2/-1}
+  .acctbar.on .plb{order:6;grid-column:1/-1} /* 13/12/2026 (André): sem "Como funciona" no painel; Planos ocupa a linha */
   .acctbar.on #entrar{order:7;grid-column:1/-1;min-height:36px;opacity:.85}
   .acctbar.on .walb .wt,body.admin .acctbar.on .walb .wt{display:inline!important}
   .acctbar.on .ent,.acctbar.on .adm{justify-content:center;display:inline-flex;align-items:center;gap:6px}
@@ -2596,7 +2598,7 @@ dialog.md.trilha.tramigo .mdx{position:absolute!important;z-index:6;background:#
   <button type="button" class="hent vis-only" data-entrar>Entrar</button>
   <div class="hd"><div><h1 class="logo" aria-label="Pipoca com Feijão"><span aria-hidden="true"><span class="l1">Pipoca</span> <span class="l2"><em>c<svg class="reel" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="currentColor"/><circle cx="20" cy="20" r="3.4" fill="#6c0f16"/><circle cx="20" cy="9.5" r="5" fill="#6c0f16"/><circle cx="20" cy="30.5" r="5" fill="#6c0f16"/><circle cx="9.5" cy="20" r="5" fill="#6c0f16"/><circle cx="30.5" cy="20" r="5" fill="#6c0f16"/></svg>m</em> Feijão</span></span><svg class="brush" viewBox="0 0 300 14" preserveAspectRatio="none" aria-hidden="true"><path d="M4 9C60 4 150 2 296 6C220 8 120 10 30 12" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/></svg></h1>
   <p class="sub"><span>Critério na curadoria</span> <span>e caos na combinação</span></p><span class="capa" role="img" aria-label="O mascote do Pipoca com Feijão: o feijão de cachecol segurando um rolo de filme"><i class="csh csh-f" aria-hidden="true"></i><img class="cpf" src="/cena/feijao-solo.webp?v=2" alt="" width="362" height="518"><i class="spk s1" aria-hidden="true">✦</i><i class="spk s2" aria-hidden="true">✦</i><i class="spk s3" aria-hidden="true">✧</i></span></div></div>
-  <div class="acctbar"><span class="acct" id="acct" hidden></span><a class="adm" id="adminLink" href="/admin.html" hidden>Painel de Controle</a><button type="button" class="ent walb pfb" id="pfBtn" data-perfil hidden aria-label="Meu Perfil Cinematográfico">🎞️<span class="wt"> Meu perfil</span></button><button type="button" class="ent walb" id="walBtn" data-wallet hidden aria-label="Carteira de créditos">🪙<span class="wt"> Carteira</span></button><a class="ent plb hcf" href="/#como">Como funciona</a><a class="ent plb" href="/assinatura">Planos</a><button type="button" class="ent tema" id="tema" aria-label="Mudar para o modo claro" title="Mudar para o modo claro">☀️</button><button type="button" class="ent" id="entrar">Entrar</button></div>
+  <div class="acctbar"><span class="acct" id="acct" hidden></span><a class="adm" id="adminLink" href="/admin.html" hidden>Painel de Controle</a><button type="button" class="ent walb pfb" id="pfBtn" data-perfil hidden aria-label="Meu Perfil Cinematográfico">🎞️<span class="wt"> Meu perfil</span></button><button type="button" class="ent walb" id="walBtn" data-wallet hidden aria-label="Carteira de créditos">🪙<span class="wt"> Carteira</span></button><a class="ent plb" href="/assinatura">Planos</a><button type="button" class="ent tema" id="tema" aria-label="Mudar para o modo claro" title="Mudar para o modo claro">☀️</button><button type="button" class="ent" id="entrar">Entrar</button></div>
   <div class="stats" id="stats"></div>
   <a class="desmini" id="desMini" href="#comunidade" hidden aria-label="Desafio do Mês: em breve. Abrir a Comunidade"><span class="dsbadge">Em breve</span><b>🎬 Desafio do Mês</b><small>Filmes escolhidos pela curadoria e um quiz para cada um. Em breve por aqui.</small></a>
   <a class="comub" id="comuBtn" href="#comunidade" hidden><span class="ci" aria-hidden="true">💬</span><span class="ct"><b>Comunidade</b><small>Resenhas, HYPAR e ranking</small></span><span class="ca" aria-hidden="true">›</span><span class="cvolta" aria-hidden="true"><span class="cva">‹</span><b>VOLTAR AO CATÁLOGO</b></span></a>
@@ -2642,7 +2644,7 @@ dialog.md.trilha.tramigo .mdx{position:absolute!important;z-index:6;background:#
 </div>
 <div class="transp"><b>🎬 Somos uma curadoria, não um streaming.</b><p>Mostramos em quais plataformas oficiais cada filme está. Não exibimos os filmes aqui, e a disponibilidade é conferida periodicamente.</p></div>
 <div class="aplans" id="planos">
-<div class="apl best"><span class="apb">Melhor custo-benefício · Economize 33%</span><h3>Anual</h3><p class="app"><b>R$ 9,99</b>/mês</p><p class="apm">Cobrado <b>R$ 119,90</b> uma vez por ano, à vista (economia de R$ 58,90)</p><p class="apg">🎁 3 créditos de atendimento personalizado com o curador todo mês + 5 de bônus assinando em até 24 h depois da Maratona</p><p class="apx">Acesso ilimitado ao catálogo (mais de 500 filmes), aos filtros e à comunidade</p><button type="button" class="ok" data-plano="anual">Assinar o Anual · R$ 119,90/ano</button></div>
+<div class="apl best"><span class="apb">Melhor custo-benefício · Economize 33%</span><h3>Anual</h3><p class="app"><b>R$ 9,99</b>/mês</p><p class="apm">Cobrado <b>R$ 119,90</b> uma vez por ano, à vista (economia de R$ 58,90)</p><p class="apbon">⚡ <b>Bônus: +5 créditos no chat</b> assinando em até 24 h depois de completar a Maratona</p><p class="apg">🎁 3 créditos de atendimento personalizado com o curador todo mês</p><p class="apx">Acesso ilimitado ao catálogo (mais de 500 filmes), aos filtros e à comunidade</p><button type="button" class="ok" data-plano="anual">Assinar o Anual · R$ 119,90/ano</button></div>
 <div class="apl"><h3>Mensal</h3><p class="app"><b>R$ 14,90</b>/mês</p><p class="apm">Cobrado todo mês · cancele quando quiser</p><p class="apg">🎁 3 créditos de atendimento personalizado com o curador todo mês</p><p class="apx">Acesso ilimitado ao catálogo (mais de 500 filmes), aos filtros e à comunidade</p><button type="button" class="ok ghost" data-plano="mensal">Assinar o Mensal · R$ 14,90/mês</button></div>
 </div>
 <ul class="seals"><li>💳 Pagamento seguro no cartão, pelo Mercado Pago</li><li>⚡ Acesso liberado assim que o pagamento é confirmado</li><li>↩️ 7 dias para desistir, com o valor de volta</li><li>✋ Cancele quando quiser</li></ul>
@@ -2792,5 +2794,5 @@ dialog.md.trilha.tramigo .mdx{position:absolute!important;z-index:6;background:#
 <p class="legal">Ao entrar, você concorda com os <a href="/termos.html" target="_blank">Termos de Uso e a Política de Privacidade</a>.</p>
 <p class="msg" id="lgMsg" role="status"></p>
 <div class="mdsp" aria-hidden="true"></div></dialog>
-<script type="module" src="/app.js?v=20261214o"></script>
+<script type="module" src="/app.js?v=20261214p"></script>
 </body></html>
