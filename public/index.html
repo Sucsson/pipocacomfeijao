@@ -2839,6 +2839,12 @@ dialog.mboxd{color-scheme:inherit!important;max-width:380px;width:calc(100% - 28
 .chatd.mchat .chbal{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;background:light-dark(#fbe9ec,#3d2019);font:700 11.5px Inter,sans-serif;letter-spacing:.3px}
 .chatd.mchat .mres.mgold{margin:2px 0 6px;min-height:52px}
 @media(prefers-reduced-motion:reduce){.mgold .mgsh,.mgold.mchama,.mtkv .y.mgold.mchama,.mres.mgold.mchama,.mfim2.mpisca,.mtk:has(.mtkv .y.mchama),.mftip.troca>*{animation:none!important}.mftip,.mftip::before{transition:none}}
+
+/* 14/12/2026 (André): selo dos filmes que venceram o Oscar (troféu genérico) */
+.osc{display:inline-flex;align-items:center;gap:3px;margin-left:8px;padding:2px 8px 2px 6px;border-radius:999px;vertical-align:3px;white-space:nowrap;
+  background:linear-gradient(135deg,#ffe58a,#e0a526);color:#3b1a05;font:800 10.5px/1.4 Inter,sans-serif;letter-spacing:.6px;text-transform:uppercase;font-style:normal;
+  box-shadow:inset 0 -1.5px 0 #c99a1c,0 2px 6px -3px rgba(224,165,38,.9)}
+.osc i{font-style:normal;font-size:11.5px;line-height:1}
 </style>
 </head>
 <body class="guest visitor"><svg width="0" height="0" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true" focusable="false"><defs><radialGradient id="bnG" cx="32%" cy="26%" r="80%"><stop offset="0" stop-color="#c7484a"/><stop offset=".5" stop-color="#932328"/><stop offset="1" stop-color="#561015"/></radialGradient><radialGradient id="bnH" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#fff3df"/><stop offset="1" stop-color="#e7c9a8"/></radialGradient></defs></svg><script>/* 10/12/2026: /assinatura mostra só a página de vendas */if(/^\/assinatura\/?$/.test(location.pathname)){document.body.classList.add("salespage");document.title="Assinatura e planos · Pipoca com Feijão";}</script><script>/* 08/12/2026: aplica o último login salvo antes do primeiro desenho da tela (sem piscar "Entrar" ao atualizar) */try{var t=0;for(var i=0;i<localStorage.length;i++)if(/^sb-.*-auth-token$/.test(localStorage.key(i)))t=1;var m=t&&JSON.parse(localStorage.getItem("fdc:me")||"null");if(m&&m.loggedIn){var b=document.body;b.classList.remove("visitor");if(m.admin||m.active)b.classList.remove("guest");b.classList.add("pre");}}catch(e){}</script><script>/* 11/12/2026 (André): 1ª página de quem nunca resgatou um ingresso (e de quem vem do Instagram): só a marca, o título, o botão e o microtexto. Depois do 1º ingresso, a página completa. */try{var ua=navigator.userAgent||"",B=document.body,ig=/Instagram|FBAN|FBAV|FB_IAB|FBIOS|Threads|TikTok|musical_ly|Bytedance/i.test(ua)||/[?&]utm_source=instagram\b/i.test(location.search),ja=!!localStorage.getItem("pcf:resgatou")||/"pv"/.test(localStorage.getItem("fdc:trilha")||"");if(B.classList.contains("visitor")&&!B.classList.contains("salespage")&&!/[?&](trilha|ref|creditos|renovar|v)=|^\/f\//.test(location.search+location.pathname)&&(ig||!ja)){B.classList.add("entrada");if(ig)B.classList.add("igmode");}}catch(e){}</script>
@@ -2936,6 +2942,7 @@ dialog.mboxd{color-scheme:inherit!important;max-width:380px;width:calc(100% - 28
   <select id="nota" aria-label="Nota IMDb"><option value="">Todas as notas IMDb</option><option value="8">IMDb 8 ou mais</option><option value="7">IMDb 7 ou mais</option><option value="6">IMDb 6 ou mais</option><option value="-6">IMDb abaixo de 6</option><option value="none">Sem nota</option></select>
   <select id="vis" aria-label="Avaliação"><option value="">Todas as avaliações</option><option value="bom">Bons</option><option value="ruim">Ruins</option><option value="nao">Ainda não avaliei</option><option value="fav">⭐ Favoritos do Público</option><option value="novo">🆕 Recém-adicionados</option></select>
   <select id="orig" aria-label="Origem da história"><option value="">Todas as origens</option><option value="lit">📚 Adaptações literárias</option></select>
+  <select id="osc" aria-label="Oscar"><option value="">🏆 Oscar: todos</option><option value="i">🏆 Indicados ao Oscar</option><option value="v">🏆 Venceram o Oscar</option></select>
   <select id="grp" aria-label="Agrupar por"><option value="fonte">Sem agrupar</option><option value="cont">Agrupar por continente</option><option value="pais">Agrupar por país</option><option value="decada">Agrupar por década</option></select>
   </div>
 </div>
@@ -3045,5 +3052,5 @@ dialog.mboxd{color-scheme:inherit!important;max-width:380px;width:calc(100% - 28
 <p class="legal">Ao entrar, você concorda com os <a href="/termos.html" target="_blank">Termos de Uso e a Política de Privacidade</a>.</p>
 <p class="msg" id="lgMsg" role="status"></p>
 <div class="mdsp" aria-hidden="true"></div></dialog>
-<script type="module" src="/app.js?v=20261216k"></script>
+<script type="module" src="/app.js?v=20261216l"></script>
 </body></html>
