@@ -292,6 +292,16 @@ const nvdHTML = (d) => (isNew(d) ? `<span class="nvd">Novo no catálogo</span>` 
 const watchUrl = () => '#onde';
 
 const NC = (n) => (ME.admin ? ' (' + n + ')' : ''); // contagens só para o dono
+// 14/12/2026 (André): o filtro de país só aparece depois de escolher o continente, e lista só os países dele
+function paisOpts() {
+  const ct = selC.value, cur = selP.value, cnt = {};
+  D.forEach((d) => ctry(d).forEach((c) => { if (c !== 'Não identificado' && (!ct || (CONT[c] || 'Europa') === ct)) cnt[c] = (cnt[c] || 0) + 1; }));
+  const ks = Object.keys(cnt).sort((x, y) => x.localeCompare(y, 'pt'));
+  selP.innerHTML = `<option value="">Todos os países${ct ? ' (' + esc(ct) + ')' : ''}</option>` + (cnt.EUA ? '<option value="!EUA">Fora dos EUA</option>' : '') + ks.map((k) => `<option value="${esc(k)}">${esc(k)}${NC(cnt[k])}</option>`).join('');
+  selP.value = ct && [...selP.options].some((o) => o.value === cur) ? cur : ''; // sem continente, o país volta a todos
+  selP.hidden = !ct;
+}
+selC.addEventListener('change', paisOpts);
 function initFilters() {
   { const cnt = {}; D.forEach((d) => conts(d).forEach((c) => (cnt[c] = (cnt[c] || 0) + 1)));
     selC.innerHTML = '<option value="">Todos os continentes</option>' + ['América do Norte', 'América do Sul', 'Europa', 'Ásia', 'Oceania'].filter((k) => cnt[k]).map((k) => `<option value="${k}">${k}${NC(cnt[k])}</option>`).join(''); }
@@ -301,9 +311,7 @@ function initFilters() {
     // 14/12/2026 (André): "Não disponível no Brasil" = filmes sem nenhuma plataforma no Brasil (podem estar em outros países)
     selW.innerHTML = '<option value="">▶ Onde assistir: todos</option>' + (ks.length ? `<option value="*">✓ Em alguma plataforma${NC(D.filter((d) => plats(d).length).length)}</option>` + ks.map((k) => `<option value="${esc(k)}">✓ ${esc(k)}${NC(cnt[k])}</option>`).join('') + `<option value="!br">🌍 Não disponível no Brasil${NC(D.filter((d) => !plats(d).length).length)}</option>` : '');
     selW.value = [...selW.options].some((o) => o.value === cur) ? cur : ''; }
-  { const cnt = {}; D.forEach((d) => ctry(d).forEach((c) => (cnt[c] = (cnt[c] || 0) + 1)));
-    const ks = Object.keys(cnt).filter((k) => k !== 'Não identificado').sort((x, y) => x.localeCompare(y, 'pt'));
-    selP.innerHTML = '<option value="">Todos os países</option><option value="!EUA">Fora dos EUA</option>' + ks.map((k) => `<option value="${esc(k)}">${esc(k)}${NC(cnt[k])}</option>`).join(''); }
+  paisOpts();
   { const ds = [...new Set(D.map((d) => dec(d[4])))].filter((x) => x !== null).sort((x, y) => x - y);
     const yrs = [...new Set(D.map((d) => d[4]).filter(Boolean))].sort((x, y) => y - x);
     selA.innerHTML = '<option value="">Todos os anos</option><optgroup label="Década">' + ds.map((x) => `<option value="d${x}">${x < 1950 ? 'Antes de 1950' : x + '–' + (x + 9)}</option>`).join('') + '</optgroup><optgroup label="Ano">' + yrs.map((y) => `<option value="y${y}">${y}</option>`).join('') + '</optgroup>'; }
@@ -486,7 +494,7 @@ $('more').addEventListener('click', () => { const box = $('fmore'), open = box.h
   addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(check); }, { passive: true }); addEventListener('resize', check); check(); }
 const FILT = [selPr, selS, selGf, selP, selA, selV, selGe, selN, selC, selW, selDu, selCi, selO, selOs];
 function showClr() { $('clr').hidden = !(q.value.trim() || FILT.some((x) => x.value)); moreCount(); }
-function clearFilters() { q.value = ''; FILT.forEach((x) => { x.value = ''; }); render(); }
+function clearFilters() { q.value = ''; FILT.forEach((x) => { x.value = ''; }); paisOpts(); render(); }
 // Busca e filtros (Fase 2 do painel): a busca conta quando a pessoa para de digitar; o filtro, quando escolhe um valor.
 let QT = 0;
 q.addEventListener('input', () => { render(); clearTimeout(QT); QT = setTimeout(() => { const v = q.value.trim(); if (v.length >= 2) track('busca', 0, v); }, 1500); });
