@@ -1727,7 +1727,7 @@ function getModo() { return 'jao'; }
 function FAB_IMG() { return '/cena/fab-curador.webp?v=3'; } // 13/12/2026 (André): novo curador (versão com balão) no botão do chat
 function fabModo() { const src = FAB_IMG(); document.querySelectorAll('#chatFab img, #chatShow img').forEach((i) => { if (!i.src.endsWith(src)) i.src = src; }); $('chatFab').dataset.modo = 'jao'; }
 fabModo();
-$('chNew').addEventListener('click', () => { CONV = newConv(); CHQ = false; cheSet(null); $('chMsg').textContent = FREECHAT() ? '' : 'Conversa nova: o curador começa do zero, mas continua lembrando do seu gosto.'; chDrawLog(); chDraw(); if (CH.chat > 0) setTimeout(() => chIn.focus({ preventScroll: true }), 60); });
+$('chNew').addEventListener('click', () => { CONV = newConv(); CHQ = false; cheSet(null); chIn.placeholder = 'Ex.: vi Borgman e não paro de pensar nele'; $('chMsg').textContent = FREECHAT() ? '' : 'Conversa nova: o curador começa do zero, mas continua lembrando do seu gosto.'; chDrawLog(); chDraw(); if (CH.chat > 0) setTimeout(() => chIn.focus({ preventScroll: true }), 60); });
 async function chLoad() {
   if (!SESSION || !SESSION.access_token) { chDraw(); return; }
   try { const j = await api('/api/chat').then((x) => x.json()); if (j && 'chat' in j) { CH = j; if (j.picks) { ME.picks = j.picks; showQuota(); }
@@ -1841,7 +1841,8 @@ let CHCAT = 1;
 const sugBtn = (q) => `<button type="button" data-q${/…$/.test(q) ? ' class="fill"' : ''}>${esc(q)}</button>`;
 function chSugDraw() {
   const S = (CH.sug && CH.sug.length ? CH.sug : SUGF), H = S.slice(1); if (CHCAT < 1 || CHCAT >= S.length) CHCAT = 1;
-  $('chQs').innerHTML = '<button type="button" class="surp" data-surp>🎲 Me surpreenda!</button>' + S[0][1].slice(0, 3).map(sugBtn).join('');
+  $('chQs').innerHTML = '<button type="button" class="surp" data-surp>🎲 Me surpreenda!</button>' + S[0][1].slice(0, 3).map(sugBtn).join('')
+    + (FREECHAT() ? '' : '<button type="button" class="chpapo" data-papo>🎙️ Não quero indicação, quero conversar sobre filmes<small>cada mensagem · 1 crédito · aprofunda a análise do seu perfil</small></button>'); // 13/12/2026 (André): conversar já na tela inicial
   $('chMore').hidden = !H.length;
   $('chCats').innerHTML = H.map(([t], i) => `<button type="button" role="tab" aria-selected="${i + 1 === CHCAT}" class="${i + 1 === CHCAT ? 'on' : ''}" data-cat="${i + 1}">${esc(t)}</button>`).join('');
   $('chHq').innerHTML = H.length ? S[CHCAT][1].map(sugBtn).join('') : '';
@@ -1852,8 +1853,19 @@ $('chMore').addEventListener('click', () => { const h = $('chHelp'); h.hidden = 
 $('chSug').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b || b.id === 'chMore') return;
   if (b.hasAttribute('data-cat')) { CHCAT = +b.dataset.cat; chSugDraw(); return; }
   if (b.hasAttribute('data-surp')) { surprise(); return; }
+  if (b.hasAttribute('data-papo')) { chPapo(); return; }
   if (b.closest('#chHelp') && !FREECHAT()) cheSet('duvida'); // dúvida sobre o Pipoca com Feijão: sem escolha, não gasta
   chAsk(b.textContent); });
+// 13/12/2026 (André): "só conversar" direto da tela inicial: entra no estilo papo e a pessoa escreve do jeito dela.
+function chPapo() {
+  if (!(CH.chat > 0)) { chDraw(); return; }
+  if (chFresh()) chDrawLog();
+  cheSet('papo'); $('chSug').hidden = true;
+  chSay('a', '🎙️ <b>Bora conversar sobre cinema.</b> Sem indicação: me conte um filme que marcou você, um que te irritou, um final que não sai da cabeça… Cada mensagem respondida usa 1 crédito e ajuda o curador a conhecer melhor o seu gosto.', 'papoin');
+  $('chMsg').textContent = 'Modo conversa: sem indicação. Para pedir um filme, toque em Nova conversa.';
+  chIn.placeholder = 'Ex.: o final de Vivarium me deixou mal';
+  setTimeout(() => chIn.focus({ preventScroll: true }), 60);
+}
 // Sugestões para continuar, logo abaixo da última resposta.
 function chNext(list) {
   chLog.querySelectorAll('.chnext').forEach((x) => x.remove());
@@ -1921,7 +1933,7 @@ $('chForm').addEventListener('submit', async (e) => {
       if (!FREECHAT() && ((j.films || []).length || estilo === 'duvida' || estilo === 'logo')) cheSet(null); // o próximo pedido pergunta de novo
       CHM = CHM.slice(-60); LS.set('fdc:chat', CHM.slice(-30));
       if (j.clarify && FREECHAT()) $('chMsg').textContent = 'Essa pergunta para entender seu pedido não gasta indicação.';
-      else if (!FREECHAT() && estilo === 'papo') $('chMsg').textContent = j.usados ? '🎙️ 1 crédito usado · esta conversa fortalece a análise do seu perfil. Para pedir um filme, toque em Nova indicação.' : 'Para pedir um filme, toque em Nova indicação.';
+      else if (!FREECHAT() && estilo === 'papo') $('chMsg').textContent = j.usados ? '🎙️ 1 crédito usado · esta conversa fortalece a análise do seu perfil. Para pedir um filme, toque em Nova conversa.' : 'Para pedir um filme, toque em Nova conversa.';
       else if (!FREECHAT() && j.usados > 0) $('chMsg').textContent = `🎬 ${j.usados} ${pl(j.usados, 'filme indicado', 'filmes indicados')} · ${j.usados} ${pl(j.usados, 'crédito usado', 'créditos usados')}.`;
       else if (!FREECHAT() && j.clarify) $('chMsg').textContent = 'Perguntas para entender seu pedido não gastam crédito.';
       else if (!FREECHAT()) $('chMsg').textContent = 'Perguntas e dúvidas não gastam crédito.';
