@@ -584,7 +584,7 @@ function maraHTML(pend) {
     }
     if (i === MDESC) return mtkHTML(i, null, 'desc');
     // 12/12/2026 (vídeo de teste): com a caixa de condução logo abaixo, a vaga não repete o botão de resgate
-    return i === got ? mtkHTML(i, null, 'disp', `<button type="button" class="y" ${B && MDESC < 0 ? 'data-mbox' : 'data-ticket'}>${MBTN[i]}</button>`) : mtkHTML(i, null, 'bloq');
+    return i === got ? mtkHTML(i, null, 'disp', `<button type="button" class="y mgold" ${B && MDESC < 0 ? 'data-mbox' : 'data-ticket'}><span class="mgsh" aria-hidden="true"></span>${MBTN[i]}</button>`) : mtkHTML(i, null, 'bloq');
   };
   const B = MARA_BOX[pend];
   const box = B ? '' : promoHTML() + mfimHTML();
@@ -713,16 +713,35 @@ function mBoxAbre() {
   mChamaFim(); let d = $('mboxd');
   if (!d) { d = document.createElement('dialog'); d.id = 'mboxd'; d.className = 'md mboxd'; document.body.append(d);
     d.addEventListener('click', (e) => { if (e.target === d || e.target.closest('[data-mbx]')) d.close(); else if (e.target.closest('[data-ticket]')) { d.close(); maraProx(); } }); }
-  d.innerHTML = `<button type="button" class="x" data-mbx aria-label="Fechar">×</button><p class="mk">🎟️ Ingresso ${n2(3 - PK().pend)} · ${MTOOL[3 - PK().pend]}</p><p class="mbt"><b>${B[0]}</b></p><p>${B[1]}</p><button type="button" class="y" data-ticket>🎟️ ${B[2]}</button>`;
+  const k = 3 - PK().pend; // 14/12/2026 (André): caixa modernizada (selo do ingresso, passos 1·2·3 e botão dourado com brilho)
+  d.innerHTML = `<button type="button" class="x" data-mbx aria-label="Fechar">×</button><div class="mbxh"><span class="mbxn">${n2(k)}</span><span class="mbxt"><small>Ingresso ${n2(k)} de 03</small><b>${MTOOL_I[k]} ${MTOOL[k]}</b></span></div>`
+    + `<ol class="mbxs" aria-hidden="true">${[0, 1, 2].map((x) => `<li class="${x < k ? 'ok' : x === k ? 'cur' : ''}">${x < k ? '✓' : x + 1}<span>${MTOOL[x]}</span></li>`).join('')}</ol>`
+    + `<p class="mbt"><b>${B[0]}</b></p><p>${B[1]}</p><button type="button" class="y mgold" data-ticket><span class="mgsh" aria-hidden="true"></span>🎟️ ${B[2]}</button>`;
   if (!d.open) { try { d.showModal(); } catch (e) { d.setAttribute('open', ''); } }
 }
 document.addEventListener('click', (e) => { const b = e.target.closest('.mara [data-mvai]'); if (!b) return; e.preventDefault(); mChamaFim(); mIr(+b.dataset.mvai);
   const m = maraEl(); if (m && m.scrollIntoView) m.scrollIntoView({ behavior: 'smooth', block: 'start' });
   setTimeout(() => { const y = quotaEl.querySelector(`.mtk[data-i="${b.dataset.mvai}"] [data-mbox]`); if (y) y.classList.add('mchama'); }, 450); });
 document.addEventListener('click', (e) => { const b = e.target.closest('[data-mbox]'); if (!b) return; e.preventDefault(); mBoxAbre(); });
+// 14/12/2026 (André): depois do 3º ingresso, a tela desce até a caixa "Maratona completa" e a moldura pisca em amarelo
+function mFimDestaque() {
+  const b = quotaEl.querySelector('.mfim2'); if (!b) return; const rm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  try { b.scrollIntoView({ behavior: rm ? 'auto' : 'smooth', block: 'center' }); } catch (e) {}
+  b.classList.remove('mpisca'); void b.offsetWidth; b.classList.add('mpisca');
+}
 function mChamaFim() { quotaEl.querySelectorAll('.mchama').forEach((x) => x.classList.remove('mchama')); }
 function mChama(i) {
-  const m = maraEl(); if (!m || PK().pend <= 0) return;
+  const m = maraEl(); if (!m) return;
+  if (PK().pend <= 0) { mFimDestaque(); return; }
+  // 14/12/2026 (André, vídeo de teste): depois de colar, a fila anda sozinha até a vaga do próximo ingresso e o botão
+  // "Resgatar … ingresso" da moldura ganha brilho (antes só a setinha piscava e a pessoa não achava o próximo passo)
+  const nx = i + 1, rm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (m.querySelector(`.mtk[data-i="${nx}"] .mtkv button`)) {
+    M_IDX = nx; M_REND = Date.now(); mIr(nx);
+    setTimeout(() => { const y = quotaEl.querySelector(`.mtk[data-i="${nx}"] .mtkv button`); if (!y) return; y.classList.add('mchama');
+      try { y.scrollIntoView({ behavior: rm ? 'auto' : 'smooth', block: 'center', inline: 'nearest' }); } catch (e) {} }, rm ? 0 : 520);
+    return;
+  }
   const s = mtksEl(), nb = m.querySelector('.mnb[data-mgo="1"]');
   const alvo = s && nb && nb.offsetParent && s.scrollWidth > s.clientWidth + 4 ? nb : m.querySelector('.mpgo[data-mvai]');
   if (!alvo) return; alvo.classList.add('mchama');
@@ -805,7 +824,7 @@ async function mcEscolhe(v, label, livre) {
   const fs = res.j.films, f = fs[1] || fs[fs.length - 1]; MCHAT.step = 3; mcChrome();
   track('trilha_resgate', 2, 'chat' + ((MCHAT.aj && (MCHAT.aj.d || MCHAT.aj.tm)) || ''));
   const aj = trAjTxt(f); if (aj) chSay('a', esc(aj));
-  chSay('a', `<div class="qind mtkwrap mrev">${mtkHTML(1, f, 'desc')}</div><button type="button" class="ok mres" data-mres="2">🎟️ Resgatar meu ingresso</button>`, 'mfilm');
+  chSay('a', `<div class="qind mtkwrap mrev">${mtkHTML(1, f, 'desc')}</div><button type="button" class="ok mres mgold mchama" data-mres="2"><span class="mgsh" aria-hidden="true"></span>🎟️ Resgatar meu ingresso</button>`, 'mfilm');
 }
 // (ligado depois que o módulo inteiro carregou: chLog e dChat são declarados mais abaixo)
 setTimeout(() => chLog.addEventListener('click', (e) => {
@@ -842,23 +861,27 @@ function mfTip() { let t = $('mftip'); if (!t) { t = document.createElement('div
 function mfPlace() {
   const t = $('mftip'); if (!t || !MFIL) return;
   const el = MFIL.s < 3 ? mfSel()[MFIL.s] : document.querySelector('.fkey'); if (!el) return;
-  const r = el.getBoundingClientRect(), w = Math.min(340, innerWidth - 24);
-  t.style.width = w + 'px'; t.style.left = Math.max(12, Math.min(r.left, innerWidth - w - 12)) + 'px';
-  const h = t.offsetHeight || 220; let y = r.bottom + 12; if (y + h > innerHeight - 8 && r.top - h - 12 > 8) y = r.top - h - 12; t.style.top = Math.max(8, Math.min(y, innerHeight - h - 8)) + 'px';
+  // 14/12/2026 (André, vídeo de teste): a caixa ficava parada em Premissa (larga demais no celular). Agora é mais estreita,
+  // centrada no filtro da vez (Premissa → Emoção → Grau de Feijão), desliza de um para o outro e a setinha aponta para ele.
+  const r = el.getBoundingClientRect(), w = Math.min(MFIL.s < 3 ? 262 : 320, innerWidth - 24), cx = r.left + r.width / 2;
+  const x = Math.max(12, Math.min(cx - w / 2, innerWidth - w - 12));
+  t.style.width = w + 'px'; t.style.left = x + 'px'; t.style.setProperty('--ax', Math.max(18, Math.min(cx - x, w - 18)) + 'px');
+  const h = t.offsetHeight || 220; let y = r.bottom + 14, cima = false; if (y + h > innerHeight - 8 && r.top - h - 14 > 8) { y = r.top - h - 14; cima = true; }
+  t.classList.toggle('cima', cima); t.style.top = Math.max(8, Math.min(y, innerHeight - h - 8)) + 'px';
 }
 function mfCoach() {
   if (!MFIL) return;
   document.querySelectorAll('.mfspot').forEach((x) => x.classList.remove('mfspot'));
-  const t = mfTip(), dots = `<ol class="mfdots">${[0, 1, 2].map((i) => `<li class="${i < MFIL.s ? 'ok' : i === MFIL.s ? 'cur' : ''}">${i + 1}</li>`).join('')}</ol>`;
+  const t = mfTip(), dots = `<ol class="mfdots">${['Premissa', 'Emoção', 'Grau'].map((l, i) => `<li class="${i < MFIL.s ? 'ok' : i === MFIL.s ? 'cur' : ''}"><i>${i < MFIL.s ? '✓' : i + 1}</i>${l}</li>`).join('')}</ol>`;
   if (MFIL.s < 3) {
     const el = mfSel()[MFIL.s], [k, q, d] = MF_STEP[MFIL.s]; el.classList.add('mfspot');
     t.innerHTML = `<p class="mfk">Ingresso 03 · Filtros</p>${dots}<b>${k}</b><p>${q}</p><small>${d}</small><p class="mfh">Escolha no filtro destacado ↑</p><button type="button" class="lnk" data-mfx>Sair do passo a passo</button>`;
   } else {
     document.querySelector('.fkey').classList.add('mfspot');
     const L = [selPr.options[selPr.selectedIndex].text, selS.options[selS.selectedIndex].text, selGf.options[selGf.selectedIndex].text];
-    t.innerHTML = `<p class="mfk">Ingresso 03 · Filtros</p>${dots}<b>Encontramos o caminho da sua próxima descoberta.</b><p>Com suas escolhas, preparamos uma seleção de filmes que combinam com o que você procura.</p><small>${L.map(esc).join(' · ')}</small><button type="button" class="ok" data-mfsel>Mostrar minha seleção</button><p class="mfh" data-mferr></p><button type="button" class="lnk" data-mfx>Sair do passo a passo</button>`;
+    t.innerHTML = `<p class="mfk">Ingresso 03 · Filtros</p>${dots}<b>Encontramos o caminho da sua próxima descoberta.</b><p>Com suas escolhas, preparamos uma seleção de filmes que combinam com o que você procura.</p><small>${L.map(esc).join(' · ')}</small><button type="button" class="ok mgold" data-mfsel><span class="mgsh" aria-hidden="true"></span>Mostrar minha seleção</button><p class="mfh" data-mferr></p><button type="button" class="lnk" data-mfx>Sair do passo a passo</button>`;
   }
-  t.classList.remove('in'); void t.offsetWidth; t.classList.add('in'); mfPlace();
+  const novo = !t.style.left; if (novo) { t.classList.remove('in'); void t.offsetWidth; t.classList.add('in'); } else { t.classList.remove('troca'); void t.offsetWidth; t.classList.add('troca'); } mfPlace();
 }
 function mfChange(e) {
   if (!MFIL || MFIL.s > 3) return;
@@ -905,7 +928,7 @@ async function mfRevela(i, li) {
   if (!res || !res.r.ok || !res.j.films) { grid.classList.remove('escolheu'); li.classList.remove('abrindo'); const n = $('mfres').querySelector('.mfn'); if (n) n.textContent = 'Não consegui revelar agora. Nada foi gasto: toque de novo.'; return; }
   const f = res.j.films[2] || res.j.films[res.j.films.length - 1]; track('trilha_resgate', 3, 'filtros');
   const aj = trAjTxt(f);
-  $('mfres').innerHTML = `<p class="mk">🎟️ Ingresso 03 · Filtros</p><h3>Seu ingresso foi revelado</h3>${aj ? `<p class="mfn">${esc(aj)}</p>` : ''}<div class="mtkwrap mrev mfone">${mtkHTML(2, f, 'desc')}</div><button type="button" class="ok mres" data-mfres>🎟️ Resgatar meu ingresso</button>`;
+  $('mfres').innerHTML = `<p class="mk">🎟️ Ingresso 03 · Filtros</p><h3>Seu ingresso foi revelado</h3>${aj ? `<p class="mfn">${esc(aj)}</p>` : ''}<div class="mtkwrap mrev mfone">${mtkHTML(2, f, 'desc')}</div><button type="button" class="ok mres mgold mchama" data-mfres><span class="mgsh" aria-hidden="true"></span>🎟️ Resgatar meu ingresso</button>`;
 }
 document.addEventListener('click', (e) => {
   const b = e.target.closest('[data-mfx],[data-mfsel],[data-mfpick],[data-mfres]'); if (!b) return;
@@ -3089,9 +3112,17 @@ function trAjTxt(f) {
 function trProgHTML() {
   const fs = trF(), n = fs.length, f = fs[n - 1] || TR.film;
   if (n >= 3) return `<p class="trk">Maratona completa 🎟️🎟️🎟️</p><h3 class="trq">Seus 3 ingressos estão na sua Maratona</h3><button type="button" class="trgo gold" data-mara>Ver minha Maratona</button>`;
-  return `<p class="trk">Ingresso 01 · Quiz 🎟️</p><h3 class="trq">Sua primeira descoberta</h3><div class="qind mtkwrap mrev">${mtkHTML(n - 1 < 0 ? 0 : n - 1, f, 'desc')}</div>${TRNOTE}<p class="trbr">Sua conta grátis já está criada: o ingresso fica guardado na sua Maratona Pipoca com Feijão.</p><button type="button" class="trgo gold" data-mara>🎟️ Resgatar meu ingresso</button>`;
+  return `<p class="trk">Ingresso 01 · Quiz 🎟️</p><h3 class="trq">Sua primeira descoberta</h3><div class="qind mtkwrap mrev">${mtkHTML(n - 1 < 0 ? 0 : n - 1, f, 'desc')}</div>${TRNOTE}<p class="trbr">Sua conta grátis já está criada: o ingresso fica guardado na sua Maratona Pipoca com Feijão.</p><button type="button" class="trgo gold mgold" data-mara><span class="mgsh" aria-hidden="true"></span>🎟️ Resgatar meu ingresso</button>`;
 }
 function trFimHTML() { return trProgHTML(); }
+// 14/12/2026 (André, vídeo de teste): a pessoa via o 1º ingresso e esquecia de tocar em "Resgatar meu ingresso". Depois de um
+// instante para olhar o card, a janela desce até o botão e ele ganha brilho.
+let TR_CHAMA = 0;
+function trChama() {
+  clearTimeout(TR_CHAMA); const rm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  TR_CHAMA = setTimeout(() => { if (!dTrilha.open || !TR || TR.ph !== 'ticket') return; const b = trBody.querySelector('[data-mara]'); if (!b) return;
+    b.classList.add('mchama'); try { b.scrollIntoView({ behavior: rm ? 'auto' : 'smooth', block: 'end' }); } catch (e) {} }, rm ? 300 : 1600);
+}
 async function trSubmit() {
   TR.ph = 'load'; trDraw();
   const t0 = Date.now();
@@ -3104,7 +3135,7 @@ async function trSubmit() {
       if (Date.now() - t0 < 900) await new Promise((ok) => setTimeout(ok, 900 - (Date.now() - t0))); // deixa ler os passos já feitos
       await trPrepDone();
       if (!j.full) LS.set(QIND_K(), fs.slice(0, 3));
-      TR = { ...TR, ph: 'ticket', film: j.film, why: j.why || [], films: fs, full: !!j.full, pend: j.pend || 0, v5: 'pend' in j, c2: null, rev3: false }; LS.set('fdc:trilha', null); trDraw(); return;
+      TR = { ...TR, ph: 'ticket', film: j.film, why: j.why || [], films: fs, full: !!j.full, pend: j.pend || 0, v5: 'pend' in j, c2: null, rev3: false }; LS.set('fdc:trilha', null); trDraw(); trChama(); return;
     }
     LS.set('fdc:trilha', null);
     TR.ph = 'err'; TR.pay = r.status === 402; if (TR.pay) { track('limite'); track('paywall', 1); } TR.err = r.status === 402 ? 'Suas indicações grátis já foram usadas.' : r.status === 401 ? 'Entre na sua conta para revelar o filme.' : 'Não consegui revelar agora. Nenhuma indicação foi gasta.';
