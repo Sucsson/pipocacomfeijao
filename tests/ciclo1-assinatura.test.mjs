@@ -17,7 +17,8 @@ ok(/Chega de rolar o catálogo por horas sem achar nada com a sua cara<\/h2>/.te
 ok(as.includes(`R$ ${brl(PLANOS.anual.valor)}`) && as.includes(`R$ ${brl(PLANOS.mensal.valor)}`) && as.includes('R$ 9,99') && as.includes('33%'), 'preços dos planos iguais ao código (Anual, Mensal, R$ 9,99, 33%)');
 ok(!/fundador/i.test(as), 'Mensal de fundador fora da página pública');
 ok(REWARDS.GIFT === 0 && as.includes(`Bônus: +${REWARDS.ANUAL} créditos no chat</b> assinando em até ${REWARDS.ANUAL_H} h depois de completar a Maratona`) && as.includes(`${REWARDS.MENSAL} créditos de atendimento personalizado com o curador todo mês`), 'sem presente ao assinar: 3 por mês e, no Anual, 5 de bônus (12/12/2026)');
-ok(as.includes(`${PACOTES.c10.qty} por R$ ${brl(PACOTES.c10.valor)}`) && /class="aextra sp-only"/.test(as), 'pacotes de créditos numa linha secundária, com os preços do código');
+// 14/12/2026 (André): saiu da página de planos o aviso "Quer mais indicações do curador?" com os pacotes de créditos (continuam na carteira)
+ok(!/class="aextra/.test(as) && !/Quer mais indicações do curador/.test(as), 'sem o aviso de pacotes de créditos na página de planos (14/12/2026)');
 ok(/Cada filme indicado pelo curador usa 1 crédito/.test(as) && !/chat ilimitado/i.test(as), 'deixa claro que o chat usa créditos (não é ilimitado)');
 ok(!/toda semana/i.test(as), 'sem promessa de frequência');
 ok((as.match(/<details/g) || []).length >= 6, 'perguntas frequentes');
