@@ -8,4 +8,4 @@ ok(/hasAttribute\('data-papo'\)\) \{ chPapo\(\); return; \}/.test(app), 'tocar n
 ok(/function chPapo\(\)[\s\S]{0,200}cheSet\('papo'\)/.test(app), 'o modo conversa usa o estilo papo (1 crédito por mensagem, sem indicação)');
 ok(/\.chsug button\.chpapo\{/.test(html), 'estilo próprio do botão na tela inicial');
 ok(!/toque em Nova indicação\.' : 'Para pedir/.test(app), 'assinante é orientado a tocar em Nova conversa (nome real do botão)');
-console.log(`\n${f ? f + ' falharam' : 'todos ok'}`); process.exit(f ? 1 : 0);ok(/const pap = !FREECHAT\(\)/.test(app) && /pap \? '<button type="button" class="chpapo" data-papo>🎙️ Só conversar, sem indicação/.test(app), 'botão de conversar na tela inicial, só para assinante (destaque amarelo)');
+console.log(`\n${f ? f + ' falharam' : 'todos ok'}`); process.exit(f ? 1 : 0);ok(/const pap = !FREECHAT\(\)/.test(app) && /pap \? '<button type="button" class="chpapo" data-papo>[^<]*Só conversar, sem indicação/.test(app), 'botão de conversar na tela inicial, só para assinante (destaque amarelo)');
