@@ -2785,6 +2785,60 @@ dialog.md#dPerf,dialog.md#dSug,dialog.md#dCorr{box-shadow:inset 0 0 0 1px var(--
 .rolls:has(>#rollG:not([hidden]))>.rollg small{grid-column:2;justify-self:start;display:inline-block;font:700 11px/1 Inter,sans-serif!important;padding:4px 9px!important;border-radius:999px;background:#7a1020!important;color:#ffe27a!important}
 .rolls:has(>#rollG:not([hidden]))>.rollg::before{content:"✨ Personalizado";grid-column:2;grid-row:1;justify-self:start;order:-1;font:700 9.5px/1 Inter,sans-serif;letter-spacing:.6px;text-transform:uppercase;color:#7a1020;opacity:.85}
 .rolls:has(>#rollG:not([hidden]))>.roll:active{transform:translateY(2px)!important;box-shadow:0 2px 0 #c99a1c!important}
+
+/* 14/12/2026 (André, vídeo de teste da Maratona): botões de resgate no dourado novo com brilho passando; caixas de condução
+   (próximo ingresso e passo a passo dos filtros) modernizadas e no tema da pessoa; chat da Maratona com as sugestões em cartões */
+.mgold{position:relative;overflow:hidden;isolation:isolate}
+.mres.mgold,.mftip .mgold,.mboxd .y.mgold,.mtkv .y.mgold,.trgo.gold.mgold{background:linear-gradient(135deg,#ffe58a 0%,#ffd24a 45%,#e0a526 100%)!important;color:#3b1a05!important;
+  border:0!important;border-radius:999px!important;box-shadow:inset 0 -3px 0 #c99a1c,0 10px 22px -12px rgba(224,165,38,.95)!important;font:800 15.5px var(--cond)!important;letter-spacing:1.3px;text-transform:uppercase}
+.mgold .mgsh{position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.75) 45%,transparent 60%);background-size:250% 100%;animation:apshine 3s ease-in-out infinite}
+.mgold.mchama,.mtkv .y.mgold.mchama,.mres.mgold.mchama{animation:mgchama 1.3s ease-in-out infinite!important}
+@keyframes mgchama{0%,100%{box-shadow:inset 0 -3px 0 #c99a1c,0 0 0 0 rgba(255,215,106,.9)}60%{box-shadow:inset 0 -3px 0 #c99a1c,0 0 0 14px rgba(255,215,106,0)}}
+.mtkv .y.mgold{min-height:48px;padding:0 22px}
+.mtk:has(.mtkv .y.mchama){outline:2px solid #ffd76a;outline-offset:3px;animation:mfpisca 1.3s ease-in-out 3}
+/* fechamento: a moldura da Maratona completa pisca em amarelo */
+.mfim2.mpisca{animation:mfpisca 1s ease-in-out 4;outline:3px solid #ffd76a;outline-offset:4px}
+@keyframes mfpisca{0%,100%{outline-color:#ffd76a;box-shadow:0 0 0 0 rgba(255,215,106,0),0 0 26px 4px rgba(255,215,106,.55)}50%{outline-color:rgba(255,215,106,.15);box-shadow:0 0 0 0 rgba(255,215,106,0),0 0 0 0 rgba(255,215,106,0)}}
+/* caixa do próximo ingresso */
+dialog.mboxd{color-scheme:inherit!important;max-width:380px;width:calc(100% - 28px);padding:18px 18px 18px;border-radius:22px;border:1px solid light-dark(#ecdcbf,#3e352d);
+  background:radial-gradient(120% 60% at 50% -10%,light-dark(#fff1cc,#3a2a1a) 0%,light-dark(#fffaf0,#1f1c19) 60%) light-dark(#fffaf0,#1f1c19);color:light-dark(#25221f,#f3e7cf);box-shadow:0 30px 60px -20px rgba(0,0,0,.75)}
+.mboxd .x{top:10px;right:10px;width:34px;height:34px;font-size:19px;background:light-dark(#fff,#2a2622);color:light-dark(#6b5d60,#cdbfa8);box-shadow:0 0 0 1px light-dark(#ecdcbf,#3e352d)}
+.mbxh{display:flex;align-items:center;gap:12px;margin:0 40px 12px 0}
+.mbxn{display:grid;place-items:center;flex:none;width:46px;height:46px;border-radius:14px;background:linear-gradient(160deg,#b3142f,#7a0d1e);color:#ffd76a;font:800 20px var(--cond);letter-spacing:.5px;box-shadow:0 6px 14px -6px rgba(122,13,30,.8)}
+.mbxt{display:flex;flex-direction:column;gap:1px}.mbxt small{font:700 11px Inter,sans-serif;letter-spacing:.8px;text-transform:uppercase;color:light-dark(#a93424,#ff9a85)}
+.mbxt b{font:italic 700 21px/1.1 var(--serif,Georgia);color:light-dark(#25221f,#f3e7cf)}
+.mbxs{display:flex;gap:6px;margin:0 0 14px;padding:0;list-style:none}
+.mbxs li{flex:1;display:flex;align-items:center;justify-content:center;gap:5px;height:28px;border-radius:999px;font:700 11.5px Inter,sans-serif;background:light-dark(#f3e6d3,#2a2622);color:light-dark(#8a7a6c,#9d8f80)}
+.mbxs li{min-height:0!important;padding:0 6px!important;border:0!important;box-shadow:none!important;margin:0!important}.mbxs li span{font-weight:600}.mbxs li.ok{background:light-dark(#e3eedb,#24331d);color:light-dark(#3f6a2c,#9fd08a)}.mbxs li.cur{background:#9c0f27;color:#ffd76a}
+.mboxd p{font-size:14.5px;color:light-dark(#4a3f38,#d9ccb6)}.mboxd .mbt b{font:700 17px/1.3 Inter,sans-serif;color:light-dark(#25221f,#f3e7cf);padding:0}
+.mboxd .y.mgold{margin-top:14px;min-height:52px}
+/* passo a passo dos filtros */
+.mftip{--tb:light-dark(#fffaf0,#24201d);background:var(--tb);color:light-dark(#25221f,#f3e7cf);border:1px solid light-dark(#ecdcbf,#4a4036);border-radius:18px;padding:14px 14px 12px;
+  box-shadow:0 22px 44px -14px rgba(0,0,0,.7),0 0 0 4px light-dark(rgba(255,215,106,.25),rgba(255,215,106,.12));transition:left .45s cubic-bezier(.3,.8,.3,1),top .3s ease,width .3s ease}
+.mftip::before{left:calc(var(--ax,24px) - 7px);top:-8px;background:var(--tb);border-left:1px solid light-dark(#ecdcbf,#4a4036);border-top:1px solid light-dark(#ecdcbf,#4a4036);transition:left .45s cubic-bezier(.3,.8,.3,1)}
+.mftip.cima::before{top:auto;bottom:-8px;transform:rotate(225deg)}
+.mftip.troca>*{animation:mftroca .4s ease-out both}
+@keyframes mftroca{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.mftip .mfk{color:light-dark(#a93424,#ff9a85);font:700 10.5px Inter,sans-serif;letter-spacing:.9px}
+.mftip b{font:italic 700 20px/1.15 var(--serif,Georgia);letter-spacing:0;text-transform:none;color:light-dark(#9c0f27,#ffd76a);margin:2px 0 4px}
+.mftip p{color:light-dark(#2a1216,#f3e7cf);font-weight:600}.mftip small{color:light-dark(#6b6157,#b9ad9c);font-size:12.5px}
+.mftip .mfdots{gap:4px;margin:0 0 10px}
+.mftip .mfdots li{flex:1;width:auto!important;height:24px!important;border-radius:999px!important;gap:4px;display:flex!important;align-items:center;justify-content:center;font:700 10.5px Inter,sans-serif!important;background:light-dark(#f3e6d3,#2f2a25)!important;color:light-dark(#8a7a6c,#9d8f80)!important}
+.mftip .mfdots li i{font-style:normal;opacity:.85}
+.mftip .mfdots li.ok{background:light-dark(#e3eedb,#24331d)!important;color:light-dark(#3f6a2c,#9fd08a)!important}.mftip .mfdots li.cur{background:#9c0f27!important;color:#ffd76a!important}
+.mftip .mfh{display:inline-flex;align-items:center;gap:6px;margin-top:10px;padding:5px 10px;border-radius:999px;background:light-dark(#fff1c2,#3a2f14);color:light-dark(#7a1020,#ffd76a);font-size:12.5px}
+.mftip .lnk{display:block;margin-top:8px;color:light-dark(#8a7a6c,#9d8f80);font-size:12px}
+.mftip .mgold{min-height:48px;margin-top:12px}
+.mfspot{box-shadow:0 0 0 3px #ffd24a,0 0 18px 4px rgba(255,210,74,.55),0 0 0 100vmax rgba(18,4,6,.55)!important}
+/* chat da Maratona (Consulte o PCF): as respostas sugeridas no mesmo desenho do chat novo (cartões em 2 colunas) */
+.chatd.mchat .chnext{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%;align-self:stretch;margin:2px 0 8px}
+.chatd.mchat .chnext button{width:100%;min-height:46px!important;padding:6px 10px!important;border-radius:16px!important;white-space:normal;line-height:1.25;text-align:center;
+  background:light-dark(#fff6e6,#2a2622)!important;color:light-dark(#5a1a10,#f3e7cf)!important;border:1px solid light-dark(#d9b98a,#4a4036)!important;font:600 13px Inter,sans-serif!important;box-shadow:0 2px 0 light-dark(#ecdcbf,#171513)}
+.chatd.mchat .chnext button:last-child:nth-child(odd){grid-column:1/-1}
+.chatd.mchat .chnext button:active{transform:translateY(1px)}
+.chatd.mchat .chbal{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;background:light-dark(#fbe9ec,#3d2019);font:700 11.5px Inter,sans-serif;letter-spacing:.3px}
+.chatd.mchat .mres.mgold{margin:2px 0 6px;min-height:52px}
+@media(prefers-reduced-motion:reduce){.mgold .mgsh,.mgold.mchama,.mtkv .y.mgold.mchama,.mres.mgold.mchama,.mfim2.mpisca,.mtk:has(.mtkv .y.mchama),.mftip.troca>*{animation:none!important}.mftip,.mftip::before{transition:none}}
 </style>
 </head>
 <body class="guest visitor"><svg width="0" height="0" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true" focusable="false"><defs><radialGradient id="bnG" cx="32%" cy="26%" r="80%"><stop offset="0" stop-color="#c7484a"/><stop offset=".5" stop-color="#932328"/><stop offset="1" stop-color="#561015"/></radialGradient><radialGradient id="bnH" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#fff3df"/><stop offset="1" stop-color="#e7c9a8"/></radialGradient></defs></svg><script>/* 10/12/2026: /assinatura mostra só a página de vendas */if(/^\/assinatura\/?$/.test(location.pathname)){document.body.classList.add("salespage");document.title="Assinatura e planos · Pipoca com Feijão";}</script><script>/* 08/12/2026: aplica o último login salvo antes do primeiro desenho da tela (sem piscar "Entrar" ao atualizar) */try{var t=0;for(var i=0;i<localStorage.length;i++)if(/^sb-.*-auth-token$/.test(localStorage.key(i)))t=1;var m=t&&JSON.parse(localStorage.getItem("fdc:me")||"null");if(m&&m.loggedIn){var b=document.body;b.classList.remove("visitor");if(m.admin||m.active)b.classList.remove("guest");b.classList.add("pre");}}catch(e){}</script><script>/* 11/12/2026 (André): 1ª página de quem nunca resgatou um ingresso (e de quem vem do Instagram): só a marca, o título, o botão e o microtexto. Depois do 1º ingresso, a página completa. */try{var ua=navigator.userAgent||"",B=document.body,ig=/Instagram|FBAN|FBAV|FB_IAB|FBIOS|Threads|TikTok|musical_ly|Bytedance/i.test(ua)||/[?&]utm_source=instagram\b/i.test(location.search),ja=!!localStorage.getItem("pcf:resgatou")||/"pv"/.test(localStorage.getItem("fdc:trilha")||"");if(B.classList.contains("visitor")&&!B.classList.contains("salespage")&&!/[?&](trilha|ref|creditos|renovar|v)=|^\/f\//.test(location.search+location.pathname)&&(ig||!ja)){B.classList.add("entrada");if(ig)B.classList.add("igmode");}}catch(e){}</script>
@@ -2991,5 +3045,5 @@ dialog.md#dPerf,dialog.md#dSug,dialog.md#dCorr{box-shadow:inset 0 0 0 1px var(--
 <p class="legal">Ao entrar, você concorda com os <a href="/termos.html" target="_blank">Termos de Uso e a Política de Privacidade</a>.</p>
 <p class="msg" id="lgMsg" role="status"></p>
 <div class="mdsp" aria-hidden="true"></div></dialog>
-<script type="module" src="/app.js?v=20261216j"></script>
+<script type="module" src="/app.js?v=20261216k"></script>
 </body></html>
