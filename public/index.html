@@ -2667,6 +2667,14 @@ li:has(>.fa.dupla),.pick:not(.lock):has(>.fa.dupla){background-image:linear-grad
   color-mix(in oklab,light-dark(#fffaf2,#221e1b) 87%,transparent) 72%,color-mix(in oklab,light-dark(#fffaf2,#221e1b) 89%,transparent) 100%),
   linear-gradient(102deg,color-mix(in oklab,var(--c1) 48%,light-dark(#fffaf2,#221e1b)) 0,color-mix(in oklab,var(--c1) 40%,light-dark(#fffaf2,#221e1b)) 58%,
   color-mix(in oklab,var(--c2,var(--c1)) 42%,light-dark(#fffaf2,#221e1b)) 72%,color-mix(in oklab,var(--c2,var(--c1)) 50%,light-dark(#fffaf2,#221e1b)) 100%)}
+/* 14/12/2026 (André): sugestões do chat numa fileira só, com rolagem para o lado (nenhuma sai); a borda direita esmaece
+   para mostrar que tem mais. O "conversar sem indicação" fica com o texto em duas linhas curtas. */
+.chsug .chqs{flex-wrap:nowrap;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;scrollbar-width:none;
+  align-items:center;gap:8px;margin:0 -4px;padding:2px 28px 6px 4px;-webkit-mask:linear-gradient(90deg,#000 calc(100% - 34px),transparent);mask:linear-gradient(90deg,#000 calc(100% - 34px),transparent)}
+.chsug .chqs::-webkit-scrollbar{display:none}
+.chsug .chqs>button{flex:none;white-space:nowrap;scroll-snap-align:start;max-width:none}
+.chsug .chqs>button.chpapo{white-space:nowrap;width:auto;min-height:0;padding:6px 16px!important;line-height:1.2}
+.chsug .chqs>button.chpapo small{line-height:1.25}
 </style>
 </head>
 <body class="guest visitor"><svg width="0" height="0" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true" focusable="false"><defs><radialGradient id="bnG" cx="32%" cy="26%" r="80%"><stop offset="0" stop-color="#c7484a"/><stop offset=".5" stop-color="#932328"/><stop offset="1" stop-color="#561015"/></radialGradient><radialGradient id="bnH" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#fff3df"/><stop offset="1" stop-color="#e7c9a8"/></radialGradient></defs></svg><script>/* 10/12/2026: /assinatura mostra só a página de vendas */if(/^\/assinatura\/?$/.test(location.pathname)){document.body.classList.add("salespage");document.title="Assinatura e planos · Pipoca com Feijão";}</script><script>/* 08/12/2026: aplica o último login salvo antes do primeiro desenho da tela (sem piscar "Entrar" ao atualizar) */try{var t=0;for(var i=0;i<localStorage.length;i++)if(/^sb-.*-auth-token$/.test(localStorage.key(i)))t=1;var m=t&&JSON.parse(localStorage.getItem("fdc:me")||"null");if(m&&m.loggedIn){var b=document.body;b.classList.remove("visitor");if(m.admin||m.active)b.classList.remove("guest");b.classList.add("pre");}}catch(e){}</script><script>/* 11/12/2026 (André): 1ª página de quem nunca resgatou um ingresso (e de quem vem do Instagram): só a marca, o título, o botão e o microtexto. Depois do 1º ingresso, a página completa. */try{var ua=navigator.userAgent||"",B=document.body,ig=/Instagram|FBAN|FBAV|FB_IAB|FBIOS|Threads|TikTok|musical_ly|Bytedance/i.test(ua)||/[?&]utm_source=instagram\b/i.test(location.search),ja=!!localStorage.getItem("pcf:resgatou")||/"pv"/.test(localStorage.getItem("fdc:trilha")||"");if(B.classList.contains("visitor")&&!B.classList.contains("salespage")&&!/[?&](trilha|ref|creditos|renovar|v)=|^\/f\//.test(location.search+location.pathname)&&(ig||!ja)){B.classList.add("entrada");if(ig)B.classList.add("igmode");}}catch(e){}</script>
@@ -2873,5 +2881,5 @@ li:has(>.fa.dupla),.pick:not(.lock):has(>.fa.dupla){background-image:linear-grad
 <p class="legal">Ao entrar, você concorda com os <a href="/termos.html" target="_blank">Termos de Uso e a Política de Privacidade</a>.</p>
 <p class="msg" id="lgMsg" role="status"></p>
 <div class="mdsp" aria-hidden="true"></div></dialog>
-<script type="module" src="/app.js?v=20261215y"></script>
+<script type="module" src="/app.js?v=20261215z"></script>
 </body></html>
