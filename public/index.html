@@ -2890,6 +2890,19 @@ body.chatoff #chatFab,body.chatoff #chatShow,body.chatoff #chatHide{display:none
 /* 14/12/2026 (André): selo "Sorteio personalizado" um pouco mais alto no card (centro do curador, não no pé) */
 .pick.gosto .pgrow .pgb{align-self:center;margin-top:-6px}
 .pick.gosto .pgrow{margin-bottom:-12px}.pick.gosto .pgrow~.k{position:relative;z-index:1}
+/* 14/12/2026 (André): computador de 1100 a 1499px (notebooks): duas colunas como nas telas largas.
+   Esquerda: números, Comunidade e os dois sorteios (mesma largura dos números); direita: o filme sorteado. */
+@media(min-width:1100px) and (max-width:1499px){
+ body:not(.guest) header{display:grid;grid-template-columns:minmax(0,1.04fr) minmax(0,1fr);column-gap:clamp(24px,3vw,44px);align-items:start;align-content:start}
+ body:not(.guest) header>*{grid-column:1}
+ body:not(.guest) header>.hd,body:not(.guest) header>.acctbar,body:not(.guest) header>.sgrtop{grid-column:1/-1}
+ body:not(.guest) header>.acctbar{justify-self:end}
+ body:not(.guest) header>.stats,body:not(.guest) header>.comub,body:not(.guest) header>.rolls{width:100%;max-width:none}
+ body:not(.guest) header>.pick{grid-column:2;grid-row:3/span 12;margin-top:22px;width:100%;max-width:620px;justify-self:end;align-self:start}
+ body:not(.guest) header>.follow{justify-self:start}
+}
+/* telas largas: os dois sorteios ocupam a largura toda da coluna, alinhados com os números e a Comunidade */
+@media(min-width:1500px){body:not(.guest) header>.rolls{justify-self:start;width:100%;max-width:640px}}
 </style>
 </head>
 <body class="guest visitor"><svg width="0" height="0" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true" focusable="false"><defs><radialGradient id="bnG" cx="32%" cy="26%" r="80%"><stop offset="0" stop-color="#c7484a"/><stop offset=".5" stop-color="#932328"/><stop offset="1" stop-color="#561015"/></radialGradient><radialGradient id="bnH" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#fff3df"/><stop offset="1" stop-color="#e7c9a8"/></radialGradient></defs></svg><script>/* 10/12/2026: /assinatura mostra só a página de vendas */if(/^\/assinatura\/?$/.test(location.pathname)){document.body.classList.add("salespage");document.title="Assinatura e planos · Pipoca com Feijão";}</script><script>/* 08/12/2026: aplica o último login salvo antes do primeiro desenho da tela (sem piscar "Entrar" ao atualizar) */try{var t=0;for(var i=0;i<localStorage.length;i++)if(/^sb-.*-auth-token$/.test(localStorage.key(i)))t=1;var m=t&&JSON.parse(localStorage.getItem("fdc:me")||"null");if(m&&m.loggedIn){var b=document.body;b.classList.remove("visitor");if(m.admin||m.active)b.classList.remove("guest");b.classList.add("pre");}}catch(e){}</script><script>/* 11/12/2026 (André): 1ª página de quem nunca resgatou um ingresso (e de quem vem do Instagram): só a marca, o título, o botão e o microtexto. Depois do 1º ingresso, a página completa. */try{var ua=navigator.userAgent||"",B=document.body,ig=/Instagram|FBAN|FBAV|FB_IAB|FBIOS|Threads|TikTok|musical_ly|Bytedance/i.test(ua)||/[?&]utm_source=instagram\b/i.test(location.search),ja=!!localStorage.getItem("pcf:resgatou")||/"pv"/.test(localStorage.getItem("fdc:trilha")||"");if(B.classList.contains("visitor")&&!B.classList.contains("salespage")&&!/[?&](trilha|ref|creditos|renovar|v)=|^\/f\//.test(location.search+location.pathname)&&(ig||!ja)){B.classList.add("entrada");if(ig)B.classList.add("igmode");}}catch(e){}</script>
