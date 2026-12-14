@@ -829,6 +829,15 @@ async function mcEscolhe(v, label, livre) {
   track('trilha_resgate', 2, 'chat' + ((MCHAT.aj && (MCHAT.aj.d || MCHAT.aj.tm)) || ''));
   const aj = trAjTxt(f); if (aj) chSay('a', esc(aj));
   chSay('a', `<div class="qind mtkwrap mrev">${mtkHTML(1, f, 'desc')}</div><button type="button" class="ok mres mgold mchama" data-mres="2"><span class="mgsh" aria-hidden="true"></span>🎟️ Resgatar meu ingresso</button>`, 'mfilm');
+  mcTela();
+}
+// 14/12/2026 (André, vídeo de teste): o ingresso aparecia na metade da janela do chat. Agora o chat ocupa a tela inteira do
+// celular, mostra o ingresso inteiro (do topo) e, depois de um instante para olhar, desce até "Resgatar meu ingresso".
+function mcTela() {
+  dChat.classList.add('mfull'); const rm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  requestAnimationFrame(() => { const t = chLog.querySelector('.mfilm:last-child .mtk'); if (!t) return;
+    try { t.scrollIntoView({ block: 'start', behavior: rm ? 'auto' : 'smooth' }); } catch (e) {}
+    setTimeout(() => { if (!MCHAT || MCHAT.step !== 3) return; const b = chLog.querySelector('[data-mres]'); if (b && !b.disabled) try { b.scrollIntoView({ block: 'end', behavior: rm ? 'auto' : 'smooth' }); } catch (e) {} }, rm ? 600 : 2200); });
 }
 // (ligado depois que o módulo inteiro carregou: chLog e dChat são declarados mais abaixo)
 setTimeout(() => chLog.addEventListener('click', (e) => {
@@ -838,7 +847,7 @@ setTimeout(() => chLog.addEventListener('click', (e) => {
   if (fr) fr.classList.add('stamp'); b.disabled = true;
   setTimeout(() => { dChat.close(); mcFim(); mFly(rect, 1); }, 380);
 }), 0);
-function mcFim() { if (!MCHAT) return; MCHAT = null; MDESC = -1; dChat.classList.remove('mchat'); chLog.innerHTML = ''; $('chTop').hidden = false; chIn.placeholder = 'Ex.: vi Borgman e não paro de pensar nele'; showQuota(); }
+function mcFim() { if (!MCHAT) return; MCHAT = null; MDESC = -1; dChat.classList.remove('mchat', 'mfull'); chLog.innerHTML = ''; $('chTop').hidden = false; chIn.placeholder = 'Ex.: vi Borgman e não paro de pensar nele'; showQuota(); }
 setTimeout(() => dChat.addEventListener('close', mcFim), 0);
 
 // ---------- 3º ingresso: na barra de filtros ORIGINAL, com passo a passo no próprio lugar ----------
