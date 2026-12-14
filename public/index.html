@@ -2765,6 +2765,17 @@ dialog.md#dPerf,dialog.md#dSug,dialog.md#dCorr{box-shadow:inset 0 0 0 1px var(--
 #dSug .gfh{grid-row:5}
 #dPerf .pfa button{flex:0 1 auto!important}
 #dSug #sgMine{display:none!important}
+/* 14/12/2026 (André): os dois botões de sorteio do mesmo tamanho e estilo: mesma altura, mesmo dourado e sombra (sem o anel
+   extra no "pelo meu gosto"), texto centralizado em até 2 linhas; o dado fica em cima no "Sortear um filme" e o selo
+   "1 crédito" embaixo no "pelo meu gosto", com a mesma altura nos dois */
+.rolls:has(>#rollG:not([hidden])){display:grid!important;grid-template-columns:1fr 1fr!important;gap:10px!important;align-items:stretch}
+.rolls:has(>#rollG:not([hidden]))>.roll{width:100%!important;min-height:70px!important;margin-top:0!important;padding:8px 10px!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:4px!important;
+  text-align:center;white-space:normal;font:800 16px/1.05 var(--cond)!important;letter-spacing:.5px!important;color:#3b1a05!important;
+  background:linear-gradient(180deg,#ffe58a,#f0c43c)!important;box-shadow:0 4px 0 #c99a1c!important;border-radius:22px!important;transform:none!important}
+.rolls:has(>#rollG:not([hidden]))>.roll svg{width:20px!important;height:20px!important;flex:none}
+.rolls:has(>#rollG:not([hidden]))>.rollg .rgi{display:none!important}
+.rolls:has(>#rollG:not([hidden]))>.rollg small{display:inline-block;font:700 11px/1 Inter,sans-serif!important;padding:4px 9px!important;border-radius:999px;background:#7a1020!important;color:#ffe27a!important}
+.rolls:has(>#rollG:not([hidden]))>.roll:active{transform:translateY(2px)!important;box-shadow:0 2px 0 #c99a1c!important}
 </style>
 </head>
 <body class="guest visitor"><svg width="0" height="0" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true" focusable="false"><defs><radialGradient id="bnG" cx="32%" cy="26%" r="80%"><stop offset="0" stop-color="#c7484a"/><stop offset=".5" stop-color="#932328"/><stop offset="1" stop-color="#561015"/></radialGradient><radialGradient id="bnH" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#fff3df"/><stop offset="1" stop-color="#e7c9a8"/></radialGradient></defs></svg><script>/* 10/12/2026: /assinatura mostra só a página de vendas */if(/^\/assinatura\/?$/.test(location.pathname)){document.body.classList.add("salespage");document.title="Assinatura e planos · Pipoca com Feijão";}</script><script>/* 08/12/2026: aplica o último login salvo antes do primeiro desenho da tela (sem piscar "Entrar" ao atualizar) */try{var t=0;for(var i=0;i<localStorage.length;i++)if(/^sb-.*-auth-token$/.test(localStorage.key(i)))t=1;var m=t&&JSON.parse(localStorage.getItem("fdc:me")||"null");if(m&&m.loggedIn){var b=document.body;b.classList.remove("visitor");if(m.admin||m.active)b.classList.remove("guest");b.classList.add("pre");}}catch(e){}</script><script>/* 11/12/2026 (André): 1ª página de quem nunca resgatou um ingresso (e de quem vem do Instagram): só a marca, o título, o botão e o microtexto. Depois do 1º ingresso, a página completa. */try{var ua=navigator.userAgent||"",B=document.body,ig=/Instagram|FBAN|FBAV|FB_IAB|FBIOS|Threads|TikTok|musical_ly|Bytedance/i.test(ua)||/[?&]utm_source=instagram\b/i.test(location.search),ja=!!localStorage.getItem("pcf:resgatou")||/"pv"/.test(localStorage.getItem("fdc:trilha")||"");if(B.classList.contains("visitor")&&!B.classList.contains("salespage")&&!/[?&](trilha|ref|creditos|renovar|v)=|^\/f\//.test(location.search+location.pathname)&&(ig||!ja)){B.classList.add("entrada");if(ig)B.classList.add("igmode");}}catch(e){}</script>
@@ -2971,5 +2982,5 @@ dialog.md#dPerf,dialog.md#dSug,dialog.md#dCorr{box-shadow:inset 0 0 0 1px var(--
 <p class="legal">Ao entrar, você concorda com os <a href="/termos.html" target="_blank">Termos de Uso e a Política de Privacidade</a>.</p>
 <p class="msg" id="lgMsg" role="status"></p>
 <div class="mdsp" aria-hidden="true"></div></dialog>
-<script type="module" src="/app.js?v=20261216h"></script>
+<script type="module" src="/app.js?v=20261216i"></script>
 </body></html>
