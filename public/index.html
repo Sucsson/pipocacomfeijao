@@ -2646,6 +2646,16 @@ dialog.md.trilha.tramigo .mdx{position:absolute!important;z-index:6;background:#
 .tkv.mtkt2 .tkvb .tkk{display:none} /* 13/12/2026 (André): sem "Uma indicação do Pipoca com Feijão" nos 3 ingressos da Maratona */
 /* 13/12/2026 (André): título "Maratona Pipoca com Feijão" um pouco maior */
 .mara>.mk{font-size:15px!important;letter-spacing:1.8px!important;opacity:.92!important;margin-bottom:6px!important}
+/* 13/12/2026 (André): o fade não some de todo: a cor da premissa continua presente, mais suave, até os botões no fim do card
+   (claro e escuro). Mesma curva do picote para baixo, mas parando num piso de cor em vez de chegar à cor lisa do card. */
+li:has(>.fa){background-image:linear-gradient(to bottom,
+  color-mix(in oklab,var(--c1) 48%,transparent) 0,color-mix(in oklab,var(--c1) 48%,transparent) calc(var(--fdT) - 1px),
+  color-mix(in oklab,var(--c1) 30%,transparent) calc(var(--fdT) + 3px),color-mix(in oklab,var(--c1) 24%,transparent) calc(var(--fdT) + 60px),
+  color-mix(in oklab,var(--c1) 19%,transparent) calc(var(--fdT) + 150px),color-mix(in oklab,var(--c1) 15%,transparent) 68%,color-mix(in oklab,var(--c1) 13%,transparent) 100%)!important}
+li:has(>.fa.dupla){background-image:linear-gradient(to bottom,transparent 0,transparent calc(var(--fdT) - 1px),
+  color-mix(in oklab,var(--card) 30%,transparent) calc(var(--fdT) + 3px),color-mix(in oklab,var(--card) 40%,transparent) calc(var(--fdT) + 60px),
+  color-mix(in oklab,var(--card) 50%,transparent) calc(var(--fdT) + 150px),color-mix(in oklab,var(--card) 56%,transparent) 68%,color-mix(in oklab,var(--card) 60%,transparent) 100%),
+  linear-gradient(102deg,color-mix(in oklab,var(--c1) 48%,var(--card)) 0,color-mix(in oklab,var(--c1) 40%,var(--card)) 58%,color-mix(in oklab,var(--c2) 42%,var(--card)) 72%,color-mix(in oklab,var(--c2) 50%,var(--card)) 100%)!important}
 </style>
 </head>
 <body class="guest visitor"><svg width="0" height="0" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true" focusable="false"><defs><radialGradient id="bnG" cx="32%" cy="26%" r="80%"><stop offset="0" stop-color="#c7484a"/><stop offset=".5" stop-color="#932328"/><stop offset="1" stop-color="#561015"/></radialGradient><radialGradient id="bnH" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#fff3df"/><stop offset="1" stop-color="#e7c9a8"/></radialGradient></defs></svg><script>/* 10/12/2026: /assinatura mostra só a página de vendas */if(/^\/assinatura\/?$/.test(location.pathname)){document.body.classList.add("salespage");document.title="Assinatura e planos · Pipoca com Feijão";}</script><script>/* 08/12/2026: aplica o último login salvo antes do primeiro desenho da tela (sem piscar "Entrar" ao atualizar) */try{var t=0;for(var i=0;i<localStorage.length;i++)if(/^sb-.*-auth-token$/.test(localStorage.key(i)))t=1;var m=t&&JSON.parse(localStorage.getItem("fdc:me")||"null");if(m&&m.loggedIn){var b=document.body;b.classList.remove("visitor");if(m.admin||m.active)b.classList.remove("guest");b.classList.add("pre");}}catch(e){}</script><script>/* 11/12/2026 (André): 1ª página de quem nunca resgatou um ingresso (e de quem vem do Instagram): só a marca, o título, o botão e o microtexto. Depois do 1º ingresso, a página completa. */try{var ua=navigator.userAgent||"",B=document.body,ig=/Instagram|FBAN|FBAV|FB_IAB|FBIOS|Threads|TikTok|musical_ly|Bytedance/i.test(ua)||/[?&]utm_source=instagram\b/i.test(location.search),ja=!!localStorage.getItem("pcf:resgatou")||/"pv"/.test(localStorage.getItem("fdc:trilha")||"");if(B.classList.contains("visitor")&&!B.classList.contains("salespage")&&!/[?&](trilha|ref|creditos|renovar|v)=|^\/f\//.test(location.search+location.pathname)&&(ig||!ja)){B.classList.add("entrada");if(ig)B.classList.add("igmode");}}catch(e){}</script>
@@ -2761,7 +2771,7 @@ dialog.md.trilha.tramigo .mdx{position:absolute!important;z-index:6;background:#
 <li class="top"><i aria-hidden="true">🎛️</i><span><b>Filtros do seu gosto</b>Combine Premissa, Emoção e Grau de Feijão.</span></li>
 <li class="dest"><i aria-hidden="true">🧭</i><span><b>Curador que acompanha seu gosto</b>Meu Perfil Cinematográfico com análise detalhada, que afina as próximas indicações.</span></li>
 <li class="dest"><i aria-hidden="true">✍️</i><span><b>Resenhas de outros assinantes</b>Diferentes perspectivas sobre cada filme.</span></li>
-<li><i aria-hidden="true">💬</i><span><b>Pergunte ao PCF</b>Curador no chat: 3 créditos todo mês.</span></li>
+<li><i aria-hidden="true">💬</i><span><b>Consulte o PCF</b>Curador no chat: 3 créditos todo mês.</span></li>
 <li><i aria-hidden="true">▶️</i><span><b>Onde assistir</b>As plataformas de cada filme.</span></li>
 <li><i aria-hidden="true">🎞️</i><span><b>Bastidores e sua lista</b>Curiosidades de cada filme, avaliações e lista salva.</span></li>
 <li><i aria-hidden="true">👥</i><span><b>Comunidade</b>Escreva resenhas e ganhe HYPAR que rendem créditos.</span></li>
@@ -2778,9 +2788,9 @@ dialog.md.trilha.tramigo .mdx{position:absolute!important;z-index:6;background:#
 <p class="legal">Ao assinar, você concorda com os <a href="/termos.html" target="_blank">Termos de Uso e a Política de Privacidade</a>. Renovação automática (todo mês no plano Mensal; a cada 12 meses no Anual), cancele quando quiser pelo Mercado Pago. Você pode desistir em até 7 dias e receber o valor de volta. <a href="/termos.html#arrependimento" target="_blank">Termos e direito de arrependimento</a>. O acesso vale em qualquer aparelho em que você entrar com o seu e-mail.</p>
 <div class="mdsp" aria-hidden="true"></div></dialog>
 
-<button type="button" id="chatHide" class="chathide" hidden aria-label="Esconder o chat" title="Esconder o chat">×</button><button type="button" id="chatShow" class="chatshow" hidden aria-label="Mostrar o chat Pergunte ao PCF" title="Pergunte ao PCF"><img src="/cena/fab-curador.webp?v=3" alt="" width="52" height="52" draggable="false"></button>
-<button type="button" id="chatFab" class="chatfab" hidden aria-label="Pergunte ao PCF: indicação personalizada"><img src="/cena/fab-curador.webp?v=3" alt="" width="40" height="40" draggable="false"><span class="ft">Não sei o que assistir</span></button>
-<dialog class="md chatd" id="dChat"><button type="button" class="mdx" data-close aria-label="Fechar">×</button><h3 class="chh"><img class="chcur" src="/cena/chat-curador.webp?v=3" alt="" width="52" height="52" draggable="false">Pergunte ao PCF</h3>
+<button type="button" id="chatHide" class="chathide" hidden aria-label="Esconder o chat" title="Esconder o chat">×</button><button type="button" id="chatShow" class="chatshow" hidden aria-label="Mostrar o chat Consulte o PCF" title="Consulte o PCF"><img src="/cena/fab-curador.webp?v=3" alt="" width="52" height="52" draggable="false"></button>
+<button type="button" id="chatFab" class="chatfab" hidden aria-label="Consulte o PCF: indicação personalizada"><img src="/cena/fab-curador.webp?v=3" alt="" width="40" height="40" draggable="false"><span class="ft">Não sei o que assistir</span></button>
+<dialog class="md chatd" id="dChat"><button type="button" class="mdx" data-close aria-label="Fechar">×</button><h3 class="chh"><img class="chcur" src="/cena/chat-curador.webp?v=3" alt="" width="52" height="52" draggable="false">Consulte o PCF</h3>
 <p class="chsub">Converse com o curador: conte um filme que marcou você, o que quer sentir hoje ou o que não quer ver de jeito nenhum. Ele entende o seu gosto antes de indicar.</p>
 
 <p class="chbal" id="chBal"></p>
@@ -2852,5 +2862,5 @@ dialog.md.trilha.tramigo .mdx{position:absolute!important;z-index:6;background:#
 <p class="legal">Ao entrar, você concorda com os <a href="/termos.html" target="_blank">Termos de Uso e a Política de Privacidade</a>.</p>
 <p class="msg" id="lgMsg" role="status"></p>
 <div class="mdsp" aria-hidden="true"></div></dialog>
-<script type="module" src="/app.js?v=20261215r"></script>
+<script type="module" src="/app.js?v=20261215t"></script>
 </body></html>

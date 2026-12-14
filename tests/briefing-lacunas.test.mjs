@@ -31,7 +31,7 @@ ok(/dar boas risadas e se emocionar/.test(txt) && /muito/.test(txt) && /sustos e
 const P = await import(ROOT + '/functions/_perfil.js');
 ok(/RESPOSTAS DA TRILHA DE 7 PERGUNTAS/.test(P.evidencia({ trilha: txt })) && P.temBase(P.baseOf({ trilha: txt })), 'Meu Perfil recebe as respostas da trilha (e já pode nascer delas)');
 const G = await import(ROOT + '/functions/_gosto.js');
-ok(/Respostas dela na trilha de 7 perguntas/.test(G.tasteText({ trilha: txt })), 'chat (Pergunte ao PCF) recebe as respostas da trilha no perfil de gosto');
+ok(/Respostas dela na trilha de 7 perguntas/.test(G.tasteText({ trilha: txt })), 'chat (Consulte o PCF) recebe as respostas da trilha no perfil de gosto');
 const CH = fs.readFileSync(ROOT + '/functions/api/chat.js', 'utf8'), PF = fs.readFileSync(ROOT + '/functions/api/perfil.js', 'utf8');
 ok(/trail_answers\?email=eq/.test(CH) && /trilhaTexto\(ta\[0\]\.answers\)/.test(CH) && /trail_answers\?email=eq/.test(PF), 'chat e Meu Perfil leem as respostas guardadas da própria pessoa');
 

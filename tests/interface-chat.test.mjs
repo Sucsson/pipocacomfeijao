@@ -35,7 +35,7 @@ let pass = 0, fail = 0; const ok = (c, n) => { c ? pass++ : fail++; console.log(
 const $ = (id) => w.document.getElementById(id);
 ok($('chQs').querySelectorAll('button').length >= 2, 'pontos de partida aparecem antes de abrir o chat (lista padrão)');
 $('chatFab').click(); await sleep(200);
-ok($('dChat').querySelector('h3').textContent === 'Pergunte ao PCF', 'título "Pergunte ao PCF"');
+ok($('dChat').querySelector('h3').textContent === 'Consulte o PCF', 'título "Consulte o PCF"');
 const starts = [...$('chQs').querySelectorAll('button')];
 ok(starts.length === 5 && !!$('chQs').querySelector('[data-surp]') && !!$('chQs').querySelector('[data-papo]'), 'sugestões enxutas: "Me surpreenda!" + 3 pontos de partida + conversar sem indicação (13/12/2026)');
 ok($('chHelp').hidden && $('chCats').querySelectorAll('button').length === 4, 'dúvidas sobre o PCF ficam recolhidas (4 assuntos)');

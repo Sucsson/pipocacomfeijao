@@ -545,7 +545,7 @@ function showQuota() {
 // ---------- 12/12/2026 (André, funil da Maratona + diretrizes visuais): página da conta grátis ----------
 // O ingresso é uma MOLDURA de conquista em volta do CARD ORIGINAL do filme: numeração (01 · 02 · 03), origem (QUIZ · CHAT ·
 // FILTROS) e estado (Disponível · Em descoberta · Resgatado). Cada etapa usa a ferramenta original do site: o 2º sai no chat
-// (Pergunte ao PCF) e o 3º na barra de filtros (Premissa · Emoção · Grau de Feijão), com um passo a passo no próprio lugar.
+// (Consulte o PCF) e o 3º na barra de filtros (Premissa · Emoção · Grau de Feijão), com um passo a passo no próprio lugar.
 const MTOOL = ['Quiz', 'Chat', 'Filtros'];
 const MTOOL_I = ['🧩', '💬', '🎛️']; // 12/12/2026: ícone de cada ferramenta no cabeçalho do ingresso
 const MSTAT = { disp: 'Disponível', desc: 'Em descoberta', resg: 'Resgatado', bloq: 'Bloqueado' };
@@ -732,7 +732,7 @@ async function mResg(n, body) {
   return { r, j };
 }
 
-// ---------- 2º ingresso: no chat ORIGINAL (Pergunte ao PCF), sem IA ----------
+// ---------- 2º ingresso: no chat ORIGINAL (Consulte o PCF), sem IA ----------
 // Seção 1: o que a pessoa quer assistir agora (texto ou atalho). Seção 2: uma pergunta para refinar. Depois, o card original
 // do filme na moldura 02 · CHAT, com "Resgatar meu ingresso".
 var MCHAT = null;
@@ -1756,7 +1756,7 @@ dChat.addEventListener('close', () => { unlockPage(); fabModo(); });
 function chPayHTML() {
   const P = PK();
   if (P.pend === 1) return '<p><b>Seu 2º ingresso já saiu pelo Chat.</b> O 3º sai pelos Filtros: você cruza Premissa, Emoção e Grau de Feijão e escolhe o seu filme.</p><button type="button" class="ok wide" data-mfgo>🎟️ Resgatar terceiro ingresso</button>';
-  return '<p><b>Sua Maratona está completa.</b> Conversar com o curador sempre que quiser faz parte do Acervo Completo, com o catálogo inteiro e os filtros.</p><a class="ok wide" href="/assinatura">⭐ Conhecer a assinatura · mensal ou anual</a>';
+  return '<p><b>Sua Maratona está completa.</b> Conversar com o curador sempre que quiser faz parte do Acervo Completo, com o catálogo inteiro e os filtros especiais.</p><a class="ok wide" href="/assinatura">⭐ Conhecer a assinatura · mensal ou anual</a>';
 }
 document.addEventListener('click', (e) => { if (e.target.closest('[data-mfgo]')) { e.preventDefault(); if (dChat.open) dChat.close(); maraVer(); setTimeout(() => mfStart(), 300); } });
 async function openChat() {
@@ -2226,7 +2226,7 @@ function pfDraw(msg = '') {
   if (!j.ready) { b.innerHTML = '<p class="msg">O Meu Perfil Cinematográfico está sendo ligado. Volte em breve!</p>'; return; }
   const P = j.perfil;
   if (!P) {
-    b.innerHTML = `<p class="pfint">Aqui vai aparecer um retrato do seu gosto cinematográfico, construído a partir das suas conversas com o <b>Pergunte ao PCF</b>, das suas avaliações e da sua lista.</p>`
+    b.innerHTML = `<p class="pfint">Aqui vai aparecer um retrato do seu gosto cinematográfico, construído a partir das suas conversas no <b>Consulte o PCF</b>, das suas avaliações e da sua lista.</p>`
       + (j.pouco ? pfFalta(j.falta) : `<p class="msg">${j.motivo === 'limite' ? 'Seu perfil já foi atualizado hoje. Amanhã ele se atualiza de novo com as suas conversas.' : 'Não consegui montar o seu perfil agora. Tente de novo em instantes.'}</p>`
       + `<div class="pfa"><button type="button" data-pfchat>💬 Conversar com o curador</button><button type="button" data-pfup>🔄 Tentar de novo</button></div>`) + PFIND(); pfIndFill(); return;
   }
