@@ -298,7 +298,7 @@ function paisOpts() {
   D.forEach((d) => ctry(d).forEach((c) => { if (c !== 'Não identificado' && (!ct || CS.includes(CONT[c] || 'Europa'))) cnt[c] = (cnt[c] || 0) + 1; }));
   const ks = Object.keys(cnt).sort((x, y) => x.localeCompare(y, 'pt'));
   selP.innerHTML = `<option value="">Todos os países${CS.length === 1 ? ' (' + esc(ct) + ')' : CS.length ? ' (' + CS.length + ' continentes)' : ''}</option>` + (cnt.EUA ? '<option value="!EUA">Fora dos EUA</option>' : '') + ks.map((k) => `<option value="${esc(k)}">${esc(k)}${NC(cnt[k])}</option>`).join('');
-  selP.value = ct && [...selP.options].some((o) => o.value === cur) ? cur : ''; // sem continente, o país volta a todos
+  { const keep = ct ? cur.split('|').filter((v) => v && [...selP.options].some((o) => o.value === v)) : []; MVSET(selP, keep, true); } // sem continente, o país volta a todos
   selP.hidden = !ct;
   mcSync();
 }
@@ -322,6 +322,41 @@ $('mcBtn').addEventListener('click', (e) => { e.stopPropagation(); mcAbre($('mcP
 $('mcPop').addEventListener('change', () => mcSet([...$('mcPop').querySelectorAll('input:checked')].map((i) => i.value)));
 $('mcPop').addEventListener('click', (e) => { e.stopPropagation(); if (e.target.closest('[data-mcok]')) mcAbre(false); if (e.target.closest('[data-mcx]')) { mcSet([]); } });
 document.addEventListener('click', () => { const p = $('mcPop'); if (p && !p.hidden) mcAbre(false); });
+// 14/12/2026 (André): escolha múltipla nos filtros avançados que não se excluem. O select original fica escondido e guarda
+// a escolha como "a|b" (limpar filtros, contagem e registro continuam iguais); um botão abre a janelinha de caixas de marcar.
+const MV = (s) => (s.value ? s.value.split('|') : []);
+function MVSET(s, vs, quiet) {
+  const v = vs.join('|');
+  if (v && ![...s.options].some((o) => o.value === v)) { const o = document.createElement('option'); o.value = v; o.textContent = v; o.dataset.mv = '1'; s.append(o); }
+  const mud = s.value !== v; s.value = v; mvSync(s); if (mud && !quiet) s.dispatchEvent(new Event('change'));
+}
+const MVN = { pais: 'países', ano: 'períodos', gen: 'gêneros', dur: 'durações', nota: 'faixas de nota', orig: 'origens', osc: 'opções do Oscar', cind: 'classificações' };
+function mvSync(s) {
+  const w = s._mv; if (!w) return; const vs = MV(s), opts = [...s.options].filter((o) => !o.dataset.mv);
+  const txt = (v) => { const o = opts.find((x) => x.value === v); return o ? o.textContent : v; };
+  w.tx.textContent = !vs.length ? txt('') : vs.length === 1 ? txt(vs[0]) : vs.length + ' ' + MVN[s.id];
+  w.b.classList.toggle('on', !!vs.length); w.box.hidden = s.hidden;
+}
+function mvAbre(s) {
+  const w = s._mv, vs = MV(s);
+  document.querySelectorAll('.mvpop:not([hidden])').forEach((p) => { if (p !== w.pop) p.hidden = true; });
+  if (!w.pop.hidden) { w.pop.hidden = true; return; }
+  w.pop.innerHTML = [...s.options].filter((o) => o.value && !o.dataset.mv).map((o) => `<label><input type="checkbox" value="${esc(o.value)}"${vs.includes(o.value) ? ' checked' : ''}>${esc(o.textContent)}</label>`).join('')
+    + '<div class="mcf"><button type="button" data-mvx>Limpar</button><button type="button" class="ok2" data-mvok>Pronto</button></div>';
+  w.pop.hidden = false; const r = w.box.getBoundingClientRect(); w.pop.classList.toggle('dir', r.left + 260 > innerWidth);
+}
+[selP, selA, selGe, selDu, selN, selO, selOs, selCi].forEach((s) => {
+  const box = document.createElement('div'); box.className = 'mcont mvbox';
+  box.innerHTML = `<button type="button" class="mcb" aria-haspopup="true"><span></span><i aria-hidden="true">▾</i></button><div class="mcpop mvpop" hidden role="group" aria-label="${esc(s.getAttribute('aria-label') || '')}: escolha uma ou mais opções"></div>`;
+  s.before(box); box.append(s); s.hidden = s.hidden; s.classList.add('mvsel');
+  s._mv = { box, b: box.querySelector('.mcb'), tx: box.querySelector('.mcb span'), pop: box.querySelector('.mvpop') };
+  s._mv.b.addEventListener('click', (e) => { e.stopPropagation(); mvAbre(s); });
+  s._mv.pop.addEventListener('click', (e) => { e.stopPropagation(); if (e.target.closest('[data-mvok]')) s._mv.pop.hidden = true; if (e.target.closest('[data-mvx]')) { s._mv.pop.querySelectorAll('input').forEach((i) => { i.checked = false; }); MVSET(s, []); } });
+  s._mv.pop.addEventListener('change', () => MVSET(s, [...s._mv.pop.querySelectorAll('input:checked')].map((i) => i.value)));
+  new MutationObserver(() => mvSync(s)).observe(s, { attributes: true, attributeFilter: ['hidden'], childList: true });
+  mvSync(s);
+});
+document.addEventListener('click', () => document.querySelectorAll('.mvpop:not([hidden])').forEach((p) => { p.hidden = true; }));
 function initFilters() {
   { const cnt = {}; D.forEach((d) => conts(d).forEach((c) => (cnt[c] = (cnt[c] || 0) + 1)));
     const curC = selC.value; selC.innerHTML = '<option value="">Todos os continentes</option>' + (curC ? `<option value="${esc(curC)}">${esc(curC)}</option>` : ''); selC.value = curC;
@@ -359,34 +394,29 @@ function ok(d, t) {
   const v = selV.value, x = st(d);
   if (v === 'fav') { if (!FAV.has(d[0])) return false; }
   if (v === 'novo' && !isNew(d)) return false;
-  if (selO.value === 'lit' && !d[18]) return false;
-  if (selO.value === 'real' && !FATOS.has(d[0])) return false; // 14/12/2026 (André): fatos reais dentro de "Todas as origens"
-  if (selOs.value && !(selOs.value === 'v' ? d[25] === 'v' : d[25])) return false; // 14/12/2026 (André): indicados ao Oscar (com os vencedores) ou só vencedores
+  // 14/12/2026 (André): país, anos, gêneros, durações, notas IMDb e origens aceitam mais de uma escolha (vale qualquer uma delas)
+  if (selO.value && !MV(selO).some((o) => (o === 'lit' ? d[18] : o === 'real' ? FATOS.has(d[0]) : true))) return false;
+  if (selOs.value && !MV(selOs).some((o) => (o === 'v' ? d[25] === 'v' : !!d[25]))) return false; // 14/12/2026 (André): indicados ao Oscar (com os vencedores) ou só vencedores
   if (tab === 'aval' && !x && !KEEP.has(d[0])) return false;
   if (tab === 'aval' && AVF && x !== AVF && !KEEP.has(d[0])) return false;
   if (tab === 'fav' && !FAV.has(d[0])) return false;
   if (tab === 'lista' && !SV.has(d[0]) && !KEEP.has(d[0])) return false;
   if (tab === 'desc' && !DESC.has(d[0])) return false;
-  if (selGe.value && !gens(d).includes(selGe.value)) return false;
-  if (!durOk(d, selDu.value)) return false;
-  if (!ciOk(d, selCi.value)) return false;
+  if (selGe.value && !MV(selGe).some((g) => gens(d).includes(g))) return false;
+  if (selDu.value && !MV(selDu).some((u) => durOk(d, u))) return false;
+  if (selCi.value && !MV(selCi).some((c) => ciOk(d, c))) return false;
   if (selS.value && !(d[12] || '').includes(selS.value)) return false;
   if (selPr.value && !(d[13] || '').includes(selPr.value)) return false;
   if (selGf.value && !gfFaixa(d, selGf.value)) return false;
   if (selC.value) { const CS = selC.value.split('|'); if (!conts(d).some((c) => CS.includes(c))) return false; } // 14/12/2026: um ou mais continentes
   if (selW.value && !(selW.value === '*' ? plats(d).length : selW.value === '!br' ? !plats(d).length : plats(d).includes(selW.value))) return false;
-  const nv = selN.value, r = d[9];
-  if (nv === 'none' && r != null) return false;
-  if (nv && nv !== 'none') { if (r == null) return false; const lim = +nv; if (lim > 0 ? r < lim : r >= -lim) return false; }
+  const r = d[9];
+  if (selN.value && !MV(selN).some((nv) => (nv === 'none' ? r == null : r != null && (+nv > 0 ? r >= +nv : r < -nv)))) return false;
   if (v === 'nao' && x) return false;
   if ((v === 'bom' || v === 'ruim') && x !== v) return false;
   if (t && !norm(d[0] + ' ' + (NB[d[0]] || '') + ' ' + (d[10] || '') + ' ' + d[7]).includes(t)) return false;
-  const p = selP.value;
-  if (p === '!EUA') { if ((ctry(d).includes('EUA') && ctry(d).length === 1) || d[5] === 'Não identificado') return false; }
-  else if (p && !ctry(d).includes(p)) return false;
-  const a = selA.value;
-  if (a[0] === 'd') { const y = +a.slice(1); if (y < 1950 ? !(d[4] && d[4] < 1950) : dec(d[4]) !== y) return false; }
-  if (a[0] === 'y' && d[4] !== +a.slice(1)) return false;
+  if (selP.value && !MV(selP).some((p) => (p === '!EUA' ? !((ctry(d).includes('EUA') && ctry(d).length === 1) || d[5] === 'Não identificado') : ctry(d).includes(p)))) return false;
+  if (selA.value && !MV(selA).some((a) => (a[0] === 'd' ? (+a.slice(1) < 1950 ? !!(d[4] && d[4] < 1950) : dec(d[4]) === +a.slice(1)) : a[0] === 'y' ? d[4] === +a.slice(1) : true))) return false;
   return true;
 }
 
@@ -515,7 +545,7 @@ $('more').addEventListener('click', () => { const box = $('fmore'), open = box.h
   addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(check); }, { passive: true }); addEventListener('resize', check); check(); }
 const FILT = [selPr, selS, selGf, selP, selA, selV, selGe, selN, selC, selW, selDu, selCi, selO, selOs];
 function showClr() { $('clr').hidden = !(q.value.trim() || FILT.some((x) => x.value)); moreCount(); }
-function clearFilters() { q.value = ''; FILT.forEach((x) => { x.value = ''; }); paisOpts(); render(); }
+function clearFilters() { q.value = ''; FILT.forEach((x) => { x.value = ''; if (x._mv) mvSync(x); }); paisOpts(); render(); }
 // Busca e filtros (Fase 2 do painel): a busca conta quando a pessoa para de digitar; o filtro, quando escolhe um valor.
 let QT = 0;
 q.addEventListener('input', () => { render(); clearTimeout(QT); QT = setTimeout(() => { const v = q.value.trim(); if (v.length >= 2) track('busca', 0, v); }, 1500); });

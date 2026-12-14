@@ -2903,6 +2903,12 @@ body.chatoff #chatFab,body.chatoff #chatShow,body.chatoff #chatHide{display:none
 }
 /* telas largas: os dois sorteios ocupam a largura toda da coluna, alinhados com os números e a Comunidade */
 @media(min-width:1500px){body:not(.guest) header>.rolls{justify-self:start;width:100%;max-width:640px}}
+
+/* 14/12/2026 (André): escolha múltipla também em país, anos, gêneros, durações, notas IMDb e origens */
+.mvbox[hidden]{display:none!important}.mvbox>select{display:none!important}
+.mcpop.mvpop{max-height:min(60vh,420px);overflow:auto;overscroll-behavior:contain}
+.mcpop.mvpop.dir{left:auto;right:0}
+.mcpop .mcf{position:sticky;bottom:-8px;background:var(--card);padding-bottom:4px}
 /* 14/12/2026 (André): no computador, "Sugira um filme com muito feijão" fica logo abaixo dos dois sorteios,
    na mesma largura deles (antes: no canto direito, embaixo do filme ou do painel do usuário) */
 @media(min-width:1100px){
@@ -3117,5 +3123,5 @@ body.chatoff #chatFab,body.chatoff #chatShow,body.chatoff #chatHide{display:none
 <p class="legal">Ao entrar, você concorda com os <a href="/termos.html" target="_blank">Termos de Uso e a Política de Privacidade</a>.</p>
 <p class="msg" id="lgMsg" role="status"></p>
 <div class="mdsp" aria-hidden="true"></div></dialog>
-<script type="module" src="/app.js?v=20261216vwx"></script>
+<script type="module" src="/app.js?v=20261217a"></script>
 </body></html>
