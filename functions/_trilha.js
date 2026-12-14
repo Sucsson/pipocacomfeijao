@@ -258,7 +258,7 @@ export function porqueFiltro(x, f) {
   return [x.mp && 'premissa ' + PREM[f.p], x.me && 'para ' + EMO_TXT[f.e], x.mg && T_G[f.g]].filter(Boolean);
 }
 
-// 11/12/2026 (briefing, seção 12): as respostas da trilha em texto, para o Meu Perfil Cinematográfico e o Pergunte ao PCF.
+// 11/12/2026 (briefing, seção 12): as respostas da trilha em texto, para o Meu Perfil Cinematográfico e o Consulte o PCF.
 const T_FEIJAO = { c: 'pouco (algo mais perto do que já conhece)', e: 'na medida (um pouco fora do comum)', x: 'muito (o mais estranho possível)' };
 const T_EVITA = { t: 'sustos e terror', v: 'violência pesada', l: 'ritmo lento', h: 'animação', o: 'filmes antes de 1970' };
 const T_ERA = { c: 'clássicos (antes de 2000)', m: 'dos anos 2000 a 2015', n: 'recentes (de 2016 para cá)' };

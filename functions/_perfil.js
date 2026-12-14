@@ -47,7 +47,7 @@ export function deveGerar(row, base, { force = false, now = Date.now(), notasMud
   return nov >= PERFIL.NOVAS_PARA_ATUALIZAR && dt >= PERFIL.INTERVALO_MIN ? { gerar: true } : { gerar: false, motivo: 'recente' };
 }
 
-export const INSTR = `Você analisa o gosto cinematográfico de UMA pessoa a partir do histórico dela no Pipoca com Feijão (conversas com o curador "Pergunte ao PCF", filmes indicados e as reações, avaliações, lista e resenhas). O resultado é o "Meu Perfil Cinematográfico": um retrato em evolução, apresentado como HIPÓTESE, nunca como verdade.
+export const INSTR = `Você analisa o gosto cinematográfico de UMA pessoa a partir do histórico dela no Pipoca com Feijão (conversas com o curador "Consulte o PCF", filmes indicados e as reações, avaliações, lista e resenhas). O resultado é o "Meu Perfil Cinematográfico": um retrato em evolução, apresentado como HIPÓTESE, nunca como verdade.
 Regras:
 - Conversas livres sobre filmes (a pessoa falando do que sente, pensa e percebe nos filmes, sem pedir indicação) são evidência valiosa: use-as para aprofundar o "detalhe" e os motivos do gosto.
 - Só afirme o que tem evidência no histórico. Nada de suposições genéricas. Pouca evidência = poucos itens (pode ser 2 ou 3). Duas pessoas podem gostar do mesmo filme por motivos diferentes: procure o motivo DESTA pessoa no que ela escreveu.

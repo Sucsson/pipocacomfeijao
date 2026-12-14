@@ -35,9 +35,9 @@ let pass = 0, fail = 0; const ok = (c, n) => { c ? pass++ : fail++; console.log(
 const $ = (id) => w.document.getElementById(id);
 ok($('chQs').querySelectorAll('button').length >= 2, 'pontos de partida aparecem antes de abrir o chat (lista padrão)');
 $('chatFab').click(); await sleep(200);
-ok($('dChat').querySelector('h3').textContent === 'Pergunte ao PCF', 'título "Pergunte ao PCF"');
+ok($('dChat').querySelector('h3').textContent === 'Consulte o PCF', 'título "Consulte o PCF"');
 const starts = [...$('chQs').querySelectorAll('button')];
-ok(starts.length === 4 && !!$('chQs').querySelector('[data-surp]'), 'sugestões enxutas: "Me surpreenda!" + 3 pontos de partida');
+ok(starts.length === 5 && !!$('chQs').querySelector('[data-surp]') && !!$('chQs').querySelector('[data-papo]'), 'sugestões enxutas: "Me surpreenda!" + 3 pontos de partida + conversar sem indicação (13/12/2026)');
 ok($('chHelp').hidden && $('chCats').querySelectorAll('button').length === 4, 'dúvidas sobre o PCF ficam recolhidas (4 assuntos)');
 starts.find((x) => /…$/.test(x.textContent)).click(); await sleep(20);
 ok(CP.length === 0 && /^Um filme parecido com um que eu amei: $/.test($('chIn').value), 'ponto de partida com "…" só preenche a caixa para a pessoa completar');
@@ -62,6 +62,14 @@ const esc = $('chLog').querySelector('.chesc');
 ok(CP.length === 2 && esc && /Quero logo a indicação/.test(esc.textContent) && /Quero especificar mais/.test(esc.textContent) && /2 filmes · 2 créditos/.test(esc.textContent) && !/É só uma dúvida/.test(esc.textContent), 'pedido novo: antes de responder, botões "logo" (1 filme) e "especificar mais" (2 filmes)');
 esc.querySelector('[data-e="logo"]').click(); await sleep(100);
 ok(CP.length === 3 && CP[2].estilo === 'logo' && CP[2].messages.at(-1).content === 'quero rir muito' && !$('chLog').querySelector('.chesc'), 'escolher envia o pedido com o estilo');
+// 13/12/2026 (André): conversar sem indicação direto da tela inicial
+$('chNew').click(); await sleep(20);
+$('chQs').querySelector('[data-papo]').click(); await sleep(80);
+ok($('chSug').hidden && /Sem indicação/.test($('chLog').textContent) && /Vivarium/.test($('chIn').placeholder), 'botão de conversar abre o modo conversa com convite e exemplo na caixa');
+$('chIn').value = 'o final de Vivarium me deixou mal'; $('chForm').requestSubmit(); await sleep(100);
+ok(CP.length === 4 && CP[3].estilo === 'papo' && !$('chLog').querySelector('.chesc'), 'a mensagem vai direto no estilo papo, sem perguntar "Como você prefere?"');
+$('chNew').click(); await sleep(20);
+ok(/Borgman/.test($('chIn').placeholder), 'Nova conversa volta o exemplo padrão da caixa');
 ok(posts.some((x) => x.carteira && x.carteira.code === 'abcd2345') && !w.localStorage.getItem('fdc:ref') && !w.location.search.includes('ref='), 'link ?ref= é guardado, enviado após o login e limpo do endereço');
 ok(!$('walBtn').hidden && !w.document.querySelector('[data-pack]'), 'botão Carteira ao lado do e-mail e nenhum pacote à venda');
 $('walBtn').click(); await sleep(150);

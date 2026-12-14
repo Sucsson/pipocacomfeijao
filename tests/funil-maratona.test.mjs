@@ -176,7 +176,7 @@ ok(!quota.querySelector('.mtools'), 'sem chat ou filtros duplicados na página (
 d.querySelector('#mboxd [data-ticket]').click(); await sleep(100);
 snap('chat');
 const dChat = d.getElementById('dChat'), chLog = d.getElementById('chLog');
-ok(dChat.open && dChat.classList.contains('mchat') && /Que bom ter você por aqui! Vamos encontrar mais um filme para sua maratona\?/.test(chLog.textContent) && /o que você gostaria de assistir neste momento\?/.test(chLog.textContent), 'Chat: abre o chat ORIGINAL (Pergunte ao PCF) com a mensagem inicial do documento');
+ok(dChat.open && dChat.classList.contains('mchat') && /Que bom ter você por aqui! Vamos encontrar mais um filme para sua maratona\?/.test(chLog.textContent) && /o que você gostaria de assistir neste momento\?/.test(chLog.textContent), 'Chat: abre o chat ORIGINAL (Consulte o PCF) com a mensagem inicial do documento');
 ok(/Ingresso 02 · Chat · Em descoberta/.test(d.getElementById('chBal').textContent) && !d.getElementById('chForm').hidden && chLog.querySelectorAll('[data-mc]').length === 5, 'chat mostra o ingresso 02 em descoberta, o campo de texto e os atalhos');
 ok(tks()[1].classList.contains('st-desc'), 'na página, a vaga 02 fica "Em descoberta"');
 d.getElementById('chIn').value = 'algo para dar risada';

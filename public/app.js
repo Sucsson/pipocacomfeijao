@@ -545,7 +545,7 @@ function showQuota() {
 // ---------- 12/12/2026 (André, funil da Maratona + diretrizes visuais): página da conta grátis ----------
 // O ingresso é uma MOLDURA de conquista em volta do CARD ORIGINAL do filme: numeração (01 · 02 · 03), origem (QUIZ · CHAT ·
 // FILTROS) e estado (Disponível · Em descoberta · Resgatado). Cada etapa usa a ferramenta original do site: o 2º sai no chat
-// (Pergunte ao PCF) e o 3º na barra de filtros (Premissa · Emoção · Grau de Feijão), com um passo a passo no próprio lugar.
+// (Consulte o PCF) e o 3º na barra de filtros (Premissa · Emoção · Grau de Feijão), com um passo a passo no próprio lugar.
 const MTOOL = ['Quiz', 'Chat', 'Filtros'];
 const MTOOL_I = ['🧩', '💬', '🎛️']; // 12/12/2026: ícone de cada ferramenta no cabeçalho do ingresso
 const MSTAT = { disp: 'Disponível', desc: 'Em descoberta', resg: 'Resgatado', bloq: 'Bloqueado' };
@@ -732,7 +732,7 @@ async function mResg(n, body) {
   return { r, j };
 }
 
-// ---------- 2º ingresso: no chat ORIGINAL (Pergunte ao PCF), sem IA ----------
+// ---------- 2º ingresso: no chat ORIGINAL (Consulte o PCF), sem IA ----------
 // Seção 1: o que a pessoa quer assistir agora (texto ou atalho). Seção 2: uma pergunta para refinar. Depois, o card original
 // do filme na moldura 02 · CHAT, com "Resgatar meu ingresso".
 var MCHAT = null;
@@ -1727,7 +1727,7 @@ function getModo() { return 'jao'; }
 function FAB_IMG() { return '/cena/fab-curador.webp?v=3'; } // 13/12/2026 (André): novo curador (versão com balão) no botão do chat
 function fabModo() { const src = FAB_IMG(); document.querySelectorAll('#chatFab img, #chatShow img').forEach((i) => { if (!i.src.endsWith(src)) i.src = src; }); $('chatFab').dataset.modo = 'jao'; }
 fabModo();
-$('chNew').addEventListener('click', () => { CONV = newConv(); CHQ = false; cheSet(null); $('chMsg').textContent = FREECHAT() ? '' : 'Conversa nova: o curador começa do zero, mas continua lembrando do seu gosto.'; chDrawLog(); chDraw(); if (CH.chat > 0) setTimeout(() => chIn.focus({ preventScroll: true }), 60); });
+$('chNew').addEventListener('click', () => { CONV = newConv(); CHQ = false; cheSet(null); chIn.placeholder = 'Ex.: vi Borgman e não paro de pensar nele'; $('chMsg').textContent = FREECHAT() ? '' : 'Conversa nova: o curador começa do zero, mas continua lembrando do seu gosto.'; chDrawLog(); chDraw(); if (CH.chat > 0) setTimeout(() => chIn.focus({ preventScroll: true }), 60); });
 async function chLoad() {
   if (!SESSION || !SESSION.access_token) { chDraw(); return; }
   try { const j = await api('/api/chat').then((x) => x.json()); if (j && 'chat' in j) { CH = j; if (j.picks) { ME.picks = j.picks; showQuota(); }
@@ -1756,7 +1756,7 @@ dChat.addEventListener('close', () => { unlockPage(); fabModo(); });
 function chPayHTML() {
   const P = PK();
   if (P.pend === 1) return '<p><b>Seu 2º ingresso já saiu pelo Chat.</b> O 3º sai pelos Filtros: você cruza Premissa, Emoção e Grau de Feijão e escolhe o seu filme.</p><button type="button" class="ok wide" data-mfgo>🎟️ Resgatar terceiro ingresso</button>';
-  return '<p><b>Sua Maratona está completa.</b> Conversar com o curador sempre que quiser faz parte do Acervo Completo, com o catálogo inteiro e os filtros.</p><a class="ok wide" href="/assinatura">⭐ Conhecer a assinatura · mensal ou anual</a>';
+  return '<p><b>Sua Maratona está completa.</b> Conversar com o curador sempre que quiser faz parte do Acervo Completo, com o catálogo inteiro e os filtros especiais.</p><a class="ok wide" href="/assinatura">⭐ Conhecer a assinatura · mensal ou anual</a>';
 }
 document.addEventListener('click', (e) => { if (e.target.closest('[data-mfgo]')) { e.preventDefault(); if (dChat.open) dChat.close(); maraVer(); setTimeout(() => mfStart(), 300); } });
 async function openChat() {
@@ -1841,7 +1841,8 @@ let CHCAT = 1;
 const sugBtn = (q) => `<button type="button" data-q${/…$/.test(q) ? ' class="fill"' : ''}>${esc(q)}</button>`;
 function chSugDraw() {
   const S = (CH.sug && CH.sug.length ? CH.sug : SUGF), H = S.slice(1); if (CHCAT < 1 || CHCAT >= S.length) CHCAT = 1;
-  $('chQs').innerHTML = '<button type="button" class="surp" data-surp>🎲 Me surpreenda!</button>' + S[0][1].slice(0, 3).map(sugBtn).join('');
+  $('chQs').innerHTML = '<button type="button" class="surp" data-surp>🎲 Me surpreenda!</button>' + S[0][1].slice(0, 3).map(sugBtn).join('')
+    + (FREECHAT() ? '' : '<button type="button" class="chpapo" data-papo>🎙️ Não quero indicação, quero conversar sobre filmes<small>cada mensagem · 1 crédito · aprofunda a análise do seu perfil</small></button>'); // 13/12/2026 (André): conversar já na tela inicial
   $('chMore').hidden = !H.length;
   $('chCats').innerHTML = H.map(([t], i) => `<button type="button" role="tab" aria-selected="${i + 1 === CHCAT}" class="${i + 1 === CHCAT ? 'on' : ''}" data-cat="${i + 1}">${esc(t)}</button>`).join('');
   $('chHq').innerHTML = H.length ? S[CHCAT][1].map(sugBtn).join('') : '';
@@ -1852,8 +1853,19 @@ $('chMore').addEventListener('click', () => { const h = $('chHelp'); h.hidden = 
 $('chSug').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b || b.id === 'chMore') return;
   if (b.hasAttribute('data-cat')) { CHCAT = +b.dataset.cat; chSugDraw(); return; }
   if (b.hasAttribute('data-surp')) { surprise(); return; }
+  if (b.hasAttribute('data-papo')) { chPapo(); return; }
   if (b.closest('#chHelp') && !FREECHAT()) cheSet('duvida'); // dúvida sobre o Pipoca com Feijão: sem escolha, não gasta
   chAsk(b.textContent); });
+// 13/12/2026 (André): "só conversar" direto da tela inicial: entra no estilo papo e a pessoa escreve do jeito dela.
+function chPapo() {
+  if (!(CH.chat > 0)) { chDraw(); return; }
+  if (chFresh()) chDrawLog();
+  cheSet('papo'); $('chSug').hidden = true;
+  chSay('a', '🎙️ <b>Bora conversar sobre cinema.</b> Sem indicação: me conte um filme que marcou você, um que te irritou, um final que não sai da cabeça… Cada mensagem respondida usa 1 crédito e ajuda o curador a conhecer melhor o seu gosto.', 'papoin');
+  $('chMsg').textContent = 'Modo conversa: sem indicação. Para pedir um filme, toque em Nova conversa.';
+  chIn.placeholder = 'Ex.: o final de Vivarium me deixou mal';
+  setTimeout(() => chIn.focus({ preventScroll: true }), 60);
+}
 // Sugestões para continuar, logo abaixo da última resposta.
 function chNext(list) {
   chLog.querySelectorAll('.chnext').forEach((x) => x.remove());
@@ -1921,7 +1933,7 @@ $('chForm').addEventListener('submit', async (e) => {
       if (!FREECHAT() && ((j.films || []).length || estilo === 'duvida' || estilo === 'logo')) cheSet(null); // o próximo pedido pergunta de novo
       CHM = CHM.slice(-60); LS.set('fdc:chat', CHM.slice(-30));
       if (j.clarify && FREECHAT()) $('chMsg').textContent = 'Essa pergunta para entender seu pedido não gasta indicação.';
-      else if (!FREECHAT() && estilo === 'papo') $('chMsg').textContent = j.usados ? '🎙️ 1 crédito usado · esta conversa fortalece a análise do seu perfil. Para pedir um filme, toque em Nova indicação.' : 'Para pedir um filme, toque em Nova indicação.';
+      else if (!FREECHAT() && estilo === 'papo') $('chMsg').textContent = j.usados ? '🎙️ 1 crédito usado · esta conversa fortalece a análise do seu perfil. Para pedir um filme, toque em Nova conversa.' : 'Para pedir um filme, toque em Nova conversa.';
       else if (!FREECHAT() && j.usados > 0) $('chMsg').textContent = `🎬 ${j.usados} ${pl(j.usados, 'filme indicado', 'filmes indicados')} · ${j.usados} ${pl(j.usados, 'crédito usado', 'créditos usados')}.`;
       else if (!FREECHAT() && j.clarify) $('chMsg').textContent = 'Perguntas para entender seu pedido não gastam crédito.';
       else if (!FREECHAT()) $('chMsg').textContent = 'Perguntas e dúvidas não gastam crédito.';
@@ -2214,7 +2226,7 @@ function pfDraw(msg = '') {
   if (!j.ready) { b.innerHTML = '<p class="msg">O Meu Perfil Cinematográfico está sendo ligado. Volte em breve!</p>'; return; }
   const P = j.perfil;
   if (!P) {
-    b.innerHTML = `<p class="pfint">Aqui vai aparecer um retrato do seu gosto cinematográfico, construído a partir das suas conversas com o <b>Pergunte ao PCF</b>, das suas avaliações e da sua lista.</p>`
+    b.innerHTML = `<p class="pfint">Aqui vai aparecer um retrato do seu gosto cinematográfico, construído a partir das suas conversas no <b>Consulte o PCF</b>, das suas avaliações e da sua lista.</p>`
       + (j.pouco ? pfFalta(j.falta) : `<p class="msg">${j.motivo === 'limite' ? 'Seu perfil já foi atualizado hoje. Amanhã ele se atualiza de novo com as suas conversas.' : 'Não consegui montar o seu perfil agora. Tente de novo em instantes.'}</p>`
       + `<div class="pfa"><button type="button" data-pfchat>💬 Conversar com o curador</button><button type="button" data-pfup>🔄 Tentar de novo</button></div>`) + PFIND(); pfIndFill(); return;
   }
