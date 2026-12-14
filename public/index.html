@@ -2646,15 +2646,17 @@ dialog.md.trilha.tramigo .mdx{position:absolute!important;z-index:6;background:#
 .tkv.mtkt2 .tkvb .tkk{display:none} /* 13/12/2026 (André): sem "Uma indicação do Pipoca com Feijão" nos 3 ingressos da Maratona */
 /* 13/12/2026 (André): título "Maratona Pipoca com Feijão" um pouco maior */
 .mara>.mk{font-size:15px!important;letter-spacing:1.8px!important;opacity:.92!important;margin-bottom:6px!important}
-/* 13/12/2026 (André): o fade não some de todo: a cor da premissa continua presente, mais suave, até os botões no fim do card
-   (claro e escuro). Mesma curva do picote para baixo, mas parando num piso de cor em vez de chegar à cor lisa do card. */
+/* 13/12/2026 (André, 2º ajuste): a cor começa a diminuir já na linha do picote e vai sumindo aos poucos até os botões;
+   nos botões (Bastidores, Onde assistir, Resenhas, Compartilhar) ela continua presente, mas bem fraquinha. Claro e escuro. */
 li:has(>.fa){background-image:linear-gradient(to bottom,
   color-mix(in oklab,var(--c1) 48%,transparent) 0,color-mix(in oklab,var(--c1) 48%,transparent) calc(var(--fdT) - 1px),
-  color-mix(in oklab,var(--c1) 30%,transparent) calc(var(--fdT) + 3px),color-mix(in oklab,var(--c1) 24%,transparent) calc(var(--fdT) + 60px),
-  color-mix(in oklab,var(--c1) 19%,transparent) calc(var(--fdT) + 150px),color-mix(in oklab,var(--c1) 15%,transparent) 68%,color-mix(in oklab,var(--c1) 13%,transparent) 100%)!important}
+  color-mix(in oklab,var(--c1) 30%,transparent) calc(var(--fdT) + 3px),color-mix(in oklab,var(--c1) 22%,transparent) calc(var(--fdT) + 60px),
+  color-mix(in oklab,var(--c1) 14%,transparent) calc(var(--fdT) + 150px),color-mix(in oklab,var(--c1) 9%,transparent) 55%,
+  color-mix(in oklab,var(--c1) 6%,transparent) 68%,color-mix(in oklab,var(--c1) 5%,transparent) 100%)!important}
 li:has(>.fa.dupla){background-image:linear-gradient(to bottom,transparent 0,transparent calc(var(--fdT) - 1px),
-  color-mix(in oklab,var(--card) 30%,transparent) calc(var(--fdT) + 3px),color-mix(in oklab,var(--card) 40%,transparent) calc(var(--fdT) + 60px),
-  color-mix(in oklab,var(--card) 50%,transparent) calc(var(--fdT) + 150px),color-mix(in oklab,var(--card) 56%,transparent) 68%,color-mix(in oklab,var(--card) 60%,transparent) 100%),
+  color-mix(in oklab,var(--card) 34%,transparent) calc(var(--fdT) + 3px),color-mix(in oklab,var(--card) 50%,transparent) calc(var(--fdT) + 60px),
+  color-mix(in oklab,var(--card) 68%,transparent) calc(var(--fdT) + 150px),color-mix(in oklab,var(--card) 80%,transparent) 55%,
+  color-mix(in oklab,var(--card) 87%,transparent) 68%,color-mix(in oklab,var(--card) 89%,transparent) 100%),
   linear-gradient(102deg,color-mix(in oklab,var(--c1) 48%,var(--card)) 0,color-mix(in oklab,var(--c1) 40%,var(--card)) 58%,color-mix(in oklab,var(--c2) 42%,var(--card)) 72%,color-mix(in oklab,var(--c2) 50%,var(--card)) 100%)!important}
 </style>
 </head>
@@ -2862,5 +2864,5 @@ li:has(>.fa.dupla){background-image:linear-gradient(to bottom,transparent 0,tran
 <p class="legal">Ao entrar, você concorda com os <a href="/termos.html" target="_blank">Termos de Uso e a Política de Privacidade</a>.</p>
 <p class="msg" id="lgMsg" role="status"></p>
 <div class="mdsp" aria-hidden="true"></div></dialog>
-<script type="module" src="/app.js?v=20261215t"></script>
+<script type="module" src="/app.js?v=20261215u"></script>
 </body></html>
