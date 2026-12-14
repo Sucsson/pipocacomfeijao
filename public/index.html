@@ -2867,6 +2867,21 @@ body.chatoff #chatFab,body.chatoff #chatShow,body.chatoff #chatHide{display:none
 .osc i{font-style:normal;font-size:11.5px;line-height:1}
 /* 14/12/2026 (André): "Todas as avaliações" saiu dos filtros avançados (já existe o botão de avaliados); o campo fica escondido para o atalho dos recém-adicionados */
 .fmore>select[hidden]{display:none!important}
+
+/* 14/12/2026 (André): continentes com escolha múltipla (o select #cont fica escondido e guarda a escolha como "A|B") */
+.mcont{position:relative;min-width:0}
+.mcb{display:flex;align-items:center;justify-content:space-between;gap:6px;width:100%;box-sizing:border-box;min-height:44px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:16px Inter,sans-serif;cursor:pointer;text-align:left}
+.mcb span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.mcb i{font-style:normal;font-size:12px;opacity:.8}
+.mcb.on{border-color:#c9a227}
+.mcpop{position:absolute;z-index:30;left:0;top:calc(100% + 6px);width:max(100%,250px);box-sizing:border-box;padding:8px;border-radius:14px;background:var(--card);color:var(--ink);border:1px solid var(--line);box-shadow:0 18px 40px -14px rgba(0,0,0,.6)}
+.mcpop label{display:flex;align-items:center;gap:10px;min-height:42px;padding:0 8px;border-radius:10px;font:600 15px Inter,sans-serif;cursor:pointer}
+.mcpop label:hover{background:color-mix(in oklab,var(--ink) 7%,transparent)}
+.mcpop input[type=checkbox]{-webkit-appearance:auto;appearance:auto;flex:none;width:20px!important;height:20px!important;min-width:0!important;min-height:0!important;padding:0!important;margin:0!important;border:0!important;box-shadow:none!important;accent-color:#c9a227}
+.mcpop label{justify-content:flex-start;text-align:left;white-space:nowrap}
+.mcpop .mcf{display:flex;gap:8px;margin-top:6px;padding-top:8px;border-top:1px dashed var(--line)}
+.mcpop .mcf button{flex:1;min-height:38px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);font:600 13px Inter,sans-serif;cursor:pointer}
+.mcpop .mcf .ok2{background:#c9a227;border-color:#c9a227;color:#2b1604}
+@media (max-width:899px){.mcb{font-size:13.5px}.mcont{grid-column:auto}}
 </style>
 </head>
 <body class="guest visitor"><svg width="0" height="0" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true" focusable="false"><defs><radialGradient id="bnG" cx="32%" cy="26%" r="80%"><stop offset="0" stop-color="#c7484a"/><stop offset=".5" stop-color="#932328"/><stop offset="1" stop-color="#561015"/></radialGradient><radialGradient id="bnH" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#fff3df"/><stop offset="1" stop-color="#e7c9a8"/></radialGradient></defs></svg><script>/* 10/12/2026: /assinatura mostra só a página de vendas */if(/^\/assinatura\/?$/.test(location.pathname)){document.body.classList.add("salespage");document.title="Assinatura e planos · Pipoca com Feijão";}</script><script>/* 08/12/2026: aplica o último login salvo antes do primeiro desenho da tela (sem piscar "Entrar" ao atualizar) */try{var t=0;for(var i=0;i<localStorage.length;i++)if(/^sb-.*-auth-token$/.test(localStorage.key(i)))t=1;var m=t&&JSON.parse(localStorage.getItem("fdc:me")||"null");if(m&&m.loggedIn){var b=document.body;b.classList.remove("visitor");if(m.admin||m.active)b.classList.remove("guest");b.classList.add("pre");}}catch(e){}</script><script>/* 11/12/2026 (André): 1ª página de quem nunca resgatou um ingresso (e de quem vem do Instagram): só a marca, o título, o botão e o microtexto. Depois do 1º ingresso, a página completa. */try{var ua=navigator.userAgent||"",B=document.body,ig=/Instagram|FBAN|FBAV|FB_IAB|FBIOS|Threads|TikTok|musical_ly|Bytedance/i.test(ua)||/[?&]utm_source=instagram\b/i.test(location.search),ja=!!localStorage.getItem("pcf:resgatou")||/"pv"/.test(localStorage.getItem("fdc:trilha")||"");if(B.classList.contains("visitor")&&!B.classList.contains("salespage")&&!/[?&](trilha|ref|creditos|renovar|v)=|^\/f\//.test(location.search+location.pathname)&&(ig||!ja)){B.classList.add("entrada");if(ig)B.classList.add("igmode");}}catch(e){}</script>
@@ -2955,7 +2970,7 @@ body.chatoff #chatFab,body.chatoff #chatShow,body.chatoff #chatHide{display:none
   <button type="button" id="clr" class="clr" hidden>✕ Limpar filtros</button>
   </div>
   <div class="fmore" id="fmore" hidden>
-  <select id="cont" aria-label="Continente"></select>
+  <div class="mcont" id="mcont"><button type="button" class="mcb" id="mcBtn" aria-haspopup="true" aria-expanded="false" aria-controls="mcPop"><span id="mcTx">Todos os continentes</span><i aria-hidden="true">▾</i></button><div class="mcpop" id="mcPop" hidden role="group" aria-label="Escolha um ou mais continentes"></div><select id="cont" aria-label="Continente" hidden></select></div>
   <select id="pais" aria-label="País"></select>
   <select id="ano" aria-label="Ano de lançamento"></select>
   <select id="gen" aria-label="Gênero"></select>
@@ -3074,5 +3089,5 @@ body.chatoff #chatFab,body.chatoff #chatShow,body.chatoff #chatHide{display:none
 <p class="legal">Ao entrar, você concorda com os <a href="/termos.html" target="_blank">Termos de Uso e a Política de Privacidade</a>.</p>
 <p class="msg" id="lgMsg" role="status"></p>
 <div class="mdsp" aria-hidden="true"></div></dialog>
-<script type="module" src="/app.js?v=20261216s"></script>
+<script type="module" src="/app.js?v=20261216t"></script>
 </body></html>

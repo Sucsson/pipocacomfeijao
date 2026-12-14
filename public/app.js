@@ -294,17 +294,38 @@ const watchUrl = () => '#onde';
 const NC = (n) => (ME.admin ? ' (' + n + ')' : ''); // contagens só para o dono
 // 14/12/2026 (André): o filtro de país só aparece depois de escolher o continente, e lista só os países dele
 function paisOpts() {
-  const ct = selC.value, cur = selP.value, cnt = {};
-  D.forEach((d) => ctry(d).forEach((c) => { if (c !== 'Não identificado' && (!ct || (CONT[c] || 'Europa') === ct)) cnt[c] = (cnt[c] || 0) + 1; }));
+  const ct = selC.value, CS = ct ? ct.split('|') : [], cur = selP.value, cnt = {};
+  D.forEach((d) => ctry(d).forEach((c) => { if (c !== 'Não identificado' && (!ct || CS.includes(CONT[c] || 'Europa'))) cnt[c] = (cnt[c] || 0) + 1; }));
   const ks = Object.keys(cnt).sort((x, y) => x.localeCompare(y, 'pt'));
-  selP.innerHTML = `<option value="">Todos os países${ct ? ' (' + esc(ct) + ')' : ''}</option>` + (cnt.EUA ? '<option value="!EUA">Fora dos EUA</option>' : '') + ks.map((k) => `<option value="${esc(k)}">${esc(k)}${NC(cnt[k])}</option>`).join('');
+  selP.innerHTML = `<option value="">Todos os países${CS.length === 1 ? ' (' + esc(ct) + ')' : CS.length ? ' (' + CS.length + ' continentes)' : ''}</option>` + (cnt.EUA ? '<option value="!EUA">Fora dos EUA</option>' : '') + ks.map((k) => `<option value="${esc(k)}">${esc(k)}${NC(cnt[k])}</option>`).join('');
   selP.value = ct && [...selP.options].some((o) => o.value === cur) ? cur : ''; // sem continente, o país volta a todos
   selP.hidden = !ct;
+  mcSync();
 }
 selC.addEventListener('change', paisOpts);
+// 14/12/2026 (André): dá para escolher mais de um continente. A caixa de marcar fica numa janelinha; a escolha vai para o
+// select escondido #cont como "A|B" (assim limpar filtros, contagem e registro continuam iguais).
+const CONTS = ['América do Norte', 'América do Sul', 'Europa', 'Ásia', 'Oceania'];
+function mcSync() {
+  const CS = selC.value ? selC.value.split('|') : [], b = $('mcBtn'); if (!b) return;
+  $('mcTx').textContent = !CS.length ? 'Todos os continentes' : CS.length === 1 ? CS[0] : CS.length + ' continentes';
+  b.classList.toggle('on', !!CS.length); b.title = CS.join(', ');
+  $('mcPop').querySelectorAll('input').forEach((i) => { i.checked = CS.includes(i.value); });
+}
+function mcSet(CS) {
+  const v = CONTS.filter((c) => CS.includes(c)).join('|');
+  if (v && ![...selC.options].some((o) => o.value === v)) { const o = document.createElement('option'); o.value = v; o.textContent = v; selC.append(o); }
+  if (selC.value === v) return; selC.value = v; selC.dispatchEvent(new Event('change'));
+}
+function mcAbre(on) { const p = $('mcPop'); p.hidden = !on; $('mcBtn').setAttribute('aria-expanded', String(on)); }
+$('mcBtn').addEventListener('click', (e) => { e.stopPropagation(); mcAbre($('mcPop').hidden); });
+$('mcPop').addEventListener('change', () => mcSet([...$('mcPop').querySelectorAll('input:checked')].map((i) => i.value)));
+$('mcPop').addEventListener('click', (e) => { e.stopPropagation(); if (e.target.closest('[data-mcok]')) mcAbre(false); if (e.target.closest('[data-mcx]')) { mcSet([]); } });
+document.addEventListener('click', () => { const p = $('mcPop'); if (p && !p.hidden) mcAbre(false); });
 function initFilters() {
   { const cnt = {}; D.forEach((d) => conts(d).forEach((c) => (cnt[c] = (cnt[c] || 0) + 1)));
-    selC.innerHTML = '<option value="">Todos os continentes</option>' + ['América do Norte', 'América do Sul', 'Europa', 'Ásia', 'Oceania'].filter((k) => cnt[k]).map((k) => `<option value="${k}">${k}${NC(cnt[k])}</option>`).join(''); }
+    const curC = selC.value; selC.innerHTML = '<option value="">Todos os continentes</option>' + (curC ? `<option value="${esc(curC)}">${esc(curC)}</option>` : ''); selC.value = curC;
+    $('mcPop').innerHTML = CONTS.filter((k) => cnt[k]).map((k) => `<label><input type="checkbox" value="${k}">${k}${NC(cnt[k])}</label>`).join('') + '<div class="mcf"><button type="button" data-mcx>Limpar</button><button type="button" class="ok2" data-mcok>Pronto</button></div>'; }
   // Onde assistir: só plataformas com confirmação em dia (d[21]). "Sem confirmação" não vira opção: não quer dizer indisponível.
   { const cnt = {}; D.forEach((d) => plats(d).forEach((p) => (cnt[p] = (cnt[p] || 0) + 1)));
     const ks = Object.keys(cnt).sort((x, y) => cnt[y] - cnt[x] || x.localeCompare(y, 'pt')), cur = selW.value;
@@ -352,7 +373,7 @@ function ok(d, t) {
   if (selS.value && !(d[12] || '').includes(selS.value)) return false;
   if (selPr.value && !(d[13] || '').includes(selPr.value)) return false;
   if (selGf.value && !gfFaixa(d, selGf.value)) return false;
-  if (selC.value && !conts(d).includes(selC.value)) return false;
+  if (selC.value) { const CS = selC.value.split('|'); if (!conts(d).some((c) => CS.includes(c))) return false; } // 14/12/2026: um ou mais continentes
   if (selW.value && !(selW.value === '*' ? plats(d).length : selW.value === '!br' ? !plats(d).length : plats(d).includes(selW.value))) return false;
   const nv = selN.value, r = d[9];
   if (nv === 'none' && r != null) return false;
