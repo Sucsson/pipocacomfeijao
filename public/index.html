@@ -2903,6 +2903,14 @@ body.chatoff #chatFab,body.chatoff #chatShow,body.chatoff #chatHide{display:none
 }
 /* telas largas: os dois sorteios ocupam a largura toda da coluna, alinhados com os números e a Comunidade */
 @media(min-width:1500px){body:not(.guest) header>.rolls{justify-self:start;width:100%;max-width:640px}}
+/* 14/12/2026 (André): no computador, "Sugira um filme com muito feijão" fica logo abaixo dos dois sorteios,
+   na mesma largura deles (antes: no canto direito, embaixo do filme ou do painel do usuário) */
+@media(min-width:1100px){
+ body:not(.guest):not(.visitor) header>.sgrtop{grid-column:1;grid-row:auto;order:1;justify-self:start;align-self:start;width:100%;max-width:640px;margin:12px 0 0}
+ body:not(.guest):not(.visitor) header>.follow{order:2}
+ body:not(.guest):not(.visitor) header>.sgrtop .sgr{width:100%;justify-content:center;min-height:46px;padding:0 16px;font-size:14px;letter-spacing:.06em;border-width:2px}
+ body:not(.guest):not(.visitor) header>.sgrtop .sgr span{font-size:16px}
+}
 </style>
 </head>
 <body class="guest visitor"><svg width="0" height="0" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true" focusable="false"><defs><radialGradient id="bnG" cx="32%" cy="26%" r="80%"><stop offset="0" stop-color="#c7484a"/><stop offset=".5" stop-color="#932328"/><stop offset="1" stop-color="#561015"/></radialGradient><radialGradient id="bnH" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#fff3df"/><stop offset="1" stop-color="#e7c9a8"/></radialGradient></defs></svg><script>/* 10/12/2026: /assinatura mostra só a página de vendas */if(/^\/assinatura\/?$/.test(location.pathname)){document.body.classList.add("salespage");document.title="Assinatura e planos · Pipoca com Feijão";}</script><script>/* 08/12/2026: aplica o último login salvo antes do primeiro desenho da tela (sem piscar "Entrar" ao atualizar) */try{var t=0;for(var i=0;i<localStorage.length;i++)if(/^sb-.*-auth-token$/.test(localStorage.key(i)))t=1;var m=t&&JSON.parse(localStorage.getItem("fdc:me")||"null");if(m&&m.loggedIn){var b=document.body;b.classList.remove("visitor");if(m.admin||m.active)b.classList.remove("guest");b.classList.add("pre");}}catch(e){}</script><script>/* 11/12/2026 (André): 1ª página de quem nunca resgatou um ingresso (e de quem vem do Instagram): só a marca, o título, o botão e o microtexto. Depois do 1º ingresso, a página completa. */try{var ua=navigator.userAgent||"",B=document.body,ig=/Instagram|FBAN|FBAV|FB_IAB|FBIOS|Threads|TikTok|musical_ly|Bytedance/i.test(ua)||/[?&]utm_source=instagram\b/i.test(location.search),ja=!!localStorage.getItem("pcf:resgatou")||/"pv"/.test(localStorage.getItem("fdc:trilha")||"");if(B.classList.contains("visitor")&&!B.classList.contains("salespage")&&!/[?&](trilha|ref|creditos|renovar|v)=|^\/f\//.test(location.search+location.pathname)&&(ig||!ja)){B.classList.add("entrada");if(ig)B.classList.add("igmode");}}catch(e){}</script>
