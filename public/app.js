@@ -254,7 +254,7 @@ async function loadFavs() {
 }
 
 // ---------- catálogo: filtros ----------
-const list = $('list'), q = $('q'), selP = $('pais'), selA = $('ano'), selG = $('grp'), selV = $('vis'), selGe = $('gen'), selN = $('nota'), selC = $('cont'), selDu = $('dur'), selS = $('sent'), selPr = $('prem'), selGf = $('feij'), selO = $('orig'), selW = $('onde'), selCi = $('cind'), selRe = $('real'), selOs = $('osc');
+const list = $('list'), q = $('q'), selP = $('pais'), selA = $('ano'), selG = $('grp'), selV = $('vis'), selGe = $('gen'), selN = $('nota'), selC = $('cont'), selDu = $('dur'), selS = $('sent'), selPr = $('prem'), selGf = $('feij'), selO = $('orig'), selW = $('onde'), selCi = $('cind'), selOs = $('osc');
 // 14/12/2026 (André): filtro avançado "Baseados em fatos reais" (casos, experimentos e histórias reais que inspiraram o filme).
 // Ao incluir um filme baseado em fatos reais no acervo, acrescente o título aqui.
 const FATOS = new Set(['Close-Up (1990)', 'A Experiência (2001)', 'A Onda (2008)', 'Gêmeos – Mórbida Semelhança (1988)', 'Te Peguei! (2018)',
@@ -292,18 +292,47 @@ const nvdHTML = (d) => (isNew(d) ? `<span class="nvd">Novo no catálogo</span>` 
 const watchUrl = () => '#onde';
 
 const NC = (n) => (ME.admin ? ' (' + n + ')' : ''); // contagens só para o dono
+// 14/12/2026 (André): o filtro de país só aparece depois de escolher o continente, e lista só os países dele
+function paisOpts() {
+  const ct = selC.value, CS = ct ? ct.split('|') : [], cur = selP.value, cnt = {};
+  D.forEach((d) => ctry(d).forEach((c) => { if (c !== 'Não identificado' && (!ct || CS.includes(CONT[c] || 'Europa'))) cnt[c] = (cnt[c] || 0) + 1; }));
+  const ks = Object.keys(cnt).sort((x, y) => x.localeCompare(y, 'pt'));
+  selP.innerHTML = `<option value="">Todos os países${CS.length === 1 ? ' (' + esc(ct) + ')' : CS.length ? ' (' + CS.length + ' continentes)' : ''}</option>` + (cnt.EUA ? '<option value="!EUA">Fora dos EUA</option>' : '') + ks.map((k) => `<option value="${esc(k)}">${esc(k)}${NC(cnt[k])}</option>`).join('');
+  selP.value = ct && [...selP.options].some((o) => o.value === cur) ? cur : ''; // sem continente, o país volta a todos
+  selP.hidden = !ct;
+  mcSync();
+}
+selC.addEventListener('change', paisOpts);
+// 14/12/2026 (André): dá para escolher mais de um continente. A caixa de marcar fica numa janelinha; a escolha vai para o
+// select escondido #cont como "A|B" (assim limpar filtros, contagem e registro continuam iguais).
+const CONTS = ['América do Norte', 'América do Sul', 'Europa', 'Ásia', 'Oceania'];
+function mcSync() {
+  const CS = selC.value ? selC.value.split('|') : [], b = $('mcBtn'); if (!b) return;
+  $('mcTx').textContent = !CS.length ? 'Todos os continentes' : CS.length === 1 ? CS[0] : CS.length + ' continentes';
+  b.classList.toggle('on', !!CS.length); b.title = CS.join(', ');
+  $('mcPop').querySelectorAll('input').forEach((i) => { i.checked = CS.includes(i.value); });
+}
+function mcSet(CS) {
+  const v = CONTS.filter((c) => CS.includes(c)).join('|');
+  if (v && ![...selC.options].some((o) => o.value === v)) { const o = document.createElement('option'); o.value = v; o.textContent = v; selC.append(o); }
+  if (selC.value === v) return; selC.value = v; selC.dispatchEvent(new Event('change'));
+}
+function mcAbre(on) { const p = $('mcPop'); p.hidden = !on; $('mcBtn').setAttribute('aria-expanded', String(on)); }
+$('mcBtn').addEventListener('click', (e) => { e.stopPropagation(); mcAbre($('mcPop').hidden); });
+$('mcPop').addEventListener('change', () => mcSet([...$('mcPop').querySelectorAll('input:checked')].map((i) => i.value)));
+$('mcPop').addEventListener('click', (e) => { e.stopPropagation(); if (e.target.closest('[data-mcok]')) mcAbre(false); if (e.target.closest('[data-mcx]')) { mcSet([]); } });
+document.addEventListener('click', () => { const p = $('mcPop'); if (p && !p.hidden) mcAbre(false); });
 function initFilters() {
   { const cnt = {}; D.forEach((d) => conts(d).forEach((c) => (cnt[c] = (cnt[c] || 0) + 1)));
-    selC.innerHTML = '<option value="">Todos os continentes</option>' + ['América do Norte', 'América do Sul', 'Europa', 'Ásia', 'Oceania'].filter((k) => cnt[k]).map((k) => `<option value="${k}">${k}${NC(cnt[k])}</option>`).join(''); }
+    const curC = selC.value; selC.innerHTML = '<option value="">Todos os continentes</option>' + (curC ? `<option value="${esc(curC)}">${esc(curC)}</option>` : ''); selC.value = curC;
+    $('mcPop').innerHTML = CONTS.filter((k) => cnt[k]).map((k) => `<label><input type="checkbox" value="${k}">${k}${NC(cnt[k])}</label>`).join('') + '<div class="mcf"><button type="button" data-mcx>Limpar</button><button type="button" class="ok2" data-mcok>Pronto</button></div>'; }
   // Onde assistir: só plataformas com confirmação em dia (d[21]). "Sem confirmação" não vira opção: não quer dizer indisponível.
   { const cnt = {}; D.forEach((d) => plats(d).forEach((p) => (cnt[p] = (cnt[p] || 0) + 1)));
     const ks = Object.keys(cnt).sort((x, y) => cnt[y] - cnt[x] || x.localeCompare(y, 'pt')), cur = selW.value;
     // 14/12/2026 (André): "Não disponível no Brasil" = filmes sem nenhuma plataforma no Brasil (podem estar em outros países)
     selW.innerHTML = '<option value="">▶ Onde assistir: todos</option>' + (ks.length ? `<option value="*">✓ Em alguma plataforma${NC(D.filter((d) => plats(d).length).length)}</option>` + ks.map((k) => `<option value="${esc(k)}">✓ ${esc(k)}${NC(cnt[k])}</option>`).join('') + `<option value="!br">🌍 Não disponível no Brasil${NC(D.filter((d) => !plats(d).length).length)}</option>` : '');
     selW.value = [...selW.options].some((o) => o.value === cur) ? cur : ''; }
-  { const cnt = {}; D.forEach((d) => ctry(d).forEach((c) => (cnt[c] = (cnt[c] || 0) + 1)));
-    const ks = Object.keys(cnt).filter((k) => k !== 'Não identificado').sort((x, y) => x.localeCompare(y, 'pt'));
-    selP.innerHTML = '<option value="">Todos os países</option><option value="!EUA">Fora dos EUA</option>' + ks.map((k) => `<option value="${esc(k)}">${esc(k)}${NC(cnt[k])}</option>`).join(''); }
+  paisOpts();
   { const ds = [...new Set(D.map((d) => dec(d[4])))].filter((x) => x !== null).sort((x, y) => x - y);
     const yrs = [...new Set(D.map((d) => d[4]).filter(Boolean))].sort((x, y) => y - x);
     selA.innerHTML = '<option value="">Todos os anos</option><optgroup label="Década">' + ds.map((x) => `<option value="d${x}">${x < 1950 ? 'Antes de 1950' : x + '–' + (x + 9)}</option>`).join('') + '</optgroup><optgroup label="Ano">' + yrs.map((y) => `<option value="y${y}">${y}</option>`).join('') + '</optgroup>'; }
@@ -315,8 +344,7 @@ function initFilters() {
   for (const o of selS.options) { if (!o.dataset.l) o.dataset.l = o.textContent; o.textContent = o.dataset.l + (o.value ? NC(D.filter((d) => (d[12] || '').includes(o.value)).length) : ''); }
   for (const o of selGf.options) { if (!o.dataset.l) o.dataset.l = o.textContent; o.textContent = o.dataset.l + (o.value ? NC(D.filter((d) => gfFaixa(d, o.value)).length) : ''); }
   for (const o of selPr.options) { if (!o.dataset.l) o.dataset.l = o.textContent; o.textContent = o.dataset.l + (o.value ? NC(D.filter((d) => (d[13] || '').includes(o.value)).length) : ''); }
-  for (const o of selRe.options) { if (!o.dataset.l) o.dataset.l = o.textContent; o.textContent = o.dataset.l + (o.value ? NC(D.filter((d) => FATOS.has(d[0])).length) : ''); }
-  for (const o of selO.options) { if (!o.dataset.l) o.dataset.l = o.textContent; o.textContent = o.dataset.l + (o.value ? NC(D.filter((d) => d[18]).length) : ''); }
+  for (const o of selO.options) { if (!o.dataset.l) o.dataset.l = o.textContent; o.textContent = o.dataset.l + (o.value ? NC(D.filter((d) => (o.value === 'real' ? FATOS.has(d[0]) : d[18])).length) : ''); }
   for (const o of selOs.options) { if (!o.dataset.l) o.dataset.l = o.textContent; o.textContent = o.dataset.l + (o.value ? NC(D.filter((d) => (o.value === 'v' ? d[25] === 'v' : d[25])).length) : ''); }
   for (const o of selV.options) if (o.value === 'novo') { if (!o.dataset.l) o.dataset.l = o.textContent; o.textContent = o.dataset.l + NC(D.filter(isNew).length); }
   { const L = { '': 'Com e sem 18+', sem18: 'Sem filmes 18+', '18': 'Só filmes 18+' };
@@ -332,7 +360,7 @@ function ok(d, t) {
   if (v === 'fav') { if (!FAV.has(d[0])) return false; }
   if (v === 'novo' && !isNew(d)) return false;
   if (selO.value === 'lit' && !d[18]) return false;
-  if (selRe.value && !FATOS.has(d[0])) return false;
+  if (selO.value === 'real' && !FATOS.has(d[0])) return false; // 14/12/2026 (André): fatos reais dentro de "Todas as origens"
   if (selOs.value && !(selOs.value === 'v' ? d[25] === 'v' : d[25])) return false; // 14/12/2026 (André): indicados ao Oscar (com os vencedores) ou só vencedores
   if (tab === 'aval' && !x && !KEEP.has(d[0])) return false;
   if (tab === 'aval' && AVF && x !== AVF && !KEEP.has(d[0])) return false;
@@ -345,7 +373,7 @@ function ok(d, t) {
   if (selS.value && !(d[12] || '').includes(selS.value)) return false;
   if (selPr.value && !(d[13] || '').includes(selPr.value)) return false;
   if (selGf.value && !gfFaixa(d, selGf.value)) return false;
-  if (selC.value && !conts(d).includes(selC.value)) return false;
+  if (selC.value) { const CS = selC.value.split('|'); if (!conts(d).some((c) => CS.includes(c))) return false; } // 14/12/2026: um ou mais continentes
   if (selW.value && !(selW.value === '*' ? plats(d).length : selW.value === '!br' ? !plats(d).length : plats(d).includes(selW.value))) return false;
   const nv = selN.value, r = d[9];
   if (nv === 'none' && r != null) return false;
@@ -474,7 +502,7 @@ const onTab = (e) => { const b = e.target.closest('[data-tab]'); if (!b) return;
 $('stats').addEventListener('click', onTab); $('sstats').addEventListener('click', onTab);
 $('avf').addEventListener('click', (e) => { const b = e.target.closest('[data-avf]'); if (!b) return; AVF = b.dataset.avf; KEEP.clear(); render(); });
 // Filtros avançados: abre e fecha; mostra quantos estão em uso
-const MORE = [selC, selP, selA, selGe, selDu, selCi, selN, selV, selO, selOs, selRe, selG];
+const MORE = [selC, selP, selA, selGe, selDu, selCi, selN, selV, selO, selOs, selG];
 function moreCount() { const n = MORE.filter((x) => x !== selG && x.value).length + (selG.value && selG.value !== 'fonte' ? 1 : 0); $('moreN').textContent = n ? n : ''; $('moreN').hidden = !n; }
 $('more').addEventListener('click', () => { const box = $('fmore'), open = box.hidden; box.hidden = !open; $('more').setAttribute('aria-expanded', open); });
 // Ao rolar e os cards do topo sumirem, a faixa compacta aparece na barra fixa.
@@ -485,13 +513,13 @@ $('more').addEventListener('click', () => { const box = $('fmore'), open = box.h
     const nv = stuck ? fundo < FOLGA : fundo < -FOLGA; // só gruda depois de passar FOLGA px; só solta ao voltar FOLGA px além
     if (nv !== stuck) { stuck = nv; document.body.classList.toggle('stuck', stuck); } };
   addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(check); }, { passive: true }); addEventListener('resize', check); check(); }
-const FILT = [selPr, selS, selGf, selP, selA, selV, selGe, selN, selC, selW, selDu, selCi, selO, selOs, selRe];
+const FILT = [selPr, selS, selGf, selP, selA, selV, selGe, selN, selC, selW, selDu, selCi, selO, selOs];
 function showClr() { $('clr').hidden = !(q.value.trim() || FILT.some((x) => x.value)); moreCount(); }
-function clearFilters() { q.value = ''; FILT.forEach((x) => { x.value = ''; }); render(); }
+function clearFilters() { q.value = ''; FILT.forEach((x) => { x.value = ''; }); paisOpts(); render(); }
 // Busca e filtros (Fase 2 do painel): a busca conta quando a pessoa para de digitar; o filtro, quando escolhe um valor.
 let QT = 0;
 q.addEventListener('input', () => { render(); clearTimeout(QT); QT = setTimeout(() => { const v = q.value.trim(); if (v.length >= 2) track('busca', 0, v); }, 1500); });
-[selPr, selS, selGf, selP, selA, selG, selV, selGe, selN, selC, selW, selDu, selCi, selO, selOs, selRe].forEach((x) => x.addEventListener('change', () => { render(); if (x.value) track('filtro', 0, (x.id || 'filtro') + '=' + x.value); }));
+[selPr, selS, selGf, selP, selA, selG, selV, selGe, selN, selC, selW, selDu, selCi, selO, selOs].forEach((x) => x.addEventListener('change', () => { render(); if (x.value) track('filtro', 0, (x.id || 'filtro') + '=' + x.value); }));
 $('clr').addEventListener('click', clearFilters);
 list.addEventListener('click', (e) => { if (e.target.closest('[data-clear]')) clearFilters(); if (e.target.closest('[data-novos]')) { selV.value = 'novo'; KEEP.clear(); render(); list.scrollIntoView({ block: 'start' }); } });
 // botão de voltar ao topo

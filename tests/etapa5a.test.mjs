@@ -93,7 +93,7 @@ const confT = Object.keys(ONDE).filter((t) => vodStatus(t).st === 'confirmado');
 ok(catRes.every((r) => Array.isArray(r[21])) && catRes.filter((r) => r[21].length).length === confT.length, 'catálogo do assinante traz as plataformas confirmadas (campo 21), só as em dia');
 ok(!JSON.stringify(catRes.map((r) => r[21])).includes('http'), 'campo 21 só com nomes, sem links');
 const page2 = html.replace(/<script type="module"[^>]*><\/script>/, '');
-ok(/<div class="fkey"[\s\S]*?<\/div>\s*<select id="onde"/.test(page2) && /<div class="fmore" id="fmore"[^>]*>\s*<select id="cont"/.test(page2), 'filtro "Onde assistir" fica nos filtros principais; continentes dentro de "Filtros avançados"');
+ok(/<div class="fkey"[\s\S]*?<\/div>\s*<select id="onde"/.test(page2) && /<div class="fmore" id="fmore"[^>]*>\s*<div class="mcont" id="mcont">[\s\S]*?<select id="cont"/.test(page2), 'filtro "Onde assistir" fica nos filtros principais; continentes dentro de "Filtros avançados"');
 
 const page = html.replace(/<script type="module"[^>]*><\/script>/, '');
 const appJs = app.replace(/^const SB_LIB = .*$/m, 'const SB_LIB = async () => () => window.__sb;');
