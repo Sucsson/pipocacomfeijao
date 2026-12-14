@@ -1801,8 +1801,8 @@ body.visitor:not(.salespage) .vsec.assin,body.visitor:not(.salespage) .hdemo .hn
  body.visitor .chatfab,body.visitor .chatfab img{width:54px!important;height:54px!important}
  body.entrada.visitor:not(.salespage) header{min-height:100svh!important}
  body.visitor:not(.salespage) .vsec.como{padding-top:14px!important}
- /* 11/12/2026 (André): "Entrar" logo abaixo do feijão (feijão: 80 px de largura, alinhado ao topo; 80 × 518/362 ≈ 115 px de altura) */
- body.visitor:not(.salespage) header>.hent{top:calc(44px + 115px + 26px);right:24px;padding:3px 12px;min-height:26px;font-size:12.5px}
+ /* 11/12/2026 (André): "Entrar" logo abaixo do feijão. 14/12/2026: o curador novo de corpo inteiro é mais alto (≈1,924 × a largura); botão abaixado para não encostar nele */
+ body.visitor:not(.salespage) header>.hent{top:calc(44px + 80px * 1.924 + 14px);right:24px;padding:3px 12px;min-height:26px;font-size:12.5px}
  body.visitor:not(.salespage) .vsec.como>.vkick{margin-bottom:26px!important}
 }
 /* 11/12/2026 (André): botão discreto "Entrar" no canto do topo do visitante */
@@ -1844,7 +1844,7 @@ body.visitor:not(.salespage) footer.site .fig,body.visitor:not(.salespage) foote
  body.visitor:not(.salespage) header>.hero .hrt+.hrsub{margin:-12px 0 26px;font-size:clamp(18px,1.5vw,22px);max-width:46em}
  body.visitor:not(.salespage) header>.hero .hrb{font-size:clamp(19px,1.45vw,26px)!important;min-height:clamp(58px,4.6vw,78px)!important;padding-right:clamp(26px,2.4vw,40px)!important}
  body.visitor:not(.salespage) header>.hero .hrb .hr7{width:clamp(40px,3.2vw,54px);height:clamp(40px,3.2vw,54px);font-size:clamp(22px,1.8vw,30px)}
- body.visitor:not(.salespage) header>.hent{top:calc(52px + clamp(120px,10vw,170px) * 1.431 + 18px);right:calc(max(5vw,(100vw - 1320px) / 2) + clamp(120px,10vw,170px) / 2 - 36px)}
+ body.visitor:not(.salespage) header>.hent{top:calc(52px + clamp(120px,10vw,170px) * 1.924 + 18px);right:calc(max(5vw,(100vw - 1320px) / 2) + clamp(120px,10vw,170px) / 2 - 36px)}
 }
 body.visitor:not(.salespage) .vsec.como{padding-top:14px!important}
 body.visitor:not(.salespage) .vsec.como>.vkick{margin-bottom:26px!important}
@@ -2864,5 +2864,5 @@ li:has(>.fa.dupla),.pick:not(.lock):has(>.fa.dupla){background-image:linear-grad
 <p class="legal">Ao entrar, você concorda com os <a href="/termos.html" target="_blank">Termos de Uso e a Política de Privacidade</a>.</p>
 <p class="msg" id="lgMsg" role="status"></p>
 <div class="mdsp" aria-hidden="true"></div></dialog>
-<script type="module" src="/app.js?v=20261215v"></script>
+<script type="module" src="/app.js?v=20261215w"></script>
 </body></html>
