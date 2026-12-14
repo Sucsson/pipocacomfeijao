@@ -86,7 +86,7 @@ ok(/body\.guest:not\(\.mfilt\) \.bar\{display:none!important\}/.test(css) && /bo
 {
   const i = app.indexOf('const TQ = ['), tq = app.slice(i, app.indexOf('];', i));
   ok(!/HYPAR|créditos|Comunidade e resenhas|Converse com nosso assistente/.test(tq), 'avisos da trilha sem comunidade, HYPAR, créditos nem chat do assinante');
-  ok(/Ingresso 02 · Chat/.test(tq) && /Ingresso 03 · Filtros/.test(tq) && /k: 'Onde assistir'/.test(tq) && !/3 indicações agora/.test(tq), 'avisos falam dos 3 ingressos e do onde assistir');
+  ok(/k: 'Converse com o curador'/.test(tq) && /Ingresso 03 · Filtros/.test(tq) && /k: 'Onde assistir'/.test(tq) && !/3 indicações agora/.test(tq), 'avisos falam dos 3 ingressos e do onde assistir');
   ok(!/\$\{TR\.i \+ 1\}\/7 · /.test(app), 'aviso da trilha sem a numeração "3/7" (confundia com a contagem das perguntas)');
 }
 // 7. Textos da página e das janelas
