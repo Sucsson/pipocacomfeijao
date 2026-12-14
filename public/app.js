@@ -921,8 +921,8 @@ async function mfMostrar(btn) {
     const r = await api('/api/trilha', { method: 'POST', body: JSON.stringify({ resgate: 3, filtros: { p: MFIL.p, e: MFIL.e, g: MFIL.g } }) }); const j = await r.json().catch(() => ({}));
     if (r.ok && j.sel) {
       MFIL.s = 4; MFIL.n = j.sel; MFIL.ps = Array.isArray(j.ps) ? j.ps.map((x) => String(x || '').replace(/[^A-Z]/g, '').slice(0, 3)) : null; document.querySelectorAll('.mfspot').forEach((x) => x.classList.remove('mfspot')); const t = $('mftip'); if (t) t.remove();
-      const nota = j.exato >= j.sel ? '' : j.exato ? `${j.exato} ${pl(j.exato, 'filme reúne', 'filmes reúnem')} as três características; ${pl(j.sel - j.exato, 'o outro chega', 'os outros chegam')} perto, com duas delas.` : 'Nenhum filme reúne as três características ao mesmo tempo: estes chegam perto, com duas delas.';
-      $('mfres').innerHTML = `<p class="mk">🎟️ Ingresso 03 · Filtros</p><h3>Sua seleção: escolha um card</h3><p class="mfn">${j.sel} ${pl(j.sel, 'filme combina', 'filmes combinam')} com o que você escolheu. Toque em um card para revelar o seu filme.${nota ? ' ' + esc(nota) : ''}</p>`
+      // 14/12/2026 (André): texto de antes, sem falar em quantas características cada filme tem
+      $('mfres').innerHTML = `<p class="mk">🎟️ Ingresso 03 · Filtros</p><h3>Sua seleção: escolha um card</h3><p class="mfn">${j.sel} ${pl(j.sel, 'filme combina', 'filmes combinam')} com o que você escolheu. Toque em um card para revelar o seu filme.</p>`
         + `<ul class="qcards mfgrid">${Array.from({ length: j.sel }, (_, i) => item(mfFake(i), true).replace(/^<li class="([^"]*)"(?: style="([^"]*)")?>/, (m, c, st0) => `<li class="${c} mblur" style="${st0 ? st0 + ';' : ''}--d:${i * 70}ms"><button type="button" class="mfpick" data-mfpick="${i}" aria-label="Revelar o card ${i + 1}"><span>Revelar</span></button>`)).join('')}</ul>`
         + '<button type="button" class="lnk" data-mfx>Sair sem escolher</button>';
       const res = $('mfres'); try { scrollTo({ top: res.getBoundingClientRect().top + scrollY - 70, behavior: 'smooth' }); } catch (e) {}
@@ -3117,7 +3117,7 @@ function trAjTxt(f) {
   if (a.k === 'emocao') return 'Troquei a emoção e busquei uma premissa diferente da do 1º.';
   if (a.k === 'livre' || a.k === 'chat') return a.entendi && a.entendi.length ? `Encontrei pelo que você contou: ${a.entendi.join(' · ')}.` : 'Encontrei um título na linha do que você contou, sem repetir o 1º.';
   if (a.k === 'contraste') return 'Escolhi um contraste com os dois primeiros, para a maratona ter início, meio e virada.';
-  if (a.k === 'filtros') return a.exato ? 'Este filme reúne as três características que você escolheu.' : 'Nenhum filme reunia as três características ao mesmo tempo: este chega mais perto, com duas delas.';
+  if (a.k === 'filtros') return a.exato ? 'Este filme reúne as três características que você escolheu.' : ''; // 14/12/2026 (André): sem falar em "duas delas"
   return '';
 }
 // 12/12/2026 (diretrizes visuais da Maratona): o 1º ingresso revelado no modal da trilha aparece no CARD ORIGINAL do filme,

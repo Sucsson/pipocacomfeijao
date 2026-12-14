@@ -250,7 +250,9 @@ export function candidatosFiltro(f, used = [], ans = null, opts = {}) {
   }
   L.sort((a, b) => b.n - a.n || b.pe - a.pe || b.mp - a.mp || b.r - a.r || (a.d[0] < b.d[0] ? -1 : 1));
   const tres = L.filter((x) => x.n === 3);
-  const out = tres.length >= 3 ? tres.slice(0, 6) : tres.concat(L.filter((x) => x.n === 2)).slice(0, 6);
+  // 14/12/2026 (André): havendo filme com as 3 características, a seleção mostra só esses (mesmo que seja 1 ou 2);
+  // sem nenhum, entram os que têm 2 das 3, sem avisar na tela (decisão do André: nunca faltar card)
+  const out = tres.length ? tres.slice(0, 6) : L.filter((x) => x.n === 2).slice(0, 6);
   return out.length ? out : L.filter((x) => x.mp || x.me).slice(0, 6); // nunca fica sem nada para mostrar
 }
 // Motivos do ingresso pelos filtros: só o que o filme tem de fato.
