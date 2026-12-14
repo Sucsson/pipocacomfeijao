@@ -39,7 +39,7 @@ ok($('dChat').querySelector('h3').textContent === 'Consulte o PCF', 'título "Co
 const starts = [...$('chQs').querySelectorAll('button')];
 ok(starts.length === 5 && !!$('chQs').querySelector('[data-surp]') && !!$('chQs').querySelector('[data-papo]'), 'sugestões enxutas: "Me surpreenda!" + 3 pontos de partida + conversar sem indicação (13/12/2026)');
 ok($('chHelp').hidden && $('chCats').querySelectorAll('button').length === 4, 'dúvidas sobre o PCF ficam recolhidas (4 assuntos)');
-starts.find((x) => /…$/.test(x.textContent)).click(); await sleep(20);
+starts.find((x) => x.classList.contains('fill')).click(); await sleep(20);
 ok(CP.length === 0 && /^Um filme parecido com um que eu amei: $/.test($('chIn').value), 'ponto de partida com "…" só preenche a caixa para a pessoa completar');
 $('chIn').value = '';
 $('chMore').click(); await sleep(20);

@@ -36,7 +36,7 @@ let { w, d } = await abrir({ loggedIn: true, active: true, email: 'a@ex.com', ni
 d.getElementById('chatFab').click(); await sleep(150);
 const intro = d.querySelector('#chLog .chm.intro');
 ok(intro && /Seu curador está pronto/.test(intro.textContent) && /Cada filme indicado usa 1 crédito \(você tem 5\)/.test(intro.textContent) && /não gastam/.test(intro.textContent), 'assinante sem conversas: apresentação do curador com o custo e o saldo');
-const qs = [...d.querySelectorAll('#chQs button')].map((b) => b.textContent);
+const qs = [...d.querySelectorAll('#chQs button')].map((b) => b.dataset.q || b.textContent);
 ok(qs.includes('Um filme parecido com um que eu amei: …') && qs.includes('Quero algo para hoje à noite, a dois ou em grupo'), 'pontos de partida novos');
 [...d.querySelectorAll('#chQs button')].find((b) => /amei/.test(b.textContent)).click(); await sleep(20);
 ok(d.getElementById('chIn').value === 'Um filme parecido com um que eu amei: ', 'o ponto de partida com "…" só preenche a caixa');
