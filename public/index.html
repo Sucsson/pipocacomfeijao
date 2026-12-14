@@ -2676,6 +2676,17 @@ li:has(>.fa.dupla),.pick:not(.lock):has(>.fa.dupla){background-image:linear-grad
 .chsug .chqs>button.chpapo{background:linear-gradient(180deg,#ffe58a,#f0c43c)!important;border:1px solid #c99a1c!important;border-style:solid!important;color:#3b1a05!important;font-weight:700!important}
 .chsug .chqs>button.chpapo small{font-size:11.5px;font-weight:500;opacity:.8;color:#5a3a10}
 #chTop #chWal,#chTop #chPf{display:none!important}
+/* 14/12/2026 (André): "Dúvidas sobre o Pipoca com Feijão" mais bonito, na mesma altura: linha discreta com fios dos dois
+   lados, selo redondo "?" dourado e uma setinha que gira quando os assuntos abrem (sem sublinhado) */
+.chatd .chsug button.chmore{display:flex!important;align-items:center;justify-content:center;gap:7px;width:100%;padding:4px 0!important;text-decoration:none!important;
+  color:light-dark(#7a4a3a,#d9c7a8)!important;font:600 12.5px/16px Inter,sans-serif!important;letter-spacing:.2px}
+.chatd .chsug button.chmore::before,.chatd .chsug button.chmore::after{content:"";flex:1 1 0;height:0;border-top:1px dashed light-dark(#e2cfae,#4a4036)}
+.chatd .chsug button.chmore::before{margin-right:3px}.chatd .chsug button.chmore::after{margin-left:3px}
+.chmore .chmq{flex:none;width:16px;height:16px;border-radius:50%;display:grid;place-items:center;font:800 10.5px/1 Inter,sans-serif;color:#3b1a05;background:linear-gradient(180deg,#ffe58a,#f0c43c);box-shadow:0 0 0 1px #c99a1c}
+.chmore .chmt{flex:none}
+.chmore .chmv{flex:none;font:700 15px/1 Inter,sans-serif;color:light-dark(#c99a1c,#ffd76a);transition:transform .2s ease;transform:rotate(90deg);margin-top:-1px}
+.chmore[aria-expanded=true] .chmv{transform:rotate(-90deg)}
+.chatd .chsug button.chmore:hover .chmt,.chatd .chsug button.chmore:focus-visible .chmt{color:light-dark(#9c0f27,#ff9a85)}
 </style>
 </head>
 <body class="guest visitor"><svg width="0" height="0" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true" focusable="false"><defs><radialGradient id="bnG" cx="32%" cy="26%" r="80%"><stop offset="0" stop-color="#c7484a"/><stop offset=".5" stop-color="#932328"/><stop offset="1" stop-color="#561015"/></radialGradient><radialGradient id="bnH" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#fff3df"/><stop offset="1" stop-color="#e7c9a8"/></radialGradient></defs></svg><script>/* 10/12/2026: /assinatura mostra só a página de vendas */if(/^\/assinatura\/?$/.test(location.pathname)){document.body.classList.add("salespage");document.title="Assinatura e planos · Pipoca com Feijão";}</script><script>/* 08/12/2026: aplica o último login salvo antes do primeiro desenho da tela (sem piscar "Entrar" ao atualizar) */try{var t=0;for(var i=0;i<localStorage.length;i++)if(/^sb-.*-auth-token$/.test(localStorage.key(i)))t=1;var m=t&&JSON.parse(localStorage.getItem("fdc:me")||"null");if(m&&m.loggedIn){var b=document.body;b.classList.remove("visitor");if(m.admin||m.active)b.classList.remove("guest");b.classList.add("pre");}}catch(e){}</script><script>/* 11/12/2026 (André): 1ª página de quem nunca resgatou um ingresso (e de quem vem do Instagram): só a marca, o título, o botão e o microtexto. Depois do 1º ingresso, a página completa. */try{var ua=navigator.userAgent||"",B=document.body,ig=/Instagram|FBAN|FBAV|FB_IAB|FBIOS|Threads|TikTok|musical_ly|Bytedance/i.test(ua)||/[?&]utm_source=instagram\b/i.test(location.search),ja=!!localStorage.getItem("pcf:resgatou")||/"pv"/.test(localStorage.getItem("fdc:trilha")||"");if(B.classList.contains("visitor")&&!B.classList.contains("salespage")&&!/[?&](trilha|ref|creditos|renovar|v)=|^\/f\//.test(location.search+location.pathname)&&(ig||!ja)){B.classList.add("entrada");if(ig)B.classList.add("igmode");}}catch(e){}</script>
@@ -2817,7 +2828,7 @@ li:has(>.fa.dupla),.pick:not(.lock):has(>.fa.dupla){background-image:linear-grad
 <div class="chtop" id="chTop"><button type="button" class="chtb" data-wallet id="chWal">🪙 Carteira</button><button type="button" class="chtb" data-perfil id="chPf">🎞️ Meu perfil</button><button type="button" class="chtb chnew" id="chNew" hidden>＋ Nova conversa</button><button type="button" class="chclr" id="chClr" hidden>Apagar histórico</button></div>
 <p class="chdone" id="chDone" hidden></p>
 <div class="chlog" id="chLog" aria-live="polite"></div>
-<div class="chsug" id="chSug"><p class="chhint">Escreva do seu jeito. Se quiser um empurrão:</p><div class="chqs" id="chQs"></div><button type="button" class="chmore" id="chMore" aria-expanded="false" aria-controls="chHelp">❓ Dúvidas sobre o Pipoca com Feijão</button><div class="chhelp" id="chHelp" hidden><div class="chcats" id="chCats" role="tablist" aria-label="Assuntos"></div><div class="chqs" id="chHq"></div></div></div>
+<div class="chsug" id="chSug"><p class="chhint">Escreva do seu jeito. Se quiser um empurrão:</p><div class="chqs" id="chQs"></div><button type="button" class="chmore" id="chMore" aria-expanded="false" aria-controls="chHelp"><span class="chmq" aria-hidden="true">?</span><span class="chmt">Dúvidas sobre o Pipoca com Feijão</span><span class="chmv" aria-hidden="true">›</span></button><div class="chhelp" id="chHelp" hidden><div class="chcats" id="chCats" role="tablist" aria-label="Assuntos"></div><div class="chqs" id="chHq"></div></div></div>
 <form id="chForm" class="chform"><textarea id="chIn" rows="2" maxlength="500" placeholder="Ex.: vi Borgman e não paro de pensar nele" aria-label="Sua mensagem"></textarea><button type="submit" class="ok" id="chSend">Enviar</button></form>
 <p class="chrule">⚠️ Mensagens ofensivas ou obscenas pausam o chat por 24 horas.</p>
 <div class="chbuy" id="chBuy" hidden><p id="chBuyTx"><b>Seus créditos acabaram.</b> Compre 5 créditos por R$ 9,90 ou 10 por R$ 12,90 no cartão, ou ganhe participando da comunidade e indicando amigos.</p>
@@ -2882,5 +2893,5 @@ li:has(>.fa.dupla),.pick:not(.lock):has(>.fa.dupla){background-image:linear-grad
 <p class="legal">Ao entrar, você concorda com os <a href="/termos.html" target="_blank">Termos de Uso e a Política de Privacidade</a>.</p>
 <p class="msg" id="lgMsg" role="status"></p>
 <div class="mdsp" aria-hidden="true"></div></dialog>
-<script type="module" src="/app.js?v=20261216d"></script>
+<script type="module" src="/app.js?v=20261216e"></script>
 </body></html>
