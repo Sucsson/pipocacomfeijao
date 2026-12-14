@@ -643,10 +643,13 @@ const maraEl = () => quotaEl.querySelector('.mara');
 const mtksEl = () => quotaEl.querySelector('.mtks');
 // 12/12/2026 (André): no celular a fila abre no ingresso da vez (o próximo a resgatar; com a Maratona completa, o último).
 // Só se mexe quando a etapa muda, para não puxar de volta quem já arrastou.
-let M_INI = '';
+let M_INI = '', M_FLY = null;
 function mInicio(pend) {
   const i = pend ? 3 - pend : 2, k = QIND_K() + '|' + i;
   requestAnimationFrame(() => { const s = mtksEl(); if (!s || s.scrollWidth <= s.clientWidth + 4) return;
+    // 14/12/2026 (André, vídeo): enquanto o ingresso recém-resgatado cola na moldura, a fila fica nele (antes, o redesenho
+    // depois do chat pulava para a vaga do 3º e a pessoa não via o 2º colar)
+    if (M_FLY && Date.now() < M_FLY.ate) { M_INI = k; M_IDX = M_FLY.i; }
     if (M_INI !== k) { M_INI = k; M_IDX = i; const t = s.children[i]; if (t) s.scrollLeft = t.getBoundingClientRect().left - s.getBoundingClientRect().left + s.scrollLeft; }
     else if (M_IDX != null) { const t = s.children[M_IDX]; if (t) s.scrollLeft = t.getBoundingClientRect().left - s.getBoundingClientRect().left + s.scrollLeft; }
     M_REND = Date.now();
@@ -670,7 +673,7 @@ function maraProx() { const P = PK(); if (P.pend === 2) mcOpen(); else if (P.pen
 // instante e o card desce sobre a moldura como um adesivo pressionado; o selo vira "Resgatado" e a seta chama para o próximo.
 // Com movimento reduzido, o ingresso só aparece no lugar.
 function mFly(from, i) {
-  M_BOX = 0; showQuota();
+  M_FLY = { i, ate: Date.now() + 3600 }; M_BOX = 0; showQuota();
   const m = maraEl(); if (!m) return;
   const rm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const t0 = quotaEl.querySelector(`.mtk[data-i="${i}"]`); if (!t0) return;
