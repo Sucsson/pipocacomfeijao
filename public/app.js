@@ -1858,6 +1858,7 @@ function chDraw() {
   // Conta grátis: pode conversar se ainda tem indicação ou se esta conversa já trouxe o filme (dúvidas não gastam).
   const can = free ? !!done || n > 0 : n > 0;
   $('chBal').textContent = n == null ? '' : free ? (n > 0 ? `🎟️ ${n} ${pl(n, 'indicação disponível', 'indicações disponíveis')} pelo chat` : '🎟️ Sem indicações grátis no chat') : n > 0 ? `💬 Você tem ${n} ${pl(n, 'crédito', 'créditos')}` : '🔒 Você não tem créditos disponíveis';
+  $('chWal').hidden = !!MCHAT || $('walBtn').hidden; // 14/12/2026 (André): carteira também dentro do chat, ao lado do saldo
   $('chDone').hidden = !done;
   if (done) $('chDone').innerHTML = `🎟️ Esta conversa já trouxe sua indicação: <b>${esc(done.t)}</b>. Tire dúvidas sobre ela à vontade, sem gastar nada${n > 0 ? ', ou toque em <b>Nova indicação</b>' : ''}.`;
   $('chNew').hidden = !convMsgs().length; $('chNew').textContent = free ? '＋ Nova indicação' : '＋ Nova conversa';
