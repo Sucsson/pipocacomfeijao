@@ -1921,11 +1921,18 @@ $('chClr').addEventListener('click', async () => {
 // Tocar numa pergunta já envia; as que terminam em "…" só preenchem a caixa para a pessoa completar.
 const SUGF = [['🎬 Encontre seu próximo filme', ['Um filme parecido com um que eu amei: …', 'Quero algo para hoje à noite, a dois ou em grupo', 'Quero algo diferente de tudo que já vi']]];
 let CHCAT = 1;
-const sugBtn = (q) => `<button type="button" data-q${/…$/.test(q) ? ' class="fill"' : ''}>${esc(q)}</button>`;
+// 14/12/2026 (André): na tela inicial do chat os pontos de partida aparecem com texto curto (grade de 2 colunas);
+// o pedido enviado continua o texto completo (data-q)
+const SUG_CURTO = { 'Um filme parecido com um que eu amei: …': '💛 Parecido com um que eu amei', 'Quero algo para hoje à noite, a dois ou em grupo': '🌙 Para hoje à noite, a dois ou em grupo', 'Quero algo diferente de tudo que já vi': '🌀 Diferente de tudo que já vi' };
+const sugBtn = (q, curto) => `<button type="button" data-q="${esc(q)}"${/…$/.test(q) ? ' class="fill"' : ''}>${esc(curto && SUG_CURTO[q] ? SUG_CURTO[q] : q)}</button>`;
 function chSugDraw() {
   const S = (CH.sug && CH.sug.length ? CH.sug : SUGF), H = S.slice(1); if (CHCAT < 1 || CHCAT >= S.length) CHCAT = 1;
-  $('chQs').innerHTML = '<button type="button" class="surp" data-surp>🎲 Me surpreenda!</button>' + S[0][1].slice(0, 3).map(sugBtn).join('')
-    + (FREECHAT() ? '' : '<button type="button" class="chpapo" data-papo>🎙️ Não quero indicação, quero conversar sobre filmes<small>cada mensagem · 1 crédito · aprofunda a análise do seu perfil</small></button>'); // 13/12/2026 (André): conversar já na tela inicial
+  // 14/12/2026 (André): 2 colunas (pontos de partida + conversar sem indicação) e o "Me surpreenda!" amarelo embaixo, largo
+  // 14/12/2026 (André, 3º ajuste): o destaque amarelo embaixo é o "Só conversar, sem indicação"; o "Me surpreenda!" entra na grade
+  // (na conta grátis, sem o modo conversa, o "Me surpreenda!" continua sendo o destaque)
+  const pap = !FREECHAT();
+  $('chQs').innerHTML = (pap ? '<button type="button" class="surp2" data-surp>🎲 Me surpreenda!</button>' : '') + S[0][1].slice(0, 3).map((q) => sugBtn(q, true)).join('')
+    + (pap ? '<button type="button" class="chpapo" data-papo>🎙️ Só conversar, sem indicação<small>1 crédito por mensagem</small></button>' : '<button type="button" class="surp" data-surp>🎲 Me surpreenda!</button>');
   $('chMore').hidden = !H.length;
   $('chCats').innerHTML = H.map(([t], i) => `<button type="button" role="tab" aria-selected="${i + 1 === CHCAT}" class="${i + 1 === CHCAT ? 'on' : ''}" data-cat="${i + 1}">${esc(t)}</button>`).join('');
   $('chHq').innerHTML = H.length ? S[CHCAT][1].map(sugBtn).join('') : '';
@@ -1938,7 +1945,7 @@ $('chSug').addEventListener('click', (e) => { const b = e.target.closest('button
   if (b.hasAttribute('data-surp')) { surprise(); return; }
   if (b.hasAttribute('data-papo')) { chPapo(); return; }
   if (b.closest('#chHelp') && !FREECHAT()) cheSet('duvida'); // dúvida sobre o Pipoca com Feijão: sem escolha, não gasta
-  chAsk(b.textContent); });
+  chAsk(b.dataset.q || b.textContent); });
 // 13/12/2026 (André): "só conversar" direto da tela inicial: entra no estilo papo e a pessoa escreve do jeito dela.
 function chPapo() {
   if (!(CH.chat > 0)) { chDraw(); return; }
