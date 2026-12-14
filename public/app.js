@@ -254,7 +254,7 @@ async function loadFavs() {
 }
 
 // ---------- catálogo: filtros ----------
-const list = $('list'), q = $('q'), selP = $('pais'), selA = $('ano'), selG = $('grp'), selV = $('vis'), selGe = $('gen'), selN = $('nota'), selC = $('cont'), selDu = $('dur'), selS = $('sent'), selPr = $('prem'), selGf = $('feij'), selO = $('orig'), selW = $('onde'), selCi = $('cind'), selRe = $('real');
+const list = $('list'), q = $('q'), selP = $('pais'), selA = $('ano'), selG = $('grp'), selV = $('vis'), selGe = $('gen'), selN = $('nota'), selC = $('cont'), selDu = $('dur'), selS = $('sent'), selPr = $('prem'), selGf = $('feij'), selO = $('orig'), selW = $('onde'), selCi = $('cind'), selRe = $('real'), selOs = $('osc');
 // 14/12/2026 (André): filtro avançado "Baseados em fatos reais" (casos, experimentos e histórias reais que inspiraram o filme).
 // Ao incluir um filme baseado em fatos reais no acervo, acrescente o título aqui.
 const FATOS = new Set(['Close-Up (1990)', 'A Experiência (2001)', 'A Onda (2008)', 'Gêmeos – Mórbida Semelhança (1988)', 'Te Peguei! (2018)',
@@ -284,6 +284,8 @@ const DAY = 864e5, NOVO_DIAS = 30; // mesma janela de functions/_inclusao.js (JA
 const addedAt = (d) => (d && d[17] ? Date.parse(d[17] + 'T12:00:00-03:00') : NaN);
 const isNew = (d) => { const t = addedAt(d), a = Date.now() - t; return t === t && a <= NOVO_DIAS * DAY && a >= -DAY; };
 const LITP = { romance: 'no romance', novela: 'na novela', conto: 'no conto', contos: 'nos contos', livro: 'no livro', 'não ficção': 'no livro de não ficção', 'memórias': 'no livro de memórias' };
+// 14/12/2026 (André): selo dourado nos filmes que venceram o Oscar (troféu genérico, não a estatueta)
+const oscHTML = (d) => (d && d[25] === 'v' ? '<span class="osc" title="Venceu o Oscar" aria-label="Venceu o Oscar"><i aria-hidden="true">🏆</i>Oscar</span>' : '');
 const litHTML = (a) => (Array.isArray(a) && a[1] ? `<div class="lit"><span class="tag">📚 Adaptação literária</span>Baseado ${esc(LITP[a[0]] || 'no livro')} <i>${esc(a[1])}</i>, de ${esc(a[2])}</div>` : '');
 const nvdHTML = (d) => (isNew(d) ? `<span class="nvd">Novo no catálogo</span>` : '');
 // "Onde assistir" abre o quadro do próprio site (só o nome das plataformas com o selo de confirmação). Sem links externos.
@@ -315,6 +317,7 @@ function initFilters() {
   for (const o of selPr.options) { if (!o.dataset.l) o.dataset.l = o.textContent; o.textContent = o.dataset.l + (o.value ? NC(D.filter((d) => (d[13] || '').includes(o.value)).length) : ''); }
   for (const o of selRe.options) { if (!o.dataset.l) o.dataset.l = o.textContent; o.textContent = o.dataset.l + (o.value ? NC(D.filter((d) => FATOS.has(d[0])).length) : ''); }
   for (const o of selO.options) { if (!o.dataset.l) o.dataset.l = o.textContent; o.textContent = o.dataset.l + (o.value ? NC(D.filter((d) => d[18]).length) : ''); }
+  for (const o of selOs.options) { if (!o.dataset.l) o.dataset.l = o.textContent; o.textContent = o.dataset.l + (o.value ? NC(D.filter((d) => (o.value === 'v' ? d[25] === 'v' : d[25])).length) : ''); }
   for (const o of selV.options) if (o.value === 'novo') { if (!o.dataset.l) o.dataset.l = o.textContent; o.textContent = o.dataset.l + NC(D.filter(isNew).length); }
   { const L = { '': 'Com e sem 18+', sem18: 'Sem filmes 18+', '18': 'Só filmes 18+' };
     for (const o of selCi.options) o.textContent = L[o.value] + NC(D.filter((d) => ciOk(d, o.value)).length);
@@ -330,6 +333,7 @@ function ok(d, t) {
   if (v === 'novo' && !isNew(d)) return false;
   if (selO.value === 'lit' && !d[18]) return false;
   if (selRe.value && !FATOS.has(d[0])) return false;
+  if (selOs.value && !(selOs.value === 'v' ? d[25] === 'v' : d[25])) return false; // 14/12/2026 (André): indicados ao Oscar (com os vencedores) ou só vencedores
   if (tab === 'aval' && !x && !KEEP.has(d[0])) return false;
   if (tab === 'aval' && AVF && x !== AVF && !KEEP.has(d[0])) return false;
   if (tab === 'fav' && !FAV.has(d[0])) return false;
@@ -377,7 +381,7 @@ function item(d, muralArg) { const mural = muralArg === true; // mural: o 💬 l
   const rvo = !mural && RV && RV.t === d[0];
   // 12/12/2026 (André): a cor da premissa invade o card inteiro (faixa e corpo são uma peça só); as cores vão no li
   const ps0 = premOf(d), lc1 = PREM[ps0[0] || 'E'][0], lc2 = PREM[ps0[1] || ps0[0] || 'E'][0];
-  return `<li class="${x}${rvo ? ' rvopen' : ''}" style="--c1:${lc1};--c2:${lc2}">${filmArt(d[0], d[13], d[4], d[14], false, fav)}<div class="t">${dispH(d).replace(/<span class="tor">.*?<\/span>/, '')}${x ? `<span class="st ${x}">${LBL[x]}</span>` : ''}</div>${tab === 'desc' && DESC.has(d[0]) && !mural ? `<p class="dorig">${DESC_LBL[DESC.get(d[0]).o] || ''}${DESC.get(d[0]).at ? ' · ' + new Date(DESC.get(d[0]).at).toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' }) : ''}</p>` : ''}${(() => { const o = (dispH(d).match(/<span class="tor">.*?<\/span>/) || [''])[0], g = grauHTML(d); return o || g ? `<div class="gfr">${o}${g}</div>` : ''; })()}${synOrPrem(d, 'div')}${avisoHTML(d)}<div class="m">${ciHTML(d)}${esc(meta(d))}</div>${nvdHTML(d)}${litHTML(d[18])}${premBtn(d)}${premHTML(d)}${hasB(d) ? bastHTML(d[0], d[19], d[20]) : ''}<div class="acts" data-t="${k}"><button type="button" class="ico" data-v="bom" aria-pressed="${x === 'bom'}" aria-label="Gostei">${THUMB}</button><button type="button" class="ico" data-v="ruim" aria-pressed="${x === 'ruim'}" aria-label="Não gostei">${THUMB.replace('aria-hidden="true"', 'aria-hidden="true" style="transform:scaleY(-1)"')}</button>${SAVEB}<a class="watch" href="${watchUrl(d)}" data-onde="${esc(d[0])}">Onde assistir</a><i class="brk"></i><i class="brk brk2"></i>${hasB(d) ? '<button type="button" class="bsb" data-v="bast" aria-expanded="false" aria-label="Bastidores" title="Bastidores">🎬</button>' : ''}${rvBtn(d[0], mural)}${FULL() || d.qsh ? `<button type="button" class="shb" data-share="${k}" aria-label="Compartilhar este filme" title="Compartilhar este filme">📤</button>` : ''}<button type="button" class="corr" data-corrigir="${k}" aria-label="Sugerir correção" title="Viu algo errado? Sugerir correção">✏️</button></div>${rvo ? `<div class="rvx">${rvInner()}</div>` : ''}<p class="pcfsig" aria-hidden="true"><b>Pipoca com Feijão</b> · pipocacomfeijao.com.br</p></li>`; // 13/12/2026 (André): assinatura do site (vai junto em qualquer print)
+  return `<li class="${x}${rvo ? ' rvopen' : ''}" style="--c1:${lc1};--c2:${lc2}">${filmArt(d[0], d[13], d[4], d[14], false, fav)}<div class="t">${dispH(d).replace(/<span class="tor">.*?<\/span>/, '')}${oscHTML(d)}${x ? `<span class="st ${x}">${LBL[x]}</span>` : ''}</div>${tab === 'desc' && DESC.has(d[0]) && !mural ? `<p class="dorig">${DESC_LBL[DESC.get(d[0]).o] || ''}${DESC.get(d[0]).at ? ' · ' + new Date(DESC.get(d[0]).at).toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' }) : ''}</p>` : ''}${(() => { const o = (dispH(d).match(/<span class="tor">.*?<\/span>/) || [''])[0], g = grauHTML(d); return o || g ? `<div class="gfr">${o}${g}</div>` : ''; })()}${synOrPrem(d, 'div')}${avisoHTML(d)}<div class="m">${ciHTML(d)}${esc(meta(d))}</div>${nvdHTML(d)}${litHTML(d[18])}${premBtn(d)}${premHTML(d)}${hasB(d) ? bastHTML(d[0], d[19], d[20]) : ''}<div class="acts" data-t="${k}"><button type="button" class="ico" data-v="bom" aria-pressed="${x === 'bom'}" aria-label="Gostei">${THUMB}</button><button type="button" class="ico" data-v="ruim" aria-pressed="${x === 'ruim'}" aria-label="Não gostei">${THUMB.replace('aria-hidden="true"', 'aria-hidden="true" style="transform:scaleY(-1)"')}</button>${SAVEB}<a class="watch" href="${watchUrl(d)}" data-onde="${esc(d[0])}">Onde assistir</a><i class="brk"></i><i class="brk brk2"></i>${hasB(d) ? '<button type="button" class="bsb" data-v="bast" aria-expanded="false" aria-label="Bastidores" title="Bastidores">🎬</button>' : ''}${rvBtn(d[0], mural)}${FULL() || d.qsh ? `<button type="button" class="shb" data-share="${k}" aria-label="Compartilhar este filme" title="Compartilhar este filme">📤</button>` : ''}<button type="button" class="corr" data-corrigir="${k}" aria-label="Sugerir correção" title="Viu algo errado? Sugerir correção">✏️</button></div>${rvo ? `<div class="rvx">${rvInner()}</div>` : ''}<p class="pcfsig" aria-hidden="true"><b>Pipoca com Feijão</b> · pipocacomfeijao.com.br</p></li>`; // 13/12/2026 (André): assinatura do site (vai junto em qualquer print)
 }
 
 // 13/12/2026 (André): nos cards, segurar o dedo (ou botão direito) não abre o menu de copiar/salvar. Campos de texto seguem normais.
@@ -470,7 +474,7 @@ const onTab = (e) => { const b = e.target.closest('[data-tab]'); if (!b) return;
 $('stats').addEventListener('click', onTab); $('sstats').addEventListener('click', onTab);
 $('avf').addEventListener('click', (e) => { const b = e.target.closest('[data-avf]'); if (!b) return; AVF = b.dataset.avf; KEEP.clear(); render(); });
 // Filtros avançados: abre e fecha; mostra quantos estão em uso
-const MORE = [selC, selP, selA, selGe, selDu, selCi, selN, selV, selO, selRe, selG];
+const MORE = [selC, selP, selA, selGe, selDu, selCi, selN, selV, selO, selOs, selRe, selG];
 function moreCount() { const n = MORE.filter((x) => x !== selG && x.value).length + (selG.value && selG.value !== 'fonte' ? 1 : 0); $('moreN').textContent = n ? n : ''; $('moreN').hidden = !n; }
 $('more').addEventListener('click', () => { const box = $('fmore'), open = box.hidden; box.hidden = !open; $('more').setAttribute('aria-expanded', open); });
 // Ao rolar e os cards do topo sumirem, a faixa compacta aparece na barra fixa.
@@ -481,13 +485,13 @@ $('more').addEventListener('click', () => { const box = $('fmore'), open = box.h
     const nv = stuck ? fundo < FOLGA : fundo < -FOLGA; // só gruda depois de passar FOLGA px; só solta ao voltar FOLGA px além
     if (nv !== stuck) { stuck = nv; document.body.classList.toggle('stuck', stuck); } };
   addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(check); }, { passive: true }); addEventListener('resize', check); check(); }
-const FILT = [selPr, selS, selGf, selP, selA, selV, selGe, selN, selC, selW, selDu, selCi, selO, selRe];
+const FILT = [selPr, selS, selGf, selP, selA, selV, selGe, selN, selC, selW, selDu, selCi, selO, selOs, selRe];
 function showClr() { $('clr').hidden = !(q.value.trim() || FILT.some((x) => x.value)); moreCount(); }
 function clearFilters() { q.value = ''; FILT.forEach((x) => { x.value = ''; }); render(); }
 // Busca e filtros (Fase 2 do painel): a busca conta quando a pessoa para de digitar; o filtro, quando escolhe um valor.
 let QT = 0;
 q.addEventListener('input', () => { render(); clearTimeout(QT); QT = setTimeout(() => { const v = q.value.trim(); if (v.length >= 2) track('busca', 0, v); }, 1500); });
-[selPr, selS, selGf, selP, selA, selG, selV, selGe, selN, selC, selW, selDu, selCi, selO, selRe].forEach((x) => x.addEventListener('change', () => { render(); if (x.value) track('filtro', 0, (x.id || 'filtro') + '=' + x.value); }));
+[selPr, selS, selGf, selP, selA, selG, selV, selGe, selN, selC, selW, selDu, selCi, selO, selOs, selRe].forEach((x) => x.addEventListener('change', () => { render(); if (x.value) track('filtro', 0, (x.id || 'filtro') + '=' + x.value); }));
 $('clr').addEventListener('click', clearFilters);
 list.addEventListener('click', (e) => { if (e.target.closest('[data-clear]')) clearFilters(); if (e.target.closest('[data-novos]')) { selV.value = 'novo'; KEEP.clear(); render(); list.scrollIntoView({ block: 'start' }); } });
 // botão de voltar ao topo
@@ -832,6 +836,15 @@ async function mcEscolhe(v, label, livre) {
   track('trilha_resgate', 2, 'chat' + ((MCHAT.aj && (MCHAT.aj.d || MCHAT.aj.tm)) || ''));
   const aj = trAjTxt(f); if (aj) chSay('a', esc(aj));
   chSay('a', `<div class="qind mtkwrap mrev">${mtkHTML(1, f, 'desc')}</div><button type="button" class="ok mres mgold mchama" data-mres="2"><span class="mgsh" aria-hidden="true"></span>🎟️ Resgatar meu ingresso</button>`, 'mfilm');
+  mcTela();
+}
+// 14/12/2026 (André, vídeo de teste): o ingresso aparecia na metade da janela do chat. Agora o chat ocupa a tela inteira do
+// celular, mostra o ingresso inteiro (do topo) e, depois de um instante para olhar, desce até "Resgatar meu ingresso".
+function mcTela() {
+  dChat.classList.add('mfull'); const rm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  requestAnimationFrame(() => { const t = chLog.querySelector('.mfilm:last-child .mtk'); if (!t) return;
+    try { t.scrollIntoView({ block: 'start', behavior: rm ? 'auto' : 'smooth' }); } catch (e) {}
+    setTimeout(() => { if (!MCHAT || MCHAT.step !== 3) return; const b = chLog.querySelector('[data-mres]'); if (b && !b.disabled) try { b.scrollIntoView({ block: 'end', behavior: rm ? 'auto' : 'smooth' }); } catch (e) {} }, rm ? 600 : 2200); });
 }
 // (ligado depois que o módulo inteiro carregou: chLog e dChat são declarados mais abaixo)
 setTimeout(() => chLog.addEventListener('click', (e) => {
@@ -841,7 +854,7 @@ setTimeout(() => chLog.addEventListener('click', (e) => {
   if (fr) fr.classList.add('stamp'); b.disabled = true;
   setTimeout(() => { dChat.close(); mcFim(); mFly(rect, 1); }, 380);
 }), 0);
-function mcFim() { if (!MCHAT) return; MCHAT = null; MDESC = -1; dChat.classList.remove('mchat'); chLog.innerHTML = ''; $('chTop').hidden = false; chIn.placeholder = 'Ex.: vi Borgman e não paro de pensar nele'; showQuota(); }
+function mcFim() { if (!MCHAT) return; MCHAT = null; MDESC = -1; dChat.classList.remove('mchat', 'mfull'); chLog.innerHTML = ''; $('chTop').hidden = false; chIn.placeholder = 'Ex.: vi Borgman e não paro de pensar nele'; showQuota(); }
 setTimeout(() => dChat.addEventListener('close', mcFim), 0);
 
 // ---------- 3º ingresso: na barra de filtros ORIGINAL, com passo a passo no próprio lugar ----------
@@ -915,8 +928,8 @@ async function mfMostrar(btn) {
     const r = await api('/api/trilha', { method: 'POST', body: JSON.stringify({ resgate: 3, filtros: { p: MFIL.p, e: MFIL.e, g: MFIL.g } }) }); const j = await r.json().catch(() => ({}));
     if (r.ok && j.sel) {
       MFIL.s = 4; MFIL.n = j.sel; MFIL.ps = Array.isArray(j.ps) ? j.ps.map((x) => String(x || '').replace(/[^A-Z]/g, '').slice(0, 3)) : null; document.querySelectorAll('.mfspot').forEach((x) => x.classList.remove('mfspot')); const t = $('mftip'); if (t) t.remove();
-      const nota = j.exato >= j.sel ? '' : j.exato ? `${j.exato} ${pl(j.exato, 'filme reúne', 'filmes reúnem')} as três características; ${pl(j.sel - j.exato, 'o outro chega', 'os outros chegam')} perto, com duas delas.` : 'Nenhum filme reúne as três características ao mesmo tempo: estes chegam perto, com duas delas.';
-      $('mfres').innerHTML = `<p class="mk">🎟️ Ingresso 03 · Filtros</p><h3>Sua seleção: escolha um card</h3><p class="mfn">${j.sel} ${pl(j.sel, 'filme combina', 'filmes combinam')} com o que você escolheu. Toque em um card para revelar o seu filme.${nota ? ' ' + esc(nota) : ''}</p>`
+      // 14/12/2026 (André): texto de antes, sem falar em quantas características cada filme tem
+      $('mfres').innerHTML = `<p class="mk">🎟️ Ingresso 03 · Filtros</p><h3>Sua seleção: escolha um card</h3><p class="mfn">${j.sel} ${pl(j.sel, 'filme combina', 'filmes combinam')} com o que você escolheu. Toque em um card para revelar o seu filme.</p>`
         + `<ul class="qcards mfgrid">${Array.from({ length: j.sel }, (_, i) => item(mfFake(i), true).replace(/^<li class="([^"]*)"(?: style="([^"]*)")?>/, (m, c, st0) => `<li class="${c} mblur" style="${st0 ? st0 + ';' : ''}--d:${i * 70}ms"><button type="button" class="mfpick" data-mfpick="${i}" aria-label="Revelar o card ${i + 1}"><span>Revelar</span></button>`)).join('')}</ul>`
         + '<button type="button" class="lnk" data-mfx>Sair sem escolher</button>';
       const res = $('mfres'); try { scrollTo({ top: res.getBoundingClientRect().top + scrollY - 70, behavior: 'smooth' }); } catch (e) {}
@@ -1109,7 +1122,7 @@ function showPick() {
   const g = PICKG ? 'jao' : ''; // 10/12/2026: o card do sorteio pelo gosto sempre com o feijão
   pickEl.classList.toggle('gosto', !!g); pickEl.classList.toggle('g-jao', g === 'jao');
   { const ps = premOf(d); pickEl.style.setProperty('--c1', PREM[ps[0] || 'E'][0]); pickEl.style.setProperty('--c2', PREM[ps[1] || ps[0] || 'E'][0]); } // 12/12/2026: mesmo design dos cards da lista
-  pickEl.innerHTML = `${filmArt(d[0], d[13], d[4], d[14], true, FAV.has(d[0]))}<button type="button" class="x" aria-label="Fechar">×</button>${g ? '<div class="pgrow"><p class="pgb">✨ Sorteio personalizado</p><img class="pgm" src="/cena/curador-ingresso.webp?v=3" alt="" aria-hidden="true"></div>' : ''}<p class="k">Hoje você vai assistir…</p><h3>${dispH(d).replace(/<span class="tor">.*?<\/span>/, '')}</h3>${(() => { const o = (dispH(d).match(/<span class="tor">.*?<\/span>/) || [''])[0], g = grauHTML(d); return o || g ? `<div class="gfr">${o}${g}</div>` : ''; })()}${synOrPrem(d, 'p')}<p class="m">${ciHTML(d)}${esc(meta(d))}</p>${avisoHTML(d)}${litHTML(d[18])}${premBtn(d)}${premHTML(d)}${hasB(d) ? bastHTML(d[0], d[19], d[20]) : ''}<div class="acts pacts"><button type="button" class="ico" data-pv="bom" aria-pressed="${st(d) === 'bom'}" aria-label="Gostei">${THUMB}</button><button type="button" class="ico" data-pv="ruim" aria-pressed="${st(d) === 'ruim'}" aria-label="Não gostei">${THUMB.replace('aria-hidden="true"', 'aria-hidden="true" style="transform:scaleY(-1)"')}</button><button type="button" class="save sv" aria-pressed="${SV.has(d[0])}" aria-label="${SV.has(d[0]) ? 'Salvo na lista. Tocar para remover' : 'Salvar na lista'}">${SV.has(d[0]) ? TICK : 'Salvar'}</button><button type="button" class="corr" data-corrigir="${esc(d[0])}" aria-label="Sugerir correção" title="Sugerir correção">✏️</button><i class="brk"></i>${hasB(d) ? '<button type="button" class="bsb bs" aria-expanded="false" aria-label="Bastidores">🎬</button>' : ''}<a class="watch" href="${watchUrl(d)}" data-onde="${esc(d[0])}">Onde assistir</a><i class="brk brk2"></i><a class="cmb" href="${fhash(d[0])}" aria-label="Resenhas">💬</a><button type="button" class="shb" data-share="${esc(d[0])}" aria-label="Compartilhar este filme">📤</button></div><p class="pcfsig" aria-hidden="true"><b>Pipoca com Feijão</b> · pipocacomfeijao.com.br</p>`; // 13/12/2026 (André): assinatura do site também no filme sorteado
+  pickEl.innerHTML = `${filmArt(d[0], d[13], d[4], d[14], true, FAV.has(d[0]))}<button type="button" class="x" aria-label="Fechar">×</button>${g ? '<div class="pgrow"><p class="pgb">✨ Sorteio personalizado</p><img class="pgm" src="/cena/curador-ingresso.webp?v=3" alt="" aria-hidden="true"></div>' : ''}<p class="k">Hoje você vai assistir…</p><h3>${dispH(d).replace(/<span class="tor">.*?<\/span>/, '')}${oscHTML(d)}</h3>${(() => { const o = (dispH(d).match(/<span class="tor">.*?<\/span>/) || [''])[0], g = grauHTML(d); return o || g ? `<div class="gfr">${o}${g}</div>` : ''; })()}${synOrPrem(d, 'p')}<p class="m">${ciHTML(d)}${esc(meta(d))}</p>${avisoHTML(d)}${litHTML(d[18])}${premBtn(d)}${premHTML(d)}${hasB(d) ? bastHTML(d[0], d[19], d[20]) : ''}<div class="acts pacts"><button type="button" class="ico" data-pv="bom" aria-pressed="${st(d) === 'bom'}" aria-label="Gostei">${THUMB}</button><button type="button" class="ico" data-pv="ruim" aria-pressed="${st(d) === 'ruim'}" aria-label="Não gostei">${THUMB.replace('aria-hidden="true"', 'aria-hidden="true" style="transform:scaleY(-1)"')}</button><button type="button" class="save sv" aria-pressed="${SV.has(d[0])}" aria-label="${SV.has(d[0]) ? 'Salvo na lista. Tocar para remover' : 'Salvar na lista'}">${SV.has(d[0]) ? TICK : 'Salvar'}</button><button type="button" class="corr" data-corrigir="${esc(d[0])}" aria-label="Sugerir correção" title="Sugerir correção">✏️</button><i class="brk"></i>${hasB(d) ? '<button type="button" class="bsb bs" aria-expanded="false" aria-label="Bastidores">🎬</button>' : ''}<a class="watch" href="${watchUrl(d)}" data-onde="${esc(d[0])}">Onde assistir</a><i class="brk brk2"></i><a class="cmb" href="${fhash(d[0])}" aria-label="Resenhas">💬</a><button type="button" class="shb" data-share="${esc(d[0])}" aria-label="Compartilhar este filme">📤</button></div><p class="pcfsig" aria-hidden="true"><b>Pipoca com Feijão</b> · pipocacomfeijao.com.br</p>`; // 13/12/2026 (André): assinatura do site também no filme sorteado
   pickEl.hidden = false;
 }
 showPick();
@@ -3122,7 +3135,7 @@ function trAjTxt(f) {
   if (a.k === 'emocao') return 'Troquei a emoção e busquei uma premissa diferente da do 1º.';
   if (a.k === 'livre' || a.k === 'chat') return a.entendi && a.entendi.length ? `Encontrei pelo que você contou: ${a.entendi.join(' · ')}.` : 'Encontrei um título na linha do que você contou, sem repetir o 1º.';
   if (a.k === 'contraste') return 'Escolhi um contraste com os dois primeiros, para a maratona ter início, meio e virada.';
-  if (a.k === 'filtros') return a.exato ? 'Este filme reúne as três características que você escolheu.' : 'Nenhum filme reunia as três características ao mesmo tempo: este chega mais perto, com duas delas.';
+  if (a.k === 'filtros') return a.exato ? 'Este filme reúne as três características que você escolheu.' : ''; // 14/12/2026 (André): sem falar em "duas delas"
   return '';
 }
 // 12/12/2026 (diretrizes visuais da Maratona): o 1º ingresso revelado no modal da trilha aparece no CARD ORIGINAL do filme,
@@ -3301,9 +3314,9 @@ let READY_OK; const READY = new Promise((r) => (READY_OK = r));
   // 13/12/2026 (André): com o id da conta já no início, os ingressos guardados no aparelho aparecem na moldura na hora
   // (antes a moldura ficava vazia por alguns segundos, até a sessão carregar)
   ME = me; SESSION = { access_token: '', user: { id: uid, email: me.email } };
-  // Cópia do catálogo guardada no aparelho: só serve se já tiver todos os campos atuais (25, com o aviso de conteúdo pesado);
+  // Cópia do catálogo guardada no aparelho: só serve se já tiver todos os campos atuais (26, com o Oscar; 14/12/2026);
   // cópia antiga é descartada e o catálogo vem do servidor (10/12/2026).
-  if (FULL()) { const cat = LS.get('fdc:cat', null); if (Array.isArray(cat) && cat.length && !(Array.isArray(cat[0]) && cat[0].length >= 25)) { try { localStorage.removeItem('fdc:cat'); } catch (e) {} } else if (Array.isArray(cat) && cat.length) { D = cat; CACHED_CAT = true; try { initFilters(); } catch (e) {} } }
+  if (FULL()) { const cat = LS.get('fdc:cat', null); if (Array.isArray(cat) && cat.length && !(Array.isArray(cat[0]) && cat[0].length >= 26)) { try { localStorage.removeItem('fdc:cat'); } catch (e) {} } else if (Array.isArray(cat) && cat.length) { D = cat; CACHED_CAT = true; try { initFilters(); } catch (e) {} } }
 })();
 (async () => {
   setMode();
