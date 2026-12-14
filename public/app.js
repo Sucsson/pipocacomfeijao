@@ -2186,23 +2186,54 @@ async function pfImagem(R, fmt, o = {}) {
   const pk = o.prem || R.premK[0] || 'E', cor = (PREM[pk] || PREM.E)[0], PRM = pfOpts('prem');
   const mix = (hex, a) => { const n = parseInt(hex.slice(1), 16); return `rgba(${n >> 16},${(n >> 8) & 255},${n & 255},${a})`; };
   x.fillStyle = BG; x.fillRect(0, 0, W, H);
-  const M = 70, CW = W - M * 2, top0 = fmt === 'story' ? 190 : 60, CH = H - top0 * 2, BAND = fmt === 'story' ? 330 : 270;
+  const M = 70, CW = W - M * 2, top0 = fmt === 'story' ? 190 : 60, CH = H - top0 * 2; let BAND = fmt === 'story' ? 330 : 270;
   const rr = (X, Y, w, h, r) => { x.beginPath(); x.moveTo(X + r, Y); x.arcTo(X + w, Y, X + w, Y + h, r); x.arcTo(X + w, Y + h, X, Y + h, r); x.arcTo(X, Y + h, X, Y, r); x.arcTo(X, Y, X + w, Y, r); x.closePath(); };
-  // corpo do card + faixa da premissa (a cor invade o card e esmaece a partir do picote, como nos cards do site)
-  x.save(); x.shadowColor = 'rgba(40,6,8,.25)'; x.shadowBlur = 50; x.shadowOffsetY = 18; rr(M, top0, CW, CH, 30); x.fillStyle = CARD; x.fill(); x.restore();
-  x.save(); rr(M, top0, CW, CH, 30); x.clip();
-  let gr = x.createLinearGradient(0, top0, 0, top0 + CH); gr.addColorStop(0, mix(cor, .75)); gr.addColorStop(BAND / CH, mix(cor, .62)); gr.addColorStop(BAND / CH + .004, mix(cor, .3)); gr.addColorStop(Math.min(1, BAND / CH + .35), mix(cor, .06)); gr.addColorStop(1, mix(cor, 0));
-  x.fillStyle = gr; x.fillRect(M, top0, CW, CH);
-  const em = (PRM[pk] || '📦').split(' ')[0]; x.globalAlpha = .9; x.font = `${Math.round(BAND * .5)}px ${SAN}`; x.textAlign = 'right'; x.fillText(em, M + CW - 60, top0 + BAND * .66); x.textAlign = 'left'; x.globalAlpha = 1;
+  // 14/12/2026 (André): a faixa e o corpo seguem o MESMO desenho dos cards de filme do assinante (como em shImage):
+  // duas premissas = as duas cores em diagonal, os dois símbolos com o elo e o risco diagonal; uma = cor única e o símbolo
+  // grande; picote de bolinhas, recortes nas laterais e a cor caindo a partir do picote até ficar fraquinha embaixo.
+  const ks = [pk, ...R.premK.filter((z) => z !== pk)].filter((z) => PREM[z]).slice(0, 2); if (!ks.length) ks.push('E');
+  const dupla = ks.length > 1, c1 = PREM[ks[0]][0], c2 = dupla ? PREM[ks[1]][0] : c1, kk = CW / 351;
+  BAND = (dupla ? 96 : 74) * kk + (fmt === 'story' ? 24 : 0);
+  const CARD2 = esc0 ? '#2a2622' : '#ffffff', INK2 = esc0 ? '#f3e7cf' : '#25221f', lab = (cc) => (esc0 ? shMix(cc, '#fff6e6', 0.42) : shMix(cc, '#1b1416', 0.72));
+  x.save(); x.shadowColor = 'rgba(40,6,8,.25)'; x.shadowBlur = 50; x.shadowOffsetY = 18; rr(M, top0, CW, CH, 14 * kk); x.fillStyle = CARD2; x.fill(); x.restore();
+  x.save(); rr(M, top0, CW, CH, 14 * kk); x.clip();
+  const at = (t) => (BAND + 3 * kk + t * (CH - BAND - 3 * kk)) / CH;
+  if (dupla) {
+    const g = shLin(x, M, top0, CW, CH, 102);
+    g.addColorStop(0, shMix(c1, CARD2, 0.48)); g.addColorStop(0.58, shMix(c1, CARD2, 0.40)); g.addColorStop(0.72, shMix(c2, CARD2, 0.42)); g.addColorStop(1, shMix(c2, CARD2, 0.50));
+    x.fillStyle = g; x.fillRect(M, top0, CW, CH);
+    const ov = x.createLinearGradient(0, top0, 0, top0 + CH); ov.addColorStop((BAND - kk) / CH, shRgba(CARD2, 0)); SH_FADE.forEach(([t], i2) => ov.addColorStop(at(t), shRgba(CARD2, SH_OV[i2])));
+    x.fillStyle = ov; x.fillRect(M, top0, CW, CH);
+  } else {
+    const g = x.createLinearGradient(0, top0, 0, top0 + CH); g.addColorStop(0, shRgba(c1, 0.48)); g.addColorStop((BAND - kk) / CH, shRgba(c1, 0.48)); SH_FADE.forEach(([t, a]) => g.addColorStop(at(t), shRgba(c1, a)));
+    x.fillStyle = g; x.fillRect(M, top0, CW, CH);
+  }
+  { x.save(); x.beginPath(); x.rect(M, top0, CW, BAND); x.clip(); const rx = CW * 0.9, ry = BAND * 1.7; x.translate(M + CW, top0); x.scale(1, ry / rx);
+    const r = x.createRadialGradient(0, 0, 0, 0, 0, rx); r.addColorStop(0, shRgba(c2, 0.42)); r.addColorStop(0.65, shRgba(c2, 0.1)); r.addColorStop(1, shRgba(c2, 0)); x.fillStyle = r; x.fillRect(-rx, 0, rx, rx); x.restore(); }
+  if (dupla) { const g = shLin(x, M, top0, CW, BAND, 102), L = g.L, f = (px) => Math.min(1, Math.max(0, (L - px * kk) / L));
+    g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(f(59), 'rgba(0,0,0,0)'); g.addColorStop(f(58), shRgba(c1, 0.55)); g.addColorStop(f(56.5), shRgba(c2, 0.55)); g.addColorStop(f(55.5), 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(0,0,0,0)');
+    x.fillStyle = g; x.fillRect(M, top0, CW, BAND); }
+  { const svgIc = (p2, cc) => shImg(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="512" height="512"><style>.ln{fill:none;stroke:${shMix(cc, INK2, 0.85)};stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}.fl{fill:${shRgba(cc, 0.22)}}.ac{fill:${shMix(cc, INK2, 0.85)}}</style>${ICON[p2]}</svg>`);
+    if (dupla) {
+      const [a, b2, elo] = await Promise.all([svgIc(ks[0], c1), svgIc(ks[1], c2), shImg(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 28 18" width="280" height="180"><circle cx="10" cy="9" r="6.5" fill="none" stroke-width="2.6" stroke="${c1}"/><circle cx="18" cy="9" r="6.5" fill="none" stroke-width="2.6" stroke="${c2}"/></svg>`)]);
+      if (a) x.drawImage(a, M + 241.6 * kk, top0 + 7 * kk, 34 * kk, 34 * kk);
+      if (elo) x.drawImage(elo, M + 279.6 * kk, top0 + 17.45 * kk, 20.4 * kk, 13.1 * kk);
+      if (b2) x.drawImage(b2, M + 302 * kk, top0 + 7 * kk, 34 * kk, 34 * kk);
+    } else { const im = await svgIc(ks[0], c1); if (im) { const sz = 59 * kk; x.save(); x.translate(M + 309 * kk, top0 + 38 * kk); x.rotate(-4 * Math.PI / 180); x.drawImage(im, -sz / 2, -sz / 2, sz, sz); x.restore(); } }
+  }
+  // picote de bolinhas (na cor do fundo) a 3,5 px da borda da faixa
+  { const pyy = top0 + BAND - 3.5 * kk, ring = shMix(esc0 ? '#1c1917' : '#F7F3EA', '#000000', 0.7);
+    x.fillStyle = 'rgba(0,0,0,.07)'; x.fillRect(M + 14 * kk, pyy + 0.25 * kk, CW - 28 * kk, 0.6 * kk);
+    for (let q = M + 18 * kk; q < M + CW - 14 * kk; q += 8 * kk) { x.beginPath(); x.arc(q, pyy, 2.6 * kk, 0, 7); x.fillStyle = 'rgba(0,0,0,.10)'; x.fill(); x.beginPath(); x.arc(q, pyy, 1.9 * kk, 0, 7); x.fillStyle = ring; x.fill(); x.beginPath(); x.arc(q, pyy, 1.55 * kk, 0, 7); x.fillStyle = BG; x.fill(); } }
   x.restore();
-  // chanfros e picote
-  const py = top0 + BAND; x.fillStyle = BG; x.beginPath(); x.arc(M, py, 24, 0, 7); x.fill(); x.beginPath(); x.arc(M + CW, py, 24, 0, 7); x.fill();
-  x.fillStyle = esc0 ? '#14110f' : mix(cor, .9); for (let k = M + 46; k < M + CW - 40; k += 20) { x.beginPath(); x.arc(k, py, 4.2, 0, 7); x.fill(); }
-  const P0 = M + 58, PW0 = CW - 116;
-  // faixa: rótulo e nomes das premissas
-  // 13/12/2026 (André): a faixa destaca as premissas (como nos cards de filme); o título vai para o lugar do nome
-  const nomes = [pk, ...R.premK.filter((z) => z !== pk)].slice(0, 2).map((z) => (PRM[z] || '').replace(/^\S+\s/, '').toUpperCase());
-  { let ny = top0 + BAND - (nomes.length > 1 ? 96 : 60); nomes.forEach((n, ix) => { let fz = ix ? 40 : 64; x.font = `800 ${fz}px ${CON}`; while (x.measureText((ix ? '+ ' : '') + n).width > CW - 330 && fz > 28) { fz -= 2; x.font = `800 ${fz}px ${CON}`; } x.fillStyle = ix ? 'rgba(255,240,215,.88)' : '#fff6e6'; x.fillText((ix ? '+ ' : '') + n, P0, ny); ny += ix ? 46 : 58; }); }
+  const py = top0 + BAND; x.fillStyle = BG; x.beginPath(); x.arc(M, py - 3.5 * kk, 9 * kk, 0, 7); x.fill(); x.beginPath(); x.arc(M + CW, py - 3.5 * kk, 9 * kk, 0, 7); x.fill();
+  const P0 = M + 13 * kk, PW0 = CW - 26 * kk;
+  // nomes das premissas na faixa (como no card: a 2ª embaixo, "+ NOME", na cor dela)
+  { const lim = CW - 130 * kk; x.textBaseline = 'alphabetic'; try { x.letterSpacing = 1.1 * kk + 'px'; } catch (e) {}
+    const fit = (t, fz) => { x.font = `800 ${fz}px ${CON}`; while (t.length > 4 && x.measureText(t).width > lim) t = t.slice(0, -2).trimEnd() + '…'; return t; };
+    if (dupla) { x.fillStyle = lab(c1); x.fillText(fit(PREM[ks[0]][1].toUpperCase(), 15 * kk), P0, py - 36.5 * kk); x.fillStyle = lab(c2); x.fillText(fit('+ ' + PREM[ks[1]][1].toUpperCase(), 13.5 * kk), P0, py - 20 * kk); }
+    else { x.fillStyle = lab(c1); x.fillText(fit(PREM[ks[0]][1].toUpperCase(), 16 * kk), P0, py - 21 * kk); }
+    try { x.letterSpacing = '0px'; } catch (e) {} }
   const fyLim = top0 + CH - 150;
   const corpo = (S, desenha) => {
     x.save(); x.translate(P0, py + 60); x.scale(S, S); const P = 0, PW = PW0 / S; let y = 0;
