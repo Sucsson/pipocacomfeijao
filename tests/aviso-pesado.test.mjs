@@ -11,7 +11,7 @@ ok(K.every((t) => T.has(t)), 'todos os títulos existem no catálogo');
 ok(Object.values(PESADO).every((v) => Array.isArray(v) && v.length >= 1 && v.length <= 4 && v.every((x) => typeof x === 'string' && x.length <= 60)), 'motivos curtos (1 a 4 por filme)');
 ok(avisoDe('A Centopéia Humana (2009)').includes('tortura') && avisoDe('Quero Ser John Malkovich (1999)') === '' && avisoDe('A Chegada (2016)') === '', 'filme pesado tem aviso; filme leve não');
 const cat = fs.readFileSync(R + '/api/catalog.js', 'utf8'), chat = fs.readFileSync(R + '/api/chat.js', 'utf8');
-ok(/avisoDe\(d\[0\]\)\]\)\)/.test(cat), 'catálogo do assinante: campo 24 = aviso');
+ok(/avisoDe\(d\[0\]\), OSCAR\[d\[0\]\] \|\| ''\]\)\)/.test(cat), 'catálogo do assinante: campo 24 = aviso (25 = Oscar)');
 ok(/'⚠️ conteúdo pesado: ' \+ avisoDe\(d\[0\]\)/.test(chat) && /nunca esconda esse aviso/.test(chat), 'chat recebe o aviso e sempre avisa ao indicar');
 const app = fs.readFileSync(P + '/app.js', 'utf8'), idx = fs.readFileSync(P + '/index.html', 'utf8');
 ok((app.match(/\$\{avisoHTML\(d\)\}/g) || []).length === 2, 'faixa no card do catálogo e no filme sorteado');
