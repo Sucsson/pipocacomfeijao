@@ -908,16 +908,9 @@ async function mfMostrar(btn) {
     const r = await api('/api/trilha', { method: 'POST', body: JSON.stringify({ resgate: 3, filtros: { p: MFIL.p, e: MFIL.e, g: MFIL.g } }) }); const j = await r.json().catch(() => ({}));
     if (r.ok && j.sel) {
       MFIL.s = 4; MFIL.n = j.sel; MFIL.ps = Array.isArray(j.ps) ? j.ps.map((x) => String(x || '').replace(/[^A-Z]/g, '').slice(0, 3)) : null; document.querySelectorAll('.mfspot').forEach((x) => x.classList.remove('mfspot')); const t = $('mftip'); if (t) t.remove();
-      // 14/12/2026 (André): a seleção deixa explícita a combinação escolhida (Premissa · Emoção · Grau de Feijão) e que os cards a têm.
-      const CH = [['📦', selPr], ['🎭', selS], ['🫘', selGf]].map(([ic, s]) => String(s.options[s.selectedIndex] ? s.options[s.selectedIndex].text : '').replace(/^[^\p{L}\d]+/u, '').trim());
-      const M = Array.isArray(j.m) && j.m.length === j.sel ? j.m : null, ex = M ? M.filter((x) => x[0] + x[1] + x[2] === 3).length : +j.exato || 0;
-      const chips = `<ul class="mfcombo" aria-label="Sua combinação">${CH.map((t, k) => `<li><i aria-hidden="true">${['📦', '🎭', '🫘'][k]}</i>${esc(t)}</li>`).join('')}</ul>`;
-      // (14/12/2026, André: sem falar em "2 de 3"; quando faltam filmes com as 3, o texto só não afirma "exatamente")
-      const fr = ex >= j.sel ? `${j.sel === 1 ? 'O filme abaixo tem' : `Todos os ${j.sel} filmes abaixo têm`} <b>exatamente esta combinação</b>:`
-        : `${j.sel === 1 ? 'O filme abaixo foi selecionado' : `Os ${j.sel} filmes abaixo foram selecionados`} para <b>esta combinação</b>:`;
-      const tem = () => '';
-      $('mfres').innerHTML = `<p class="mk">🎟️ Ingresso 03 · Filtros</p><h3>Sua seleção: escolha um card</h3><p class="mfn">${fr}</p>${chips}<p class="mfn mft">Toque em um card para revelar o seu filme.</p>`
-        + `<ul class="qcards mfgrid">${Array.from({ length: j.sel }, (_, i) => item(mfFake(i), true).replace(/^<li class="([^"]*)"(?: style="([^"]*)")?>/, (m, c, st0) => `<li class="${c} mblur" style="${st0 ? st0 + ';' : ''}--d:${i * 70}ms"><button type="button" class="mfpick" data-mfpick="${i}" aria-label="Revelar o card ${i + 1}">${tem(i)}<span class="mfrv">Revelar</span></button>`)).join('')}</ul>`
+      // 14/12/2026 (André): texto de antes, sem falar em quantas características cada filme tem
+      $('mfres').innerHTML = `<p class="mk">🎟️ Ingresso 03 · Filtros</p><h3>Sua seleção: escolha um card</h3><p class="mfn">${j.sel} ${pl(j.sel, 'filme combina', 'filmes combinam')} com o que você escolheu. Toque em um card para revelar o seu filme.</p>`
+        + `<ul class="qcards mfgrid">${Array.from({ length: j.sel }, (_, i) => item(mfFake(i), true).replace(/^<li class="([^"]*)"(?: style="([^"]*)")?>/, (m, c, st0) => `<li class="${c} mblur" style="${st0 ? st0 + ';' : ''}--d:${i * 70}ms"><button type="button" class="mfpick" data-mfpick="${i}" aria-label="Revelar o card ${i + 1}"><span>Revelar</span></button>`)).join('')}</ul>`
         + '<button type="button" class="lnk" data-mfx>Sair sem escolher</button>';
       const res = $('mfres'); try { scrollTo({ top: res.getBoundingClientRect().top + scrollY - 70, behavior: 'smooth' }); } catch (e) {}
       return;
