@@ -2647,13 +2647,13 @@ dialog.md.trilha.tramigo .mdx{position:absolute!important;z-index:6;background:#
 /* 13/12/2026 (André): título "Maratona Pipoca com Feijão" um pouco maior */
 .mara>.mk{font-size:15px!important;letter-spacing:1.8px!important;opacity:.92!important;margin-bottom:6px!important}
 /* 13/12/2026 (André, 2º ajuste): a cor começa a diminuir já na linha do picote e vai sumindo aos poucos até os botões;
-   nos botões (Bastidores, Onde assistir, Resenhas, Compartilhar) ela continua presente, mas bem fraquinha. Claro e escuro. */
-li:has(>.fa){background-image:linear-gradient(to bottom,
+   nos botões (Bastidores, Onde assistir, Resenhas, Compartilhar) ela continua presente, mas bem fraquinha. Claro e escuro. Vale também para o filme sorteado (13/12/2026). */
+li:has(>.fa),.pick:not(.lock){background-image:linear-gradient(to bottom,
   color-mix(in oklab,var(--c1) 48%,transparent) 0,color-mix(in oklab,var(--c1) 48%,transparent) calc(var(--fdT) - 1px),
   color-mix(in oklab,var(--c1) 30%,transparent) calc(var(--fdT) + 3px),color-mix(in oklab,var(--c1) 22%,transparent) calc(var(--fdT) + 60px),
   color-mix(in oklab,var(--c1) 14%,transparent) calc(var(--fdT) + 150px),color-mix(in oklab,var(--c1) 9%,transparent) 55%,
   color-mix(in oklab,var(--c1) 6%,transparent) 68%,color-mix(in oklab,var(--c1) 5%,transparent) 100%)!important}
-li:has(>.fa.dupla){background-image:linear-gradient(to bottom,transparent 0,transparent calc(var(--fdT) - 1px),
+li:has(>.fa.dupla),.pick:not(.lock):has(>.fa.dupla){background-image:linear-gradient(to bottom,transparent 0,transparent calc(var(--fdT) - 1px),
   color-mix(in oklab,var(--card) 34%,transparent) calc(var(--fdT) + 3px),color-mix(in oklab,var(--card) 50%,transparent) calc(var(--fdT) + 60px),
   color-mix(in oklab,var(--card) 68%,transparent) calc(var(--fdT) + 150px),color-mix(in oklab,var(--card) 80%,transparent) 55%,
   color-mix(in oklab,var(--card) 87%,transparent) 68%,color-mix(in oklab,var(--card) 89%,transparent) 100%),
@@ -2864,5 +2864,5 @@ li:has(>.fa.dupla){background-image:linear-gradient(to bottom,transparent 0,tran
 <p class="legal">Ao entrar, você concorda com os <a href="/termos.html" target="_blank">Termos de Uso e a Política de Privacidade</a>.</p>
 <p class="msg" id="lgMsg" role="status"></p>
 <div class="mdsp" aria-hidden="true"></div></dialog>
-<script type="module" src="/app.js?v=20261215u"></script>
+<script type="module" src="/app.js?v=20261215v"></script>
 </body></html>
