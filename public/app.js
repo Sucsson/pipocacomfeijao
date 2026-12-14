@@ -1267,7 +1267,9 @@ function shAviso(btn, msg) {
 // 11/12/2026 (André): o WhatsApp do iPhone descarta o texto (e o link) quando recebe uma imagem junto. Agora o link
 // leva à página do filme (/f/<código>, com prévia própria) e, no celular, a pessoa escolhe: enviar o link ou a imagem.
 async function shFilmLink(t) {
-  try { const j = await api('/api/carteira?so=ref&t=' + encodeURIComponent(t)).then((r) => r.json()); if (j && j.ref) { REFI = j.ref; SHREF = j.ref.link; } if (j && j.filme) return j.filme; } catch (e) {}
+  // 14/12/2026 (André): o link leva o tema de quem compartilhou (?tema=dark|light); quem recebe vê a indicação nesse tema
+  const comTema = (u) => { try { const x = new URL(u, location.origin); if (/^\/f\//.test(x.pathname)) x.searchParams.set('tema', temaAtual()); return x.toString(); } catch (e) { return u; } };
+  try { const j = await api('/api/carteira?so=ref&t=' + encodeURIComponent(t)).then((r) => r.json()); if (j && j.ref) { REFI = j.ref; SHREF = j.ref.link; } if (j && j.filme) return comTema(j.filme); } catch (e) {}
   return shLink();
 }
 function shEscolha(d, link, text, file, btn) {
