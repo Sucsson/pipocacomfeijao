@@ -71,8 +71,9 @@ ok(CP.length === 4 && CP[3].estilo === 'papo' && !$('chLog').querySelector('.che
 $('chNew').click(); await sleep(20);
 ok(/Borgman/.test($('chIn').placeholder), 'Nova conversa volta o exemplo padrão da caixa');
 ok(posts.some((x) => x.carteira && x.carteira.code === 'abcd2345') && !w.localStorage.getItem('fdc:ref') && !w.location.search.includes('ref='), 'link ?ref= é guardado, enviado após o login e limpo do endereço');
-ok(!$('walBtn').hidden && !w.document.querySelector('[data-pack]'), 'botão Carteira ao lado do e-mail e nenhum pacote à venda');
-$('walBtn').click(); await sleep(150);
+// 14/12/2026: a carteira saiu da área do usuário e fica só no chat
+ok($('walBtn').hidden && !w.document.querySelector('[data-pack]'), 'carteira fora da área do usuário e nenhum pacote à venda');
+$('chWal').click(); await sleep(150);
 const wb = $('wBody').textContent;
 ok(/16/.test(wb) && /alcançou 10 HYPAR/.test(wb) && $('wLink').value.includes('ref=xyz12345') && /créditos recebidos/.test(wb) && !/2 mensagens/.test(wb) && !/<h4>Histórico/.test(wb), 'carteira: saldo, aviso, link e amigos (sem histórico)');
 // Meu Perfil Cinematográfico (6D)
