@@ -291,7 +291,8 @@ function initFilters() {
   // Onde assistir: só plataformas com confirmação em dia (d[21]). "Sem confirmação" não vira opção: não quer dizer indisponível.
   { const cnt = {}; D.forEach((d) => plats(d).forEach((p) => (cnt[p] = (cnt[p] || 0) + 1)));
     const ks = Object.keys(cnt).sort((x, y) => cnt[y] - cnt[x] || x.localeCompare(y, 'pt')), cur = selW.value;
-    selW.innerHTML = '<option value="">▶ Onde assistir: todos</option>' + (ks.length ? `<option value="*">✓ Em alguma plataforma${NC(D.filter((d) => plats(d).length).length)}</option>` + ks.map((k) => `<option value="${esc(k)}">✓ ${esc(k)}${NC(cnt[k])}</option>`).join('') : '');
+    // 14/12/2026 (André): "Não disponível no Brasil" = filmes sem nenhuma plataforma no Brasil (podem estar em outros países)
+    selW.innerHTML = '<option value="">▶ Onde assistir: todos</option>' + (ks.length ? `<option value="*">✓ Em alguma plataforma${NC(D.filter((d) => plats(d).length).length)}</option>` + ks.map((k) => `<option value="${esc(k)}">✓ ${esc(k)}${NC(cnt[k])}</option>`).join('') + `<option value="!br">🌍 Não disponível no Brasil${NC(D.filter((d) => !plats(d).length).length)}</option>` : '');
     selW.value = [...selW.options].some((o) => o.value === cur) ? cur : ''; }
   { const cnt = {}; D.forEach((d) => ctry(d).forEach((c) => (cnt[c] = (cnt[c] || 0) + 1)));
     const ks = Object.keys(cnt).filter((k) => k !== 'Não identificado').sort((x, y) => x.localeCompare(y, 'pt'));
@@ -334,7 +335,7 @@ function ok(d, t) {
   if (selPr.value && !(d[13] || '').includes(selPr.value)) return false;
   if (selGf.value && !gfFaixa(d, selGf.value)) return false;
   if (selC.value && !conts(d).includes(selC.value)) return false;
-  if (selW.value && !(selW.value === '*' ? plats(d).length : plats(d).includes(selW.value))) return false;
+  if (selW.value && !(selW.value === '*' ? plats(d).length : selW.value === '!br' ? !plats(d).length : plats(d).includes(selW.value))) return false;
   const nv = selN.value, r = d[9];
   if (nv === 'none' && r != null) return false;
   if (nv && nv !== 'none') { if (r == null) return false; const lim = +nv; if (lim > 0 ? r < lim : r >= -lim) return false; }
