@@ -2902,9 +2902,9 @@ list.addEventListener('input', (e) => { if (e.target.closest('.rvx')) cInput(e, 
 // ---------- trilha "Sétima Arte": 7 perguntas, 7 benefícios e a 1ª indicação em um ingresso ----------
 // As letras de cada resposta são as mesmas de functions/_trilha.js (é o servidor que escolhe o filme).
 const TQ = [
-  { k: 'Sensação', q: 'Que sensação você quer levar do filme?', multi: 2, dica: 'Escolha até 2', o: [['r', '😂', 'Dar boas risadas'], ['e', '🥹', 'Me emocionar'], ['b', '🤯', 'Ficar de boca aberta'], ['p', '🧠', 'Pensar na vida'], ['a', '💘', 'Me apaixonar'], ['g', '😬', 'Roer as unhas']],
+  { k: 'Sensação', q: 'Que sensação você quer levar do filme?', multi: 4, dica: 'Escolha até 4', o: [['r', '😂', 'Dar boas risadas'], ['e', '🥹', 'Me emocionar'], ['b', '🤯', 'Ficar de boca aberta'], ['p', '🧠', 'Pensar na vida'], ['a', '💘', 'Me apaixonar'], ['g', '😬', 'Roer as unhas']],
     br: (l) => `${l}. Anotado.`, b: { k: 'Descoberta personalizada', h: 'Começamos pelo que você quer sentir.', p: 'Chega de perder tempo navegando entre catálogos sem conseguir decidir. Aqui, a indicação parte do seu gosto, das suas sensações e do que você espera do filme.' } },
-  { k: 'A ideia', q: 'Que tipo de ideia te fisga?', o: [['E', '📦', 'E se…?', 'uma pergunta improvável vira filme'], ['T', '⏳', 'Tempo fora de ordem'], ['R', '🚪', 'Realidades alternativas'], ['M', '⛵', 'Mundos imaginários'], ['I', '🎭', 'Jogos de identidade'], ['X', '🎈', 'O impossível acontece'], ['S', '🧪', 'Experimentos psicológicos'], ['*', '🎲', 'Me surpreenda']],
+  { k: 'A ideia', q: 'Que tipo de ideia te fisga?', multi: 7, so: '*', dica: 'Marque quantas quiser', o: [['E', '📦', 'E se…?', 'uma pergunta improvável vira filme'], ['T', '⏳', 'Tempo fora de ordem'], ['R', '🚪', 'Realidades alternativas'], ['M', '⛵', 'Mundos imaginários'], ['I', '🎭', 'Jogos de identidade'], ['X', '🎈', 'O impossível acontece'], ['S', '🧪', 'Experimentos psicológicos'], ['*', '🎲', 'Me surpreenda']],
     br: (l) => (l === 'Me surpreenda' ? 'Surpresa é com a gente.' : `${l}: ótima escolha.`), b: { k: 'Curadoria fora do óbvio', h: 'É exatamente isso que a gente garimpa.', p: 'Nossa curadoria vai além dos filmes populares para encontrar histórias que talvez nunca aparecessem na sua busca convencional.', v: '<span>📦 mais de 500 filmes</span> · <span>🌍 mais de 40 países</span> · <span>🧭 9 tipos de premissa</span>' } },
   // 11/12/2026 (briefing, seção 3): convencional × experimental, pelo Grau de Feijão (antes: "Quanta tensão você topa hoje?")
   { k: 'Grau de Feijão', q: 'Qual Grau de Feijão você quer hoje?', dica: 'Quanto maior o Grau de Feijão, mais fora do comum', o: [['c', '🥄', 'Grau de Feijão baixo', 'algo mais perto do que você conhece'], ['e', '🫘', 'Na medida', 'um pouco fora do comum'], ['x', '🌶️', 'Grau de Feijão alto', 'o mais estranho possível']],
@@ -2944,7 +2944,7 @@ function trParse(a) {
 const TRV = (a) => !!trParse(a);
 const trJoin = () => TR.a.join('-');
 let TR = { i: 0, ph: 'q', a: [] };
-const trLabel = (i) => [...(TR.a[i] || '')].map((c) => (TQ[i].o.find((x) => x[0] === c) || [])[2]).filter(Boolean).join(i === 3 ? ', ' : ' e ');
+const trLabel = (i) => { const l = [...(TR.a[i] || '')].map((c) => (TQ[i].o.find((x) => x[0] === c) || [])[2]).filter(Boolean); return i === 3 ? l.join(', ') : l.length > 1 ? l.slice(0, -1).join(', ') + ' e ' + l[l.length - 1] : l.join(''); };
 function trProgress() {
   const done = TR.ph === 'q' ? TR.i : TR.i + 1, all = ['mail', 'previa', 'plat', 'resgate', 'sent', 'load', 'open', 'ticket', 'err', 'load2'].includes(TR.ph);
   if (TR.ph === 'amigo') { $('trProg').innerHTML = ''; $('trBack').classList.add('off'); return; } // filme compartilhado: a trilha ainda não começou
@@ -2959,7 +2959,7 @@ function trDraw() {
   if (TR.ph === 'q') {
     const novo = TR.qv !== TR.i + ':' + TR.ph; h = `<div class="trqz${novo ? ' novo' : ''}" data-q="${TR.i}"><p class="trk"><span class="trclap" aria-hidden="true"></span>Pergunta ${TR.i + 1} de 7 · ${esc(Q.k)}</p>${trEixos()}${TR.i ? `<p class="trmic">${TRMIC[TR.i]}</p>` : ''}${TR.i === 0 ? '<p class="trbr">O cinema é a sétima arte. Sua descoberta começa com sete perguntas.</p>' : ''}<h3 class="trq">${esc(Q.q)}</h3>${Q.dica ? `<p class="trdica">${esc(Q.dica)}</p>` : ''}<div class="tro">`
       + Q.o.map(([c, e, l, sm], k) => `<button type="button" data-a="${c}" style="--i:${k}" aria-pressed="${(TR.a[TR.i] || '').includes(c)}"><span class="e" aria-hidden="true">${e}</span><span class="tl">${esc(l)}${sm ? `<small>${esc(sm)}</small>` : ''}${TR.i === 2 ? trFeij(c) : ''}</span><i class="tck" aria-hidden="true">✓</i></button>`).join('') + '</div>'
-      + `<button type="button" class="trgo" data-cont${TR.a[TR.i] ? '' : ' disabled'}>Continuar ›${Q.multi && TR.a[TR.i] && Q.multi < 5 ? ` <small class="trcnt">${TR.a[TR.i].length} de ${Q.multi}</small>` : ''}</button>` + '</div>';
+      + `<button type="button" class="trgo" data-cont${TR.a[TR.i] ? '' : ' disabled'}>Continuar ›</button>` + '</div>';
   } else if (TR.ph === 'b') {
     const B = Q.b;
     // 13/12/2026 (André): tela entre perguntas modernizada: a resposta "carimbada" em chips, o benefício como um ingresso

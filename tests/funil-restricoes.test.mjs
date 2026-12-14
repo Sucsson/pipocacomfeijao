@@ -1,5 +1,5 @@
 // 11/12/2026 (briefing do funil): pergunta 4 da trilha virou "Tem algo que você prefere evitar?" (várias respostas)
-// e a pergunta 1 aceita até 2 sensações. Respostas antigas (7 letras) continuam valendo.
+// e a pergunta 1 aceita até 4 sensações (até 2 antes de 14/12/2026); a 2 (ideia), quantas quiser. Respostas antigas (7 letras) continuam valendo.
 import fs from 'fs';
 import { JSDOM } from 'jsdom';
 const ROOT = new URL('..', import.meta.url).pathname.replace(/\/$/, '');
@@ -11,9 +11,10 @@ const FICHAS = (await import(ROOT + '/functions/_fichas.js')).default;
 ok(JSON.stringify(T.validAnswers('re-T-e-tv-c-x-m')) === JSON.stringify(['re', 'T', 'e', 'tv', 'c', 'x', 'm']), 'formato novo: uma parte por pergunta');
 ok(JSON.stringify(T.validAnswers('er-T-e-vt-c-x-m')) === JSON.stringify(['re', 'T', 'e', 'tv', 'c', 'x', 'm']), 'ordem das letras não importa');
 ok(T.validAnswers('eTmfxoc')[3] === 'tv' && T.validAnswers('eTmdxoc')[3] === 'n' && T.validAnswers('eTldxoc')[3] === 't' && T.validAnswers('eTldxoc')[2] === 'e', 'resposta antiga: "em família" vira evitar sustos e violência; "leve" vira evitar sustos; tensão vira "na medida"');
-ok(!T.validAnswers('rep-T-l-n-c-x-m'), 'pergunta 1: no máximo 2 sensações');
+ok(T.validAnswers('repg-T-l-n-c-x-m') && !T.validAnswers('repga-T-l-n-c-x-m'), 'pergunta 1: no máximo 4 sensações (14/12/2026)');
+ok(T.validAnswers('r-ETRMIXS-l-n-c-x-m') && !T.validAnswers('r-E*-l-n-c-x-m'), 'pergunta 2: todas as ideias juntas; "Me surpreenda" sozinho (14/12/2026)');
 ok(!T.validAnswers('r-T-l-nt-c-x-m'), '"Topo tudo" não combina com outras restrições');
-ok(!T.validAnswers('r-TE-l-n-c-x-m'), 'as outras perguntas têm uma resposta só');
+ok(!T.validAnswers('r-T-ce-n-c-x-m'), 'as outras perguntas têm uma resposta só');
 ok(T.validAnswers('r-T-l-tvlho-c-x-m'), 'pode evitar as 5 coisas ao mesmo tempo');
 
 const has = (d, g) => d[8].split(', ').includes(g);
@@ -57,13 +58,21 @@ try { w.eval(app); } catch (e) { console.log('erro ao carregar:', e.message); }
 await sleep(500);
 d.querySelector('[data-trilha]').click(); await sleep(30);
 const b = d.getElementById('trBody'), A = (k) => b.querySelector(`[data-a="${k}"]`), click = async (el) => { el.click(); await sleep(10); };
-ok(/Escolha até 2/.test(b.textContent) && b.querySelector('[data-cont]').disabled, 'pergunta 1: "Escolha até 2" e Continuar só depois de escolher');
+ok(/Escolha até 4/.test(b.textContent) && b.querySelector('[data-cont]').disabled && !b.querySelector('.trcnt'), 'pergunta 1: "Escolha até 4", sem contador no botão, e Continuar só depois de escolher');
 await click(A('r')); await click(A('e'));
 ok(A('r').getAttribute('aria-pressed') === 'true' && A('e').getAttribute('aria-pressed') === 'true' && !b.querySelector('[data-cont]').disabled, 'marca duas sensações');
-await click(A('p'));
-ok(A('r').getAttribute('aria-pressed') === 'false' && A('p').getAttribute('aria-pressed') === 'true', 'a terceira troca a mais antiga (continua no máximo 2)');
+await click(A('p')); await click(A('g'));
+ok(['r', 'e', 'p', 'g'].every((k) => A(k).getAttribute('aria-pressed') === 'true'), 'marca quatro sensações');
+await click(A('b'));
+ok(A('r').getAttribute('aria-pressed') === 'false' && A('b').getAttribute('aria-pressed') === 'true', 'a quinta troca a mais antiga (continua no máximo 4)');
 await click(b.querySelector('[data-cont]')); await click(b.querySelector('[data-next]'));
-await click(A('E')); await click(b.querySelector('[data-next]'));
+ok(/Marque quantas quiser/.test(b.textContent), 'pergunta 2: várias ideias');
+await click(A('T')); await click(A('*'));
+ok(A('*').getAttribute('aria-pressed') === 'true' && A('T').getAttribute('aria-pressed') === 'false', '"Me surpreenda" desmarca as outras ideias');
+for (const k of ['E', 'T', 'R', 'M', 'I', 'X', 'S']) await click(A(k));
+ok(['E', 'T', 'R', 'M', 'I', 'X', 'S'].every((k) => A(k).getAttribute('aria-pressed') === 'true') && A('*').getAttribute('aria-pressed') === 'false', 'dá para marcar todas as ideias');
+for (const k of ['T', 'R', 'M', 'I', 'X', 'S']) await click(A(k));
+await click(b.querySelector('[data-cont]')); await click(b.querySelector('[data-next]'));
 if (process.env.SNAP) { await sleep(400); fs.writeFileSync(process.env.SNAP + '-feijao.html', dom.serialize()); }
 await click(A('e')); await click(b.querySelector('[data-next]'));
 ok(/Tem algo que você prefere evitar\?/.test(b.textContent) && /Marque quantas quiser/.test(b.textContent), 'pergunta 4: o que evitar, com várias respostas');
@@ -76,8 +85,8 @@ await click(A('o')); if (process.env.SNAP) fs.writeFileSync(process.env.SNAP + '
 for (const k of ['x', 'x', 'm']) { await click(A(k)); await click(b.querySelector('[data-next]')); }
 await sleep(1200);
 const sv = JSON.parse(w.localStorage.getItem('fdc:trilha') || '{}'); // 11/12/2026: sem prévia, as respostas ficam guardadas até o e-mail
-ok(sv.a === 'ep-E-e-vo-x-x-m', 'respostas no formato novo (' + sv.a + ')');
-ok(/Violência pesada, Filmes antigos/.test(b.textContent) && /Me emocionar e Pensar na vida/.test(b.textContent), 'resumo antes do e-mail mostra as duas sensações e as restrições');
+ok(sv.a === 'ebpg-E-e-vo-x-x-m', 'respostas no formato novo (' + sv.a + ')');
+ok(/Violência pesada, Filmes antigos/.test(b.textContent) && /Me emocionar, Ficar de boca aberta, Pensar na vida e Roer as unhas/.test(b.textContent), 'resumo antes do e-mail mostra as quatro sensações e as restrições');
 const A2 = fs.readFileSync(ROOT + '/public/app.js', 'utf8');
 ok(!/q: 'Com quem você vai assistir\?'/.test(A2), 'pergunta "Com quem você vai assistir?" saiu');
 console.log(f ? `${f} falharam` : 'todos ok'); process.exit(f ? 1 : 0);
