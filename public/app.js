@@ -254,7 +254,12 @@ async function loadFavs() {
 }
 
 // ---------- catálogo: filtros ----------
-const list = $('list'), q = $('q'), selP = $('pais'), selA = $('ano'), selG = $('grp'), selV = $('vis'), selGe = $('gen'), selN = $('nota'), selC = $('cont'), selDu = $('dur'), selS = $('sent'), selPr = $('prem'), selGf = $('feij'), selO = $('orig'), selW = $('onde'), selCi = $('cind');
+const list = $('list'), q = $('q'), selP = $('pais'), selA = $('ano'), selG = $('grp'), selV = $('vis'), selGe = $('gen'), selN = $('nota'), selC = $('cont'), selDu = $('dur'), selS = $('sent'), selPr = $('prem'), selGf = $('feij'), selO = $('orig'), selW = $('onde'), selCi = $('cind'), selRe = $('real');
+// 14/12/2026 (André): filtro avançado "Baseados em fatos reais" (casos, experimentos e histórias reais que inspiraram o filme).
+// Ao incluir um filme baseado em fatos reais no acervo, acrescente o título aqui.
+const FATOS = new Set(['Close-Up (1990)', 'A Experiência (2001)', 'A Onda (2008)', 'Gêmeos – Mórbida Semelhança (1988)', 'Te Peguei! (2018)',
+  'Valsa com Bashir (2008)', 'Branco Sai, Preto Fica (2014)', 'Os Homens que Encaravam Cabras (2009)', 'Ilha das Flores (1989)',
+  'Kumiko, a Caçadora de Tesouros (2014)', 'Histórias de Cozinha (2003)', 'Mary e Max: Uma Amizade Diferente (2009)']);
 const CONT = { 'EUA': 'América do Norte', 'Canadá': 'América do Norte', 'México': 'América do Norte', 'Brasil': 'América do Sul', 'Argentina': 'América do Sul', 'Chile': 'América do Sul', 'Uruguai': 'América do Sul', 'Paraguai': 'América do Sul', 'Colômbia': 'América do Sul', 'Peru': 'América do Sul', 'Japão': 'Ásia', 'Coreia do Sul': 'Ásia', 'Hong Kong': 'Ásia', 'China': 'Ásia', 'Índia': 'Ásia', 'Taiwan': 'Ásia', 'Tailândia': 'Ásia', 'Irã': 'Ásia', 'Austrália': 'Oceania', 'Israel': 'Ásia', 'Nova Zelândia': 'Oceania' };
 const ctry = (d) => d[5].split(', ');
 const conts = (d) => [...new Set(ctry(d).filter((c) => c !== 'Não identificado').map((c) => CONT[c] || 'Europa'))];
@@ -308,6 +313,7 @@ function initFilters() {
   for (const o of selS.options) { if (!o.dataset.l) o.dataset.l = o.textContent; o.textContent = o.dataset.l + (o.value ? NC(D.filter((d) => (d[12] || '').includes(o.value)).length) : ''); }
   for (const o of selGf.options) { if (!o.dataset.l) o.dataset.l = o.textContent; o.textContent = o.dataset.l + (o.value ? NC(D.filter((d) => gfFaixa(d, o.value)).length) : ''); }
   for (const o of selPr.options) { if (!o.dataset.l) o.dataset.l = o.textContent; o.textContent = o.dataset.l + (o.value ? NC(D.filter((d) => (d[13] || '').includes(o.value)).length) : ''); }
+  for (const o of selRe.options) { if (!o.dataset.l) o.dataset.l = o.textContent; o.textContent = o.dataset.l + (o.value ? NC(D.filter((d) => FATOS.has(d[0])).length) : ''); }
   for (const o of selO.options) { if (!o.dataset.l) o.dataset.l = o.textContent; o.textContent = o.dataset.l + (o.value ? NC(D.filter((d) => d[18]).length) : ''); }
   for (const o of selV.options) if (o.value === 'novo') { if (!o.dataset.l) o.dataset.l = o.textContent; o.textContent = o.dataset.l + NC(D.filter(isNew).length); }
   { const L = { '': 'Com e sem 18+', sem18: 'Sem filmes 18+', '18': 'Só filmes 18+' };
@@ -323,6 +329,7 @@ function ok(d, t) {
   if (v === 'fav') { if (!FAV.has(d[0])) return false; }
   if (v === 'novo' && !isNew(d)) return false;
   if (selO.value === 'lit' && !d[18]) return false;
+  if (selRe.value && !FATOS.has(d[0])) return false;
   if (tab === 'aval' && !x && !KEEP.has(d[0])) return false;
   if (tab === 'aval' && AVF && x !== AVF && !KEEP.has(d[0])) return false;
   if (tab === 'fav' && !FAV.has(d[0])) return false;
@@ -463,7 +470,7 @@ const onTab = (e) => { const b = e.target.closest('[data-tab]'); if (!b) return;
 $('stats').addEventListener('click', onTab); $('sstats').addEventListener('click', onTab);
 $('avf').addEventListener('click', (e) => { const b = e.target.closest('[data-avf]'); if (!b) return; AVF = b.dataset.avf; KEEP.clear(); render(); });
 // Filtros avançados: abre e fecha; mostra quantos estão em uso
-const MORE = [selC, selP, selA, selGe, selDu, selCi, selN, selV, selO, selG];
+const MORE = [selC, selP, selA, selGe, selDu, selCi, selN, selV, selO, selRe, selG];
 function moreCount() { const n = MORE.filter((x) => x !== selG && x.value).length + (selG.value && selG.value !== 'fonte' ? 1 : 0); $('moreN').textContent = n ? n : ''; $('moreN').hidden = !n; }
 $('more').addEventListener('click', () => { const box = $('fmore'), open = box.hidden; box.hidden = !open; $('more').setAttribute('aria-expanded', open); });
 // Ao rolar e os cards do topo sumirem, a faixa compacta aparece na barra fixa.
@@ -474,13 +481,13 @@ $('more').addEventListener('click', () => { const box = $('fmore'), open = box.h
     const nv = stuck ? fundo < FOLGA : fundo < -FOLGA; // só gruda depois de passar FOLGA px; só solta ao voltar FOLGA px além
     if (nv !== stuck) { stuck = nv; document.body.classList.toggle('stuck', stuck); } };
   addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(check); }, { passive: true }); addEventListener('resize', check); check(); }
-const FILT = [selPr, selS, selGf, selP, selA, selV, selGe, selN, selC, selW, selDu, selCi, selO];
+const FILT = [selPr, selS, selGf, selP, selA, selV, selGe, selN, selC, selW, selDu, selCi, selO, selRe];
 function showClr() { $('clr').hidden = !(q.value.trim() || FILT.some((x) => x.value)); moreCount(); }
 function clearFilters() { q.value = ''; FILT.forEach((x) => { x.value = ''; }); render(); }
 // Busca e filtros (Fase 2 do painel): a busca conta quando a pessoa para de digitar; o filtro, quando escolhe um valor.
 let QT = 0;
 q.addEventListener('input', () => { render(); clearTimeout(QT); QT = setTimeout(() => { const v = q.value.trim(); if (v.length >= 2) track('busca', 0, v); }, 1500); });
-[selPr, selS, selGf, selP, selA, selG, selV, selGe, selN, selC, selW, selDu, selCi, selO].forEach((x) => x.addEventListener('change', () => { render(); if (x.value) track('filtro', 0, (x.id || 'filtro') + '=' + x.value); }));
+[selPr, selS, selGf, selP, selA, selG, selV, selGe, selN, selC, selW, selDu, selCi, selO, selRe].forEach((x) => x.addEventListener('change', () => { render(); if (x.value) track('filtro', 0, (x.id || 'filtro') + '=' + x.value); }));
 $('clr').addEventListener('click', clearFilters);
 list.addEventListener('click', (e) => { if (e.target.closest('[data-clear]')) clearFilters(); if (e.target.closest('[data-novos]')) { selV.value = 'novo'; KEEP.clear(); render(); list.scrollIntoView({ block: 'start' }); } });
 // botão de voltar ao topo
@@ -1916,6 +1923,17 @@ async function openChat() {
     t = setTimeout(() => { fab.classList.toggle('rolando', fim()); }, 900); }, { passive: true });
 })();
 // Esconder o chat da tela: um "×" no botão do chat; escondido, fica só uma abinha 💬 na lateral para trazer de volta.
+// 14/12/2026 (André): botão na área do usuário para ocultar o chat (o curador do canto some e a tela fica mais limpa
+// durante a navegação). Fica guardado no aparelho; tocar de novo mostra o chat. Não afeta a Maratona (o chat dela abre sozinho).
+var CHTOG_SYNC = null;
+(function chatTog() {
+  const b = $('chTog'); if (!b) return;
+  const on = () => !!LS.get('pcf:chatoculto', false);
+  const sync = () => { const o = on(); document.body.classList.toggle('chatoff', o); b.setAttribute('aria-pressed', String(o)); b.classList.toggle('off', o);
+    const t = o ? 'Mostrar o chat' : 'Ocultar o chat'; b.setAttribute('aria-label', t); b.title = t; b.hidden = !SESSION || !CH.on; };
+  b.addEventListener('click', () => { LS.set('pcf:chatoculto', !on()); sync(); });
+  sync(); CHTOG_SYNC = sync;
+})();
 (function chatHide() {
   const fab = $('chatFab'), hb = $('chatHide'), sb2 = $('chatShow');
   // 08/12/2026 (pedido do André): no celular o chat fica SEMPRE na forma pequena (o mascote no canto); tocar já abre o chat
@@ -3227,6 +3245,7 @@ $('trBack').addEventListener('click', () => {
 });
 
 function setMode() {
+  try { if (CHTOG_SYNC) CHTOG_SYNC(); } catch (e) {} // 14/12/2026: botão de ocultar o chat aparece ao entrar
   document.body.classList.remove('pre'); // estado de login já aplicado (ver script no início do index.html)
   const full = FULL();
   document.body.classList.toggle('guest', !full);
