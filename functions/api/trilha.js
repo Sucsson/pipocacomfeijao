@@ -213,7 +213,8 @@ async function resgateFiltros(env, user, body, ans, st, devolve) {
   if (!cand.length) return json({ error: 'indisponivel' }, 503);
   const exato = cand.filter((x) => x.n === 3).length;
   // só a quantidade e a faixa de premissas de cada card (a mesma que o card mostra depois de revelado): nenhum título antes da escolha
-  if (body.escolha == null) return json({ sel: cand.length, exato, ps: cand.map((x) => cur(x.d[0])[1] || f.p) });
+  // 14/12/2026 (André): m = o que cada card tem da combinação escolhida [premissa, emoção, grau] (1/0), para o card dizer se tem as 3
+  if (body.escolha == null) return json({ sel: cand.length, exato, ps: cand.map((x) => cur(x.d[0])[1] || f.p), m: cand.map((x) => [x.mp ? 1 : 0, x.me ? 1 : 0, x.mg ? 1 : 0]) });
   const i = Number(body.escolha);
   if (!Number.isInteger(i) || i < 0 || i >= cand.length) return json({ error: 'escolha' }, 400);
   const x = cand[i];
