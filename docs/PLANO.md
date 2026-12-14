@@ -827,3 +827,4 @@ A Maratona (jornada dos 3 ingressos) é só o mecanismo de aquisição, coleta d
 - 14/12/2026 (André): botão "🪙 Carteira" dentro do chat (Consulte o PCF), ao lado do saldo de créditos (#chWal, abre a mesma carteira; some no chat da Maratona e para quem não tem carteira). app.js?v=20261216vw.
 - 14/12/2026 (André): a carteira saiu da área do usuário (#walBtn fica sempre escondido) e fica só no chat, ao lado do saldo (#chWal, aparece para quem tem carteira: WAL_OK). app.js?v=20261216vwx.
 - 14/12/2026 (André): selo "✨ Sorteio personalizado" do card sorteado um pouco mais alto (alinhado ao meio do curador, não ao pé).
+- 14/12/2026 (André): "Hoje você vai assistir…" subiu um pouco no card do sorteio personalizado (.pgrow com margem negativa), deixando o espaço do selo até o título simétrico.
