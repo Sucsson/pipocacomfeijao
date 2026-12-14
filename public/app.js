@@ -1103,81 +1103,161 @@ const shImg = (svg) => new Promise((ok) => { const im = new Image(); im.onload =
 // mistura de cores em sRGB (aproxima o color-mix do CSS do card)
 const shMix = (a, b, t) => { const h = (x) => [1, 3, 5].map((i) => parseInt(x.slice(i, i + 2), 16)); const A = h(a), B = h(b); return 'rgb(' + A.map((v, i) => Math.round(v * t + B[i] * (1 - t))).join(',') + ')'; };
 function shRound(c, x, y, w, h, r) { c.beginPath(); c.roundRect ? c.roundRect(x, y, w, h, r) : c.rect(x, y, w, h); }
-// 11/12/2026: a imagem reproduz o card do filme sorteado (tema escuro), sem os botões, centralizado num fundo para stories.
 let SH_LAST = null;
-async function shImage(d) {
-  const W = 1080, H = 1920, S = 2.55, cv = document.createElement('canvas'); cv.width = W; cv.height = H; const c = cv.getContext('2d');
-  const CARD = '#fffaf2', INK = '#2b1611', SOFT = '#6e5a4c', PAGE = '#fdf8ee', // 13/12/2026 (André): no padrão do site (tema claro)
+// 14/12/2026 (André): a imagem é o MESMO card do site, no tema em que a pessoa está (claro ou escuro): faixa da premissa
+// (com as duas cores, os dois símbolos e o elo quando há duas premissas), picote de bolinhas, cor caindo a partir do picote
+// até ficar fraquinha embaixo, título, título original + Grau de Feijão, sinopse, dados, adaptação literária e a assinatura
+// do site no pé do card. Sem os botões. Medidas tiradas do card do site (351 px de largura) e ampliadas.
+const shRgba = (x, a) => { const h = (i) => parseInt(x.slice(i, i + 2), 16); return `rgba(${h(1)},${h(3)},${h(5)},${a})`; };
+// gradiente linear com ângulo do CSS (ex.: 102deg) dentro de um retângulo
+function shLin(c, x, y, w, h, deg) {
+  const a = deg * Math.PI / 180, dx = Math.sin(a), dy = -Math.cos(a), L = Math.abs(w * dx) + Math.abs(h * dy), cx = x + w / 2, cy = y + h / 2;
+  const g = c.createLinearGradient(cx - dx * L / 2, cy - dy * L / 2, cx + dx * L / 2, cy + dy * L / 2); g.L = L; return g;
+}
+// curva do fade do card do site (cor da premissa sobre o card), em fração do corpo abaixo do picote: 30% → 5%
+const SH_FADE = [[0, 0.30], [0.17, 0.22], [0.42, 0.14], [0.62, 0.09], [0.8, 0.06], [1, 0.05]], SH_OV = [0.34, 0.5, 0.68, 0.8, 0.87, 0.89]; // SH_OV: duas premissas (cobertura da cor do card)
+async function shImage(d, op = {}) {
+  const dark = op.tema ? op.tema === 'dark' : temaAtual() === 'dark';
+  const W = 1080, H = 1920, CW = 1000, k = CW / 351, S = 2.5, cv = document.createElement('canvas'); cv.width = W; cv.height = H; const c = cv.getContext('2d');
+  const CARD = dark ? '#2a2622' : '#ffffff', INK = dark ? '#f3e7cf' : '#25221f', SOFT = dark ? '#b9ad9c' : '#6b6157', PAGE = dark ? '#1c1a17' : '#f7efe0',
     SERIF = 'Fraunces,Georgia,serif', COND = '"Barlow Condensed","Arial Narrow",sans-serif';
-  try { await Promise.all(['600 60px Fraunces', '500 60px Fraunces', '800 40px "Barlow Condensed"', '700 40px "Barlow Condensed"', '400 40px Inter', 'italic 500 40px Inter', 'italic 800 40px "Barlow Condensed"'].map((f) => document.fonts.load(f))); } catch (e) {}
-  const ps = premOf(d); if (!ps.length) ps.push('E'); const c1 = PREM[ps[0]][0];
+  try { await Promise.all(['600 60px Fraunces', '500 60px Fraunces', '800 40px "Barlow Condensed"', '700 40px "Barlow Condensed"', '400 40px Inter', '600 40px Inter', 'italic 500 40px Inter', 'italic 800 40px "Barlow Condensed"'].map((f) => document.fonts.load(f))); } catch (e) {}
+  const ps = premOf(d); if (!ps.length) ps.push('E');
+  const dupla = !!(ps[1] && ps[1] !== ps[0] && PREM[ps[1]]), c1 = PREM[ps[0]][0], c2 = dupla ? PREM[ps[1]][0] : c1;
   const ls = (v) => { try { c.letterSpacing = v; } catch (e) {} };
-  const CW = 400 * S, X = (W - CW) / 2, P = 16 * S, TW = CW - 2 * P;
+  const X = (W - CW) / 2, P = 13 * k, TW = CW - 2 * P, FA = (dupla ? 96 : 74) * k;
+  const lab = (cc) => (dark ? shMix(cc, '#fff6e6', 0.42) : shMix(cc, '#1b1416', 0.72)); // .fa .fwhy
   // mede o conteúdo para centralizar o card
   const title = base(d[0]), orig = d[10] && !sameT(title, d[10]) ? d[10] : '';
-  c.font = `600 ${26 * S}px ${SERIF}`; const tl = shWrap(c, title + (d[4] ? ` (${d[4]})` : ''), TW, 3);
-  c.font = `400 ${15 * S}px Inter,sans-serif`; const sl = d[7] ? shWrap(c, d[7], TW, 7) : [];
-  c.font = `400 ${13 * S}px Inter,sans-serif`; const ml = shWrap(c, meta(d).replace(/ /g, ' '), TW, 2);
+  const TS = 17 * k, LH = 17 * 1.28 * k;
+  c.font = `600 ${TS}px ${SERIF}`; const tl = shWrap(c, title + (d[4] ? ` (${d[4]})` : ''), TW, 3);
+  c.font = `400 ${14 * k}px Inter,sans-serif`; const sl = d[7] ? shWrap(c, d[7], TW, 7) : [];
+  c.font = `400 ${13 * k}px Inter,sans-serif`; const ml = shWrap(c, meta(d).replace(/ /g, ' '), TW, 2);
   const gr = +d[22] || 0, hasG = gr >= 1 && gr <= 10;
-  const FA = 110 * S, LH = 30 * S;
-  const CH = FA + 14 * S + 16 * S + 6 * S + tl.length * LH + (orig || hasG ? 38 * S : 0) + (sl.length ? 10 * S + sl.length * 21.75 * S + 6 * S : 0) + ml.length * 19.5 * S + 18 * S;
-  const FOOT = 180, Y = Math.max(60, (H - FOOT - CH) / 2 - 40); // 11/12/2026 (André): card e assinatura juntos, centralizados, longe da barra de resposta do Instagram
+  const lit = Array.isArray(d[18]) && d[18][1] ? d[18] : null, LTAG = '📚 Adaptação literária';
+  let litL = [], tagW = 0;
+  if (lit) {
+    c.font = `600 ${12 * k}px Inter,sans-serif`; tagW = c.measureText(LTAG).width + 14 * k;
+    const tk = [...`Baseado ${LITP[lit[0]] || 'no livro'}`.split(/\s+/).map((w) => [w, 0]), ...String(lit[1]).split(/\s+/).map((w) => [w, 1]), ...`, de ${lit[2]}`.split(/\s+/).filter(Boolean).map((w) => [w, 0])];
+    const fnt = (it) => `${it ? 'italic ' : ''}400 ${13 * k}px Inter,sans-serif`, wd = (w, it) => { c.font = fnt(it); return c.measureText(w).width; };
+    c.font = fnt(0); const sp = c.measureText(' ').width; let line = [], lw = 0;
+    for (const [w, it] of tk) { const ww = wd(w, it), lim = litL.length ? TW : TW - tagW - 6 * k, glue = w === ',' || w.startsWith(','), add = (line.length && !glue ? sp : 0) + ww;
+      if (line.length && lw + add > lim) { litL.push(line); line = [[w, it, 0]]; lw = ww; } else { line.push([w, it, line.length && !glue ? sp : 0]); lw += add; } }
+    if (line.length) litL.push(line); if (litL.length > 4) litL.length = 4;
+  }
+  const SY = 14 * 1.45 * k, MY = 19.5 * k, LY = 13 * 1.4 * k, AY = 12.5 * 1.35 * k;
+  let avL = []; if (d[24]) { c.font = `400 ${12.5 * k}px Inter,sans-serif`; avL = shWrap(c, '⚠️ Conteúdo pesado: ' + d[24], TW - 18 * k, 3); }
+  const CH = FA + 22 * k + tl.length * LH + (orig || hasG ? 30 * k : 0) + (sl.length ? 8 * k + sl.length * SY : 0) + 8 * k + ml.length * MY
+    + (avL.length ? 10 * k + avL.length * AY + 10 * k : 0) + (lit ? 10 * k + Math.max(1, litL.length) * LY + 4 * k : 0) + 18 * k + 14 * k + 14 * k;
+  const FOOT = 140, Y = Math.max(60, (H - FOOT - CH) / 2 - 30);
   SH_LAST = { X, Y, CW, CH }; // posição do card (usada por scripts/og-imagens.py para a prévia do link)
-  // fundo
-  const bg = c.createRadialGradient(W / 2, Y + CH / 2, 100, W / 2, Y + CH / 2, 1300); bg.addColorStop(0, PAGE); bg.addColorStop(1, '#f1e4cb'); c.fillStyle = bg; c.fillRect(0, 0, W, H);
-  // card
-  c.save(); c.shadowColor = 'rgba(90,50,20,.22)'; c.shadowBlur = 34 * S; c.shadowOffsetY = 12 * S; shRound(c, X, Y, CW, CH, 10 * S); c.fillStyle = CARD; c.fill(); c.restore();
-  c.save(); shRound(c, X, Y, CW, CH, 10 * S); c.clip();
-  { const bd = c.createLinearGradient(0, Y + FA, 0, Y + CH); bd.addColorStop(0, shMix(c1, CARD, 0.2)); bd.addColorStop(1, CARD); c.fillStyle = bd; c.fillRect(X, Y + FA, CW, CH - FA); }
-  // faixa da premissa
-  const g = c.createRadialGradient(X + CW, Y, 0, X + CW, Y, CW * 1.1); g.addColorStop(0, shMix(c1, CARD, 0.62)); g.addColorStop(0.55, shMix(c1, CARD, 0.45)); g.addColorStop(1, shMix(c1, CARD, 0.36));
-  c.fillStyle = g; c.fillRect(X, Y, CW, FA);
-  const ink = shMix(c1, INK, 0.75), fill = shMix(c1, CARD, 0.4);
-  const im = await shImg(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="512" height="512"><style>.ln{fill:none;stroke:${ink};stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}.fl{fill:${fill}}.ac{fill:${ink}}</style>${ICON[ps[0]]}</svg>`);
-  const h = hsh(d[0]), tilt = (h % 13) - 6;
-  if (im) { const sz = 84 * S; c.save(); c.translate(X + CW - 60 * S - sz / 2, Y + FA / 2); c.rotate(tilt * Math.PI / 180); c.drawImage(im, -sz / 2, -sz / 2, sz, sz); c.restore(); }
-  c.fillStyle = shMix(c1, INK, 0.7); c.font = `800 ${17 * S}px ${COND}`; ls(1.2 * S + 'px'); c.textBaseline = 'alphabetic';
-  // 13/12/2026 (André): como no site, a segunda premissa aparece embaixo ("+ NOME"), na cor dela
-  const p2 = ps[1] && PREM[ps[1]] ? PREM[ps[1]] : null, lb = shWrap(c, PREM[ps[0]][1].toUpperCase(), CW - 170 * S, p2 ? 1 : 2), off = p2 ? 1 : 0;
-  lb.forEach((l, i) => c.fillText(l, X + P, Y + FA - 12 * S - (lb.length - 1 - i + off) * 19.5 * S));
-  if (p2) { c.fillStyle = shMix(p2[0], INK, 0.7); let t2 = '+ ' + p2[1].toUpperCase(); while (t2.length > 4 && c.measureText(t2).width > CW - 170 * S) t2 = t2.slice(0, -2).trimEnd() + '…'; c.fillText(t2, X + P, Y + FA - 12 * S); }
+  // fundo da página
+  const bg = c.createRadialGradient(W / 2, Y + CH / 2, 100, W / 2, Y + CH / 2, 1300);
+  bg.addColorStop(0, dark ? '#26211c' : '#fdf8ee'); bg.addColorStop(1, dark ? '#121012' : '#f1e4cb'); c.fillStyle = bg; c.fillRect(0, 0, W, H);
+  // sombra + corpo do card
+  c.save(); c.shadowColor = dark ? 'rgba(0,0,0,.55)' : 'rgba(90,50,20,.22)'; c.shadowBlur = 34 * S; c.shadowOffsetY = 12 * S; shRound(c, X, Y, CW, CH, 14 * k); c.fillStyle = CARD; c.fill(); c.restore();
+  c.save(); shRound(c, X, Y, CW, CH, 14 * k); c.clip();
+  if (dupla) {
+    // as duas cores em diagonal (102deg) por todo o card; do picote para baixo, a cor do card cobre aos poucos (34% → 89%)
+    const g = shLin(c, X, Y, CW, CH, 102);
+    g.addColorStop(0, shMix(c1, CARD, 0.48)); g.addColorStop(0.58, shMix(c1, CARD, 0.40)); g.addColorStop(0.72, shMix(c2, CARD, 0.42)); g.addColorStop(1, shMix(c2, CARD, 0.50));
+    c.fillStyle = g; c.fillRect(X, Y, CW, CH);
+    const ov = c.createLinearGradient(0, Y, 0, Y + CH), at = (t) => (FA + 3 * k + t * (CH - FA - 3 * k)) / CH;
+    ov.addColorStop((FA - k) / CH, shRgba(CARD, 0)); SH_FADE.forEach(([t], i) => ov.addColorStop(at(t), shRgba(CARD, SH_OV[i])));
+    c.fillStyle = ov; c.fillRect(X, Y, CW, CH);
+  } else {
+    // uma cor: 48% na faixa; do picote para baixo cai de 30% até 5% no pé
+    const g = c.createLinearGradient(0, Y, 0, Y + CH), at = (t) => (FA + 3 * k + t * (CH - FA - 3 * k)) / CH;
+    g.addColorStop(0, shRgba(c1, 0.48)); g.addColorStop((FA - k) / CH, shRgba(c1, 0.48)); SH_FADE.forEach(([t, a]) => g.addColorStop(at(t), shRgba(c1, a)));
+    c.fillStyle = g; c.fillRect(X, Y, CW, CH);
+  }
+  // brilho da faixa (radial no canto de cima à direita, na cor da 2ª premissa)
+  { c.save(); c.beginPath(); c.rect(X, Y, CW, FA); c.clip(); const rx = CW * 0.9, ry = FA * 1.7; c.translate(X + CW, Y); c.scale(1, ry / rx);
+    const r = c.createRadialGradient(0, 0, 0, 0, 0, rx); r.addColorStop(0, shRgba(c2, 0.42)); r.addColorStop(0.65, shRgba(c2, 0.1)); r.addColorStop(1, shRgba(c2, 0)); c.fillStyle = r; c.fillRect(-rx, 0, rx, rx); c.restore(); }
+  if (dupla) { // risco diagonal que separa as duas cores na faixa
+    const g = shLin(c, X, Y, CW, FA, 102), L = g.L, f = (px) => Math.min(1, Math.max(0, (L - px * k) / L));
+    g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(f(59), 'rgba(0,0,0,0)'); g.addColorStop(f(58), shRgba(c1, 0.55)); g.addColorStop(f(56.5), shRgba(c2, 0.55)); g.addColorStop(f(55.5), 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(0,0,0,0)');
+    c.fillStyle = g; c.fillRect(X, Y, CW, FA);
+  }
+  // símbolos da premissa
+  const svgIc = (p, cc) => shImg(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="512" height="512"><style>.ln{fill:none;stroke:${shMix(cc, INK, 0.85)};stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}.fl{fill:${shRgba(cc, 0.22)}}.ac{fill:${shMix(cc, INK, 0.85)}}</style>${ICON[p]}</svg>`);
+  if (dupla) {
+    const [a, b2, elo] = await Promise.all([svgIc(ps[0], c1), svgIc(ps[1], c2), shImg(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 28 18" width="280" height="180"><circle cx="10" cy="9" r="6.5" fill="none" stroke-width="2.6" stroke="${c1}"/><circle cx="18" cy="9" r="6.5" fill="none" stroke-width="2.6" stroke="${c2}"/></svg>`)]);
+    if (a) c.drawImage(a, X + 241.6 * k, Y + 7 * k, 34 * k, 34 * k);
+    if (elo) c.drawImage(elo, X + 279.6 * k, Y + 17.45 * k, 20.4 * k, 13.1 * k);
+    if (b2) c.drawImage(b2, X + 302 * k, Y + 7 * k, 34 * k, 34 * k);
+  } else {
+    const h = hsh(d[0]), tilt = (h % 13) - 6, dx = ((h >>> 5) % 15) - 7, dy = ((h >>> 9) % 9) - 4, sc = (92 + ((h >>> 13) % 17)) / 100;
+    const im = await svgIc(ps[0], c1);
+    if (im) { const sz = 59 * k; c.save(); c.translate(X + (309 + dx) * k, Y + (38 + dy) * k); c.rotate(tilt * Math.PI / 180); c.scale(sc, sc); c.drawImage(im, -sz / 2, -sz / 2, sz, sz); c.restore(); }
+  }
+  // nome da premissa (e a segunda embaixo, "+ NOME", na cor dela)
+  c.textBaseline = 'alphabetic';
+  if (dupla) {
+    c.font = `800 ${15 * k}px ${COND}`; ls(1.1 * k + 'px'); c.fillStyle = lab(c1); let t1 = PREM[ps[0]][1].toUpperCase(); while (t1.length > 4 && c.measureText(t1).width > 220 * k) t1 = t1.slice(0, -2).trimEnd() + '…'; c.fillText(t1, X + P, Y + 59.5 * k);
+    c.font = `800 ${13.5 * k}px ${COND}`; c.fillStyle = lab(c2); let t2 = '+ ' + PREM[ps[1]][1].toUpperCase(); while (t2.length > 4 && c.measureText(t2).width > 220 * k) t2 = t2.slice(0, -2).trimEnd() + '…'; c.fillText(t2, X + P, Y + 76 * k);
+  } else {
+    c.font = `800 ${16 * k}px ${COND}`; ls(1.1 * k + 'px'); c.fillStyle = lab(c1); const lb = shWrap(c, PREM[ps[0]][1].toUpperCase(), CW - 110 * k, 2);
+    lb.forEach((l, i) => c.fillText(l, X + P, Y + 53 * k - (lb.length - 1 - i) * 18.4 * k));
+  }
   ls('0px');
-  c.strokeStyle = shMix(INK, CARD, 0.22); c.lineWidth = 2 * S; c.setLineDash([6 * S, 5 * S]); c.beginPath(); c.moveTo(X, Y + FA); c.lineTo(X + CW, Y + FA); c.stroke(); c.setLineDash([]);
-  // recortes de ingresso nas laterais (meio círculo, como no card)
-  c.fillStyle = PAGE; [X, X + CW].forEach((x) => { c.beginPath(); c.arc(x, Y + FA, 9 * S, 0, Math.PI * 2); c.fill(); });
+  // picote de bolinhas (8 px entre elas) e os recortes de ingresso nas laterais
+  { const py = Y + FA - 3.5 * k, ring = shMix(PAGE, '#000000', 0.7);
+    c.fillStyle = 'rgba(0,0,0,.07)'; c.fillRect(X + 14 * k, py + 0.25 * k, CW - 28 * k, 0.6 * k);
+    for (let x = X + 14 * k + 4 * k; x < X + CW - 14 * k; x += 8 * k) {
+      c.beginPath(); c.arc(x, py, 2.6 * k, 0, Math.PI * 2); c.fillStyle = 'rgba(0,0,0,.10)'; c.fill();
+      c.beginPath(); c.arc(x, py, 1.9 * k, 0, Math.PI * 2); c.fillStyle = ring; c.fill();
+      c.beginPath(); c.arc(x, py, 1.55 * k, 0, Math.PI * 2); c.fillStyle = PAGE; c.fill(); }
+  }
   c.restore();
-  let y = Y + FA + 14 * S + 13 * S;
-  c.fillStyle = '#a93424'; c.font = `800 ${13 * S}px ${COND}`; ls(1.6 * S + 'px'); c.fillText('UMA INDICAÇÃO DO PIPOCA COM FEIJÃO', X + P, y); ls('0px');
-  y += 9 * S;
+  c.fillStyle = PAGE; [X, X + CW].forEach((x) => { c.beginPath(); c.arc(x, Y + FA - 3.5 * k, 9 * k, 0, Math.PI * 2); c.fill(); });
+  // título (ano mais leve)
+  let y = Y + FA + 22 * k;
   tl.forEach((l) => { y += LH; const m = d[4] ? l.lastIndexOf(` (${d[4]})`) : -1;
-    if (m >= 0 && m + (` (${d[4]})`).length === l.length) { c.font = `600 ${26 * S}px ${SERIF}`; c.fillStyle = INK; const a = l.slice(0, m); c.fillText(a, X + P, y); const w = c.measureText(a + ' ').width; c.font = `500 ${26 * S}px ${SERIF}`; c.globalAlpha = 0.75; c.fillText(`(${d[4]})`, X + P + w, y); c.globalAlpha = 1; }
-    else { c.font = `600 ${26 * S}px ${SERIF}`; c.fillStyle = INK; c.fillText(l, X + P, y); } });
-  // 13/12/2026 (André): como no card do site, título original à esquerda e Grau de Feijão à direita, na mesma linha (sem moldura)
-  let gRow = 0;
-  if (orig || hasG) { y += 34 * S; gRow = y; }
-  if (hasG) {
-    c.font = `700 ${26 * S}px ${COND}`; const nw = c.measureText(String(gr)).width; c.font = `700 ${13 * S}px ${COND}`; const dw = c.measureText('/10').width;
-    const gw = 24 * S + 6 * S + nw + dw + 8 * S + 10 * 8.5 * S, gx = orig ? X + CW - P - gw : X + P;
-    const bn = await shImg(BEAN.replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" width="200" height="240" ')); if (bn) c.drawImage(bn, gx, gRow - 23 * S, 22 * S, 27 * S);
-    const nx = gx + 28 * S; c.fillStyle = INK; c.font = `700 ${26 * S}px ${COND}`; c.fillText(String(gr), nx, gRow); c.font = `700 ${13 * S}px ${COND}`; c.fillText('/10', nx + nw + 1 * S, gRow);
-    const bx = nx + nw + dw + 10 * S, by = gRow - 9 * S, bodyAt = shMix(c1, CARD, 0.2 * (1 - (gRow - Y - FA) / (CH - FA)));
-    for (let i = 0; i < 10; i++) { c.save(); c.translate(bx + i * 8.5 * S, by); c.rotate(-16 * Math.PI / 180); c.beginPath(); c.ellipse(0, 0, 3.4 * S, 4.9 * S, 0, 0, Math.PI * 2); c.fillStyle = i < gr ? '#e0a526' : '#ddcdb0'; c.fill(); c.beginPath(); c.arc(4.4 * S, 0, 3.3 * S, 0, Math.PI * 2); c.fillStyle = bodyAt; c.fill(); c.restore(); }
-    if (orig) { c.font = `italic 500 ${14.5 * S}px Inter,sans-serif`; c.fillStyle = SOFT; let o = orig, lim = gx - X - P - 10 * S; while (o.length > 4 && c.measureText(o).width > lim) o = o.slice(0, -2).trimEnd() + '…'; c.fillText(o, X + P, gRow - 4 * S); }
-  } else if (orig) { c.font = `italic 500 ${14.5 * S}px Inter,sans-serif`; c.fillStyle = SOFT; let o = orig; while (o.length > 4 && c.measureText(o).width > TW) o = o.slice(0, -2).trimEnd() + '…'; c.fillText(o, X + P, gRow - 4 * S); } // título original longo termina em reticências
-  y += 6 * S;
-  if (sl.length) { y += 10 * S; c.font = `400 ${15 * S}px Inter,sans-serif`; c.fillStyle = INK; sl.forEach((l) => { y += 21.75 * S; c.fillText(l, X + P, y - 5 * S); }); y += 6 * S; }
-  c.font = `400 ${13 * S}px Inter,sans-serif`; c.fillStyle = SOFT; ml.forEach((l) => { y += 19.5 * S; c.fillText(l, X + P, y - 4 * S); });
-  // assinatura do site
-  // 11/12/2026 (André): a assinatura fica logo abaixo do card (antes, colada no pé da tela)
-  // sem o título da marca nem a frase (o card já diz "Uma indicação do Pipoca com Feijão"; pedido do André)
-  const FY = Y + CH - 40;
-  c.textAlign = 'center';
-  // 11/12/2026 (André): o Instagram em destaque ("Siga @pipocacomfeijao1", em selo dourado); o site vem depois, menor.
-  // selo discreto no estilo das etiquetas do card (Barlow Condensed, contorno dourado), sem competir com o card
-  c.font = `700 36px ${COND}`; ls('1.5px'); const sg = 'SIGA @PIPOCACOMFEIJAO1', sw = c.measureText(sg).width + 64, sh = 62, sx = (W - sw) / 2, sy = FY + 88;
+    if (m >= 0 && m + (` (${d[4]})`).length === l.length) { c.font = `600 ${TS}px ${SERIF}`; c.fillStyle = INK; const a = l.slice(0, m); c.fillText(a, X + P, y - 5 * k); const w = c.measureText(a + ' ').width; c.font = `500 ${TS}px ${SERIF}`; c.globalAlpha = 0.6; c.fillText(`(${d[4]})`, X + P + w, y - 5 * k); c.globalAlpha = 1; }
+    else { c.font = `600 ${TS}px ${SERIF}`; c.fillStyle = INK; c.fillText(l, X + P, y - 5 * k); } });
+  // título original à esquerda e Grau de Feijão à direita, na mesma linha
+  const fadeA = (yy) => { const t = Math.min(1, Math.max(0, (yy - Y - FA) / (CH - FA))); let a0 = SH_FADE[0]; for (const b of SH_FADE) { if (t <= b[0]) return a0[1] + (b[1] - a0[1]) * (t - a0[0]) / Math.max(1e-6, b[0] - a0[0]); a0 = b; } return 0.05; };
+  if (orig || hasG) {
+    y += 30 * k; const gRow = y - 8 * k;
+    let gx = X + P;
+    if (hasG) {
+      c.font = `700 ${22 * k}px ${COND}`; const nw = c.measureText(String(gr)).width; c.font = `700 ${11 * k}px ${COND}`; const dw = c.measureText('/10').width;
+      const gw = 20 * k + 6 * k + nw + dw + 8 * k + 10 * 7.2 * k; gx = X + CW - P - gw;
+      const bn = await shImg(BEAN.replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" width="200" height="240" ')); if (bn) c.drawImage(bn, gx, gRow - 20 * k, 19 * k, 23 * k);
+      const nx = gx + 25 * k; c.fillStyle = INK; c.font = `700 ${22 * k}px ${COND}`; c.fillText(String(gr), nx, gRow); c.font = `700 ${11 * k}px ${COND}`; c.fillText('/10', nx + nw + 1 * k, gRow);
+      const bx = nx + nw + dw + 10 * k, by = gRow - 8 * k, cutC = dupla ? shMix(c2, CARD, fadeA(gRow) * 1.6) : shMix(c1, CARD, fadeA(gRow));
+      for (let i = 0; i < 10; i++) { c.save(); c.translate(bx + i * 7.2 * k, by); c.rotate(-16 * Math.PI / 180); c.beginPath(); c.ellipse(0, 0, 2.9 * k, 4.2 * k, 0, 0, Math.PI * 2); c.fillStyle = i < gr ? '#e0a526' : (dark ? '#6b5d4c' : '#d9c7a8'); c.fill(); c.beginPath(); c.arc(3.75 * k, 0, 2.8 * k, 0, Math.PI * 2); c.fillStyle = cutC; c.fill(); c.restore(); }
+    }
+    if (orig) { c.font = `italic 400 ${14 * k}px Inter,sans-serif`; c.fillStyle = SOFT; let o = orig, lim = (hasG ? gx - X - P - 10 * k : TW); while (o.length > 4 && c.measureText(o).width > lim) o = o.slice(0, -2).trimEnd() + '…'; c.fillText(o, X + P, gRow - 2 * k); }
+  }
+  if (sl.length) { y += 8 * k; c.font = `400 ${14 * k}px Inter,sans-serif`; c.fillStyle = INK; sl.forEach((l) => { y += SY; c.fillText(l, X + P, y - 5 * k); }); }
+  if (avL.length) { // aviso de conteúdo pesado (caixa vermelha, como no site)
+    y += 10 * k; const bh = avL.length * AY + 10 * k; shRound(c, X + P, y, TW, bh, 8 * k); c.fillStyle = '#3a1416'; c.fill(); c.lineWidth = 1 * k; c.strokeStyle = '#b8323a'; c.stroke();
+    avL.forEach((l, i) => { const ly = y + 5 * k + (i + 1) * AY - 4 * k; const pre = '⚠️ Conteúdo pesado:';
+      if (!i && l.startsWith(pre)) { c.font = `700 ${12.5 * k}px Inter,sans-serif`; c.fillStyle = '#ffffff'; c.fillText(pre, X + P + 9 * k, ly); const pw = c.measureText(pre).width; c.font = `400 ${12.5 * k}px Inter,sans-serif`; c.fillStyle = '#ffd9d4'; c.fillText(l.slice(pre.length), X + P + 9 * k + pw, ly); }
+      else { c.font = `400 ${12.5 * k}px Inter,sans-serif`; c.fillStyle = '#ffd9d4'; c.fillText(l, X + P + 9 * k, ly); } });
+    y += bh;
+  }
+  y += 8 * k; c.font = `400 ${13 * k}px Inter,sans-serif`; c.fillStyle = SOFT; ml.forEach((l) => { y += MY; c.fillText(l, X + P, y - 5 * k); });
+  if (lit) { // selo azul "📚 Adaptação literária" + de onde vem
+    y += 10 * k; const ty = y + LY - 5 * k;
+    shRound(c, X + P, ty - 13.5 * k, tagW, 19 * k, 9.5 * k); c.fillStyle = dark ? '#1f2a44' : '#e8eefc'; c.fill();
+    c.font = `600 ${12 * k}px Inter,sans-serif`; c.fillStyle = dark ? '#a9c0ff' : '#22408a'; c.fillText(LTAG, X + P + 7 * k, ty);
+    c.font = `400 ${13 * k}px Inter,sans-serif`; c.fillStyle = SOFT;
+    litL.forEach((l, i) => { let lx = i ? X + P : X + P + tagW + 6 * k; l.forEach(([w, it, g]) => { lx += g; c.font = `${it ? 'italic ' : ''}400 ${13 * k}px Inter,sans-serif`; c.fillText(w, lx, ty + i * LY); lx += c.measureText(w).width; }); });
+    y += Math.max(1, litL.length) * LY + 4 * k;
+  }
+  // assinatura do site no pé do card (como no site)
+  { y += 18 * k; c.textAlign = 'left'; c.font = `800 ${11 * k}px ${COND}`; ls(1.4 * k + 'px'); const a = 'PIPOCA COM FEIJÃO'; const aw = c.measureText(a).width; ls('0px');
+    c.font = `600 ${11 * k}px Inter,sans-serif`; ls(0.4 * k + 'px'); const b = ' · pipocacomfeijao.com.br', bw = c.measureText(b).width; ls('0px');
+    const sx = X + (CW - aw - bw) / 2; c.font = `800 ${11 * k}px ${COND}`; ls(1.4 * k + 'px'); c.fillStyle = dark ? 'rgba(255,215,106,.5)' : 'rgba(122,13,30,.55)'; c.fillText(a, sx, y); ls('0px');
+    c.font = `600 ${11 * k}px Inter,sans-serif`; ls(0.4 * k + 'px'); c.fillStyle = dark ? 'rgba(255,233,184,.38)' : 'rgba(90,20,10,.42)'; c.fillText(b, sx + aw, y); ls('0px'); }
+  // abaixo do card: o Instagram em selo dourado
+  const FY = Y + CH; c.textAlign = 'center';
+  c.font = `700 36px ${COND}`; ls('1.5px'); const sg = 'SIGA @PIPOCACOMFEIJAO1', sw = c.measureText(sg).width + 64, sh = 62, sx = (W - sw) / 2, sy = FY + 48;
   shRound(c, sx, sy, sw, sh, sh / 2); c.fillStyle = 'rgba(201,154,28,.10)'; c.fill(); c.lineWidth = 2; c.strokeStyle = '#c99a1c'; c.stroke();
-  c.fillStyle = '#8a3a24'; c.fillText(sg, W / 2, sy + 43); ls('0px');
-  c.font = '500 28px Inter,sans-serif'; c.fillStyle = SOFT; c.fillText('pipocacomfeijao.com.br', W / 2, sy + sh + 48); c.textAlign = 'left';
+  c.fillStyle = dark ? '#ffd76a' : '#8a3a24'; c.fillText(sg, W / 2, sy + 43); ls('0px'); c.textAlign = 'left';
   return new Promise((ok) => cv.toBlob((b) => ok(b), 'image/png'));
 }
 function shAviso(btn, msg) {
