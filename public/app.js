@@ -1928,9 +1928,11 @@ const sugBtn = (q, curto) => `<button type="button" data-q="${esc(q)}"${/…$/.t
 function chSugDraw() {
   const S = (CH.sug && CH.sug.length ? CH.sug : SUGF), H = S.slice(1); if (CHCAT < 1 || CHCAT >= S.length) CHCAT = 1;
   // 14/12/2026 (André): 2 colunas (pontos de partida + conversar sem indicação) e o "Me surpreenda!" amarelo embaixo, largo
-  $('chQs').innerHTML = S[0][1].slice(0, 3).map((q) => sugBtn(q, true)).join('')
-    + (FREECHAT() ? '' : '<button type="button" class="chpapo" data-papo>🎙️ Só conversar, sem indicação<small>1 crédito por mensagem</small></button>') // 13/12/2026 (André): conversar já na tela inicial
-    + '<button type="button" class="surp" data-surp>🎲 Me surpreenda!</button>';
+  // 14/12/2026 (André, 3º ajuste): o destaque amarelo embaixo é o "Só conversar, sem indicação"; o "Me surpreenda!" entra na grade
+  // (na conta grátis, sem o modo conversa, o "Me surpreenda!" continua sendo o destaque)
+  const pap = !FREECHAT();
+  $('chQs').innerHTML = (pap ? '<button type="button" class="surp2" data-surp>🎲 Me surpreenda!</button>' : '') + S[0][1].slice(0, 3).map((q) => sugBtn(q, true)).join('')
+    + (pap ? '<button type="button" class="chpapo" data-papo>🎙️ Só conversar, sem indicação<small>1 crédito por mensagem</small></button>' : '<button type="button" class="surp" data-surp>🎲 Me surpreenda!</button>');
   $('chMore').hidden = !H.length;
   $('chCats').innerHTML = H.map(([t], i) => `<button type="button" role="tab" aria-selected="${i + 1 === CHCAT}" class="${i + 1 === CHCAT ? 'on' : ''}" data-cat="${i + 1}">${esc(t)}</button>`).join('');
   $('chHq').innerHTML = H.length ? S[CHCAT][1].map(sugBtn).join('') : '';
