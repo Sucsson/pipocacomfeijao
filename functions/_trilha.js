@@ -9,8 +9,8 @@ import { grauPublico } from './_grau.js';
 import { vodPublic } from './_vod.js';
 
 export const Q = [
-  'rebpag',     // 1. sensação (até 2): r rir · e se emocionar · b boca aberta · p pensar na vida · a se apaixonar · g roer as unhas
-  'ETRMIXS*',   // 2. tipo de ideia (premissas do catálogo) · * me surpreenda
+  'rebpag',     // 1. sensação (até 4): r rir · e se emocionar · b boca aberta · p pensar na vida · a se apaixonar · g roer as unhas
+  'ETRMIXS*',   // 2. tipo de ideia (várias; premissas do catálogo) · * me surpreenda (sozinho)
   'cex',        // 3. quanto feijão (convencional × experimental, pelo Grau de Feijão): c pouco · e na medida · x muito
   'tvlhon',     // 4. o que evitar (várias): t sustos e terror · v violência pesada · l ritmo lento · h animação · o antes de 1970 · n topo tudo
   'cmnx',       // 5. época: c antes de 2000 · m 2000–2015 · n 2016 em diante · x tanto faz
@@ -21,7 +21,8 @@ export const Q = [
 // Respostas antigas (7 letras, 4ª em sdaf) continuam valendo: "em família" vira evitar sustos e violência; as outras, "topo tudo".
 // A pergunta 3 era "Quanta tensão você topa hoje?" (l leve · m um pouco · f pode pegar pesado): vira "na medida";
 // "leve" passa a evitar sustos e terror (a tensão agora fica na pergunta 4).
-export const MULTI = { 0: 2, 3: 5 }; // perguntas com mais de uma resposta: posição -> máximo
+export const MULTI = { 0: 4, 1: 7, 3: 5 }; // 14/12/2026: sensação até 4 (antes 2) e ideia quantas quiser (antes 1)
+//  // perguntas com mais de uma resposta: posição -> máximo
 const LEGADO4 = { s: 'n', d: 'n', a: 'n', f: 'tv' };
 function legado3(parts) {
   if (!'lmf'.includes(parts[2])) return parts;
@@ -42,6 +43,7 @@ export function validAnswers(a) {
     const p = parts[i], max = MULTI[i] || 1;
     if (!p || p.length > max || new Set(p).size !== p.length || ![...p].every((ch) => Q[i].includes(ch))) return null;
     if (i === 3 && p.includes('n') && p.length > 1) return null; // "topo tudo" não combina com outras
+    if (i === 1 && p.includes('*') && p.length > 1) return null; // "me surpreenda" também não
     parts[i] = [...p].sort((x, y) => Q[i].indexOf(x) - Q[i].indexOf(y)).join('');
   }
   return parts;
@@ -69,8 +71,9 @@ export function score(d, ans) {
   if (evita.includes('o') && y && y < 1970) return { s: -99, why };
   if (evita.includes('l') && /^(muito )?lento|^calmo|contemplativ|arrastad/.test(fi.ri || '')) s -= 8;
   const sens = [...sen].filter((x) => c[0].includes(x));
-  if (sens.length) { s += 6 + (sens.length > 1 ? 4 : 0); why.push('para ' + sens.map((x) => SENT[x]).join(' e ')); }
-  if (ide !== '*' && c[1].includes(ide)) { s += 5; why.push('premissa ' + PREM[ide]); }
+  if (sens.length) { s += 6 + (sens.length > 1 ? 4 : 0); why.push('para ' + sens.slice(0, 2).map((x) => SENT[x]).join(' e ')); }
+  const ides = ide === '*' ? [] : [...ide].filter((x) => c[1].includes(x));
+  if (ides.length) { s += 5; why.push('premissa ' + PREM[ides[0]]); }
   // Quanto feijão (pergunta 3): pelo Grau de Feijão publicado (1–10; sem grau, neutro).
   const gr = grauPublico(d[0]) || 0;
   if (gr) {
@@ -270,7 +273,7 @@ export function trilhaTexto(ans) {
   const a = validAnswers(ans); if (!a) return '';
   const [sen, ide, fe, ev, era, ori, tempo] = a, L = [];
   L.push('quer ' + [...sen].map((x) => SENT[x]).join(' e '));
-  if (ide !== '*') L.push('premissa que fisga: ' + PREM[ide]); else L.push('premissa: topa ser surpreendida');
+  if (ide !== '*') L.push('premissa que fisga: ' + [...ide].map((x) => PREM[x]).join(', ')); else L.push('premissa: topa ser surpreendida');
   L.push('Grau de Feijão: ' + T_FEIJAO[fe]);
   L.push(ev === 'n' ? 'não pediu para evitar nada' : 'prefere evitar: ' + [...ev].map((x) => T_EVITA[x]).join(', '));
   if (T_ERA[era]) L.push('época: ' + T_ERA[era]);
