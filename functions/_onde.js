@@ -515,5 +515,6 @@ export default {
   "O Ensaio (2022)": {"at":"2026-12-10","br":[{"s":"HBO Max","t":"assinatura","u":"https://www.hbomax.com/br/pt/show/609d8b4c-f0a6-4a5d-b9d3-bb0f2e207efb","src":"ChatGPT (importado pelo Painel em 10/12/2026)"}]},
   "American Vandal (2017)": {"at":"2026-12-10","br":[{"s":"Netflix","t":"assinatura","u":"https://www.netflix.com/br/title/80117545","src":"ChatGPT (importado pelo Painel em 10/12/2026)"}]},
   "Como Seria se…? (2022)": {"at":"2026-12-11","br":[{"s":"Netflix","t":"assinatura","src":"conferido pelo dono (sugestão de assinante)"}]},
-  "Interestelar (2014)": {"at":"2026-12-12","br":[{"s":"Prime Video","t":"assinatura","src":"conferido pelo dono (sugestão de assinante)"}]}
+  "Interestelar (2014)": {"at":"2026-12-12","br":[{"s":"Prime Video","t":"assinatura","src":"conferido pelo dono (sugestão de assinante)"}]},
+  "Alquimia das Almas (2022)": {"at":"2026-12-15","br":[{"s":"Netflix","t":"assinatura","src":"conferido pelo dono (sugestão de assinante)"}]}
 };

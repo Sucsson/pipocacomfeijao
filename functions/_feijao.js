@@ -512,5 +512,6 @@ export default {
   "O Ensaio (2022)": [9,9],
   "American Vandal (2017)": [7,7],
   "Como Seria se…? (2022)": [6,6],
-  "Interestelar (2014)": [7,8]
+  "Interestelar (2014)": [7,8],
+  "Alquimia das Almas (2022)": [7,6]
 };
