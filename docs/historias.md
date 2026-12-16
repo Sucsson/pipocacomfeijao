@@ -20,6 +20,13 @@ Vale junto com `docs/posicionamento.md` (o produto é a descoberta; IA nos basti
 - Sai da conta grátis: a Maratona e o que depende dela (inclusive o crédito único de recuperação de quem não assina em 5 dias). Quem não assinou fica com a /historias (1ª revelação livre, e-mail na 2ª).
 - Implementar na mesma leva da /historias.
 
+## Depois da revelação: "Mais N histórias como esta te esperam" (decisão do André, 16/12/2026, 12h22)
+- Objetivo: a revelação não pode parecer tudo o que a plataforma oferece. Logo abaixo do card revelado, mostrar os pontos relevantes do card e QUANTOS filmes do acervo têm essas características (vale como exceção à decisão de 10/12 de esconder quantidades: o total do acervo continua escondido, só "mais de 500").
+- Título: "Mais N histórias como esta te esperam", onde N = filmes com a combinação mais completa que tenha pelo menos 5 filmes, nesta ordem: premissa + emoção + Grau de Feijão alto (≥ 8) → premissa + emoção → premissa + Grau → só a premissa. A frase de apoio acompanha o critério usado ("Com a mesma premissa, a mesma emoção e Grau de Feijão alto. E isso é só uma das combinações:"). Nunca mostrar combinações com menos de 5.
+- Linhas com cada característica do card e sua contagem (cor da premissa + nome + "N filmes"): cada premissa do card e "Grau de Feijão X ou mais".
+- 3 mini-cards fechados (faixa da premissa, emoção e Grau, sem título nem imagem) e o link "Descobrir quais são" para a parte da assinatura.
+- Contagens calculadas pelo site, filme a filme, a partir do acervo (`_curadoria.js` e `_grau.js`), excluindo o próprio filme. Exemplo real em 16/12 (O Lagosta): Experimentos psicológicos 80, Amores incomuns 53, Grau 9+ 91, combinação premissa + emoção + Grau ≥ 8 = 25.
+
 ## A lógica (funil)
 Instagram (a história capta, sem dizer o filme) → link da bio (a revelação) → site (o universo de histórias) → assinatura.
 A página deve parecer continuação do vídeo, não página de vendas.
