@@ -29,7 +29,7 @@ A página deve parecer continuação do vídeo, não página de vendas.
    - texto: **No Pipoca com Feijão, você explora narrativas surpreendentes, descobre novas perspectivas e encontra filmes que talvez nunca chegassem até você.**
    - ✦ Descubra filmes a partir de suas emoções e sensações.
    - ✦ Encontre histórias por meio de premissas que despertam sua curiosidade.
-   - ✦ Saia do óbvio com o Grau de Feijão: descubra filmes que desafiam o convencional e surpreendem pela originalidade.
+   - ✦ Saia do óbvio com o Grau de Feijão: roteiros que desafiam o convencional e surpreendem pela originalidade.
    - botão **Quero descobrir mais histórias** → tela de assinatura (abaixo).
 9. Rodapé: "Critério na curadoria e caos na combinação." · Termos · Contato.
 
