@@ -26,6 +26,7 @@ Vale junto com `docs/posicionamento.md` (o produto é a descoberta; IA nos basti
 - Linhas com cada característica do card e sua contagem (cor da premissa + nome + "N filmes"): cada premissa do card e "Grau de Feijão X ou mais".
 - Tem que apelar ao visual (André): cada premissa aparece com a FAIXA REAL do card (cor, nome e símbolo, com o picote) e a contagem embaixo em destaque; o Grau de Feijão aparece com o selo real dos feijões dourados (ex.: 9/10) e a contagem.
 - (Os 3 cards desfocados e o botão "Descobrir quais são" foram RETIRADOS pelo André em 16/12, 12h35.)
+- Logo abaixo do selo do Grau de Feijão de CADA filme revelado: botão dourado "Descobrir todas as histórias" (com seta para baixo) que rola a página até a parte de pagamento (assinatura). O selo do Grau aparece sem moldura, direto sobre o cartão.
 - Contagens calculadas pelo site, filme a filme, a partir do acervo (`_curadoria.js` e `_grau.js`), excluindo o próprio filme. Exemplo real em 16/12 (O Lagosta): Experimentos psicológicos 80, Amores incomuns 53, Grau 9+ 91, combinação premissa + emoção + Grau ≥ 8 = 25.
 
 ## A lógica (funil)
