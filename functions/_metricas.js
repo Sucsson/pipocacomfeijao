@@ -33,6 +33,7 @@ export const KINDS = {
   indique_convite: 0, // 11/12/2026 (Plano do funil): viu o convite "Indique este achado" depois de um 👍 (ref = título)
   ab: 0,              // 11/12/2026: versão do teste A/B que o navegador viu (ref = "teste:A" ou "teste:B"; functions/_ab.js)
   filme_link: 0,      // 11/12/2026: alguém abriu a página de um filme compartilhado (/f/…; ref = título)
+  historias: 4,       // 16/12/2026: página /historias (ref = id da história): 0 = abriu a página (ref = id do ?v= ou 'pagina') · 1 = revelou · 2 = viu o pedido de e-mail · 3 = deixou o e-mail · 4 = tocou em assinar
 };
 // Gravados só pelo servidor (o navegador não consegue mandar).
 export const SERVER_KINDS = {
@@ -43,7 +44,7 @@ export const SERVER_KINDS = {
 export const EMAIL_KINDS = ['ativo', 'uso', 'assinar'];
 export const LOGIN_KINDS = ['ativo', 'uso'];
 // Eventos que precisam de um objeto (ref).
-export const REF_KINDS = ['bastidores', 'onde', 'busca', 'filtro', 'sorteado', 'avaliar', 'salvar', 'trilha_aval', 'compartilhar', 'filme_link', 'ab', 'indique_convite'];
+export const REF_KINDS = ['bastidores', 'onde', 'busca', 'filtro', 'sorteado', 'avaliar', 'salvar', 'trilha_aval', 'compartilhar', 'filme_link', 'ab', 'indique_convite', 'historias'];
 export const DEVICES = ['celular', 'tablet', 'computador'];
 // Tipo de aparelho pelo navegador (sem guardar o navegador em si).
 export const deviceOf = (ua = '') => /iPad|Tablet|PlayBook|Silk|(Android(?!.*Mobile))/i.test(ua) ? 'tablet'

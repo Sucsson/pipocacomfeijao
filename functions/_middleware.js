@@ -1,5 +1,6 @@
 import { PLANOS } from './_lib.js';
 import { leCodigo, paginaFilme, ogImagem } from './_filme_link.js';
+import { historia } from './_historias.js';
 // Troca de domínio (Filmes Fora da Caixa → Pipoca com Feijão).
 // Quem abrir o endereço antigo vai para o novo, no mesmo caminho (links antigos continuam funcionando).
 // As rotas /api/* do endereço antigo continuam respondendo normalmente, para não quebrar o aviso de
@@ -18,6 +19,27 @@ export function paginaAssinatura(html) {
     .replace('<meta property="og:url" content="https://pipocacomfeijao.com.br/">', '<meta property="og:url" content="https://pipocacomfeijao.com.br/assinatura">')
     .replace('</head>', `<script type="application/ld+json" id="ld-oferta">${JSON.stringify(oferta)}</script>\n</head>`);
 }
+// 16/12/2026 (docs/historias.md): /historias é a porta de entrada vinda do Instagram: o mesmo index.html, no modo "historias".
+// Com ?v=<id>, a prévia do link (WhatsApp, Instagram) mostra o título-isca e a capa daquela história, nunca o filme.
+const escA = (s) => String(s).replace(/[&<>"]/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]));
+export const HIST_DESC = 'Toda história tem um filme por trás. Um convite para sair do óbvio e descobrir histórias que vão além do esperado.';
+export function paginaHistorias(html, v) {
+  const h = v ? historia(v) : null;
+  let out = html
+    .replace(/<title>[^<]*<\/title>/, '<title>Histórias · Pipoca com Feijão</title>')
+    .replace(/<meta name="description" content="[^"]*">/, `<meta name="description" content="${HIST_DESC}">`)
+    .replace('<link rel="canonical" href="https://pipocacomfeijao.com.br/">', '<link rel="canonical" href="https://pipocacomfeijao.com.br/historias">')
+    .replace('<meta property="og:url" content="https://pipocacomfeijao.com.br/">', `<meta property="og:url" content="https://pipocacomfeijao.com.br/historias${h ? '?v=' + encodeURIComponent(h.id) : ''}">`)
+    .replace(/<meta property="og:title" content="[^"]*">/, `<meta property="og:title" content="${escA(h ? h.titulo : 'Toda história tem um filme por trás')}">`)
+    .replace(/<meta property="og:description" content="[^"]*">/, `<meta property="og:description" content="${escA(h ? 'Descubra qual filme está por trás desta história · Pipoca com Feijão' : 'Pipoca com Feijão · Critério na curadoria e caos na combinação.')}">`);
+  if (h && h.capa) out = out
+    .replace(/<meta property="og:image" content="[^"]*">/, `<meta property="og:image" content="${NEW_ORIGIN}${escA(h.capa)}">`)
+    .replace(/<meta property="og:image:width" content="[^"]*"><meta property="og:image:height" content="[^"]*">/, '')
+    .replace('<meta property="og:image:type" content="image/jpeg">', /\.webp$/i.test(h.capa) ? '<meta property="og:image:type" content="image/webp">' : '<meta property="og:image:type" content="image/jpeg">')
+    .replace(/<meta property="og:image:alt" content="[^"]*">/, `<meta property="og:image:alt" content="${escA(h.titulo)}">`);
+  return out;
+}
+export const HISTORIAS_RE = /^\/historias\/?$/;
 // 10/12/2026 (Ciclo 1): /assinatura é a página de vendas: o mesmo index.html, que entra no modo "salespage" pelo endereço.
 export const PAGINAS = /^\/assinatura\/?$/;
 export const onRequest = async ({ request, next, env }) => {
@@ -27,6 +49,12 @@ export const onRequest = async ({ request, next, env }) => {
     if (!r.ok || request.method === 'HEAD' || !/text\/html/.test(r.headers.get('content-type') || '')) return new Response(r.body, { status: r.status, headers: r.headers });
     const h = new Headers(r.headers); h.delete('content-length'); h.delete('etag');
     return new Response(paginaAssinatura(await r.text()), { status: r.status, headers: h });
+  }
+  if (HISTORIAS_RE.test(u.pathname) && !OLD.test(u.hostname) && (request.method === 'GET' || request.method === 'HEAD') && env && env.ASSETS) {
+    const r = await env.ASSETS.fetch(new Request(new URL('/', u), request));
+    if (!r.ok || request.method === 'HEAD' || !/text\/html/.test(r.headers.get('content-type') || '')) return new Response(r.body, { status: r.status, headers: r.headers });
+    const h = new Headers(r.headers); h.delete('content-length'); h.delete('etag');
+    return new Response(paginaHistorias(await r.text(), u.searchParams.get('v') || ''), { status: r.status, headers: h });
   }
   // 11/12/2026: /f/<código> = filme compartilhado por um assinante (código assinado; inválido vai para a página inicial).
   const fm = /^\/f\/([0-9a-z-]{6,30})\/?$/.exec(u.pathname);

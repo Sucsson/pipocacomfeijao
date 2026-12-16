@@ -2917,20 +2917,159 @@ body.chatoff #chatFab,body.chatoff #chatShow,body.chatoff #chatHide{display:none
  body:not(.guest):not(.visitor) header>.sgrtop .sgr{width:100%;justify-content:center;min-height:46px;padding:0 16px;font-size:14px;letter-spacing:.06em;border-width:2px}
  body:not(.guest):not(.visitor) header>.sgrtop .sgr span{font-size:16px}
 }
+
+/* 16/12/2026 (André, docs/historias.md): /historias, a porta de entrada vinda do Instagram. Uma página só:
+   topo → histórias (vídeo + "Revelar a história"; o card real do site ao lado no computador, embaixo no celular) →
+   bloco vermelho → assinatura (planos e Mercado Pago) → rodapé. Segue o tema da pessoa (claro/escuro). */
+body:not(.historias) #hs{display:none!important}
+body.historias>:not(#hs):not(dialog):not(script):not(svg){display:none!important}
+body.historias #hs{display:block!important}
+#hs [hidden]{display:none!important}
+body.historias{--hbg:light-dark(#f6efe2,#0b1a1e);--hink:light-dark(#1b2a2d,#f4ead5);--hsoft:light-dark(#4f4740,#d9cfba);--hmute:light-dark(#5d6b6d,#9fb3b5);--hpan:light-dark(#fffaf0,#13272c);--hline:light-dark(#e4d6bb,#2c4a50);--hacc:light-dark(#8a5a00,#f2c14e);background:var(--hbg)!important;background-image:none!important;color:var(--hink)}
+.hs{min-height:100svh;font:16px/1.5 Inter,system-ui,sans-serif;color:var(--hink)}
+.hsw{max-width:1120px;margin:0 auto;padding:0 20px}
+.hshd{display:flex;align-items:center;justify-content:space-between;padding:18px 0}
+.hslogo{font:italic 800 21px/1 var(--cond);letter-spacing:.6px;color:var(--hink);text-decoration:none}.hslogo span{color:light-dark(#c08a00,#f2c14e)}
+.hsent{font-weight:600;font-size:14px;color:var(--hacc);text-decoration:none;padding:12px 4px}
+.hsintro{padding:14px 0 26px}
+.hskick{margin:0 0 10px;font:700 13px var(--cond);letter-spacing:2px;text-transform:uppercase;color:var(--hacc)}
+.hst{margin:0 0 14px;font:600 clamp(36px,5.2vw,62px)/1.04 var(--serif);font-variation-settings:'opsz' 72;max-width:760px;text-wrap:balance}
+.hssub{margin:0;font-size:17px;color:var(--hsoft);max-width:620px}
+.hsload{color:var(--hmute)}
+.hsst{display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start;padding:0 0 40px}
+.hsv{flex:1 1 320px;max-width:460px;display:flex;flex-direction:column;gap:14px}
+.hslab{margin:0;display:flex;align-items:center;gap:8px;font:700 13px var(--cond);letter-spacing:1.8px;text-transform:uppercase;color:var(--hmute)}
+.hslab i{width:8px;height:8px;border-radius:50%;background:#d8402b}
+.hsmed{position:relative;aspect-ratio:3/4;border-radius:18px;overflow:hidden;background:#13272c}
+.hsmed img,.hsmed video{width:100%;height:100%;object-fit:cover;display:block}
+.hsmed .hsgr{position:absolute;inset:auto 0 0;height:55%;background:linear-gradient(transparent,rgba(8,18,21,.92));pointer-events:none}
+.hsmed .hscap{position:absolute;left:20px;right:20px;bottom:18px;color:#f4ead5;pointer-events:none}
+.hsmed .hscap small{display:block;font-size:13px;color:#d9cfba;margin-bottom:4px}
+.hsmed .hscap b{display:block;font:600 clamp(22px,2.6vw,27px)/1.15 var(--serif);text-wrap:balance}
+.hsplay{position:absolute;top:14px;right:14px;width:54px;height:54px;border-radius:50%;border:0;background:rgba(244,234,213,.94);display:grid;place-items:center;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.3)}
+.hsmed.tocando .hsgr,.hsmed.tocando .hscap,.hsmed.tocando .hsplay{display:none}
+.hsrev,.hsgo2,.hsmore{display:flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 18px;border:0;border-radius:14px;font:700 16px Inter,sans-serif;cursor:pointer;text-decoration:none;background:linear-gradient(135deg,#ffe58a 0%,#ffd24a 45%,#e0a526 100%);color:#3b1a05;box-shadow:0 6px 18px -8px rgba(160,100,0,.7)}
+.hsrev:disabled{opacity:.6;cursor:wait}
+.hsgate{display:flex;flex-direction:column;gap:10px;padding:16px;border-radius:14px;background:var(--hpan);border:1px solid var(--hline)}
+.hsgate b{display:flex;align-items:center;gap:8px;font-size:15px;line-height:1.3}
+.hsgate label,.hsmail label{font-size:13px;color:var(--hsoft)}
+.hsgate input,.hsmail input,.hspan input{flex:none!important;height:48px!important;min-height:0!important;margin:0!important;line-height:normal;border-radius:12px;border:1px solid var(--hline);background:light-dark(#fff,#0b1a1e);color:var(--hink);padding:0 14px;font:16px Inter,sans-serif;box-sizing:border-box;width:100%}
+.hsgate small{font-size:12px;color:var(--hmute)}
+.hserr{margin:0;font-size:13px;color:light-dark(#a51d26,#ff9b8a)}
+.hsc{flex:1 1 320px;min-width:0;max-width:440px;display:flex;flex-direction:column;gap:12px}
+.hsc[hidden]{display:none}
+.hsk{margin:0;font-size:14px;color:var(--hmute)}
+.hscard{display:block;grid-template-columns:none}.hscard>li{max-width:none;animation:hsin .5s cubic-bezier(.2,.8,.2,1) both}
+@keyframes hsin{from{opacity:0;transform:translateY(12px) scale(.98)}}
+@media(prefers-reduced-motion:reduce){.hscard>li{animation:none}}
+.hspan{display:flex;flex-direction:column;gap:10px;padding:16px;border-radius:14px;background:var(--hpan);border:1px solid var(--hline);font-size:15px}
+.hspan h3{margin:0;font:600 18px/1.2 var(--serif)}.hspan p{margin:0}.hspan .hsps{color:var(--hsoft);font-size:14px}
+.hspan button.ok2{min-height:44px;padding:0 16px;border-radius:999px;border:0;background:#f2c14e;color:#2a1a05;font:600 14px Inter,sans-serif;cursor:pointer}
+.hsmais{display:flex;flex-direction:column;gap:12px;margin-top:10px}
+.hsmais h3{margin:0;font:600 clamp(22px,2.4vw,26px)/1.15 var(--serif);text-wrap:balance}
+.hsmais>p{margin:0;font-size:14px;color:var(--hsoft)}
+.hsmi{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.hsmi>li{--card:var(--hpan);--ink:var(--hink);background:var(--card);border:1px solid var(--hline);border-radius:14px;padding:0;overflow:hidden;box-shadow:none}
+.hsmi>li .fa{margin:0;height:64px;border-radius:0}
+.hsmi>li.hsmg{background:transparent;border:0;padding:2px 0 0}
+.hsmi .hsmn{display:flex;align-items:baseline;gap:8px;padding:10px 14px 12px}
+.hsmi .hsmn b{font:800 30px/1 var(--cond);color:var(--hacc)}.hsmi .hsmn span{font-size:14px;color:var(--hsoft)}
+.hsmi .hsmg .hsmn{padding:8px 0 0}
+.hsmi .gf{margin:0}
+.hsmore{margin-top:4px}
+.hsnota{margin:0 0 24px;color:var(--hsoft);font-size:15px}
+.hsred{margin:8px 0 0;padding:44px 20px 36px;background:#d8402b;color:#fff4e6}
+.hsredw{max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+.hsrk{align-self:flex-start;margin:0;padding:6px 12px;border-radius:999px;background:rgba(255,244,230,.16);font:700 13px var(--cond);letter-spacing:1.8px;text-transform:uppercase;color:#ffe3b3}
+.hsred h2{color:#fff4e6!important;margin:0;font:600 clamp(30px,4vw,44px)/1.08 var(--serif);text-wrap:balance}
+.hsrt{margin:0;color:#ffe9d6}
+.hsrben{list-style:none;margin:4px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.hsrben li{display:flex;gap:12px;align-items:flex-start;padding:16px;border-radius:16px;background:rgba(255,244,230,.12);border:1px solid rgba(255,244,230,.18);font-size:15px;line-height:1.45}
+.hsrben i{font-style:normal;color:#ffe3b3;font-size:18px;line-height:1.2}.hsrben b{color:#ffe3b3}
+.hsdesce{align-self:center;display:flex;flex-direction:column;align-items:center;gap:4px;margin-top:12px;padding:8px 16px;color:#fff4e6;text-decoration:none;font:600 21px var(--serif)}
+.hsdesce svg{color:#ffe3b3;animation:hsdesce 1.4s ease-in-out infinite}
+@keyframes hsdesce{0%,100%{transform:translateY(0)}50%{transform:translateY(7px)}}
+@media(prefers-reduced-motion:reduce){.hsdesce svg{animation:none}}
+.hsassin{display:flex;flex-wrap:wrap;gap:32px;padding-top:44px;align-items:flex-start;scroll-margin-top:12px}
+.hsav{flex:1 1 340px;min-width:0;display:flex;flex-direction:column;gap:14px}
+.hst2{margin:0;font:600 clamp(30px,4vw,48px)/1.08 var(--serif);text-wrap:balance}
+.hscur{margin:0;display:flex;gap:12px;align-items:flex-start;padding:14px 16px;border-radius:14px;background:var(--hpan);border:1px solid var(--hline);font-size:14px;color:var(--hsoft)}
+.hscur>span:first-child{color:var(--hacc);font-size:18px;line-height:1.1}
+.hsben{list-style:none;margin:0 -20px 0 0;padding:6px 20px 10px 0;display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}
+.hsben li{flex:0 0 200px;scroll-snap-align:start;display:flex;flex-direction:column;gap:6px;padding:14px;border-radius:14px;background:var(--hpan);border:1px solid var(--hline);box-sizing:border-box}
+.hsben svg{color:var(--hacc)}.hsben b{font-size:15px;line-height:1.25}.hsben span{font-size:13px;line-height:1.45;color:var(--hsoft)}.hsben span b{font-size:inherit}
+.hspl{flex:1 1 340px;min-width:0;max-width:480px;padding:24px 20px;border-radius:20px;background:#f4ead5;color:#1b2a2d;box-sizing:border-box;display:flex;flex-direction:column;gap:14px}
+.hspl #hsPlBox{display:flex;flex-direction:column;gap:14px}
+.hspl h2{margin:0;font:600 24px var(--serif)}
+.hsplans{display:flex;flex-direction:column;gap:10px}
+.hsplan{all:unset;box-sizing:border-box;display:flex;flex-direction:column;gap:4px;width:100%;padding:16px;border-radius:14px;cursor:pointer;border:2px solid #d2c4a6;background:transparent;color:#1b2a2d}
+.hsplan[aria-checked=true]{border-color:#d8402b;background:#fff}
+.hsplan:focus-visible{outline:3px solid #284f55;outline-offset:2px}
+.hspn{display:flex;justify-content:space-between;align-items:center;gap:10px;font-weight:700;font-size:17px}
+.hspn em{font-style:normal;padding:5px 10px;border-radius:999px;background:#d8402b;color:#fff4e6;font-size:12px;font-weight:600}
+.hspv{font-size:15px}.hspv b{font:800 32px/1.1 var(--cond)}.hsplan[data-hsplano=anual] .hspv b{color:#b3261e}
+.hspd{font-size:14px;color:#4a5a5c}
+.hsmail{display:flex;flex-direction:column;gap:6px}.hsmail label{color:#4a5a5c}.hsmail input{background:#fff;color:#1b2a2d;border-color:#c9b993}
+.hsgo{display:flex;align-items:center;justify-content:center;min-height:56px;border:0;border-radius:14px;background:#d8402b;color:#fff4e6;font:700 16px Inter,sans-serif;cursor:pointer}
+.hsgo.busy{opacity:.7;cursor:wait}
+.hsmsg{margin:0;font-size:14px;color:#8a1c14}.hsmsg:empty{display:none}
+.hsseg{margin:0;display:flex;align-items:center;justify-content:center;gap:8px;font-size:13px;color:#4a5a5c;text-align:center}
+.hsja{margin:0;font-weight:600}
+.hsft{padding:36px 20px 44px;text-align:center;font-size:13px;color:var(--hsoft)}.hsft p{margin:0 0 8px}.hsft p:first-child{font-style:italic;font-size:14px}.hsft a{color:var(--hacc);text-decoration:none;padding:8px 2px}
+@media(max-width:719px){.hsst{gap:16px}.hsv,.hsc{max-width:none}}
+body.historias .chatfab,body.historias .chatshow,body.historias .chathide{display:none!important}
+.hrhist{display:inline-flex;align-items:center;gap:6px;margin-top:14px;min-height:44px;font:700 15px Inter,sans-serif;color:var(--gold,#ffd76a);text-decoration:none;border-bottom:1px solid currentColor;align-self:flex-start}
 </style>
 </head>
-<body class="guest visitor"><svg width="0" height="0" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true" focusable="false"><defs><radialGradient id="bnG" cx="32%" cy="26%" r="80%"><stop offset="0" stop-color="#c7484a"/><stop offset=".5" stop-color="#932328"/><stop offset="1" stop-color="#561015"/></radialGradient><radialGradient id="bnH" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#fff3df"/><stop offset="1" stop-color="#e7c9a8"/></radialGradient></defs></svg><script>/* 10/12/2026: /assinatura mostra só a página de vendas */if(/^\/assinatura\/?$/.test(location.pathname)){document.body.classList.add("salespage");document.title="Assinatura e planos · Pipoca com Feijão";}</script><script>/* 08/12/2026: aplica o último login salvo antes do primeiro desenho da tela (sem piscar "Entrar" ao atualizar) */try{var t=0;for(var i=0;i<localStorage.length;i++)if(/^sb-.*-auth-token$/.test(localStorage.key(i)))t=1;var m=t&&JSON.parse(localStorage.getItem("fdc:me")||"null");if(m&&m.loggedIn){var b=document.body;b.classList.remove("visitor");if(m.admin||m.active)b.classList.remove("guest");b.classList.add("pre");}}catch(e){}</script><script>/* 11/12/2026 (André): 1ª página de quem nunca resgatou um ingresso (e de quem vem do Instagram): só a marca, o título, o botão e o microtexto. Depois do 1º ingresso, a página completa. */try{var ua=navigator.userAgent||"",B=document.body,ig=/Instagram|FBAN|FBAV|FB_IAB|FBIOS|Threads|TikTok|musical_ly|Bytedance/i.test(ua)||/[?&]utm_source=instagram\b/i.test(location.search),ja=!!localStorage.getItem("pcf:resgatou")||/"pv"/.test(localStorage.getItem("fdc:trilha")||"");if(B.classList.contains("visitor")&&!B.classList.contains("salespage")&&!/[?&](trilha|ref|creditos|renovar|v)=|^\/f\//.test(location.search+location.pathname)&&(ig||!ja)){B.classList.add("entrada");if(ig)B.classList.add("igmode");}}catch(e){}</script>
+<body class="guest visitor"><svg width="0" height="0" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true" focusable="false"><defs><radialGradient id="bnG" cx="32%" cy="26%" r="80%"><stop offset="0" stop-color="#c7484a"/><stop offset=".5" stop-color="#932328"/><stop offset="1" stop-color="#561015"/></radialGradient><radialGradient id="bnH" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#fff3df"/><stop offset="1" stop-color="#e7c9a8"/></radialGradient></defs></svg><script>/* 10/12/2026: /assinatura mostra só a página de vendas */if(/^\/assinatura\/?$/.test(location.pathname)){document.body.classList.add("salespage");document.title="Assinatura e planos · Pipoca com Feijão";}</script><script>/* 16/12/2026: /historias é a porta de entrada vinda do Instagram (docs/historias.md) */if(/^\/historias\/?$/.test(location.pathname)){document.body.classList.add("historias");document.title="Histórias · Pipoca com Feijão";}</script><script>/* 08/12/2026: aplica o último login salvo antes do primeiro desenho da tela (sem piscar "Entrar" ao atualizar) */try{var t=0;for(var i=0;i<localStorage.length;i++)if(/^sb-.*-auth-token$/.test(localStorage.key(i)))t=1;var m=t&&JSON.parse(localStorage.getItem("fdc:me")||"null");if(m&&m.loggedIn){var b=document.body;b.classList.remove("visitor");if(m.admin||m.active)b.classList.remove("guest");b.classList.add("pre");}}catch(e){}</script><script>/* 11/12/2026 (André): 1ª página de quem nunca resgatou um ingresso (e de quem vem do Instagram): só a marca, o título, o botão e o microtexto. Depois do 1º ingresso, a página completa. */try{var ua=navigator.userAgent||"",B=document.body,ig=/Instagram|FBAN|FBAV|FB_IAB|FBIOS|Threads|TikTok|musical_ly|Bytedance/i.test(ua)||/[?&]utm_source=instagram\b/i.test(location.search),ja=!!localStorage.getItem("pcf:resgatou")||/"pv"/.test(localStorage.getItem("fdc:trilha")||"");if(B.classList.contains("visitor")&&!B.classList.contains("salespage")&&!/[?&](trilha|ref|creditos|renovar|v)=|^\/f\//.test(location.search+location.pathname)&&(ig||!ja)){B.classList.add("entrada");if(ig)B.classList.add("igmode");}}catch(e){}</script>
+<div id="hs" class="hs" hidden>
+  <div class="hsw">
+  <div class="hshd"><a class="hslogo" href="/" aria-label="Pipoca com Feijão, página inicial">PIPOCA <span>COM FEIJÃO</span></a><a class="hsent" id="hsEnt" href="/" data-entrar>Entrar</a></div>
+  <section class="hsintro"><p class="hskick">Você viu no Instagram</p><h1 class="hst">Toda história tem um filme por trás</h1><p class="hssub">Um convite para sair do óbvio e descobrir histórias que vão além do esperado</p></section>
+  <div id="hsList" class="hslist" aria-live="polite"><p class="hsload">Carregando as histórias…</p></div>
+  </div>
+  <section class="hsred"><div class="hsredw">
+    <p class="hsrk">Sua jornada começa agora!</p>
+    <h2>A história que te trouxe até aqui é só o começo</h2>
+    <p class="hsrt">No Pipoca com Feijão, você explora narrativas surpreendentes, descobre novas perspectivas e encontra filmes que talvez nunca chegassem até você.</p>
+    <ul class="hsrben"><li><i aria-hidden="true">✦</i><span>Descubra filmes a partir de suas <b>emoções e sensações</b>.</span></li><li><i aria-hidden="true">✦</i><span>Encontre histórias por meio de <b>premissas</b> que despertam sua curiosidade.</span></li><li><i aria-hidden="true">✦</i><span>Saia do óbvio com o <b>Grau de Feijão</b>: roteiros que desafiam o convencional e surpreendem pela originalidade.</span></li></ul>
+    <a class="hsdesce" href="#hsAssin" data-hsassin><span>Descubra todas as histórias</span><svg viewBox="0 0 30 40" width="30" height="40" aria-hidden="true"><path d="M6 6l9 9 9-9" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 20l9 9 9-9" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" opacity=".6"/></svg></a>
+  </div></section>
+  <div class="hsw hsassin" id="hsAssin">
+    <section class="hsav">
+      <p class="hskick">Acervo Completo</p>
+      <h2 class="hst2">Chega de rolar o catálogo por horas sem achar nada com a sua cara</h2>
+      <p class="hscur"><span aria-hidden="true">★</span><span>Cada título passa pela nossa curadoria. Só entra o que foge do óbvio — de qualquer gênero, de qualquer país.</span></p>
+      <ul class="hsben" aria-label="O que a assinatura inclui"><li><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg><b>O Acervo Completo</b><span>Mais de 500 filmes de mais de 40 países, num acervo em constante descoberta.</span></li><li><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg><b>Descubra do seu jeito</b><span>Combine <b>P</b>remissa, <b>E</b>moção e Grau de Feijão para achar a história certa para hoje.</span></li><li><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg><b>Onde assistir cada filme</b><span>Você descobre e já sabe onde encontrar.</span></li><li><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg><b>Meu Perfil Cinematográfico</b><span>O curador acompanha o que você descobre e afina as próximas indicações.</span></li><li><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg><b>Resenhas de quem também descobriu</b><span>Outras perspectivas sobre cada história.</span></li></ul>
+    </section>
+    <section class="hspl" aria-labelledby="hsPlT">
+      <p class="hsja" id="hsJa" hidden>⭐ Você já assina o Acervo Completo. <a href="/">Ir para o acervo ›</a></p>
+      <div id="hsPlBox">
+      <h2 id="hsPlT">Escolha seu plano</h2>
+      <div class="hsplans" role="radiogroup" aria-label="Plano">
+        <button type="button" class="hsplan" role="radio" aria-checked="true" data-hsplano="anual"><span class="hspn">Anual <em>Mais vantajoso</em></span><span class="hspv"><b>R$ 9,99</b> por mês</span><span class="hspd">R$ 119,90 por ano, cobrado à vista</span></button>
+        <button type="button" class="hsplan" role="radio" aria-checked="false" data-hsplano="mensal"><span class="hspn">Mensal</span><span class="hspv"><b>R$ 14,90</b> por mês</span><span class="hspd">Cancele quando quiser</span></button>
+      </div>
+      <div class="hsmail" id="hsSubMail"><label for="hsSubEmail">Seu e-mail (é nele que fica a assinatura)</label><input id="hsSubEmail" type="email" autocomplete="email" inputmode="email" placeholder="voce@email.com"></div>
+      <button type="button" class="hsgo" id="hsGo">Assinar o plano Anual</button>
+      <p class="hsmsg" id="hsMsg" role="status"></p>
+      <p class="hsseg"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>Pagamento seguro pelo Mercado Pago · cartão de crédito</span></p>
+      </div>
+    </section>
+  </div>
+  <footer class="hsft"><p>Critério na curadoria e caos na combinação.</p><p><a href="/termos.html">Termos</a> · <a href="mailto:contato@pipocacomfeijao.com.br">Contato</a></p></footer>
+</div>
 <header>
   <button type="button" class="hent vis-only" data-entrar>Entrar</button>
   <div class="hd"><div><h1 class="logo" aria-label="Pipoca com Feijão"><span aria-hidden="true"><span class="l1">Pipoca</span> <span class="l2"><em>c<svg class="reel" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="currentColor"/><circle cx="20" cy="20" r="3.4" fill="#6c0f16"/><circle cx="20" cy="9.5" r="5" fill="#6c0f16"/><circle cx="20" cy="30.5" r="5" fill="#6c0f16"/><circle cx="9.5" cy="20" r="5" fill="#6c0f16"/><circle cx="30.5" cy="20" r="5" fill="#6c0f16"/></svg>m</em> Feijão</span></span><svg class="brush" viewBox="0 0 300 14" preserveAspectRatio="none" aria-hidden="true"><path d="M4 9C60 4 150 2 296 6C220 8 120 10 30 12" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/></svg></h1>
   <p class="sub"><span>Critério na curadoria</span> <span>e caos na combinação</span></p><span class="capa" role="img" aria-label="O curador do Pipoca com Feijão: um feijão de óculos e jaqueta comendo pipoca"><img class="cpf" src="/cena/curador-comendo.webp?v=2" alt="" width="499" height="960"><i class="spk s1" aria-hidden="true">✦</i><i class="spk s2" aria-hidden="true">✦</i><i class="spk s3" aria-hidden="true">✧</i></span></div></div>
-  <div class="acctbar"><span class="acct" id="acct" hidden></span><a class="adm" id="adminLink" href="/admin.html" hidden>Painel de Controle</a><button type="button" class="ent walb pfb" id="pfBtn" data-perfil hidden aria-label="Meu Perfil Cinematográfico">🎞️<span class="wt"> Meu perfil</span></button><button type="button" class="ent walb" id="walBtn" data-wallet hidden aria-label="Carteira de créditos">🪙<span class="wt"> Carteira</span></button><a class="ent plb" href="/assinatura">Conheça os Planos</a><button type="button" class="ent chtog" id="chTog" hidden aria-pressed="false" aria-label="Ocultar o chat" title="Ocultar o chat"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path class="cx" d="M3 3l18 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button><button type="button" class="ent tema" id="tema" aria-label="Mudar para o modo claro" title="Mudar para o modo claro">☀️</button><button type="button" class="ent" id="entrar">Entrar</button></div>
+  <div class="acctbar"><span class="acct" id="acct" hidden></span><a class="adm" id="adminLink" href="/admin.html" hidden>Painel de Controle</a><button type="button" class="ent walb pfb" id="pfBtn" data-perfil hidden aria-label="Meu Perfil Cinematográfico">🎞️<span class="wt"> Meu perfil</span></button><a class="ent walb hsb" id="hsBtn" href="/historias" hidden aria-label="Histórias dos nossos vídeos">🎬<span class="wt"> Histórias</span></a><button type="button" class="ent walb" id="walBtn" data-wallet hidden aria-label="Carteira de créditos">🪙<span class="wt"> Carteira</span></button><a class="ent plb" href="/assinatura">Conheça os Planos</a><button type="button" class="ent chtog" id="chTog" hidden aria-pressed="false" aria-label="Ocultar o chat" title="Ocultar o chat"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path class="cx" d="M3 3l18 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button><button type="button" class="ent tema" id="tema" aria-label="Mudar para o modo claro" title="Mudar para o modo claro">☀️</button><button type="button" class="ent" id="entrar">Entrar</button></div>
   <div class="stats" id="stats"></div>
   <a class="desmini" id="desMini" href="#comunidade" hidden aria-label="Desafio do Mês: em breve. Abrir a Comunidade"><span class="dsbadge">Em breve</span><b>🎬 Desafio do Mês</b><small>Filmes escolhidos pela curadoria e um quiz para cada um. Em breve por aqui.</small></a>
   <a class="comub" id="comuBtn" href="#comunidade" hidden><span class="ci" aria-hidden="true">💬</span><span class="ct"><b>Comunidade</b><small>Resenhas, HYPAR e ranking</small></span><span class="ca" aria-hidden="true">›</span><span class="cvolta" aria-hidden="true"><span class="cva">‹</span><b>VOLTAR AO CATÁLOGO</b></span></a>
   <p class="okmsg" id="okMsg" hidden>⏳ Confirmando sua assinatura…</p>
   <div class="rolls"><button type="button" class="roll" id="roll"><svg class="dado" viewBox="0 0 40 40" width="34" height="34" aria-hidden="true"><defs><linearGradient id="dgF" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fffdf6"/><stop offset="1" stop-color="#f1e2bf"/></linearGradient><linearGradient id="dgS" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e2c486"/><stop offset="1" stop-color="#b98d3a"/></linearGradient></defs><g transform="rotate(-12 20 20)"><rect x="7" y="9" width="26" height="26" rx="7" fill="url(#dgS)"/><rect x="7" y="6" width="26" height="26" rx="7" fill="url(#dgF)" stroke="#8a5a14" stroke-width="1.2"/><rect x="10" y="8.5" width="12" height="4" rx="2" fill="#fff" opacity=".7"/><g fill="#9c0f27"><circle cx="13.5" cy="12.5" r="2.4"/><circle cx="26.5" cy="12.5" r="2.4"/><circle cx="20" cy="19" r="2.4"/><circle cx="13.5" cy="25.5" r="2.4"/><circle cx="26.5" cy="25.5" r="2.4"/></g></g></svg>Sortear um filme</button><button type="button" class="roll rollg" id="rollG" hidden><svg class="rgi rgreel" viewBox="0 0 48 48" width="44" height="44" aria-hidden="true"><circle cx="26.5" cy="20.5" r="19.5" fill="#5a1418"/><circle cx="22.5" cy="25" r="19" fill="#e9c350" stroke="#5a1418" stroke-width="1.6"/><g fill="#6c0f16" transform="rotate(22 22.5 25)"><circle cx="22.5" cy="25" r="3.6"/><circle cx="22.5" cy="13.6" r="5.4"/><circle cx="22.5" cy="36.4" r="5.4"/><circle cx="11.1" cy="25" r="5.4"/><circle cx="33.9" cy="25" r="5.4"/></g></svg>Sortear pelo meu gosto<small>1 crédito</small></button><button type="button" class="sgr" data-sugerir><span aria-hidden="true">🫘</span>Sugira um filme com muito feijão</button><p class="rgmsg" id="rollGMsg" role="status" hidden></p></div>
-  <div class="hero" id="hero"><h2 class="hrt">Descubra sua próxima maratona</h2><p class="hrsub">Três ingressos. Três maneiras de encontrar filmes que combinam com você.</p><button type="button" class="hrb" data-trilha><span class="hr7" aria-hidden="true">1</span>Resgatar meu primeiro ingresso</button><p class="hrn">Grátis · Sem cartão · Resultado na hora</p><p class="hrn hrn-ig">7 perguntas · 1 minuto · Grátis</p></div>
+  <div class="hero" id="hero"><h2 class="hrt">Descubra sua próxima maratona</h2><p class="hrsub">Três ingressos. Três maneiras de encontrar filmes que combinam com você.</p><button type="button" class="hrb" data-trilha><span class="hr7" aria-hidden="true">1</span>Resgatar meu primeiro ingresso</button><p class="hrn">Grátis · Sem cartão · Resultado na hora</p><p class="hrn hrn-ig">7 perguntas · 1 minuto · Grátis</p><a class="hrhist" href="/historias">🎬 Histórias dos nossos vídeos <span aria-hidden="true">›</span></a></div>
   <div class="quota" id="quota" hidden></div>
   <div class="pick" id="pick" hidden></div>
   <div class="gx2"><p class="benhint">Confira os benefícios de assinar</p><button type="button" class="ap" id="apoiar">⭐ ASSINAR ACERVO COMPLETO · mensal ou anual</button>
@@ -3019,7 +3158,7 @@ body.chatoff #chatFab,body.chatoff #chatShow,body.chatoff #chatHide{display:none
 </div>
 <main id="list"></main>
 <section class="cview" id="cview" hidden aria-live="polite"></section>
-<footer class="site"><p class="fsig fig">Siga <a href="https://www.instagram.com/pipocacomfeijao1" target="_blank" rel="noopener">@pipocacomfeijao1</a></p><span class="fass"><a href="/assinatura">Assinatura e planos</a> · </span><a href="/termos.html">Termos de Uso e Privacidade</a> · <a href="mailto:contato@pipocacomfeijao.com.br">contato@pipocacomfeijao.com.br</a></footer>
+<footer class="site"><p class="fsig fig">Siga <a href="https://www.instagram.com/pipocacomfeijao1" target="_blank" rel="noopener">@pipocacomfeijao1</a></p><span class="fass"><a href="/assinatura">Assinatura e planos</a> · </span><a href="/historias">Histórias</a> · <a href="/termos.html">Termos de Uso e Privacidade</a> · <a href="mailto:contato@pipocacomfeijao.com.br">contato@pipocacomfeijao.com.br</a></footer>
 <button type="button" id="totop" class="totop" aria-label="Voltar ao topo" hidden><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
 
 <dialog class="md ap2" id="dApoio"><button type="button" class="mdx" data-close aria-label="Fechar">×</button><div class="payh" id="payHead" hidden><p class="payk">🎟️ 🎟️ 🎟️</p><h3>Você já descobriu três filmes fora do óbvio. Mas o acervo tem muito mais esperando por você.</h3><p>Com a assinatura, suas descobertas não têm limite: explore o catálogo completo, converse com nosso curador e encontre seu próximo filme sempre que quiser.</p></div>
@@ -3123,5 +3262,5 @@ body.chatoff #chatFab,body.chatoff #chatShow,body.chatoff #chatHide{display:none
 <p class="legal">Ao entrar, você concorda com os <a href="/termos.html" target="_blank">Termos de Uso e a Política de Privacidade</a>.</p>
 <p class="msg" id="lgMsg" role="status"></p>
 <div class="mdsp" aria-hidden="true"></div></dialog>
-<script type="module" src="/app.js?v=20261217a"></script>
+<script type="module" src="/app.js?v=20261217c"></script>
 </body></html>

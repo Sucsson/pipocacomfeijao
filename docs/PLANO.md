@@ -2,7 +2,7 @@
 
 Leia este arquivo, `docs/identidade-oficial.md` (documento OFICIAL de identidade, posicionamento, experiência e diretrizes, dez/2026: vale sobre textos antigos quando houver conflito) e `docs/documento-mestre.md` (planejamento consolidado do André) antes de começar.
 **Posicionamento e comunicação (15/12/2026): `docs/posicionamento.md`.** Vale acima da identidade oficial e da lógica do funil da Maratona quando houver conflito: o produto é a descoberta, a IA é bastidor, a comunicação é humana. O funil de ingressos será redesenhado.
-**Próximo trabalho (16/12/2026): página /historias, nova porta de entrada vinda do Instagram. Especificação completa e aprovada em `docs/historias.md` (com o link do protótipo).**
+**16/12/2026: página /historias PUBLICADA (veja o topo de `docs/historias.md`). Próximo trabalho: "Suas 3 primeiras descobertas" (a Maratona vira iniciação do assinante e sai da conta grátis), especificado em `docs/historias.md`.**
 Trabalhe UMA etapa por conversa, para economizar o limite do plano Pro.
 Quando o André pede uma alteração, execute e publique direto (testada), sem pedir permissão de novo: o pedido já é a autorização.
 Sempre que pedir ao André uma ação em outro serviço (Supabase, Cloudflare, GitHub, Mercado Pago…), mande o LINK DIRETO da página exata onde ele faz a ação (no Painel e na conversa). Links prontos em `LINKS` de `functions/_avisos.js` (Cloudflare usa `?to=/:account/...`; Supabase usa o ref do projeto, ex.: SQL Editor `https://supabase.com/dashboard/project/<ref>/sql/new`).
