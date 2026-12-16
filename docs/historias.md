@@ -25,7 +25,7 @@ Vale junto com `docs/posicionamento.md` (o produto é a descoberta; IA nos basti
 - Título: "Mais N histórias como esta te esperam", onde N = filmes com a combinação mais completa que tenha pelo menos 5 filmes, nesta ordem: premissa + emoção + Grau de Feijão alto (≥ 8) → premissa + emoção → premissa + Grau → só a premissa. A frase de apoio acompanha o critério usado ("Com a mesma premissa, a mesma emoção e Grau de Feijão alto. E isso é só uma das combinações:"). Nunca mostrar combinações com menos de 5.
 - Linhas com cada característica do card e sua contagem (cor da premissa + nome + "N filmes"): cada premissa do card e "Grau de Feijão X ou mais".
 - Tem que apelar ao visual (André): cada premissa aparece com a FAIXA REAL do card (cor, nome e símbolo, com o picote) e a contagem embaixo em destaque; o Grau de Feijão aparece com o selo real dos feijões dourados (ex.: 9/10) e a contagem.
-- Logo abaixo, 3 CARDS REAIS de filmes da mesma combinação (sem aviso de conteúdo pesado), com faixa e Grau à mostra e título, sinopse e ficha desfocados, cadeado no meio, em fileira com rolagem para o lado; e o botão "Descobrir quais são" para a parte da assinatura. O título nunca vai no HTML do visitante (desfoque só no visual não basta: o servidor manda só faixa, emoção e Grau).
+- (Os 3 cards desfocados e o botão "Descobrir quais são" foram RETIRADOS pelo André em 16/12, 12h35.)
 - Contagens calculadas pelo site, filme a filme, a partir do acervo (`_curadoria.js` e `_grau.js`), excluindo o próprio filme. Exemplo real em 16/12 (O Lagosta): Experimentos psicológicos 80, Amores incomuns 53, Grau 9+ 91, combinação premissa + emoção + Grau ≥ 8 = 25.
 
 ## A lógica (funil)
