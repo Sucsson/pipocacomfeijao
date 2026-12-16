@@ -11,6 +11,15 @@ Vale junto com `docs/posicionamento.md` (o produto é a descoberta; IA nos basti
 - Todas as histórias, inclusive a 1ª, começam **fechadas**: o botão "Revelar a história" tem um cadeado e o card só aparece depois do toque (não existe mais "Esconder a história"). A 1ª revelação (qualquer uma) é livre; a partir da 2ª pede o e-mail.
 - As seções "Tela de assinatura" e "Vitrine" acima continuam valendo para o conteúdo; muda só a organização.
 
+## Maratona vira iniciação do assinante: "Suas 3 primeiras descobertas" (decisão do André, 16/12/2026, 12h)
+- Lógica nova: a pessoa entra pelo desejo (vídeo → /historias), assina por ele, e só DEPOIS de assinar encontra a gamificação, como forma de entender a plataforma. A Maratona deixa de ser porta de entrada da conta grátis.
+- Nome para o assinante: **"Suas 3 primeiras descobertas"** (linguagem de iniciação, não de prêmio; nada de "resgatar ingressos grátis").
+- Logo depois do pagamento: boas-vindas com botão em destaque para começar e opção "fazer depois" visível. Pode ser feita a qualquer momento por um atalho fixo na área do assinante, com o progresso salvo (1 de 3, 2 de 3…).
+- Cada descoberta apresenta uma ferramenta: 1ª o quiz, 2ª a conversa com o curador, 3ª os filtros (Premissa, Emoção e Grau de Feijão). Reaproveitar o visual e a mecânica atuais da Maratona.
+- Fechamento: os 3 filmes vão para a lista da pessoa e ela recebe o primeiro retrato do Meu Perfil Cinematográfico ("agora a plataforma já te conhece").
+- Sai da conta grátis: a Maratona e o que depende dela (inclusive o crédito único de recuperação de quem não assina em 5 dias). Quem não assinou fica com a /historias (1ª revelação livre, e-mail na 2ª).
+- Implementar na mesma leva da /historias.
+
 ## A lógica (funil)
 Instagram (a história capta, sem dizer o filme) → link da bio (a revelação) → site (o universo de histórias) → assinatura.
 A página deve parecer continuação do vídeo, não página de vendas.
