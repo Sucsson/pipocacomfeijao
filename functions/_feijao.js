@@ -238,7 +238,7 @@ export default {
   "Rio Perdido (2014)": [7,7],
   "A Tragédia de Belladonna (1973)": [9,9],
   "Adrenalina 2: Alta Voltagem (2009)": [5,5],
-  "Um Conto Chinês (2011)": [5,5],
+  "Um Conto Chinês (2011)": [5,7],
   "PK (2014)": [6,6],
   "O Homem Sem Sombra (2000)": [4,4],
   "O Biscoito Assassino 3-D (2011)": [9,9],
