@@ -1,0 +1,66 @@
+# Página "Histórias" (/historias) — nova porta de entrada vinda do Instagram
+
+Aprovada pelo André em 16/12/2026 (madrugada), a partir do protótipo navegável:
+https://claude.ai/artifact/PGNgs75mJ97aBhuDQUyfx2 (telas "Porta de entrada" e "Depois de 'Quero descobrir mais histórias'").
+Vale junto com `docs/posicionamento.md` (o produto é a descoberta; IA nos bastidores; comunicação humana).
+
+## A lógica (funil)
+Instagram (a história capta, sem dizer o filme) → link da bio (a revelação) → site (o universo de histórias) → assinatura.
+A página deve parecer continuação do vídeo, não página de vendas.
+
+## Endereço e acesso
+- Página nova em **pipocacomfeijao.com.br/historias**. A página inicial atual continua como está.
+- O **link da bio do Instagram aponta direto para /historias** (com `?utm_source=instagram&utm_medium=bio`).
+- Quem entra pelo site encontra uma aba/link **"Histórias"** que leva para lá (visitante e logado).
+- Deep link por vídeo: `/historias?v=<id>` abre a página já com aquela história em destaque e revelada (para o futuro "comente e receba o link").
+- Implementar como modo do index.html (igual a /assinatura via `functions/_middleware.js`), para reaproveitar o card real (`item()` em app.js), os estilos e as funções dos botões.
+
+## Conteúdo da página (textos aprovados, sem mudar)
+1. Topo: marca "PIPOCA COM FEIJÃO" com **"COM FEIJÃO" em amarelo**; link "Entrar".
+2. Rótulo pequeno: "Você viu no Instagram".
+3. Título (sem ponto final): **Toda história tem um filme por trás**
+4. Subtítulo (sem ponto final): **Um convite para sair do óbvio e descobrir histórias que vão além do esperado**
+5. "Último vídeo": vídeo da história mais recente (toca na página), com o título-isca por cima e o botão **"Revelar a história"** (alterna com "Esconder a história").
+6. Ao revelar: linha "A história do vídeo é deste filme:" + **o card real do site** do filme (mesma função `item()`, mesmo visual), com TODOS os botões funcionando e **com o botão 📤 Compartilhar** (hoje ele só aparece para assinante; aqui deve aparecer).
+7. "Outras histórias dos nossos vídeos" + linha "A primeira revelação é por nossa conta. Para as próximas, é só deixar seu e-mail." + as demais histórias da vitrine (imagem/vídeo + título-isca + botão).
+8. Bloco vermelho final:
+   - rótulo: **Sua jornada começa agora!**
+   - título (sem ponto final): **A história que te trouxe até aqui é só o começo**
+   - texto: **No Pipoca com Feijão, você explora narrativas surpreendentes, descobre novas perspectivas e encontra filmes que talvez nunca chegassem até você.**
+   - ✦ Descubra filmes a partir de suas emoções e sensações.
+   - ✦ Encontre histórias por meio de premissas que despertam sua curiosidade.
+   - ✦ Saia do óbvio com o Grau de Feijão: descubra filmes que desafiam o convencional e surpreendem pela originalidade.
+   - botão **Quero descobrir mais histórias** → tela de assinatura (abaixo).
+9. Rodapé: "Critério na curadoria e caos na combinação." · Termos · Contato.
+
+## Vitrine e regra do e-mail
+- Até **5 histórias** na vitrine. **Começa só com O Lagosta** (decisão do André); as outras entram conforme os vídeos ficam prontos (pilotos seguintes: Vivarium e Sombras da Vida).
+- **A pessoa pode revelar 1 história sem nada. Na 2ª, pede o e-mail** ("Deixe seu e-mail para revelar a próxima história" · "Libera todas as histórias da vitrine. Sem spam."). Depois do e-mail, todas abrem direto.
+- Títulos-isca (o André gostou: criativos e sem entregar o filme). Regra: contar a situação estranha, nunca o gênero nem pistas do título. Usar o MESMO título na capa do reel, na legenda e na vitrine.
+  - O Lagosta (2015): "O hotel onde ficar sozinho é proibido"
+  - Vivarium (2019): "A casa perfeita da qual ninguém consegue sair"
+  - Sombras da Vida: "Um fantasma que se recusa a ir embora"
+- Lista da vitrine num arquivo só (ex.: `functions/_historias.js`: id, título-isca, filme (chave do catálogo), vídeo, imagem de capa, data), ordenada da mais recente para a mais antiga.
+- Endpoint público que devolve as linhas do catálogo SÓ dos filmes da vitrine (o catálogo completo continua só para assinantes). A revelação e o controle da 2ª revelação devem valer no servidor (não só no navegador), para não abrir o acervo.
+- Guardar os e-mails como leads (origem "historias", história revelada, data), com evento nas Métricas. Se precisar de tabela nova, o SQL entra em `SQLS` de `functions/_avisos.js` (regra do projeto).
+
+## Botões do card para o visitante
+- 👍 Gostei / 👎 Não gostei: marca e explica que ensina o curador; pede o e-mail para guardar a avaliação.
+- Salvar: salva e pede o e-mail para não perder a lista.
+- 🎬 Bastidores: abre a curiosidade (dado real do acervo).
+- ▶ Onde assistir: abre as plataformas confirmadas (só nomes com ✅, como no site).
+- 💬 Resenhas: explica que fazem parte do Acervo Completo e leva à assinatura.
+- 📤 Compartilhar: o mesmo compartilhamento do site (imagem igual ao card, Stories 9:16 / Feed 4:5, copiar link).
+- ✏️ Sugerir correção: o mesmo formulário do site.
+
+## Tela de assinatura (depois de "Quero descobrir mais histórias")
+- Rótulo "Acervo Completo"; título "Chega de rolar o catálogo por horas sem achar nada com a sua cara."; aviso da curadoria ("Cada título passa pela nossa curadoria. Só entra o que foge do óbvio — de qualquer gênero, de qualquer país.").
+- O parágrafo "As histórias dos nossos vídeos são só a porta…" foi RETIRADO pelo André.
+- Benefícios em **fileira horizontal de cartões, com rolagem para o lado** (para ganhar espaço): O Acervo Completo · Descubra do seu jeito ("Combine **P**remissa, **E**moção e Grau de Feijão para achar a história certa para hoje.") · Onde assistir cada filme · Meu Perfil Cinematográfico · Resenhas de quem também descobriu. O chat com IA fica fora da lista (IA é objeção).
+- Planos (valores de `functions/_lib.js`, não mudar): **Anual R$ 9,99/mês ("R$ 119,90 por ano, cobrado à vista")**, pré-selecionado, selo "Mais vantajoso"; **Mensal R$ 14,90/mês** ("Cancele quando quiser").
+- Botão "Assinar o plano Anual/Mensal" → **direto para o checkout do Mercado Pago**, sem tela no meio: usar o e-mail que a pessoa já deu na vitrine e chamar `/api/subscribe` (que cria o checkout ligado ao e-mail e libera sozinho depois do pagamento). Se ainda não deu e-mail, pedir num campo dentro do mesmo quadro. NÃO usar link fixo de plano do Mercado Pago (cobra no e-mail da conta do MP e quebra a liberação automática).
+- Rodapé do quadro: "Pagamento seguro pelo Mercado Pago · cartão de crédito".
+
+## Vídeo do Lagosta
+- Versão de trabalho: cenas 1–4 animadas + 5–10 com movimento de câmera, legenda embaixo, sem títulos, ~1:11, sem nome do filme; encerramento "Quer saber qual é essa história e descobrir muitas outras? Link na bio."
+- A versão final terá a narração gravada por uma amiga do André (voz real, doce e convidativa) e as cenas animadas (Kling/Wan 2.2). Na página, usar MP4 leve (≤ 720p, poucos MB) e imagem de capa.
