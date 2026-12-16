@@ -54,7 +54,7 @@ A página deve parecer continuação do vídeo, não página de vendas.
 - ✏️ Sugerir correção: o mesmo formulário do site.
 
 ## Tela de assinatura (depois de "Quero descobrir mais histórias")
-- Rótulo "Acervo Completo"; título "Chega de rolar o catálogo por horas sem achar nada com a sua cara."; aviso da curadoria ("Cada título passa pela nossa curadoria. Só entra o que foge do óbvio — de qualquer gênero, de qualquer país.").
+- Rótulo "Acervo Completo"; título (sem ponto final) "Chega de rolar o catálogo por horas sem achar nada com a sua cara"; aviso da curadoria ("Cada título passa pela nossa curadoria. Só entra o que foge do óbvio — de qualquer gênero, de qualquer país.").
 - O parágrafo "As histórias dos nossos vídeos são só a porta…" foi RETIRADO pelo André.
 - Benefícios em **fileira horizontal de cartões, com rolagem para o lado** (para ganhar espaço): O Acervo Completo · Descubra do seu jeito ("Combine **P**remissa, **E**moção e Grau de Feijão para achar a história certa para hoje.") · Onde assistir cada filme · Meu Perfil Cinematográfico · Resenhas de quem também descobriu. O chat com IA fica fora da lista (IA é objeção).
 - Planos (valores de `functions/_lib.js`, não mudar): **Anual R$ 9,99/mês ("R$ 119,90 por ano, cobrado à vista")**, pré-selecionado, selo "Mais vantajoso"; **Mensal R$ 14,90/mês** ("Cancele quando quiser").
