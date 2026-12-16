@@ -8,6 +8,7 @@ Vale junto com `docs/posicionamento.md` (o produto é a descoberta; IA nos basti
 - Não existe mais tela separada de assinatura: a página é uma rolagem única.
 - Ordem: topo (título e subtítulo) → **5 histórias em sequência** ("História 1 · último vídeo", "História 2"… "História 5"), cada uma com vídeo + título-isca + "Revelar a história" e o card ao lado (computador) ou abaixo (celular); regra do e-mail igual (1ª livre, 2ª pede e-mail) → bloco vermelho "Sua jornada começa agora!" → no lugar do botão, o texto **"Descubra todas as histórias" com setas animadas para baixo** (não é botão; leva à parte seguinte) → logo abaixo, na mesma página, a parte da assinatura (Acervo Completo, título, aviso da curadoria, benefícios na horizontal, planos e botão para o Mercado Pago) → rodapé.
 - O "💬 Resenhas" do card leva à parte da assinatura na própria página.
+- Todas as histórias, inclusive a 1ª, começam **fechadas**: o botão "Revelar a história" tem um cadeado e o card só aparece depois do toque (não existe mais "Esconder a história"). A 1ª revelação (qualquer uma) é livre; a partir da 2ª pede o e-mail.
 - As seções "Tela de assinatura" e "Vitrine" acima continuam valendo para o conteúdo; muda só a organização.
 
 ## A lógica (funil)
