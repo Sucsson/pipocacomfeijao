@@ -4,6 +4,12 @@ Aprovada pelo André em 16/12/2026 (madrugada), a partir do protótipo navegáve
 https://claude.ai/artifact/PGNgs75mJ97aBhuDQUyfx2 (telas "Porta de entrada" e "Depois de 'Quero descobrir mais histórias'").
 Vale junto com `docs/posicionamento.md` (o produto é a descoberta; IA nos bastidores; comunicação humana).
 
+## Atualização 16/12/2026 (11h47, André): TUDO NUMA PÁGINA SÓ
+- Não existe mais tela separada de assinatura: a página é uma rolagem única.
+- Ordem: topo (título e subtítulo) → **5 histórias em sequência** ("História 1 · último vídeo", "História 2"… "História 5"), cada uma com vídeo + título-isca + "Revelar a história" e o card ao lado (computador) ou abaixo (celular); regra do e-mail igual (1ª livre, 2ª pede e-mail) → bloco vermelho "Sua jornada começa agora!" → no lugar do botão, o texto **"Descubra todas as histórias" com setas animadas para baixo** (não é botão; leva à parte seguinte) → logo abaixo, na mesma página, a parte da assinatura (Acervo Completo, título, aviso da curadoria, benefícios na horizontal, planos e botão para o Mercado Pago) → rodapé.
+- O "💬 Resenhas" do card leva à parte da assinatura na própria página.
+- As seções "Tela de assinatura" e "Vitrine" acima continuam valendo para o conteúdo; muda só a organização.
+
 ## A lógica (funil)
 Instagram (a história capta, sem dizer o filme) → link da bio (a revelação) → site (o universo de histórias) → assinatura.
 A página deve parecer continuação do vídeo, não página de vendas.
