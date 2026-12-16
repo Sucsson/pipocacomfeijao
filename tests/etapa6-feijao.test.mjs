@@ -49,7 +49,7 @@ fs.writeFileSync(TMP + '/functions/_feijao.js', r1.text);
 const env = {};
 const lib = await import(TMP + '/functions/_lib.js');
 const cat = await import(TMP + '/functions/api/catalog.js');
-ok(typeof cat.onRequestGet === 'function' && /grauPublico\(d\[0\]\)/.test(fs.readFileSync(F + '/api/catalog.js', 'utf8')), 'catálogo do assinante inclui o grau publicado (campo 22)');
+ok(typeof cat.onRequestGet === 'function' && /grauPublico\(d\[0\]\)/.test(fs.readFileSync(F + '/_linha.js', 'utf8')), 'catálogo do assinante inclui o grau publicado (campo 22)');
 void lib; void env;
 
 // ---------- interface ----------

@@ -1,5 +1,20 @@
 # Página "Histórias" (/historias) — nova porta de entrada vinda do Instagram
 
+## IMPLEMENTADO em 16/12/2026 (tarde)
+- Página no ar como modo do index.html (`functions/_middleware.js` → `paginaHistorias`; `body.historias`), uma rolagem só, no tema da pessoa (claro/escuro).
+- Vitrine: `functions/_historias.js` (lista `HISTORIAS`; a mais recente em cima; máx. 5). Começa só com O Lagosta. Capa em `public/historias/lagosta.jpg`.
+  **Falta o MP4 do Lagosta**: salvar em `public/historias/lagosta.mp4` (≤ 720p, poucos MB) e preencher `video: '/historias/lagosta.mp4'`. Sem vídeo, aparece só a capa.
+- `/api/historias`: GET devolve a lista SEM o filme; POST revela SÓ o filme da história (linha igual à do /api/catalog, via `functions/_linha.js`) + contagens. A regra do e-mail vale no servidor: cookie assinado `pcf_hs` (HttpOnly) + no máximo 3 revelações livres por rede/dia (aba anônima). Logado ou com e-mail: tudo abre.
+- "Mais N histórias como esta": `maisComoEsta()` em `_historias.js` (premissa principal + qualquer emoção do filme + Grau ≥ 8 → … → só a premissa; mínimo 5). O Lagosta: 25 · 80 · 53 · 91 (bate com o exemplo).
+- Card revelado = `item()` do site, com 📤 Compartilhar para visitante (o link compartilhado é `/historias?v=<id>`, cuja prévia mostra o título-isca e a capa, nunca o filme); 💬 Resenhas rola até a assinatura; 👍/👎/Salvar marcam e pedem o e-mail.
+- Assinatura na própria página: botão chama `/api/subscribe` com o e-mail (o da vitrine já vem preenchido) → checkout do Mercado Pago, liberação automática como no resto do site.
+- Leads: tabela `historias_leads` (`supabase/etapa20.sql`, na aba 🗄️ Supabase). Até rodar o SQL, os e-mails ficam guardados em `events` (kind `historias_lead`). Métricas: evento `historias` (0 abriu · 1 revelou · 2 viu o pedido de e-mail · 3 deixou o e-mail · 4 tocou em assinar).
+- Acesso pelo site: link "🎬 Histórias dos nossos vídeos" no topo do visitante, botão "Histórias" no painel de quem está logado e no rodapé. Bio do Instagram: `https://pipocacomfeijao.com.br/historias?utm_source=instagram&utm_medium=bio`.
+- Atenção: em /historias o `?v=` é a história; o código de confirmação do e-mail (`?v=` na página inicial) continua só fora dela.
+- Testes: `tests/historias.test.mjs`.
+- **Ainda NÃO feito**: "Suas 3 primeiras descobertas" (Maratona vira iniciação do assinante, seção abaixo). Fica para a próxima conversa.
+
+
 Aprovada pelo André em 16/12/2026 (madrugada), a partir do protótipo navegável:
 https://claude.ai/artifact/PGNgs75mJ97aBhuDQUyfx2 (telas "Porta de entrada" e "Depois de 'Quero descobrir mais histórias'").
 Vale junto com `docs/posicionamento.md` (o produto é a descoberta; IA nos bastidores; comunicação humana).

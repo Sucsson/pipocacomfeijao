@@ -72,7 +72,8 @@ let GOOGLE = false; // login com Google ligado no Supabase e navegador comum (Sa
 { const t0 = new URLSearchParams(location.search).get('trilha'); if (t0) { if (/^[A-Za-z*]{7}$|^([A-Za-z*]{1,5}-){6}[A-Za-z*]{1,5}$/.test(t0)) { const pv0 = new URLSearchParams(location.search).get('pv'); try { localStorage.setItem('fdc:trilha', JSON.stringify({ a: t0, at: Date.now(), ...(/^[A-Za-z0-9_.-]{20,500}$/.test(pv0 || '') ? { pv: pv0 } : {}) })); } catch (e) {} } const u = new URL(location.href); u.searchParams.delete('trilha'); u.searchParams.delete('pv'); history.replaceState(null, '', u.pathname + u.search + u.hash); } }
 // 12/12/2026: botão do e-mail do crédito de recuperação (?promo=1): guarda o pedido e tira só esse parâmetro do endereço.
 { if (new URLSearchParams(location.search).get('promo') === '1') { try { localStorage.setItem('pcf:promo', JSON.stringify(Date.now())); } catch (e) {} const u = new URL(location.href); u.searchParams.delete('promo'); history.replaceState(null, '', u.pathname + u.search + u.hash); } }
-{ const v0 = new URLSearchParams(location.search).get('v'); if (v0) { try { localStorage.setItem('fdc:v', JSON.stringify(v0)); } catch (e) {} history.replaceState(null, '', location.pathname + location.hash); } }
+// 16/12/2026: em /historias, ?v= é a história do vídeo (docs/historias.md), não o código de confirmação do e-mail
+{ const v0 = /^\/historias\/?$/.test(location.pathname) ? '' : new URLSearchParams(location.search).get('v'); if (v0) { try { localStorage.setItem('fdc:v', JSON.stringify(v0)); } catch (e) {} history.replaceState(null, '', location.pathname + location.hash); } }
 // ---------- métricas (Etapa 5B) ----------
 // Anônimas: um número aleatório por navegador, sem IP e sem e-mail (o servidor só liga a conta no evento "ativo").
 // Cada etapa conta uma vez por dia por navegador. A origem é a da primeira visita (Instagram, indicação…).
@@ -1369,6 +1370,7 @@ function shAviso(btn, msg) {
 // 11/12/2026 (André): o WhatsApp do iPhone descarta o texto (e o link) quando recebe uma imagem junto. Agora o link
 // leva à página do filme (/f/<código>, com prévia própria) e, no celular, a pessoa escolhe: enviar o link ou a imagem.
 async function shFilmLink(t) {
+  if (HS_ID.has(t) && !FULL()) return location.origin + '/historias?v=' + encodeURIComponent(HS_ID.get(t)); // 16/12/2026: visitante na /historias compartilha a história
   // 14/12/2026 (André): o link leva o tema de quem compartilhou (?tema=dark|light); quem recebe vê a indicação nesse tema
   const comTema = (u) => { try { const x = new URL(u, location.origin); if (/^\/f\//.test(x.pathname)) x.searchParams.set('tema', temaAtual()); return x.toString(); } catch (e) { return u; } };
   try { const j = await api('/api/carteira?so=ref&t=' + encodeURIComponent(t)).then((r) => r.json()); if (j && j.ref) { REFI = j.ref; SHREF = j.ref.link; } if (j && j.filme) return comTema(j.filme); } catch (e) {}
@@ -1764,7 +1766,7 @@ const OCK = '<svg class="ock" viewBox="0 0 28 28" width="28" height="28" aria-hi
 const dOnde = $('dOnde');
 async function openOnde(title) {
   track('onde', 0, title);
-  const d = (D || []).find((x) => x[0] === title) || (PICK && PICK[0] === title ? PICK : null);
+  const d = (D || []).find((x) => x[0] === title) || (PICK && PICK[0] === title ? PICK : null) || QSH.get(title) || null;
   $('oTit').textContent = d ? disp(d) : title;
   $('oBody').innerHTML = '<p class="msg">Carregando…</p>'; openD(dOnde);
   let j = null; try { j = await fetch('/api/onde?t=' + encodeURIComponent(title)).then((r) => r.json()); } catch (e) {}
@@ -3348,8 +3350,10 @@ function setMode() {
   $('teaser').hidden = full;
   $('adminLink').hidden = !ME.admin;
   { const j = $('asJa'); if (j) j.hidden = !(FULL() && !ME.admin); } // 10/12/2026: em /assinatura, assinante vê que já assina
+  { const hb = $('hsBtn'); if (hb) hb.hidden = !SESSION; } // 16/12/2026: aba "Histórias" (/historias) para quem está logado
   if (!FAV.size && tab === 'fav') tab = 'all';
   showQuota(); showSaved(); showPick(); render();
+  try { hsMode(); } catch (e) {}
   if (location.hash.startsWith('#comunidade') || document.body.classList.contains('cmode')) cRoute();
   // 11/12/2026: link dos e-mails (/assinatura?plano=anual) abre a janela de assinatura com o plano marcado
   try { const q = new URLSearchParams(location.search), pl = q.get('plano'); if (pl && /^(anual|mensal)$/.test(pl) && SESSION !== undefined && !setMode.plano) { setMode.plano = 1; q.delete('plano'); history.replaceState(null, '', location.pathname + (q.toString() ? '?' + q : '') + location.hash); if (!FULL()) setTimeout(() => abrirPlano(pl), 300); } } catch (e) {}
@@ -3361,6 +3365,188 @@ function setMode() {
 document.addEventListener('click', (e) => { if (e.target.closest('[data-entrar]')) { e.preventDefault(); $('entrar').click(); } });
 // 11/12/2026 (André): sem a faixa "abra no Safari ou no Chrome" na entrada. Dentro do Instagram/Facebook, o aviso aparece só na hora do cadastro.
 if (IN_APP) document.querySelectorAll('[data-inapp]').forEach((p) => { p.hidden = false; });
+
+// ---------- /historias: a porta de entrada vinda do Instagram (16/12/2026, docs/historias.md) ----------
+// Uma página só: as histórias dos vídeos (todas começam fechadas, com cadeado) → "Revelar a história" mostra o card REAL do
+// site (item(), com todos os botões e o 📤 Compartilhar) e "Mais N histórias como esta te esperam" → bloco vermelho →
+// assinatura (Mercado Pago direto, pelo /api/subscribe). A 1ª revelação é livre; da 2ª em diante, o e-mail. Quem decide é o
+// servidor (/api/historias): o navegador só recebe o filme da história revelada.
+const HS_ON = document.body.classList.contains('historias');
+const HS_V = HS_ON ? new URLSearchParams(location.search).get('v') || '' : ''; // lido já no início (o endereço é limpo depois)
+const HS = { lista: [], liberada: false, rows: new Map(), mais: new Map(), gate: '', plano: 'anual', email: LS.get('pcf:hsmail', '') || '' };
+const HS_ID = new Map(); // título do filme -> id da história (para o compartilhar mandar o link da história)
+const HS_LOCK = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" fill="none" stroke="currentColor" stroke-width="2"/></svg>';
+const HS_DOWN = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const hsLivre = () => !!(SESSION || HS.liberada || HS.email);
+const hsNota = () => { const n = $('hsNota'); if (n) n.hidden = hsLivre(); };
+function hsStoryHTML(h) {
+  const media = h.video
+    ? `<video src="${esc(h.video)}" poster="${esc(h.capa)}" playsinline preload="none" aria-label="Vídeo: ${esc(h.titulo)}"></video><span class="hsgr"></span><button type="button" class="hsplay" data-hsplay aria-label="Assistir ao vídeo"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z" fill="#0b1a1e"/></svg></button>`
+    : `${h.capa ? `<img src="${esc(h.capa)}" alt="" loading="lazy">` : ''}<span class="hsgr"></span>`;
+  return `<section class="hsst" id="h-${esc(h.id)}" data-hs="${esc(h.id)}"><div class="hsv"><p class="hslab"><i aria-hidden="true"></i>${esc(h.rotulo)}</p>`
+    + `<div class="hsmed">${media}<div class="hscap">${h.duracao ? `<small>Vídeo · ${esc(h.duracao)}</small>` : ''}<b>${esc(h.titulo)}</b></div></div>`
+    + `<button type="button" class="hsrev" data-hsrev>${HS_LOCK}Revelar a história</button>`
+    + '<form class="hsgate" data-hsgate hidden novalidate><b>' + HS_LOCK + 'Deixe seu e-mail para revelar a próxima história</b>'
+    + `<label for="hsE-${esc(h.id)}">Seu e-mail</label><input id="hsE-${esc(h.id)}" type="email" autocomplete="email" inputmode="email" placeholder="voce@email.com" required>`
+    + '<button type="submit" class="hsrev">Revelar a história</button><p class="hserr" role="alert" hidden></p><small>Libera todas as histórias da vitrine. Sem spam.</small></form>'
+    + '</div><div class="hsc" hidden></div></section>';
+}
+function hsRender() {
+  const el = $('hsList'); if (!el) return;
+  // a nota da regra do e-mail fica entre a 1ª história e as outras (só quando há mais de uma)
+  el.innerHTML = HS.lista.length ? HS.lista.map((h, i) => hsStoryHTML(h) + (i === 0 && HS.lista.length > 1 ? '<p class="hsnota" id="hsNota">A primeira revelação é por nossa conta. Para as próximas, é só deixar seu e-mail.</p>' : '')).join('') : '<p class="hsload">As histórias aparecem aqui assim que os vídeos forem ao ar.</p>';
+  hsNota();
+}
+// "Mais N histórias como esta te esperam": a faixa REAL de cada premissa (cor, nome, símbolo e picote) e o selo do Grau de Feijão
+function hsMaisHTML(d, m) {
+  if (!m) return '';
+  const linhas = m.linhas.map((x) => x.p
+    ? `<li style="--c1:${PREM[x.p] ? PREM[x.p][0] : '#a93424'};--c2:${PREM[x.p] ? PREM[x.p][0] : '#a93424'}">${filmArt('hs:' + x.p, x.p, '', '', false, false)}<p class="hsmn"><b>${x.n}</b><span>filmes com essa premissa</span></p></li>`
+    : `<li class="hsmg">${grauHTML(Object.assign([], { 22: x.g }))}<p class="hsmn"><b>${x.n}</b><span>filmes com Grau de Feijão ${x.g}${x.g < 10 ? ' ou mais' : ''}</span></p></li>`).join('');
+  return `<div class="hsmais">${m.n ? `<h3>Mais ${m.n} histórias como esta te esperam</h3><p>${esc(m.frase)}</p>` : '<h3>Mais histórias como esta te esperam</h3>'}<ul class="hsmi">${linhas}</ul>`
+    + `<a class="hsmore" href="#hsAssin" data-hsassin>Descobrir todas as histórias ${HS_DOWN}</a></div>`;
+}
+function hsCard(id) {
+  const sec = document.querySelector(`.hsst[data-hs="${CSS.escape(id)}"]`), d = HS.rows.get(id); if (!sec || !d) return;
+  const box = sec.querySelector('.hsc'), pan = box.querySelector('.hspan');
+  box.innerHTML = `<p class="hsk">A história do vídeo é deste filme:</p><ul class="hscard">${item(d)}</ul><div class="hspan" hidden></div>${hsMaisHTML(d, HS.mais.get(id))}`;
+  if (pan && !pan.hidden) { const np = box.querySelector('.hspan'); np.innerHTML = pan.innerHTML; np.hidden = false; }
+  box.hidden = false;
+}
+async function hsLoad() {
+  try {
+    const j = await api('/api/historias').then((r) => r.json());
+    HS.lista = Array.isArray(j.lista) ? j.lista : []; HS.liberada = !!j.liberada;
+  } catch (e) { HS.lista = []; }
+  hsRender();
+  const v = HS_V;
+  track('historias', 0, v && HS.lista.some((h) => h.id === v) ? v : 'pagina');
+  try { await Promise.race([READY, new Promise((r) => setTimeout(r, 4000))]); } catch (e) {} // com a conta já conferida (no máximo 4 s), quem está logado nunca vê o pedido de e-mail
+  // Deep link /historias?v=<id> (para o futuro "comente e receba o link"): já abre aquela história, revelada
+  if (v && HS.lista.some((h) => h.id === v)) { const sec = $('h-' + v); if (sec) { sec.scrollIntoView({ block: 'start' }); hsRevelar(v); } }
+}
+async function hsRevelar(id, email) {
+  const sec = document.querySelector(`.hsst[data-hs="${CSS.escape(id)}"]`); if (!sec) return;
+  const btn = sec.querySelector('[data-hsrev]'), gate = sec.querySelector('[data-hsgate]'), err = gate.querySelector('.hserr');
+  if (HS.rows.has(id)) { hsCard(id); btn.hidden = true; gate.hidden = true; return; }
+  btn.disabled = true; err.hidden = true;
+  const body = { id, sid: MSID, src: MSRC }; if (email) body.email = email; else if (HS.email) body.email = HS.email;
+  let r = null, j = {};
+  try { r = await api('/api/historias', { method: 'POST', body: JSON.stringify(body) }); j = await r.json().catch(() => ({})); } catch (e) {}
+  btn.disabled = false;
+  if (r && r.status === 401 && j.error === 'email') { // da 2ª revelação em diante: o e-mail
+    btn.hidden = true; gate.hidden = false; track('historias', 2, id);
+    const inp = gate.querySelector('input'); if (inp) { inp.value = HS.email || ''; setTimeout(() => inp.focus({ preventScroll: true }), 50); }
+    return;
+  }
+  if (!r || !r.ok || !Array.isArray(j.row)) {
+    if (email || !gate.hidden) { err.textContent = j.msg || 'Não consegui revelar agora. Tente de novo em instantes.'; err.hidden = false; }
+    else { btn.textContent = 'Não consegui revelar agora. Tocar para tentar de novo'; }
+    return;
+  }
+  if (email) { HS.email = email; LS.set('pcf:hsmail', email); track('historias', 3, id); hsMailSync(); }
+  HS.liberada = !!j.liberada || HS.liberada;
+  const d = j.row; d.qsh = true; // 📤 Compartilhar também para o visitante (decisão do André)
+  HS.rows.set(id, d); HS.mais.set(id, j.mais || null); HS_ID.set(d[0], id); QSH.set(d[0], d);
+  btn.hidden = true; gate.hidden = true; hsCard(id); track('historias', 1, id);
+  hsNota();
+}
+// painel embaixo do card (avaliação, lista, resenhas): ensina o curador e, sem conta, pede o e-mail para guardar
+function hsPainel(sec, tipo, t) {
+  const pan = sec.querySelector('.hspan'); if (!pan) return;
+  const semMail = !SESSION && !HS.email;
+  const txt = {
+    gostei: ['Você gostou deste filme', 'Cada avaliação ensina o curador o seu gosto e melhora as próximas descobertas.'],
+    nao_gostei: ['Não era para você', 'Anotado. O curador usa isso para não te indicar histórias parecidas.'],
+    salvar: ['Salvo na sua lista', `${base(t)} fica guardado para você assistir depois.`],
+  }[tipo];
+  if (!txt) return;
+  pan.innerHTML = `<h3>${txt[0]}</h3><p>${esc(txt[1])}</p>` + (semMail
+    ? `<form class="hspf" novalidate data-hsacao="${tipo}"><p class="hsps">${tipo === 'salvar' ? 'Deixe seu e-mail para não perder a lista.' : 'Para guardar suas avaliações, deixe seu e-mail.'}</p><label for="hsPE" class="hsps">Seu e-mail</label><input id="hsPE" type="email" autocomplete="email" inputmode="email" placeholder="voce@email.com"><button type="submit" class="ok2">${tipo === 'salvar' ? 'Guardar minha lista' : 'Guardar minha avaliação'}</button><p class="hserr" role="alert" hidden></p></form>`
+    : '');
+  pan.hidden = false;
+}
+async function hsLead(acao, email, id) {
+  try { const r = await api('/api/historias', { method: 'POST', body: JSON.stringify({ acao, email, id, sid: MSID, src: MSRC }) }); return r.ok; } catch (e) { return false; }
+}
+function hsMailSync() { const i = $('hsSubEmail'); if (i && !i.value && HS.email) i.value = HS.email; }
+function hsMode() {
+  if (!HS_ON) return;
+  const ent = $('hsEnt');
+  if (ent) { if (SESSION) { ent.textContent = FULL() ? 'Ir para o acervo' : 'Minha conta'; ent.removeAttribute('data-entrar'); } else { ent.textContent = 'Entrar'; ent.setAttribute('data-entrar', ''); } }
+  const ja = FULL() && !ME.admin; $('hsJa').hidden = !ja; $('hsPlBox').hidden = ja;
+  $('hsSubMail').hidden = !!SESSION; hsMailSync();
+  hsNota();
+  HS.rows.forEach((d, id) => hsCard(id)); // o card muda com a conta (avaliações e lista sincronizadas)
+}
+function hsPlano(p) {
+  HS.plano = p === 'mensal' ? 'mensal' : 'anual';
+  document.querySelectorAll('[data-hsplano]').forEach((b) => b.setAttribute('aria-checked', String(b.dataset.hsplano === HS.plano)));
+  $('hsGo').textContent = HS.plano === 'anual' ? 'Assinar o plano Anual' : 'Assinar o plano Mensal'; $('hsMsg').textContent = '';
+}
+// Direto para o checkout do Mercado Pago, ligado ao e-mail (o /api/subscribe libera sozinho depois do pagamento).
+// NÃO usa link fixo de plano do Mercado Pago (cobraria no e-mail da conta do MP e quebraria a liberação automática).
+async function hsAssinar() {
+  const btn = $('hsGo'), msg = $('hsMsg'), body = { plano: HS.plano, sid: MSID, src: MSRC, a: MATTR };
+  if (!SESSION) {
+    const email = $('hsSubEmail').value.trim().toLowerCase();
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(email)) { msg.textContent = 'Digite o seu e-mail para continuar.'; $('hsSubEmail').focus(); return; }
+    body.email = email; HS.email = email; LS.set('pcf:hsmail', email);
+  }
+  { const rf = LS.get('fdc:ref', null); if (rf && rf.c) body.ref = rf.c; }
+  track('historias', 4, HS.rows.size ? [...HS.rows.keys()].pop() : 'pagina'); track('assinar');
+  btn.classList.add('busy'); btn.disabled = true; msg.textContent = 'Abrindo o Mercado Pago…';
+  try {
+    if (body.email) hsLead('assinar', body.email, [...HS.rows.keys()].pop() || null);
+    const r = await api('/api/subscribe', { method: 'POST', body: JSON.stringify(body) }); const j = await r.json().catch(() => ({}));
+    if (j.url) {
+      if (j.claim) LS.set('fdc:claim', { c: j.claim, e: body.email, at: Date.now() });
+      if (j.id) LS.set('fdc:checkout', { id: j.id, plano: j.plano, at: Date.now() });
+      location.href = j.url; return;
+    }
+    msg.textContent = j.msg && ['email', 'ativa', 'limite', 'assinante', 'plano'].includes(j.error) ? j.msg : 'Não consegui abrir o pagamento agora. Tente de novo em instantes.';
+    if (j.error === 'ativa') { msg.innerHTML = esc(j.msg) + ' <button type="button" class="lnk" data-entrar>Entrar</button>'; }
+  } catch (e) { msg.textContent = 'Não consegui abrir o pagamento agora. Tente de novo em instantes.'; }
+  btn.classList.remove('busy'); btn.disabled = false;
+}
+if (HS_ON) {
+  const hs = $('hs'); hs.hidden = false;
+  hs.addEventListener('click', (e) => {
+    const go = e.target.closest('[data-hsassin]');
+    if (go) { e.preventDefault(); $('hsAssin').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }); return; }
+    const pv = e.target.closest('[data-hsplano]'); if (pv) { hsPlano(pv.dataset.hsplano); return; }
+    if (e.target.closest('#hsGo')) { hsAssinar(); return; }
+    const pl = e.target.closest('[data-hsplay]');
+    if (pl) { const med = pl.closest('.hsmed'), v = med.querySelector('video'); if (v) { v.controls = true; med.classList.add('tocando'); v.play().catch(() => {}); } return; }
+    const sec = e.target.closest('.hsst'); if (!sec) return;
+    const id = sec.dataset.hs;
+    if (e.target.closest('[data-hsrev]')) { hsRevelar(id); return; }
+    // botões do card (o mesmo card do site). Onde assistir, Compartilhar e Sugerir correção usam os do site (delegados no documento).
+    const pb = e.target.closest('.prb'); if (pb) { const box = pb.parentElement.querySelector('.prm'); const open = box.hidden; box.hidden = !open; pb.setAttribute('aria-expanded', open); return; }
+    const b = e.target.closest('.hscard .acts button'); if (!b) return;
+    const d = HS.rows.get(id); if (!d) return; const t = d[0], v = b.dataset.v;
+    if (v === 'rv') { $('hsAssin').scrollIntoView({ behavior: 'smooth', block: 'start' }); return; } // 💬 Resenhas: fazem parte do Acervo Completo
+    if (v === 'bast') { const box = b.closest('li').querySelector('.bst'); if (!box) return; const open = box.hidden; box.hidden = !open; b.setAttribute('aria-expanded', open); if (open) track('bastidores', 0, t); return; }
+    if (v === 'salvar') { const ia = !SV.has(t); toggleSave(t, d); hsCard(id); if (ia) hsPainel(sec, 'salvar', t); else sec.querySelector('.hspan').hidden = true; return; }
+    if (v === 'bom' || v === 'ruim') { const nx = MK[t] === v ? '' : v; rate(t, v); hsCard(id); if (nx) hsPainel(sec, v === 'bom' ? 'gostei' : 'nao_gostei', t); else sec.querySelector('.hspan').hidden = true; }
+  });
+  hs.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const f = e.target, sec = f.closest('.hsst'), inp = f.querySelector('input[type=email]'), err = f.querySelector('.hserr');
+    const email = (inp && inp.value || '').trim().toLowerCase();
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(email)) { if (err) { err.textContent = 'Digite um e-mail válido.'; err.hidden = false; } if (inp) inp.focus(); return; }
+    if (f.matches('[data-hsgate]')) { hsRevelar(sec.dataset.hs, email); return; }
+    if (f.matches('[data-hsacao]')) {
+      const ok = await hsLead(f.dataset.hsacao, email, sec.dataset.hs);
+      if (!ok) { err.textContent = 'Não consegui guardar agora. Tente de novo em instantes.'; err.hidden = false; return; }
+      HS.email = email; HS.liberada = true; LS.set('pcf:hsmail', email); hsMailSync(); track('historias', 3, sec.dataset.hs);
+      f.outerHTML = '<p class="hsps">✓ Guardado. Quando você assinar com este e-mail, está tudo lá.</p>';
+      hsNota();
+    }
+  });
+  hsPlano('anual'); hsMailSync();
+  hsLoad();
+}
 
 // ---------- início ----------
 // Mostra na hora o último estado de login salvo neste aparelho, enquanto confere com o servidor.

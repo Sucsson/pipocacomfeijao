@@ -79,7 +79,7 @@ ok(/PCF-IMPORT v1 CLASSIFICACAO/.test(doc), 'pedido registrado em docs/pedidos-p
 // ---------- servidor ----------
 const S = await import(F + '/_sugestoes.js');
 ok(S.PATHS.classind === 'functions/_classind.js', 'commit do Painel conhece o arquivo da classificação');
-const cat = fs.readFileSync(F + '/api/catalog.js', 'utf8'), chat = fs.readFileSync(F + '/api/chat.js', 'utf8');
+const cat = fs.readFileSync(F + '/api/catalog.js', 'utf8') + fs.readFileSync(F + '/_linha.js', 'utf8') /* 16/12/2026: a linha do catálogo mora em _linha.js */, chat = fs.readFileSync(F + '/api/chat.js', 'utf8');
 ok(C.CI_ATIVA === false && /CI_ATIVA \? ciSelo\(d\[0\]\) : '', avisoDe\(d\[0\]\), OSCAR\[d\[0\]\] \|\| ''\]/.test(cat) && C.ciSelo('X', { X: { c: '18', f: 'dono' } }) === '18', 'catálogo do assinante: campo 23 vazio com a classificação desligada (decisão do André, 10/12/2026); a regra do selo continua guardada');
 ok(/CI_ATIVA \? \[ciChat\(d\[0\]\)\] : \[\]/.test(chat) && !/classificação indicativa brasileira \(/.test(chat) && /Classificação indicativa \(idade\): o Pipoca com Feijão não mostra nem confere/.test(chat) && /Nunca afirme uma classificação como certa/.test(chat) && /crianças ou adolescentes/.test(chat) && C.ciChat(A, o1) === 'classificação 14', 'chat não recebe mais a classificação gravada: responde com cautela, sugere conferir na plataforma e avisa sobre conteúdo pesado para crianças (10/12/2026)');
 ok(!C.ciPendente18(B, o1) && C.ciPendente18('X', { X: { p: { ChatGPT: '18' } } }) && C.ciResumo([A, B, Cc], o1).conferir18 === 0, 'dono só precisaria conferir 18 em dados antigos (o 18 agora entra direto)');
