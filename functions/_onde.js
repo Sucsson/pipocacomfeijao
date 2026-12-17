@@ -516,5 +516,6 @@ export default {
   "American Vandal (2017)": {"at":"2026-12-10","br":[{"s":"Netflix","t":"assinatura","u":"https://www.netflix.com/br/title/80117545","src":"ChatGPT (importado pelo Painel em 10/12/2026)"}]},
   "Como Seria se…? (2022)": {"at":"2026-12-11","br":[{"s":"Netflix","t":"assinatura","src":"conferido pelo dono (sugestão de assinante)"}]},
   "Interestelar (2014)": {"at":"2026-12-12","br":[{"s":"Prime Video","t":"assinatura","src":"conferido pelo dono (sugestão de assinante)"}]},
-  "Alquimia das Almas (2022)": {"at":"2026-12-15","br":[{"s":"Netflix","t":"assinatura","src":"conferido pelo dono (sugestão de assinante)"}]}
+  "Alquimia das Almas (2022)": {"at":"2026-12-15","br":[{"s":"Netflix","t":"assinatura","src":"conferido pelo dono (sugestão de assinante)"}]},
+  "Toni Erdmann (2016)": {"at":"2026-12-16","br":[{"s":"Prime Video","t":"assinatura","src":"Conferido pelo dono no Painel (16/12/2026)"},{"s":"Apple TV","t":"assinatura","src":"Conferido pelo dono no Painel (16/12/2026)"}]}
 };
