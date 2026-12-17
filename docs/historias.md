@@ -19,6 +19,7 @@ Vale junto com `docs/posicionamento.md` (o produto é a descoberta; IA nos basti
 - Fechamento: os 3 filmes vão para a lista da pessoa e ela recebe o primeiro retrato do Meu Perfil Cinematográfico ("agora a plataforma já te conhece").
 - Sai da conta grátis: a Maratona e o que depende dela (inclusive o crédito único de recuperação de quem não assina em 5 dias). Quem não assinou fica com a /historias (1ª revelação livre, e-mail na 2ª).
 - Implementar na mesma leva da /historias.
+- 16/12/2026 (André): **feito o lado do assinante** — botão "Suas 3 primeiras descobertas" na área do assinante, fica até concluir (ver PLANO.md). Ainda falta: boas-vindas logo depois do pagamento e tirar a Maratona da conta grátis (junto com a /historias).
 
 ## Depois da revelação: "Mais N histórias como esta te esperam" (decisão do André, 16/12/2026, 12h22)
 - Objetivo: a revelação não pode parecer tudo o que a plataforma oferece. Logo abaixo do card revelado, mostrar os pontos relevantes do card e QUANTOS filmes do acervo têm essas características (vale como exceção à decisão de 10/12 de esconder quantidades: o total do acervo continua escondido, só "mais de 500").
