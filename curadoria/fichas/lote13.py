@@ -1,0 +1,3 @@
+F = {
+511: dict(cl="comédia de constrangimento que vai virando drama de família, com momentos absurdos e muito ternos", ri="lento e longo (quase três horas), com cenas que se estendem de propósito", av="nudez, uma cena sexual incômoda e uso de drogas", co="sozinho ou a dois, com tempo e paciência", pq="quem gosta de humor estranho e constrangedor, de histórias sobre pais e filhos e de cinema europeu", nq="quem quer um filme curto, ágil ou de piadas rápidas", pa="Força Maior, Adeus, Lenin!, Druk: Mais uma Rodada", mf="Greatest Love of All (Whitney Houston), cantada numa cena famosa", cf="alta"),
+}
