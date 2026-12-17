@@ -8,7 +8,7 @@ const V = ['Adaptação (2002)', 'A Chegada (2016)', 'A Mosca (1986)', 'A Forma 
   'Meia-Noite em Paris (2011)', 'Corra! (2017)', 'Matrix (1999)', 'A Viagem de Chihiro (2001)', 'Os Fantasmas se Divertem (1988)',
   'Ficção Americana (2023)', 'A Morte Lhe Cai Bem (1992)', 'Pulp Fiction (1994)', 'O Menino e a Garça (2023)', 'Divertida Mente (2015)',
   'Soul (2020)', 'WALL·E (2008)', 'Flow (2024)', 'Monstros S.A. (2001)', 'Ratatouille (2007)', 'Interestelar (2014)'];
-const I = ['Quero Ser John Malkovich (1999)', 'O Lagosta (2015)', 'Dente Canino (2009)', 'Cidade dos Sonhos (2001)', 'Border (2018)',
+const I = ['Toni Erdmann (2016)', 'Quero Ser John Malkovich (1999)', 'O Lagosta (2015)', 'Dente Canino (2009)', 'Cidade dos Sonhos (2001)', 'Border (2018)',
   'Laranja Mecânica (1971)', 'Viagens Alucinantes (1980)', 'Veludo Azul (1986)', 'A Pequena Loja dos Horrores (1986)',
   'O Mundo Imaginário do Dr. Parnassus (2009)', 'O Farol (2019)', 'Brazil (1985)', 'As Aventuras do Barão de Munchausen (1988)', 'Peixe Grande (2003)',
   'Blade Runner (1982)', 'O Homem Sem Sombra (2000)', 'Relatos Selvagens (2014)', 'O Sexto Sentido (1999)', 'A Rosa Púrpura do Cairo (1985)',

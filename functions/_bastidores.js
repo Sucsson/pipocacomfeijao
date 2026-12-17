@@ -349,4 +349,5 @@ export default {"Quero Ser John Malkovich (1999)":"O roteiro de Charlie Kaufman 
 "Big Man Japan (2007)":"Estreia de Hitoshi Matsumoto, um dos humoristas mais famosos do Japão, que dirige e interpreta o herói gigante e desanimado.",
 "Kumiko, a Caçadora de Tesouros (2014)":"Inspirado numa lenda urbana sobre uma japonesa que teria ido a Minnesota procurar o dinheiro enterrado de “Fargo”.",
 "Sombras da Vida (2017)":"Rooney Mara come uma torta inteira numa cena de vários minutos sem cortes.",
-"Mad God (2021)":"Phil Tippett, mestre dos efeitos de “Star Wars” e “Jurassic Park”, levou cerca de 30 anos para terminar o filme, animado quadro a quadro."};
+"Mad God (2021)":"Phil Tippett, mestre dos efeitos de “Star Wars” e “Jurassic Park”, levou cerca de 30 anos para terminar o filme, animado quadro a quadro.",
+"Toni Erdmann (2016)":"A diretora Maren Ade se inspirou no próprio pai, que costumava pregar peças usando uma dentadura falsa."};
