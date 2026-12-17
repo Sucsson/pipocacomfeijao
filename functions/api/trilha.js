@@ -126,16 +126,21 @@ export const onRequestPost = async ({ request, env }) => {
   }).catch((e) => console.log('trail_answers', String(e).slice(0, 200)));
 
   // Assinante e dono: a trilha só indica, não mexe em contagem nenhuma.
-  if (await canSeeCatalog(user, env)) return tickets(choose3(ans, Math.random, OPT), await pickStatus(env, user.email), { full: true }, ans);
+  // 16/12/2026 (André): exceção = "Suas 3 primeiras descobertas" (body.inicio). Aí o assinante segue o mesmo passo a passo
+  // da Maratona (quiz → chat → filtros, progresso guardado em free_picks). Se não der para guardar (conta que já gastou as
+  // indicações grátis antes de assinar, ou SQL antigo), devolve os 3 juntos como antes (full), sem erro.
+  const assin = await canSeeCatalog(user, env);
+  const cheio = async () => tickets(choose3(ans, Math.random, OPT), await pickStatus(env, user.email), { full: true, ...(assin && body.inicio ? { inicio: 'cheio' } : {}) }, ans);
+  if (assin && !body.inicio) return cheio();
 
   let picks = await pickStatus(env, user.email);
-  if (!picks.ready) return json({ error: 'indisponivel' }, 503);
+  if (!picks.ready) return assin ? cheio() : json({ error: 'indisponivel' }, 503);
   if (picks.trilha_done) { // já revelou: devolve os mesmos ingressos, sem gastar nada
     const st = estadoTrilha(await trilhaRows(env, user.email));
     const list = withWhy(st.titles, ans);
     if (list.length) return tickets(list, picks, { again: true, pend: st.pend.length }, ans);
   }
-  if (!picks.trilha_left) return json({ error: 'sem indicações', picks }, 402);
+  if (!picks.trilha_left) return assin ? cheio() : json({ error: 'sem indicações', picks }, 402);
 
   // 11/12/2026: as 3 juntas (supabase/etapa18.sql). Até o SQL rodar, segue o jeito antigo (1 ingresso + 2 pelo chat).
   const tres = choose3(ans, Math.random, OPT);
@@ -157,7 +162,8 @@ export const onRequestPost = async ({ request, env }) => {
     await db(env, 'events', { method: 'POST', body: [{ kind: 'trilha_indicacao', level: 'info', detail: user.email }] }).catch(() => {});
     return tickets(tres.slice(0, pend ? n - pend : n), picks, { pend }, ans);
   }
-  if (r3 && r3.ok === false) return json({ error: 'sem indicações', picks: await pickStatus(env, user.email) }, 402);
+  if (r3 && r3.ok === false) return assin ? cheio() : json({ error: 'sem indicações', picks: await pickStatus(env, user.email) }, 402);
+  if (assin) return cheio(); // jeito antigo (1 ingresso por vez) não vale para o assinante
 
   const c = tres[0];
   let r;
