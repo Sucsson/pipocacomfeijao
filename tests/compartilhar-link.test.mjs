@@ -68,10 +68,12 @@ const tb = doc.getElementById('trBody');
 if (process.env.SNAP) fs.writeFileSync(process.env.SNAP + '-amigo.html', dom.serialize().replace(/<script[\s\S]*?<\/script>/g, ''));
 ok(doc.getElementById('dTrilha').open && /Sharknado/.test(tb.textContent) && /Uma indicação do Pipoca com Feijão/.test(tb.textContent), 'quem abre o link vê o card do filme');
 ok(!tb.querySelector('.row') && /Por que indicamos/.test(tb.textContent), 'card sem botões de assinante, com o "Por que indicamos"');
-ok(tb.querySelector('[data-trstart]') && /3 indicações grátis/.test(tb.textContent), 'convite para a trilha logo abaixo');
+// 17/12/2026 (André): o card recebido tem Onde assistir, Bastidores e Compartilhar; o botão de baixo abre a janela do Acervo Completo
+ok(tb.querySelector('.tkva [data-onde]') && tb.querySelector('.tkva [data-share]') && !tb.querySelector('[data-trstart]'), 'card recebido com Onde assistir e Compartilhar, sem levar aos 3 ingressos');
+ok(tb.querySelector('[data-acervo]') && /Acervo Completo/.test(tb.textContent), '"Explorar o acervo" logo abaixo');
 ok(w.location.pathname === '/' && /abc123/.test(w.localStorage.getItem('fdc:ref') || ''), 'endereço volta para a página inicial e a indicação fica guardada (crédito para quem compartilhou)');
-tb.querySelector('[data-trstart]').click(); await sleep(20);
-ok(/Pergunta 1 de 7/.test(tb.textContent), '"Descobrir os meus filmes" começa a trilha');
+tb.querySelector('[data-acervo]').click(); await sleep(20);
+ok(!doc.getElementById('dTrilha').open && doc.getElementById('dApoio').open, '"Explorar o acervo" abre a janela da assinatura (Acervo Completo)');
 
 const A = fs.readFileSync(ROOT + '/public/app.js', 'utf8');
 ok(!/data-sh="link"/.test(A) && /data-sh="sessao"/.test(A) && /Convidar para a sessão/.test(A) && /data-sh="img"/.test(A), 'no celular, o assinante escolhe: enviar a imagem ou convidar para a sessão (13/12/2026: saiu "Enviar o link")');

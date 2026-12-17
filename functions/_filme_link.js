@@ -7,6 +7,7 @@ import FICHAS from './_fichas.js';
 import TEC from './_tecnica.js';
 import { grauPublico } from './_grau.js';
 import OG from './_og.js';
+import BAST from './_bastidores.js';
 
 const enc = new TextEncoder();
 const hex = (b) => [...new Uint8Array(b)].map((x) => x.toString(16).padStart(2, '0')).join('');
@@ -30,7 +31,7 @@ const cap = (t) => (t ? t[0].toUpperCase() + t.slice(1) : '');
 export function cardPublico(d) {
   const c = CUR[d[0]] || ['', 'E', '', '', ''], f = FICHAS[d[0]] || {};
   const cu = c[4] || [f.cl && cap(f.cl.trim()) + '.', f.pq && `Indicado para ${f.pq.trim()}.`].filter(Boolean).join(' ');
-  return { t: d[0], o: d[10] || '', y: d[4], c: d[5], g: d[8], m: d[11] || null, r: d[9], s: d[7], p: c[1], l: c[2], fe: grauPublico(d[0]), di: ((TEC[d[0]] || {}).di || '').trim(), cu };
+  return { t: d[0], o: d[10] || '', y: d[4], c: d[5], g: d[8], m: d[11] || null, r: d[9], s: d[7], p: c[1], l: c[2], fe: grauPublico(d[0]), di: ((TEC[d[0]] || {}).di || '').trim(), cu, b: BAST[d[0]] || '' }; // 17/12/2026: bastidores no card compartilhado
 }
 const esc = (s) => String(s).replace(/[&<>"]/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]));
 const base = (t) => t.replace(/\s*\(\d{4}\)\s*$/, '');

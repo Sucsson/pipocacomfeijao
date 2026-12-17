@@ -3125,12 +3125,17 @@ function tkvCabe() {
   fit(); requestAnimationFrame(fit); setTimeout(fit, 350); try { document.fonts.ready.then(fit); } catch (e) {} if (!window.__tkvR) { window.__tkvR = 1; addEventListener('resize', () => { if (dTrilha.classList.contains('tramigo')) tkvCabe(); }); }
 }
 function amigoHTML(f) {
+  // 17/12/2026 (André): quem recebe o card também tem Onde assistir, Bastidores e Compartilhar; o botão de baixo leva a conhecer
+  // o acervo (janela da assinatura do Acervo Completo), não mais aos 3 ingressos. Para quem já assina, fecha e volta ao catálogo.
   const pe = FULL() ? '<p>Ele está no acervo completo: procure pelo nome no catálogo.</p><button type="button" class="trgo gold" data-close-tr>Explorar o acervo</button>'
-    : '<p><b>E o seu próximo filme?</b> 3 indicações grátis</p><button type="button" class="trgo gold" data-trstart>Descobrir os meus filmes</button>';
+    : '<p>Ele e mais de 500 filmes fora do óbvio estão no <b>Acervo Completo</b>.</p><button type="button" class="trgo gold" data-acervo>Explorar o acervo</button>';
+  const d = qRow(f); // registra o filme para o Compartilhar (mesma regra dos ingressos da Maratona)
+  const acts = `<div class="tkva"><a href="${watchUrl(d)}" data-onde="${esc(f.t)}">▶️ Onde assistir</a>${f.b ? '<button type="button" class="tkvbs" aria-expanded="false">🎬 Bastidores</button>' : ''}<button type="button" class="shb" data-share="${esc(f.t)}">📤 Compartilhar</button></div>${f.b ? bastHTML(f.t, f.b).replace('<div class="bst"', '<div class="bst tkvbst"') : ''}`;
   // 13/12/2026 (André): na horizontal, como os ingressos do site (canhoto à direita), com assinatura própria: canhoto dourado,
   // selo "Para você" e o carimbo de quem indica (a curadoria do Pipoca com Feijão)
   return `<p class="tkvq">Um filme que foge do óbvio</p>` // 13/12/2026 (André): sem o "Te mandaram uma indicação"
     + tkvTicket(f, 'Indicação especial', ' pop-in')
+    + acts
     + `<div class="tkvs">${pe}</div>`;
 }
 // 13/12/2026 (André): o ingresso horizontal (canhoto dourado à direita) serve à indicação recebida e aos 3 ingressos da Maratona
@@ -3339,6 +3344,8 @@ trBody.addEventListener('click', (e) => {
   if (b.hasAttribute('data-trall')) { const box = trBody.querySelector('.trall'); if (box) { box.hidden = !box.hidden; b.setAttribute('aria-expanded', !box.hidden); } return; }
   if (b.hasAttribute('data-trstart')) { TR = { i: 0, ph: 'q', a: [] }; trDraw(); track('trilha_inicio'); return; }
   if (b.hasAttribute('data-close-tr')) { dTrilha.close(); return; }
+  if (b.hasAttribute('data-acervo')) { track('filme_link', 1, TR.film && TR.film.t); dTrilha.close(); openApoio(false); return; } // 17/12/2026 (André)
+  if (b.classList.contains('tkvbs')) { const box = trBody.querySelector('.tkvbst'); if (box) { box.hidden = !box.hidden; b.setAttribute('aria-expanded', !box.hidden); tkvCabe(); } return; }
   if (b.hasAttribute('data-tr-chat')) { dTrilha.close(); CONV = newConv(); openChat(); return; }
   if (b.dataset.tkfb && TR.film) { const t = b.closest('.tkfb').dataset.t, v = b.dataset.tkfb === '1' ? 'bom' : 'ruim'; if (MK[t] !== v) { rate(t, v); track('trilha_aval', v === 'bom' ? 1 : 2, t); } const box = b.closest('.tkfb'); if (box) box.outerHTML = tkfbHTML(t); return; }
   const row = b.closest('.row[data-t]');

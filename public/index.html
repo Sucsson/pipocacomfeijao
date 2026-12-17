@@ -2516,6 +2516,14 @@ dialog.md.trilha.tramigo .mdx{position:absolute!important;z-index:6;background:#
 .trilha.tramigo .tkvs p{margin:0 0 9px;font-size:14px;color:#6b6157}.trilha.tramigo .tkvs p b{color:#2b1611}
 .trilha.tramigo .tkvs .trgo{margin:0!important;width:100%}
 @media (max-height:640px){.trilha.tramigo .tkvq{font-size:20px;margin-bottom:8px}}
+/* 17/12/2026 (André): Onde assistir, Bastidores e Compartilhar também no card recebido (mesmo estilo dos ingressos da Maratona) */
+.trilha.tramigo .tkva{flex:none;display:flex;gap:6px;padding:12px 0 0}
+.trilha.tramigo .tkva>a,.trilha.tramigo .tkva>button{flex:1 1 0;min-width:0;min-height:44px;display:inline-flex;align-items:center;justify-content:center;gap:4px;padding:0 6px;border-radius:999px;border:1.5px solid light-dark(#ecd9b4,#4a4036);background:light-dark(#fffaf2,#2a2622);color:light-dark(#2b1611,#f3e7cf);font:700 12.5px Inter,sans-serif;text-decoration:none;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.trilha.tramigo .tkva>[aria-expanded=true]{border-color:#e0a526;background:light-dark(#fff3d6,#3a2a12)}
+.trilha.tramigo .tkvbst{flex:none;margin:10px 0 0;max-height:28dvh;overflow:auto}
+/* o texto acima do botão quebra a linha em vez de sair da tela */
+.trilha.tramigo .tkvs p{white-space:normal!important;text-wrap:balance}
+@media (max-width:380px){.trilha.tramigo .tkva>a,.trilha.tramigo .tkva>button{font-size:11.5px;padding:0 4px;gap:3px}}
 /* 13/12/2026 (André): análise do curador depois da escolha: selo + desfazer discreto + frase curta */
 .perf .pfcur .pfst2{background:none!important;box-shadow:none!important;border-radius:0!important;-webkit-mask:none!important;mask:none!important;display:flex;align-items:center;justify-content:space-between;gap:10px;margin:14px 0 0;padding-top:12px;border-top:1.5px dashed light-dark(#ecdfc6,#3b352f)}
 .perf .pfcur .pfstamp{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;font:800 13px/1 var(--cond);letter-spacing:1.6px;text-transform:uppercase;transform:rotate(-2deg);border:1.5px solid currentColor;box-shadow:inset 0 0 0 2px light-dark(#fff6e6,#2a2622),inset 0 0 0 3px currentColor}

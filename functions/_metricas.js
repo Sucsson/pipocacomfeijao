@@ -32,7 +32,7 @@ export const KINDS = {
   compartilhar: 3,    // 11/12/2026 (Ciclo 3): assinante compartilhou o card de um filme: 0 = imagem pelo celular · 1 = baixou a imagem · 2 = mandou o link da página do filme · 3 = sugeriu para a sessão (a dois/em grupo) (ref = título)
   indique_convite: 0, // 11/12/2026 (Plano do funil): viu o convite "Indique este achado" depois de um 👍 (ref = título)
   ab: 0,              // 11/12/2026: versão do teste A/B que o navegador viu (ref = "teste:A" ou "teste:B"; functions/_ab.js)
-  filme_link: 0,      // 11/12/2026: alguém abriu a página de um filme compartilhado (/f/…; ref = título)
+  filme_link: 1,      // 11/12/2026: alguém abriu a página de um filme compartilhado (/f/…; ref = título) · 17/12/2026: 1 = tocou em "Explorar o acervo" nela
 };
 // Gravados só pelo servidor (o navegador não consegue mandar).
 export const SERVER_KINDS = {
