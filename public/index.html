@@ -2885,6 +2885,15 @@ body.chatoff #chatFab,body.chatoff #chatShow,body.chatoff #chatHide{display:none
   background:linear-gradient(135deg,#ffe58a,#e0a526);color:#3b1a05;font:800 10.5px/1.4 Inter,sans-serif;letter-spacing:.6px;text-transform:uppercase;font-style:normal;
   box-shadow:inset 0 -1.5px 0 #c99a1c,0 2px 6px -3px rgba(224,165,38,.9)}
 .osc i{font-style:normal;font-size:11.5px;line-height:1}
+/* 18/12/2026 (André): emblema de Cannes (cheio = premiado; contornado = concorreu à Palma de Ouro) */
+.cnn{display:inline-flex;align-items:center;gap:3px;margin-left:8px;padding:2px 8px 2px 6px;border-radius:999px;vertical-align:3px;white-space:nowrap;
+  background:linear-gradient(135deg,#2f6f5e,#1d4a3f);color:#f6e7b0;font:800 10.5px/1.4 Inter,sans-serif;letter-spacing:.6px;text-transform:uppercase;font-style:normal;
+  box-shadow:inset 0 -1.5px 0 #163a31,0 2px 6px -3px rgba(29,74,63,.9)}
+.cnn.ci{background:transparent;color:#2f6f5e;box-shadow:inset 0 0 0 1.5px #2f6f5e}
+.cnn i{font-style:normal;font-size:11.5px;line-height:1}
+.osc+.cnn{margin-left:5px}
+:root[data-theme=dark] .cnn.ci{color:#8fd1bb;box-shadow:inset 0 0 0 1.5px #8fd1bb}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .cnn.ci{color:#8fd1bb;box-shadow:inset 0 0 0 1.5px #8fd1bb}}
 /* 14/12/2026 (André): "Todas as avaliações" saiu dos filtros avançados (já existe o botão de avaliados); o campo fica escondido para o atalho dos recém-adicionados */
 .fmore>select[hidden]{display:none!important}
 
@@ -3034,7 +3043,7 @@ body.chatoff #chatFab,body.chatoff #chatShow,body.chatoff #chatHide{display:none
   <select id="nota" aria-label="Nota IMDb"><option value="">Todas as notas IMDb</option><option value="8">IMDb 8 ou mais</option><option value="7">IMDb 7 ou mais</option><option value="6">IMDb 6 ou mais</option><option value="-6">IMDb abaixo de 6</option><option value="none">Sem nota</option></select>
   <select id="vis" aria-label="Avaliação" hidden><option value="">Todas as avaliações</option><option value="bom">Bons</option><option value="ruim">Ruins</option><option value="nao">Ainda não avaliei</option><option value="fav">⭐ Favoritos do Público</option><option value="novo">🆕 Recém-adicionados</option></select>
   <select id="orig" aria-label="Origem da história"><option value="">Todas as origens</option><option value="lit">📚 Adaptações literárias</option><option value="real">📰 Baseados em fatos reais</option></select>
-  <select id="osc" aria-label="Oscar"><option value="">🏆 Oscar: todos</option><option value="i">🏆 Indicados ao Oscar</option><option value="v">🏆 Venceram o Oscar</option></select>
+  <select id="osc" aria-label="Premiados"><option value="">🏆 Premiados: todos</option><option value="i">🏆 Indicados ao Oscar</option><option value="v">🏆 Venceram o Oscar</option><option value="ci">🌴 Concorreram em Cannes</option><option value="cv">🌴 Premiados em Cannes</option></select>
   <select id="grp" aria-label="Agrupar por"><option value="fonte">Sem agrupar</option><option value="cont">Agrupar por continente</option><option value="pais">Agrupar por país</option><option value="decada">Agrupar por década</option></select>
   </div>
 </div>
