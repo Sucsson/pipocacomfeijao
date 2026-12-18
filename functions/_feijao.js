@@ -304,7 +304,7 @@ export default {
   "Dogville (2003)": [8,8],
   "Mais Estranho que a Ficção (2006)": [7,7],
   "Muito Além do Jardim (1979)": [6,6],
-  "O Show de Truman (1998)": [6,6],
+  "O Show de Truman (1998)": [6,7],
   "Brigsby Bear (2017)": [7,7],
   "A Vida em Preto e Branco (Pleasantville, 1998)": [6,6],
   "O Homem da Terra (2007)": [6,6],
