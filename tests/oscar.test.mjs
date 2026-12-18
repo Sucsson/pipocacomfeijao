@@ -8,7 +8,7 @@ ok(Object.keys(OSCAR).every((t) => T.has(t)), 'todo título do _oscar.js existe 
 ok(Object.values(OSCAR).every((v) => v === 'v' || v === 'i'), "valores só 'v' (venceu) ou 'i' (indicado)");
 ok(OSCAR['Parasita (2019)'] === 'v' && OSCAR['Bugonia (2025)'] === 'i' && !OSCAR['Thelma (2017)'] && !OSCAR['Em Chamas (2018)'], 'vencedor, indicado e pré-candidatos que não foram indicados');
 const app = fs.readFileSync(P + '/app.js', 'utf8'), idx = fs.readFileSync(P + '/index.html', 'utf8');
-ok(/<select id="osc"[^>]*><option value="">🏆 Oscar: todos<\/option><option value="i">🏆 Indicados ao Oscar<\/option><option value="v">🏆 Venceram o Oscar<\/option>/.test(idx), 'filtro avançado com as 3 opções');
-ok(/MV\(selOs\)\.some\(\(o\) => \(o === 'v' \? d\[25\] === 'v' : !!d\[25\]\)\)/.test(app), "'Indicados' inclui os vencedores; 'Venceram' só os vencedores");
+ok(/<select id="osc"[^>]*><option value="">🏆 Premiados: todos<\/option><option value="i">🏆 Indicados ao Oscar<\/option><option value="v">🏆 Venceram o Oscar<\/option>/.test(idx), 'filtro avançado "Premiados" com as opções do Oscar (18/12/2026: o filtro ganhou Cannes)');
+ok(/MV\(selOs\)\.some\(\(o\) => premOk\(d, o\)\)/.test(app) && /o === 'v' \? d\[25\] === 'v' : o === 'i' \? !!d\[25\]/.test(app), "'Indicados' inclui os vencedores; 'Venceram' só os vencedores");
 ok((app.match(/\$\{oscHTML\(d\)\}/g) || []).length === 2 && /d\[25\] === 'v'/.test(app) && /\.osc\{/.test(idx), 'selo no card do catálogo e no filme sorteado, só para quem venceu');
 console.log(`${f ? f + ' falha(s)' : 'tudo ok'}`); if (f) process.exit(1);

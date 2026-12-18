@@ -285,7 +285,12 @@ const addedAt = (d) => (d && d[17] ? Date.parse(d[17] + 'T12:00:00-03:00') : NaN
 const isNew = (d) => { const t = addedAt(d), a = Date.now() - t; return t === t && a <= NOVO_DIAS * DAY && a >= -DAY; };
 const LITP = { romance: 'no romance', novela: 'na novela', conto: 'no conto', contos: 'nos contos', livro: 'no livro', 'não ficção': 'no livro de não ficção', 'memórias': 'no livro de memórias' };
 // 14/12/2026 (André): selo dourado nos filmes que venceram o Oscar (troféu genérico, não a estatueta)
-const oscHTML = (d) => (d && d[25] === 'v' ? '<span class="osc" title="Venceu o Oscar" aria-label="Venceu o Oscar"><i aria-hidden="true">🏆</i>Oscar</span>' : '');
+const oscHTML = (d) => (d && d[25] === 'v' ? '<span class="osc" title="Venceu o Oscar" aria-label="Venceu o Oscar"><i aria-hidden="true">🏆</i>Oscar</span>' : '') + cnnHTML(d);
+// 18/12/2026 (André): emblema de Cannes, cheio para quem ganhou prêmio e contornado para quem concorreu à Palma de Ouro
+const cnnHTML = (d) => (d && d[26] === 'v' ? '<span class="cnn" title="Premiado em Cannes" aria-label="Premiado em Cannes"><i aria-hidden="true">🌴</i>Cannes</span>'
+  : d && d[26] === 'i' ? '<span class="cnn ci" title="Concorreu à Palma de Ouro em Cannes" aria-label="Concorreu à Palma de Ouro em Cannes"><i aria-hidden="true">🌴</i>Seleção Cannes</span>' : '');
+// 18/12/2026 (André): filtro "Premiados" junta Oscar (i, v) e Cannes (ci, cv); "indicados/selecionados" incluem os vencedores
+const premOk = (d, o) => (o === 'v' ? d[25] === 'v' : o === 'i' ? !!d[25] : o === 'cv' ? d[26] === 'v' : o === 'ci' ? !!d[26] : true);
 const litHTML = (a) => (Array.isArray(a) && a[1] ? `<div class="lit"><span class="tag">📚 Adaptação literária</span>Baseado ${esc(LITP[a[0]] || 'no livro')} <i>${esc(a[1])}</i>, de ${esc(a[2])}</div>` : '');
 const nvdHTML = (d) => (isNew(d) ? `<span class="nvd">Novo no catálogo</span>` : '');
 // "Onde assistir" abre o quadro do próprio site (só o nome das plataformas com o selo de confirmação). Sem links externos.
@@ -330,7 +335,7 @@ function MVSET(s, vs, quiet) {
   if (v && ![...s.options].some((o) => o.value === v)) { const o = document.createElement('option'); o.value = v; o.textContent = v; o.dataset.mv = '1'; s.append(o); }
   const mud = s.value !== v; s.value = v; mvSync(s); if (mud && !quiet) s.dispatchEvent(new Event('change'));
 }
-const MVN = { pais: 'países', ano: 'períodos', gen: 'gêneros', dur: 'durações', nota: 'faixas de nota', orig: 'origens', osc: 'opções do Oscar', cind: 'classificações' };
+const MVN = { pais: 'países', ano: 'períodos', gen: 'gêneros', dur: 'durações', nota: 'faixas de nota', orig: 'origens', osc: 'prêmios', cind: 'classificações' };
 function mvSync(s) {
   const w = s._mv; if (!w) return; const vs = MV(s), opts = [...s.options].filter((o) => !o.dataset.mv);
   const txt = (v) => { const o = opts.find((x) => x.value === v); return o ? o.textContent : v; };
@@ -380,7 +385,7 @@ function initFilters() {
   for (const o of selGf.options) { if (!o.dataset.l) o.dataset.l = o.textContent; o.textContent = o.dataset.l + (o.value ? NC(D.filter((d) => gfFaixa(d, o.value)).length) : ''); }
   for (const o of selPr.options) { if (!o.dataset.l) o.dataset.l = o.textContent; o.textContent = o.dataset.l + (o.value ? NC(D.filter((d) => (d[13] || '').includes(o.value)).length) : ''); }
   for (const o of selO.options) { if (!o.dataset.l) o.dataset.l = o.textContent; o.textContent = o.dataset.l + (o.value ? NC(D.filter((d) => (o.value === 'real' ? FATOS.has(d[0]) : d[18])).length) : ''); }
-  for (const o of selOs.options) { if (!o.dataset.l) o.dataset.l = o.textContent; o.textContent = o.dataset.l + (o.value ? NC(D.filter((d) => (o.value === 'v' ? d[25] === 'v' : d[25])).length) : ''); }
+  for (const o of selOs.options) { if (!o.dataset.l) o.dataset.l = o.textContent; o.textContent = o.dataset.l + (o.value ? NC(D.filter((d) => premOk(d, o.value)).length) : ''); }
   for (const o of selV.options) if (o.value === 'novo') { if (!o.dataset.l) o.dataset.l = o.textContent; o.textContent = o.dataset.l + NC(D.filter(isNew).length); }
   { const L = { '': 'Com e sem 18+', sem18: 'Sem filmes 18+', '18': 'Só filmes 18+' };
     for (const o of selCi.options) o.textContent = L[o.value] + NC(D.filter((d) => ciOk(d, o.value)).length);
@@ -396,7 +401,7 @@ function ok(d, t) {
   if (v === 'novo' && !isNew(d)) return false;
   // 14/12/2026 (André): país, anos, gêneros, durações, notas IMDb e origens aceitam mais de uma escolha (vale qualquer uma delas)
   if (selO.value && !MV(selO).some((o) => (o === 'lit' ? d[18] : o === 'real' ? FATOS.has(d[0]) : true))) return false;
-  if (selOs.value && !MV(selOs).some((o) => (o === 'v' ? d[25] === 'v' : !!d[25]))) return false; // 14/12/2026 (André): indicados ao Oscar (com os vencedores) ou só vencedores
+  if (selOs.value && !MV(selOs).some((o) => premOk(d, o))) return false; // 14/12/2026 (André): Oscar; 18/12/2026: virou "Premiados", com Cannes
   if (tab === 'aval' && !x && !KEEP.has(d[0])) return false;
   if (tab === 'aval' && AVF && x !== AVF && !KEEP.has(d[0])) return false;
   if (tab === 'fav' && !FAV.has(d[0])) return false;
@@ -3429,9 +3434,9 @@ let READY_OK; const READY = new Promise((r) => (READY_OK = r));
   // 13/12/2026 (André): com o id da conta já no início, os ingressos guardados no aparelho aparecem na moldura na hora
   // (antes a moldura ficava vazia por alguns segundos, até a sessão carregar)
   ME = me; SESSION = { access_token: '', user: { id: uid, email: me.email } };
-  // Cópia do catálogo guardada no aparelho: só serve se já tiver todos os campos atuais (26, com o Oscar; 14/12/2026);
+  // Cópia do catálogo guardada no aparelho: só serve se já tiver todos os campos atuais (27, com o Oscar e Cannes; 18/12/2026);
   // cópia antiga é descartada e o catálogo vem do servidor (10/12/2026).
-  if (FULL()) { const cat = LS.get('fdc:cat', null); if (Array.isArray(cat) && cat.length && !(Array.isArray(cat[0]) && cat[0].length >= 26)) { try { localStorage.removeItem('fdc:cat'); } catch (e) {} } else if (Array.isArray(cat) && cat.length) { D = cat; CACHED_CAT = true; try { initFilters(); } catch (e) {} } }
+  if (FULL()) { const cat = LS.get('fdc:cat', null); if (Array.isArray(cat) && cat.length && !(Array.isArray(cat[0]) && cat[0].length >= 27)) { try { localStorage.removeItem('fdc:cat'); } catch (e) {} } else if (Array.isArray(cat) && cat.length) { D = cat; CACHED_CAT = true; try { initFilters(); } catch (e) {} } }
 })();
 (async () => {
   setMode();
