@@ -60,7 +60,7 @@ Página com os vídeos finais (privada do André, uma versão final por vídeo):
 - Último passo de todo vídeo: `python3 tools/videos/clique_final.py entrada.mp4 saida.mp4` (acha sozinho a tela final e o botão, acompanha o zoom lento da tela e mexe só nesses quadros).
 
 ## Música
-- **A música combina com a mensagem que está sendo passada** (aprendizado de 19/12/2026): antes de escolher, perguntar "o que esse trecho quer que a pessoa sinta?". Ex.: no gancho do vídeo 3 (citação absurda do Scorsese sobre o Cidade Alerta) o mistério lento não servia; a ideia é algo insano, então entrou urgência de plantão (ostinato rápido, batidas, tic-tac, estocadas de metal e riser até o risco, com corte seco).
+- **A música combina com a mensagem que está sendo passada** (aprendizado de 19/12/2026): antes de escolher, perguntar "o que esse trecho quer que a pessoa sinta?" e escolher a trilha por isso. O gancho do vídeo 3 (mistério com pulso) foi aprovado; a abertura do vídeo 1 precisava de algo que passasse a ideia de insano.
 - **Não é permanente**: entra para dar o tom de cada virada, segura 4–7 s e some. Deixar **momentos sem música** (frases de impacto, "Ou seja", "Repara nas datas", o respiro antes da revelação).
 - Muda a cada etapa da história, com **transição audível** ao passar para outro filme/obra.
 - Segue a **emoção da cena**, não o gênero do filme (Jurassic Park ganhou suspense/aflição; música de aventura lembrou Indiana Jones e foi rejeitada).
