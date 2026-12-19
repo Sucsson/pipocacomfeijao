@@ -753,6 +753,19 @@ _BOT=(np.clip((1330-_yy)/330,0,1)**1.3)[...,None]; _TOP=np.clip((_yy-185)/110,0,
 ZB={"linha":1.03,"regra":1.16,"cameras":1.24,"prontuario":1.28}; CYA={"regra":770,"linha":760,"cameras":800,"prontuario":800}   # escurece embaixo para a legenda
 def plano(j,t):
     fr=plano_base(j,t); k=starts[j][1]
+    if k=="acervo":   # zoom in & out no card do filme
+        t0=st[j]; tl_=T[WT("o link tá",len(D)-40)]-0.1
+        a1,a2=t0+1.15,t0+1.95; b2=min(tl_-0.05,t0+3.2); b1=b2-0.7
+        z=0.0
+        if a1<t<a2: z=ease((t-a1)/(a2-a1))
+        elif a2<=t<=b1: z=1.0
+        elif b1<t<b2: z=1-ease((t-b1)/(b2-b1))
+        if z>0:
+            sc=1+0.16*z; cx,cy=540,640
+            M=np.float32([[sc,0,cx-sc*cx],[0,sc,cy-sc*cy]])
+            zz=cv2.warpAffine(fr,M,(1080,1920),flags=cv2.INTER_LINEAR,borderMode=cv2.BORDER_REPLICATE)
+            zz[:160]=fr[:160]; fr=zz
+        return fr
     if k not in AMPLA: return fr
     t0=st[j]; dur=max(0.5,st[j+1]-t0); u=min(1,max(0,(t-t0)/dur)); e_=ease(u)
     sq=fr[250+_IN:250+_IN+_SQ,70+_IN:70+_IN+_SQ]
