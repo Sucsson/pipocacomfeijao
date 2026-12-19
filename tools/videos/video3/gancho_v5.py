@@ -5,8 +5,9 @@ FD = '/home/claude/pipocacomfeijao/public/fonts/'
 BAR = FD + 'barlow-condensed-latin-800-normal.woff2'
 BAR6 = FD + 'barlow-condensed-latin-600-normal.woff2'
 FRI = FD + 'fraunces-latin-opsz-italic.woff2'
-PAUSA = 0.9   # pausa antes de "É claro que ele nunca disse isso"
-W, H, FPS, DUR = 1080, 1920, 30, 18.6 + PAUSA
+PAUSA = 1.2   # pausa antes de "É claro que ele nunca disse isso"
+CORTE = 0.76   # tirado "uma frase" (fica: "...a frase mais famosa do cinema. Que nunca foi dita.")
+W, H, FPS, DUR = 1080, 1920, 30, 18.6 + PAUSA - CORTE
 import json
 VW = json.load(open('/home/claude/v3/voz/b_words.json'))[:16]   # tempos reais das palavras da frase na narração
 OUT = '/home/claude/v3/'
@@ -120,7 +121,7 @@ QUOTE = 'Passei a dirigir cenas de violência muito melhor depois de começar a 
 WORDS = QUOTE.split()
 T0, T1 = 0.4, 5.0               # a frase vai sendo escrita
 TSIG, TSTRIKE = 5.3, 6.8 + PAUSA
-TSTATIC, TQ, TGONE = 12.9 + PAUSA, 13.45 + PAUSA, 16.75 + PAUSA   # TV chia -> aspas vazias com cursor -> somem em "nunca foi dita"        # assinatura / risco vermelho
+TSTATIC, TQ, TGONE = 12.9 + PAUSA, 13.45 + PAUSA, 16.75 + PAUSA - CORTE   # TV chia -> aspas vazias com cursor -> somem em "nunca foi dita"        # assinatura / risco vermelho
 TQOUT, TROOM = 7.2 + PAUSA, 7.0 + PAUSA          # frase sai / sala entra ("você acreditou")
 
 FQ = ImageFont.truetype(FRI, 72); FA = ImageFont.truetype(FRI, 200); FS = ImageFont.truetype(BAR6, 58); FB = ImageFont.truetype(BAR, 30)
@@ -233,7 +234,7 @@ for i in range(frames):
     al = ov[:, :, 3:4].astype(np.float32) / 255
     fr = fr * (1 - al) + ov[:, :, 2::-1].astype(np.float32) * al
     # dissolve para o escuro (entra a abertura do cinema)
-    fade = ease((t - 17.75 - PAUSA) / 0.85); fr *= (1 - fade)
+    fade = ease((t - 17.75 - PAUSA + CORTE) / 0.85); fr *= (1 - fade)
     # mantém a marca visível até o fim
     if fade > 0:
         hb = ov[:150, :, 3:4].astype(np.float32) / 255
