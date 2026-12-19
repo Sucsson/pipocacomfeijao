@@ -8,6 +8,7 @@ Registro de tudo o que o André definiu e aprovou nos vídeos 1 e 2 (dez/2026). 
 |---|---|---|---|
 | O Truman de verdade (Show de Truman × Nasubi → Reality, de Matteo Garrone) | 001 | v39 | pronto (aprovado em 19/12/2026): frase regravada, aprendizados dos vídeos 1 e 2, animações em tela cheia com movimento, etiquetas sem redundância e zoom in & out no card do acervo |
 | Por que o Brasil trocou a novela pelo dorama (filme do acervo em mistério: Alquimia das Almas) | 002 | v22 | pronto |
+| Essa frase nunca foi dita (efeito Mandela → Coherence, 2013) | 003 | roteiro v2 + gancho v3 | gancho aprovado (19/12); falta: revelado ou mistério, narração no ElevenLabs, trechos reais |
 
 Página com os vídeos finais (privada do André, uma versão final por vídeo): artefato "Pipoca com Feijão · Vídeos prontos" (https://claude.ai/artifact/Ks7e2pRWjUVXkGHTvFVTUS). Ao aprovar uma versão nova, trocar a anterior; vídeo novo entra como a próxima sessão.
 
@@ -21,6 +22,11 @@ Página com os vídeos finais (privada do André, uma versão final por vídeo):
 - O filme do acervo pode ser **revelado** (nome falado e card completo, quando o filme faz parte da história) ou ficar em **mistério** (título coberto por um ingresso "???", para levar ao link). O André decide caso a caso.
 - Sem duração fixa: narração a **3 palavras por segundo**; o tempo sai do roteiro.
 - Fecho: pergunta para comentar + bordão "Já me segue aqui, porque eu sigo com critério na curadoria e caos na combinação" (ou variação aprovada).
+
+## Vídeo 3 (sessão 003) — decisões
+- Gancho de curiosidade imediata (regra para todo vídeo): citação falsa "Passei a dirigir cenas de violência muito melhor depois de assistir ao Cidade Alerta." — Martin Scorsese, desmentida em seguida ("Calma. Ele nunca disse isso. Mas por um segundo, você acreditou…").
+- Pessoa real: só ILUSTRAÇÃO claramente desenhada (retrato estilo cartaz gerado no ChatGPT), sem cenário inventado ligado a ela (nada de estúdio/emissora/logo), e desmentido imediato com risco vermelho na assinatura. Nunca imagem realista dela num lugar ou situação que não aconteceu.
+- Montagem aprovada (`tools/videos/video3/gancho_v3.py`): retrato recortado sobre a sala animada (TV de tubo com programa policial genérico, sirene vermelha/azul batendo no rosto, cadeira de diretor e claquete), frase em dourado palavra por palavra, assinatura em creme, risco vermelho com som de carimbo e corte da música, retrato sai e a sala entra em foco, dissolve para a abertura do cinema.
 
 ## Voz
 - ElevenLabs, voz **Rafael – Carioca Accent**, modelo v4, estabilidade 60, similaridade 75, estilo 0, velocidade ~0,90–1,0, Português.
