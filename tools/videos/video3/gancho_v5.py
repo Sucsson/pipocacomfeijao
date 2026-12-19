@@ -5,7 +5,8 @@ FD = '/home/claude/pipocacomfeijao/public/fonts/'
 BAR = FD + 'barlow-condensed-latin-800-normal.woff2'
 BAR6 = FD + 'barlow-condensed-latin-600-normal.woff2'
 FRI = FD + 'fraunces-latin-opsz-italic.woff2'
-W, H, FPS, DUR = 1080, 1920, 30, 18.6
+PAUSA = 0.9   # pausa antes de "É claro que ele nunca disse isso"
+W, H, FPS, DUR = 1080, 1920, 30, 18.6 + PAUSA
 import json
 VW = json.load(open('/home/claude/v3/voz/b_words.json'))[:16]   # tempos reais das palavras da frase na narração
 OUT = '/home/claude/v3/'
@@ -118,9 +119,9 @@ def tv_frame(t):
 QUOTE = 'Passei a dirigir cenas de violência muito melhor depois de começar a acompanhar o Cidade Alerta.'
 WORDS = QUOTE.split()
 T0, T1 = 0.4, 5.0               # a frase vai sendo escrita
-TSIG, TSTRIKE = 5.3, 6.8
-TSTATIC, TQ, TGONE = 12.9, 13.45, 16.75   # TV chia -> aspas vazias com cursor -> somem em "nunca foi dita"        # assinatura / risco vermelho
-TQOUT, TROOM = 7.2, 7.0          # frase sai / sala entra ("você acreditou")
+TSIG, TSTRIKE = 5.3, 6.8 + PAUSA
+TSTATIC, TQ, TGONE = 12.9 + PAUSA, 13.45 + PAUSA, 16.75 + PAUSA   # TV chia -> aspas vazias com cursor -> somem em "nunca foi dita"        # assinatura / risco vermelho
+TQOUT, TROOM = 7.2 + PAUSA, 7.0 + PAUSA          # frase sai / sala entra ("você acreditou")
 
 FQ = ImageFont.truetype(FRI, 72); FA = ImageFont.truetype(FRI, 200); FS = ImageFont.truetype(BAR6, 58); FB = ImageFont.truetype(BAR, 30)
 def wrap(words, f, maxw):
@@ -214,7 +215,7 @@ for i in range(frames):
     cx, cy = (TV[0] + TV[2]) / 2, (TV[1] + TV[3]) / 2
     km = ease(max(0.0, min(1.0, (t - TROOM) / 1.1)))
     px = W / 2 + 330 * (1 - km); py = H * (0.58 + 0.12 * km); sc = sc * (0.85 + 0.15 * km)
-    kz = ease((t - 12.9) / 1.6); sc = sc * (1 + 0.5 * kz); py = py - H * 0.05 * kz
+    kz = ease((t - 12.9 - PAUSA) / 1.6); sc = sc * (1 + 0.5 * kz); py = py - H * 0.05 * kz
     M = np.float32([[sc, 0, px - sc * cx + dx], [0, sc, py - sc * cy]])
     fr = cv2.warpAffine(bg, M, (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE).astype(np.float32)
     lx, ly = px + dx, py
@@ -232,7 +233,7 @@ for i in range(frames):
     al = ov[:, :, 3:4].astype(np.float32) / 255
     fr = fr * (1 - al) + ov[:, :, 2::-1].astype(np.float32) * al
     # dissolve para o escuro (entra a abertura do cinema)
-    fade = ease((t - 17.75) / 0.85); fr *= (1 - fade)
+    fade = ease((t - 17.75 - PAUSA) / 0.85); fr *= (1 - fade)
     # mantém a marca visível até o fim
     if fade > 0:
         hb = ov[:150, :, 3:4].astype(np.float32) / 255
