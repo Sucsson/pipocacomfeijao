@@ -10,9 +10,9 @@ W, H, FPS = 1080, 1920, 30
 SRC, OUT = 'v52.mp4', 'v53.mp4'
 FA = (0, 245, 1080, 1190)                                  # área da imagem na tela (x0, y0, x1, y1)
 CROPS = [(29.8, 32.6, (40, 290, 440, 642)),
-         (49.1, 53.2, (480, 470, 1060, 980)),
          (58.0, 61.2, (100, 245, 960, 1000))]
 CAL = (56.35, 57.95)
+CARDS = (49.1, 53.2)
 BG = cv2.imread('bg_v2card.png').astype(np.float32)
 FD = '/home/claude/pipocacomfeijao/public/fonts/'
 FB = ImageFont.truetype(FD + 'barlow-condensed-latin-800-normal.woff2', 210)
@@ -49,6 +49,45 @@ def calendar(t):
         yy = int(cy - h // 2 + 150 + (h - 150) * frac * 2)
         arr[yy:yy + 14, cx - w // 2:cx + w // 2] *= 0.75
     return arr
+def postcard(img, cx, cy, ang, fill, seed):
+    """cartão-postal de sorteio: selo, linhas de endereço e rabiscos de caneta preenchendo"""
+    w, h = 520, 340
+    c = Image.new('RGBA', (w + 40, h + 40), (0, 0, 0, 0)); d = ImageDraw.Draw(c)
+    d.rounded_rectangle((26, 30, w + 26, h + 30), 14, fill=(0, 0, 0, 110))
+    d.rounded_rectangle((20, 20, w + 20, h + 20), 14, fill=(246, 238, 220, 255), outline=(200, 186, 160, 255), width=3)
+    d.rectangle((w - 110, 44, w - 6, 160), outline=(200, 40, 44, 255), width=5)               # selo
+    d.rectangle((w - 96, 58, w - 20, 146), fill=(200, 40, 44, 255))
+    d.line((w // 2 + 10, 50, w // 2 + 10, h - 10), fill=(190, 175, 150, 255), width=3)        # divisória
+    for k in range(4): d.line((w // 2 + 40, 190 + k * 42, w - 20, 190 + k * 42), fill=(190, 175, 150, 255), width=3)
+    r = np.random.default_rng(seed)
+    n = int(fill * 7)
+    for k in range(n):                                                                          # rabiscos de caneta (escrita)
+        y = 70 + k * 38; x0 = 46; L = r.uniform(140, 230)
+        pts = [(x0 + j * 6, y + 6 * math.sin(j * 1.3 + seed) + r.uniform(-2, 2)) for j in range(int(L / 6))]
+        d.line(pts, fill=(40, 60, 140, 255), width=5, joint='curve')
+    c = c.rotate(ang, resample=Image.BICUBIC, expand=True)
+    c = c.resize((int(c.width * 1.45), int(c.height * 1.45)), Image.LANCZOS)
+    img.alpha_composite(c, (int(cx - c.width / 2), int(cy - c.height / 2)))
+def cards(t):
+    u = min(1.0, max(0.0, (t - CARDS[0]) / (CARDS[1] - CARDS[0])))
+    img = Image.fromarray(np.clip(BG, 0, 255).astype(np.uint8)[:, :, ::-1]).convert('RGBA')
+    nmax = 9
+    n = min(nmax, int(1 + u * nmax * 1.1))
+    for k in range(n):                                                     # pilha crescendo: cada cartão chega já preenchido
+        r = np.random.default_rng(k)
+        cx = 540 + r.uniform(-90, 90); cy = 760 + r.uniform(-120, 120); ang = r.uniform(-18, 18)
+        arrive = min(1, (u * nmax * 1.1 - k) / 0.6)
+        if k == n - 1:
+            cy = cy - (1 - ease(arrive)) * 500; fill = ease(arrive)
+        else: fill = 1
+        postcard(img, cx, cy, ang, fill, k)
+    # caneta escrevendo no cartão de cima
+    k = n - 1; r = np.random.default_rng(k)
+    px = 540 + r.uniform(-90, 90) - 200 + 220 * ((u * nmax * 1.1) % 1); py = 760 + r.uniform(-120, 120) + 30
+    d = ImageDraw.Draw(img)
+    d.line((px, py, px + 210, py - 300), fill=(25, 25, 30, 255), width=34)
+    d.line((px, py, px + 18, py - 26), fill=(200, 200, 205, 255), width=12)
+    return np.array(img.convert('RGB'))[:, :, ::-1].astype(np.float32)
 dec = subprocess.Popen(['ffmpeg', '-loglevel', 'error', '-i', SRC, '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-'], stdout=subprocess.PIPE)
 enc = subprocess.Popen(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-', '-i', SRC,
                         '-map', '0:v', '-map', '1:a', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '23', '-maxrate', '12M', '-bufsize', '24M', '-pix_fmt', 'yuv420p',
@@ -73,6 +112,12 @@ while True:
             k = min(1.0, (t - (a - 0.2)) / 0.2, ((b + 0.2) - t) / 0.2)
             out = f * (1 - k) + out * k
             buf = np.clip(out, 0, 255).astype(np.uint8).tobytes()
+    if CARDS[0] - 0.05 <= t <= CARDS[1] + 0.05:
+        f = np.frombuffer(buf, np.uint8).reshape(H, W, 3).astype(np.float32)
+        out = keep_overlay(cards(t), f, label=False)
+        k = min(1.0, (t - (CARDS[0] - 0.05)) / 0.25, ((CARDS[1] + 0.05) - t) / 0.25)
+        out = f * (1 - k) + out * k
+        buf = np.clip(out, 0, 255).astype(np.uint8).tobytes()
     if CAL[0] - 0.15 <= t <= CAL[1] + 0.1:
         f = np.frombuffer(buf, np.uint8).reshape(H, W, 3).astype(np.float32)
         out = keep_overlay(calendar(t), f, label=False)
