@@ -6,7 +6,7 @@ Registro de tudo o que o André definiu e aprovou nos vídeos 1 e 2 (dez/2026). 
 
 | Vídeo | Sessão | Versão final | Situação |
 |---|---|---|---|
-| O Truman de verdade (Show de Truman × Nasubi → Reality, de Matteo Garrone) | 001 | v41 | pronto (v41: música da abertura trocada por choque/insanidade, `truman/abertura_insana.py`; v40: clique simulado no botão da tela final; v39 aprovada em 19/12/2026): frase regravada, aprendizados dos vídeos 1 e 2, animações em tela cheia com movimento, etiquetas sem redundância e zoom in & out no card do acervo |
+| O Truman de verdade (Show de Truman × Nasubi → Reality, de Matteo Garrone) | 001 | v42 | pronto (v42: card do acervo no tema escuro, `truman/card_escuro.py`; v41: música da abertura trocada por choque/insanidade, `truman/abertura_insana.py`; v40: clique simulado no botão da tela final; v39 aprovada em 19/12/2026): frase regravada, aprendizados dos vídeos 1 e 2, animações em tela cheia com movimento, etiquetas sem redundância e zoom in & out no card do acervo |
 | Por que o Brasil trocou a novela pelo dorama (filme do acervo em mistério: Alquimia das Almas) | 002 | v24 | pronto (v24: clique simulado no botão da tela final; v23: fundo de arena estilo seleção de lutador no gancho, `video2/fundo_arena.py` + `troca_fundo.py`) |
 | Essa frase nunca foi dita (efeito Mandela → Coherence, 2013) | 003 | roteiro final + gancho v3 | roteiro final do André (19/12, `tools/videos/video3/roteiro_final.txt`, filme em mistério); falta: narração no ElevenLabs e trechos reais |
 
@@ -52,6 +52,7 @@ Página com os vídeos finais (privada do André, uma versão final por vídeo):
 - Criar animação sempre que o roteiro trouxer pergunta, linha do tempo, número ou valor; números contam ao vivo.
 - Personagem que volta ganha cena nova (ex.: o T-rex na 2ª vez com fundo de mata e moldura "select" estilo Street Fighter).
 - Congelamentos sincronizados quando duas imagens dividem a tela.
+- **Card do acervo sempre no tema escuro** (como no vídeo 2: fundo marrom escuro, faixa da premissa com a cor dela caindo no picote). Aprovado em 19/12/2026; o vídeo 1 foi refeito assim (v42).
 - **Card do acervo**: redesenhado em alta resolução com o design exato do site (Grau de Feijão com os feijõezinhos, botão 🎬 Bastidores), sem destaque em nenhum botão; em mistério, título coberto pelo ingresso "???".
 - Abertura: "filme iniciando" na sala de cinema + som do picote do ingresso (versão seca). Capa com fonte grossa e legível antes do clique.
 
