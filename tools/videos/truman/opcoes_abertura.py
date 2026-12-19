@@ -3,7 +3,7 @@ import numpy as np, soundfile as sf, subprocess, sys
 from scipy.signal import butter, lfilter
 sr=44100
 full,_=sf.read('full.wav'); voc,_=sf.read('sep/head_(Vocals)_UVR-MDX-NET-Voc_FT.wav'); ins,_=sf.read('sep/head_(Instrumental)_UVR-MDX-NET-Voc_FT.wav')
-T_CUT,XF=6.0,0.12; n=int((T_CUT+XF)*sr); t=np.arange(n)/sr
+T_CUT,XF=(7.55,0.35) if (len(sys.argv)>1 and sys.argv[1]=='final') else (6.0,0.12); n=int((T_CUT+XF)*sr); t=np.arange(n)/sr
 def lp(x,f,o=2): b,a=butter(o,f/(sr/2)); return lfilter(b,a,x)
 def hp(x,f,o=2): b,a=butter(o,f/(sr/2),'high'); return lfilter(b,a,x)
 def bp(x,f1,f2): b,a=butter(2,[f1/(sr/2),f2/(sr/2)],'band'); return lfilter(b,a,x)
@@ -80,12 +80,14 @@ def mix(mus,name):
 import sys
 if len(sys.argv)>1 and sys.argv[1]=='final':
     # escolhida: C, mais baixa (no nível da bossa original menos 4 dB) e sumindo aos poucos (4,2 s → 5,9 s)
-    mus=op_C(); mus*=np.clip((5.9-t)/1.7,0,1)**1.5
+    mus=op_C(); mus*=np.clip((7.1-t)/2.6,0,1)**1.1      # some devagar, atravessando o começo de "Todo mundo conhece" 
     b_=bp(mus,250,5000); ib=bp(ins[:n].mean(1),250,5000)
     rm=lambda x:np.sqrt(np.mean(x[int(1*sr):int(4.2*sr)]**2))
     mus=mus*rm(ib)/rm(b_)*10**(-4/20)
     v=voc[:n].mean(1); e=lp(np.abs(v),6); e=np.clip(e/(e.max()+1e-9)*5,0,1); e=lp(e,2); mus*=1-0.35*np.clip(e*2.5,0,1)
-    new=np.stack([mus,mus],1)+voc[:n]; pk=int(0.85*sr); new[:pk]=full[:pk]
+    # a trilha do vídeo (instrumental separado) volta por baixo a partir de 5,8 s, entrando devagar
+    fin=np.clip((t-5.8)/1.0,0,1)**1.5
+    new=np.stack([mus,mus],1)+voc[:n]+ins[:n]*fin[:,None]; pk=int(0.85*sr); new[:pk]=full[:pk]
     w=np.clip((t-T_CUT)/XF,0,1)[:,None]; out=full.copy(); out[:n]=new*(1-w)+full[:n]*w
     sf.write('aud_final.wav',np.clip(out,-1,1),sr)
 else:
