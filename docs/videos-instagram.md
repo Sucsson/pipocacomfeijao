@@ -7,7 +7,7 @@ Registro de tudo o que o André definiu e aprovou nos vídeos 1 e 2 (dez/2026). 
 | Vídeo | Sessão | Versão final | Situação |
 |---|---|---|---|
 | O Truman de verdade (Show de Truman × Nasubi → Reality, de Matteo Garrone) | 001 | v39 | pronto (aprovado em 19/12/2026): frase regravada, aprendizados dos vídeos 1 e 2, animações em tela cheia com movimento, etiquetas sem redundância e zoom in & out no card do acervo |
-| Por que o Brasil trocou a novela pelo dorama (filme do acervo em mistério: Alquimia das Almas) | 002 | v22 | pronto |
+| Por que o Brasil trocou a novela pelo dorama (filme do acervo em mistério: Alquimia das Almas) | 002 | v23 | pronto (v23: fundo de arena estilo seleção de lutador no gancho, `video2/fundo_arena.py` + `troca_fundo.py`) |
 | Essa frase nunca foi dita (efeito Mandela → Coherence, 2013) | 003 | roteiro final + gancho v3 | roteiro final do André (19/12, `tools/videos/video3/roteiro_final.txt`, filme em mistério); falta: narração no ElevenLabs e trechos reais |
 
 Página com os vídeos finais (privada do André, uma versão final por vídeo): artefato "Pipoca com Feijão · Vídeos prontos" (https://claude.ai/artifact/Ks7e2pRWjUVXkGHTvFVTUS). Ao aprovar uma versão nova, trocar a anterior; vídeo novo entra como a próxima sessão.
