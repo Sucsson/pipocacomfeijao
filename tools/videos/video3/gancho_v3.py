@@ -98,8 +98,8 @@ def tv_frame(t):
 # ---------- textos ----------
 QUOTE = 'Passei a dirigir cenas de violência muito melhor depois que passei a assistir ao Cidade Alerta.'
 WORDS = QUOTE.split()
-T0, T1 = 0.4, 4.6               # a frase vai sendo escrita
-TSIG, TSTRIKE = 4.9, 6.3        # assinatura / risco vermelho
+T0, T1 = 0.4, 5.0               # a frase vai sendo escrita
+TSIG, TSTRIKE = 5.3, 6.7        # assinatura / risco vermelho
 TQOUT, TROOM = 7.2, 7.0          # frase sai / sala entra ("você acreditou")
 
 FQ = ImageFont.truetype(FRI, 72); FA = ImageFont.truetype(FRI, 200); FS = ImageFont.truetype(BAR6, 58); FB = ImageFont.truetype(BAR, 30)
