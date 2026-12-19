@@ -99,8 +99,23 @@ def room_from(orig):
     cs, _ = cv2.findContours(cv2.morphologyEx(wood, cv2.MORPH_CLOSE, np.ones((9, 9), np.uint8)), cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
     if not cs: return None
     x, y, w, h = cv2.boundingRect(max(cs, key=cv2.contourArea))
-    b = int(w * 0.045)
-    return orig[y + b:y + h - b, x + b:x + w - b]
+    wm = wood[y:y + h, x:x + w] > 0
+    cols = np.where(wm.mean(0) < 0.25)[0]; rows = np.where(wm.mean(1) < 0.25)[0]   # miolo = onde quase não há madeira
+    if len(cols) < 20 or len(rows) < 20: return None
+    x0, x1, y0, y1 = x + cols.min(), x + cols.max(), y + rows.min(), y + rows.max()
+    r = orig[y0:y1, x0:x1]
+    hv = cv2.cvtColor(r, cv2.COLOR_BGR2HSV)
+    wd = (hv[..., 0] >= 5) & (hv[..., 0] <= 35) & (hv[..., 1] > 45) & (hv[..., 2] > 45)   # madeira, inclusive o chanfro mais escuro
+    t0, t1, l0, l1 = 0, r.shape[0], 0, r.shape[1]
+    for _ in range(80):
+        ch = False
+        if wd[t0, l0:l1].mean() > 0.2: t0 += 1; ch = True
+        if wd[t1 - 1, l0:l1].mean() > 0.2: t1 -= 1; ch = True
+        if wd[t0:t1, l0].mean() > 0.2: l0 += 1; ch = True
+        if wd[t0:t1, l1 - 1].mean() > 0.2: l1 -= 1; ch = True
+        if not ch: break
+    b = 5
+    return r[t0 + b:t1 - b, l0 + b:l1 - b]
 
 dec = subprocess.Popen(['ffmpeg', '-loglevel', 'error', '-i', SRC, '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-'], stdout=subprocess.PIPE)
 enc = subprocess.Popen(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-', '-i', SRC,
