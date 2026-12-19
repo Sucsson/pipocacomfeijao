@@ -36,6 +36,9 @@ Página com os vídeos finais (privada do André, uma versão final por vídeo):
 - Animações em tela cheia crescem até a borda com **movimento** (zoom lento alternando aproximar/afastar e leve deslize lateral); nas que têm texto largo, aumento menor para não cortar nada. Fundo escuro quente, nunca um quadradinho pequeno no preto.
 - **Marca sempre no topo**, mesmo em tela cheia: linha fina em y≈99, "PIPOCA COM FEIJÃO" dourado à esquerda, "SESSÃO 00X" à direita (Barlow 800, tamanho 30, espaçamento 6). Nenhum quadro encosta na marca. O cabeçalho é o mesmo em todas as cenas (não pode duplicar nas transições).
 - **Sem redundância**: nada escrito na tela (rótulo, selo, etiqueta) repete o que o narrador está dizendo (ex.: tirado o "AO VIVO" e o "APARTAMENTO VAZIO" escritos). Legendas da narração continuam (100% legendado).
+- **Etiqueta só quando acrescenta**: ela não repete nem a narração nem o que a própria animação/imagem já mostra. No vídeo 1 saíram "A REGRA DO PROGRAMA" (a animação já diz "A REGRA"), "BIG BROTHER · HOLANDA" (o carimbo já diz), "REALITY (2012) · O PEIXEIRO LUCIANO" e "DO ACERVO DO PIPOCA" (a narração já diz). Ficam as que trazem informação nova (direção, nome real, lugar, contexto).
+- **Etiquetas com respiro abaixo da marca do topo**: nunca quase encostando em "PIPOCA COM FEIJÃO · SESSÃO 00X" (no vídeo 1, desceram 28 px: começam em y≈178).
+- Antes de entregar, revisar etiqueta por etiqueta: ela diz algo que a narração e a cena ainda não disseram?
 - Fontes de imagem, nesta ordem: trechos reais (gravações de tela do André) → banco de imagens (Wikimedia Commons, Pexels) → imagens do ChatGPT. Usar a cena **mais icônica** do filme citado. Cortar tarjas pretas, interface do YouTube e logos de canal.
 - Equilibrar animações explicativas, fotos e trechos de vídeo; não encaixar vídeo que não cabe na sequência.
 - Criar animação sempre que o roteiro trouxer pergunta, linha do tempo, número ou valor; números contam ao vivo.

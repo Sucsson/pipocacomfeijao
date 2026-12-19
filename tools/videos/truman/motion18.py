@@ -60,6 +60,15 @@ for k in keys:
     if len(xs): lbox[k]=(xs.min()-14,ys.min()-14,xs.max()+14,ys.max()+16)
     b=d.copy(); b[:260]=0; b[CY0:]=0; ys,xs=np.where(b>8)
     if len(xs): pbox[k]=(xs.min()-4,ys.min()-4,xs.max()+5,ys.max()+6)
+# etiquetas: sem redundância (a animação ou a narração já dizem) e com respiro abaixo da marca
+for _k in ("regra","cameras","peixe","acervo"): lbox.pop(_k,None)
+SHL=28
+for _k,(x1_,y1_,x2_,y2_) in list(lbox.items()):
+    _l=lab[_k].copy(); _l[y1_:y2_,x1_:x2_]=nl[_k][y1_:y2_,x1_:x2_]
+    _l[y1_+SHL:y2_+SHL,x1_:x2_]=lab[_k][y1_:y2_,x1_:x2_]
+    _m=cv2.absdiff(lab[_k][y1_:y2_,x1_:x2_],nl[_k][y1_:y2_,x1_:x2_]).max(axis=2)>8
+    _bg=nl[_k][y1_+SHL:y2_+SHL,x1_:x2_].copy(); _bg[_m]=lab[_k][y1_:y2_,x1_:x2_][_m]; _l[y1_+SHL:y2_+SHL,x1_:x2_]=_bg
+    lab[_k]=_l; lbox[_k]=(x1_,y1_+SHL,x2_,y2_+SHL)
 NEED=set(c for k,v in SEQ.items() if k in keys for c in v)
 def ler(f):
     c=cv2.VideoCapture(f); fs=[]
@@ -757,11 +766,10 @@ def plano(j,t):
     out=out*_BOT+np.array([14,12,13],np.float32)*(1-_BOT)
     out=out.astype(np.uint8)
     # cabeçalho e etiqueta da cena voltam por cima, com borda suave
-    top=fr[:232].astype(np.float32); w_=np.clip((232-np.arange(232,dtype=np.float32))/30,0,1)[:,None,None]
-    lum=fr[:232].max(axis=2,keepdims=True).astype(np.float32); keep=np.clip((lum-30)/40,0,1)
-    out[:232]=(top*np.maximum(keep,1-w_*0+0)*w_+out[:232].astype(np.float32)*(1-np.maximum(keep,0)*w_)).astype(np.uint8) if False else out[:232]
-    km=np.clip((lum-28)/30,0,1)*w_ ; km[:150]=0
-    out[:232]=(top*km+out[:232].astype(np.float32)*(1-km)).astype(np.uint8)
+    top=fr[:248].astype(np.float32); w_=np.clip((248-np.arange(248,dtype=np.float32))/20,0,1)[:,None,None]
+    lum=fr[:248].max(axis=2,keepdims=True).astype(np.float32); keep=np.clip((lum-30)/40,0,1)
+    km=np.clip((lum-28)/30,0,1)*w_ ; km[:170]=0
+    out[:248]=(top*km+out[:248].astype(np.float32)*(1-km)).astype(np.uint8)
     topo_marca(out)   # mesmo cabeçalho das cenas cheias (sem duplicar na transição)
     return out
 NF=int(END*FPS)
