@@ -20,7 +20,7 @@ m = np.zeros((H, W), np.uint8); m[:150] = 255; m[-170:] = 255; m[:, :22] = 255; 
 cin = cv2.inpaint(cin, m, 9, cv2.INPAINT_TELEA)
 cin = cv2.GaussianBlur(cin, (0, 0), 16).astype(np.float32)
 yy = np.arange(H, dtype=np.float32)[:, None, None]
-CIN = cin * 0.55 * (0.75 + 0.25 * np.clip((yy - 200) / 400, 0, 1))   # um pouco mais escuro no topo (pergunta legível)
+CIN = cin * 0.75 * (0.75 + 0.25 * np.clip((yy - 200) / 400, 0, 1))   # um pouco mais escuro no topo (pergunta legível)
 
 # fundo liso original: primeiro quadro estável da cena, sem o que está por cima
 b0 = grab(TA + 0.35)

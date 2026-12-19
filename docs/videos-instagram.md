@@ -6,7 +6,7 @@ Registro de tudo o que o André definiu e aprovou nos vídeos 1 e 2 (dez/2026). 
 
 | Vídeo | Sessão | Versão final | Situação |
 |---|---|---|---|
-| O Truman de verdade (Show de Truman × Nasubi → Reality, de Matteo Garrone) | 001 | v44 | pronto (v44: transição suave da trilha de suspense para o começo do vídeo; v43: trilha de abertura "thriller pulsante" mais baixa e sumindo aos poucos; card no padrão do vídeo 2; pergunta com fundo de cinema desfocado; clique na tela final) |
+| O Truman de verdade (Show de Truman × Nasubi → Reality, de Matteo Garrone) | 001 | v45 | pronto (v45: fundo quente atrás das animações e cinema da pergunta mais claro; v44: transição suave da trilha de suspense para o começo do vídeo; v43: trilha de abertura "thriller pulsante" mais baixa e sumindo aos poucos; card no padrão do vídeo 2; pergunta com fundo de cinema desfocado; clique na tela final) |
 | Por que o Brasil trocou a novela pelo dorama (filme do acervo em mistério: Alquimia das Almas) | 002 | v24 | pronto (v24: clique simulado no botão da tela final; v23: fundo de arena estilo seleção de lutador no gancho, `video2/fundo_arena.py` + `troca_fundo.py`) |
 | Essa frase nunca foi dita (efeito Mandela → Coherence, 2013) | 003 | roteiro final + gancho v3 | roteiro final do André (19/12, `tools/videos/video3/roteiro_final.txt`, filme em mistério); falta: narração no ElevenLabs e trechos reais |
 
@@ -53,7 +53,8 @@ Página com os vídeos finais (privada do André, uma versão final por vídeo):
 - Personagem que volta ganha cena nova (ex.: o T-rex na 2ª vez com fundo de mata e moldura "select" estilo Street Fighter).
 - Congelamentos sincronizados quando duas imagens dividem a tela.
 - **Card do acervo no padrão visual do vídeo 2, em todos os vídeos**: tema escuro (fundo marrom escuro, faixa da premissa com a cor dela caindo no picote), mesmo enquadramento (card com ~890 px de largura, x≈95–985, topo em y≈175, logo abaixo da marca), mesmo fundo da cena (escuro com brilho vinho atrás do card, `truman/card/bg_v2card.png`), LINK NA BIO logo abaixo do card e legenda na altura do vídeo 2 (y≈1640). Zoom, se houver, contido. Aprovado em 19/12/2026 (vídeo 1 refeito assim na v43, `truman/card_v2style.py`).
-- **Pergunta final com fundo de cinema desfocado**: a mesma sala da abertura (tela vazia, projetor, poltronas), desfocada e escurecida atrás da pergunta e dos botões (`tools/videos/fundo_pergunta.py`).
+- **Toda animação tem fundo** (19/12/2026): nada de preto chapado atrás de animação (regra, linha do tempo, títulos, prêmio). O preto vira o fundo quente da identidade (escuro com brilho vinho); cards e caixas escuras continuam como estão. Ferramenta: `tools/videos/fundo_animacoes.py entrada saida INI-FIM ...` (ou já desenhar a animação sobre esse fundo).
+- **Pergunta final com fundo de cinema desfocado**: a mesma sala da abertura (tela vazia, projetor, poltronas), desfocada e levemente escurecida (75% do brilho) atrás da pergunta e dos botões (`tools/videos/fundo_pergunta.py`).
 - **Card do acervo**: redesenhado em alta resolução com o design exato do site (Grau de Feijão com os feijõezinhos, botão 🎬 Bastidores), sem destaque em nenhum botão; em mistério, título coberto pelo ingresso "???".
 - Abertura: "filme iniciando" na sala de cinema + som do picote do ingresso (versão seca). Capa com fonte grossa e legível antes do clique.
 
