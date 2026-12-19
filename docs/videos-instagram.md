@@ -1,0 +1,70 @@
+# Vídeos do Instagram — formato "Descobertas do Cinema" (reels em escala)
+
+Registro de tudo o que o André definiu e aprovou nos vídeos 1 e 2 (dez/2026). **Vale para todo vídeo novo.** Leia antes de roteirizar, editar ou mixar. O manual completo também está no Claude Doc "Formato Descobertas do Cinema" (seção "Regras de edição aprendidas").
+
+## Status (19/12/2026)
+
+| Vídeo | Sessão | Versão final | Situação |
+|---|---|---|---|
+| O Truman de verdade (Show de Truman × Nasubi → Reality, de Matteo Garrone) | 001 | v37 | frase "Todo mundo conhece o filme." regravada; aprendizados dos vídeos 1 e 2 aplicados; animações em tela cheia com movimento. Aguardando aprovação final do André |
+| Por que o Brasil trocou a novela pelo dorama (filme do acervo em mistério: Alquimia das Almas) | 002 | v22 | pronto |
+
+Página com os vídeos finais (privada do André, uma versão final por vídeo): artefato "Pipoca com Feijão · Vídeos prontos" (https://claude.ai/artifact/Ks7e2pRWjUVXkGHTvFVTUS). Ao aprovar uma versão nova, trocar a anterior; vídeo novo entra como a próxima sessão.
+
+**Atenção para conversas novas:** os arquivos de edição (cenas, recortes, narrações, trilhas) ficam no espaço de trabalho de cada conversa e não passam para outra. Os scripts de montagem estão em `tools/videos/` (sem mídia). Para continuar um vídeo antigo, o André reenvia as mídias; para vídeo novo, seguir este documento.
+
+## Lógica do roteiro (molde: vídeo 1)
+1. Algo **familiar** ao público (um filme ou fenômeno que todo mundo conhece).
+2. A **curiosidade**: o que quase ninguém sabe.
+3. Como essa cultura levou a **um filme que está no acervo** do site.
+- A plataforma entra de forma natural, fazendo contexto com o vídeo inteiro, sem autopromoção gratuita.
+- O filme do acervo pode ser **revelado** (nome falado e card completo, quando o filme faz parte da história) ou ficar em **mistério** (título coberto por um ingresso "???", para levar ao link). O André decide caso a caso.
+- Sem duração fixa: narração a **3 palavras por segundo**; o tempo sai do roteiro.
+- Fecho: pergunta para comentar + bordão "Já me segue aqui, porque eu sigo com critério na curadoria e caos na combinação" (ou variação aprovada).
+
+## Voz
+- ElevenLabs, voz **Rafael – Carioca Accent**, modelo v4, estabilidade 60, similaridade 75, estilo 0, velocidade ~0,90–1,0, Português.
+- Esticar a voz na edição (rubberband) soa "muito esquisito": se uma frase sair atropelada, **regravar só a frase** e encaixar no silêncio antes e depois.
+
+## As 3 perguntas de cada cena
+1. A cena acompanha a frase que está sendo narrada?
+2. É nova (nenhuma imagem ou trecho repetido no vídeo)?
+3. Prende o olho?
+
+## Imagem
+- **Tela cheia é o padrão**, inclusive animações e mapas. Moldura só quando a imagem distorceria, e no card do acervo.
+- Animações em tela cheia crescem até a borda com **movimento** (zoom lento alternando aproximar/afastar e leve deslize lateral); nas que têm texto largo, aumento menor para não cortar nada. Fundo escuro quente, nunca um quadradinho pequeno no preto.
+- **Marca sempre no topo**, mesmo em tela cheia: linha fina em y≈99, "PIPOCA COM FEIJÃO" dourado à esquerda, "SESSÃO 00X" à direita (Barlow 800, tamanho 30, espaçamento 6). Nenhum quadro encosta na marca. O cabeçalho é o mesmo em todas as cenas (não pode duplicar nas transições).
+- **Sem redundância**: nada escrito na tela (rótulo, selo, etiqueta) repete o que o narrador está dizendo (ex.: tirado o "AO VIVO" e o "APARTAMENTO VAZIO" escritos). Legendas da narração continuam (100% legendado).
+- Fontes de imagem, nesta ordem: trechos reais (gravações de tela do André) → banco de imagens (Wikimedia Commons, Pexels) → imagens do ChatGPT. Usar a cena **mais icônica** do filme citado. Cortar tarjas pretas, interface do YouTube e logos de canal.
+- Equilibrar animações explicativas, fotos e trechos de vídeo; não encaixar vídeo que não cabe na sequência.
+- Criar animação sempre que o roteiro trouxer pergunta, linha do tempo, número ou valor; números contam ao vivo.
+- Personagem que volta ganha cena nova (ex.: o T-rex na 2ª vez com fundo de mata e moldura "select" estilo Street Fighter).
+- Congelamentos sincronizados quando duas imagens dividem a tela.
+- **Card do acervo**: redesenhado em alta resolução com o design exato do site (Grau de Feijão com os feijõezinhos, botão 🎬 Bastidores), sem destaque em nenhum botão; em mistério, título coberto pelo ingresso "???".
+- Abertura: "filme iniciando" na sala de cinema + som do picote do ingresso (versão seca). Capa com fonte grossa e legível antes do clique.
+
+## Música
+- **Não é permanente**: entra para dar o tom de cada virada, segura 4–7 s e some. Deixar **momentos sem música** (frases de impacto, "Ou seja", "Repara nas datas", o respiro antes da revelação).
+- Muda a cada etapa da história, com **transição audível** ao passar para outro filme/obra.
+- Segue a **emoção da cena**, não o gênero do filme (Jurassic Park ganhou suspense/aflição; música de aventura lembrou Indiana Jones e foi rejeitada).
+- Abertura clássica (cinema) com o **tema da página** (bossa PCF); gancho com música de mistério interessante; trechos de dorama com música romântica; novela brasileira com tema nostálgico de novela (nada de música "chata").
+
+## Efeitos sonoros
+- **Poucos**: não é toda animação que precisa de som.
+- **O som segue a função**: toda contagem/número usa o mesmo som; todo carimbo usa o mesmo som; elementos equivalentes (as duas metades de uma tela dividida, as datas de uma linha do tempo) entram com o mesmo som.
+- **Sem som** quando aparece etiqueta/rótulo legendando a imagem (nada de "digitação" em rótulo).
+- O som combina com a ação (estrondo na pisada de dinossauro, nada de sinos). Variar só quando o mesmo aviso se repete muito (2–3 versões).
+- Whoosh só nas viradas da história. Nada de sino na pergunta final.
+
+## Kit de material (base dos vídeos 1 e 2)
+Para um vídeo de ~2 min: ~20–25 cenas; cerca de 6–8 animações, 8–10 imagens (ChatGPT/banco) e 5–8 trechos reais gravados de tela. Pedir ao André: trailers/cenas icônicas dos filmes citados (gravação de tela, sem título), imagens do ChatGPT com prompts prontos num bloco só, e a narração no ElevenLabs.
+
+## Exportação
+- 1080×1920, 30 fps, H.264 (crf 23, maxrate 12M) + AAC 192k, loudness −14 LUFS. Cerca de 20–30 MB para 2 min. Não exportar sem essa compressão final (sem ela o vídeo 1 chegou a 270 MB, sem ganho visível).
+
+## Pipeline técnico (scripts em `tools/videos/`)
+- Montagem quadro a quadro em Python (PIL + OpenCV) → ffmpeg libx264. Tempos das palavras com faster-whisper; cenas ancoradas em frases da narração.
+- `trilha*.py`: trilha sintetizada por seções (`sec(..., tom=segundos)` = entra, segura e some), janelas de silêncio, efeitos por função, ducking sob a voz e loudnorm.
+- Vídeo 1: `truman/motion18.py` (cenas) → `truman/abertura_gpt4.py` (abertura no cinema) → `truman/trilha3.py eventos18.json narração saída 3.6` → junção: abertura + cenas a partir de 5,9167 s + encerramento; áudio atrasado 0,85 s com o picote (primeiros 0,62 s cortados) no início.
+- Vídeo 2: `video2/video2.py`, `gancho.py`, `cine.py`, `trilha_v2.py`, `card.html` (card do acervo renderizado em Chrome headless 3x).
