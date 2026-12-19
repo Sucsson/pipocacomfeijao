@@ -6,7 +6,7 @@ Registro de tudo o que o André definiu e aprovou nos vídeos 1 e 2 (dez/2026). 
 
 | Vídeo | Sessão | Versão final | Situação |
 |---|---|---|---|
-| O Truman de verdade (Show de Truman × Nasubi → Reality, de Matteo Garrone) | 001 | v39 | pronto (aprovado em 19/12/2026): frase regravada, aprendizados dos vídeos 1 e 2, animações em tela cheia com movimento, etiquetas sem redundância e zoom in & out no card do acervo |
+| O Truman de verdade (Show de Truman × Nasubi → Reality, de Matteo Garrone) | 001 | v40 | pronto (v40: clique simulado no botão da tela final; v39 aprovada em 19/12/2026): frase regravada, aprendizados dos vídeos 1 e 2, animações em tela cheia com movimento, etiquetas sem redundância e zoom in & out no card do acervo |
 | Por que o Brasil trocou a novela pelo dorama (filme do acervo em mistério: Alquimia das Almas) | 002 | v24 | pronto (v24: clique simulado no botão da tela final; v23: fundo de arena estilo seleção de lutador no gancho, `video2/fundo_arena.py` + `troca_fundo.py`) |
 | Essa frase nunca foi dita (efeito Mandela → Coherence, 2013) | 003 | roteiro final + gancho v3 | roteiro final do André (19/12, `tools/videos/video3/roteiro_final.txt`, filme em mistério); falta: narração no ElevenLabs e trechos reais |
 
