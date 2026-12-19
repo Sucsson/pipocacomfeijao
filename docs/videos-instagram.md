@@ -30,6 +30,8 @@ Página com os vídeos finais (privada do André, uma versão final por vídeo):
 
 ## Voz
 - ElevenLabs, voz **Rafael – Carioca Accent**, modelo v4, estabilidade 60, similaridade 75, estilo 0, velocidade ~0,90–1,0, Português.
+- **Estabilidade por trecho:** o gancho é gravado à parte com estabilidade menor (40, leitura mais viva e variada); o restante do vídeo com estabilidade 60. Na montagem, usa-se o gancho da gravação de 40 e o resto da gravação de 60.
+- **Geração pelo conector "Elevenlabs MCP"** (desde 19/12/2026): voz `OnbWuebEBkyajRrZM9LQ`, modelo `eleven_v4`, `language_code` pt-BR, `voice_settings` {stability, similarity 0.75}, 1 gravação por vez. Com a promoção do MCP (até 31/12/2026) sai ~0,5 crédito por caractere (~1.080 créditos por vídeo de 400 palavras).
 - Esticar a voz na edição (rubberband) soa "muito esquisito": se uma frase sair atropelada, **regravar só a frase** e encaixar no silêncio antes e depois.
 
 ## As 3 perguntas de cada cena
