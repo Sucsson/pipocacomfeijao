@@ -96,7 +96,7 @@ def tv_frame(t):
     return arr[:, :, ::-1], a
 
 # ---------- textos ----------
-QUOTE = 'Passei a dirigir cenas de violência muito melhor depois de assistir ao Cidade Alerta.'
+QUOTE = 'Passei a dirigir cenas de violência muito melhor depois que passei a assistir ao Cidade Alerta.'
 WORDS = QUOTE.split()
 T0, T1 = 0.4, 4.6               # a frase vai sendo escrita
 TSIG, TSTRIKE = 4.9, 6.3        # assinatura / risco vermelho
