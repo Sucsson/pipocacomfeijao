@@ -77,4 +77,16 @@ def mix(mus,name):
     w=np.clip((t-T_CUT)/XF,0,1)[:,None]; out=full.copy(); out[:n]=new*(1-w)+full[:n]*w
     sf.write(f'aud_{name}.wav',np.clip(out,-1,1),sr)
     subprocess.run(['ffmpeg','-loglevel','error','-y','-i','v40.mp4','-i',f'aud_{name}.wav','-map','0:v','-map','1:a','-t','9','-c:v','libx264','-preset','veryfast','-crf','23','-c:a','aac','-b:a','192k',f'Opcao {name} - abertura video 1.mp4'])
-for nm,f in [('A choque',op_A),('B auditorio enlouquecendo',op_B),('C thriller pulsante',op_C)]: mix(f(),nm)
+import sys
+if len(sys.argv)>1 and sys.argv[1]=='final':
+    # escolhida: C, mais baixa (no nível da bossa original menos 4 dB) e sumindo aos poucos (4,2 s → 5,9 s)
+    mus=op_C(); mus*=np.clip((5.9-t)/1.7,0,1)**1.5
+    b_=bp(mus,250,5000); ib=bp(ins[:n].mean(1),250,5000)
+    rm=lambda x:np.sqrt(np.mean(x[int(1*sr):int(4.2*sr)]**2))
+    mus=mus*rm(ib)/rm(b_)*10**(-4/20)
+    v=voc[:n].mean(1); e=lp(np.abs(v),6); e=np.clip(e/(e.max()+1e-9)*5,0,1); e=lp(e,2); mus*=1-0.35*np.clip(e*2.5,0,1)
+    new=np.stack([mus,mus],1)+voc[:n]; pk=int(0.85*sr); new[:pk]=full[:pk]
+    w=np.clip((t-T_CUT)/XF,0,1)[:,None]; out=full.copy(); out[:n]=new*(1-w)+full[:n]*w
+    sf.write('aud_final.wav',np.clip(out,-1,1),sr)
+else:
+    for nm,f in [('A choque',op_A),('B auditorio enlouquecendo',op_B),('C thriller pulsante',op_C)]: mix(f(),nm)

@@ -6,7 +6,7 @@ Registro de tudo o que o André definiu e aprovou nos vídeos 1 e 2 (dez/2026). 
 
 | Vídeo | Sessão | Versão final | Situação |
 |---|---|---|---|
-| O Truman de verdade (Show de Truman × Nasubi → Reality, de Matteo Garrone) | 001 | v42 | pronto (v42: card do acervo no tema escuro, `truman/card_escuro.py`; v41: música da abertura trocada por choque/insanidade, `truman/abertura_insana.py`; v40: clique simulado no botão da tela final; v39 aprovada em 19/12/2026): frase regravada, aprendizados dos vídeos 1 e 2, animações em tela cheia com movimento, etiquetas sem redundância e zoom in & out no card do acervo |
+| O Truman de verdade (Show de Truman × Nasubi → Reality, de Matteo Garrone) | 001 | v43 | pronto (v43: trilha de abertura "thriller pulsante" mais baixa e sumindo aos poucos; card no padrão do vídeo 2; pergunta com fundo de cinema desfocado; clique na tela final) |
 | Por que o Brasil trocou a novela pelo dorama (filme do acervo em mistério: Alquimia das Almas) | 002 | v24 | pronto (v24: clique simulado no botão da tela final; v23: fundo de arena estilo seleção de lutador no gancho, `video2/fundo_arena.py` + `troca_fundo.py`) |
 | Essa frase nunca foi dita (efeito Mandela → Coherence, 2013) | 003 | roteiro final + gancho v3 | roteiro final do André (19/12, `tools/videos/video3/roteiro_final.txt`, filme em mistério); falta: narração no ElevenLabs e trechos reais |
 
@@ -52,13 +52,14 @@ Página com os vídeos finais (privada do André, uma versão final por vídeo):
 - Criar animação sempre que o roteiro trouxer pergunta, linha do tempo, número ou valor; números contam ao vivo.
 - Personagem que volta ganha cena nova (ex.: o T-rex na 2ª vez com fundo de mata e moldura "select" estilo Street Fighter).
 - Congelamentos sincronizados quando duas imagens dividem a tela.
-- **Card do acervo sempre no tema escuro** (como no vídeo 2: fundo marrom escuro, faixa da premissa com a cor dela caindo no picote). Aprovado em 19/12/2026; o vídeo 1 foi refeito assim (v42).
+- **Card do acervo no padrão visual do vídeo 2, em todos os vídeos**: tema escuro (fundo marrom escuro, faixa da premissa com a cor dela caindo no picote), mesmo enquadramento (card com ~890 px de largura, x≈95–985, topo em y≈175, logo abaixo da marca), mesmo fundo da cena (escuro com brilho vinho atrás do card, `truman/card/bg_v2card.png`), LINK NA BIO logo abaixo do card e legenda na altura do vídeo 2 (y≈1640). Zoom, se houver, contido. Aprovado em 19/12/2026 (vídeo 1 refeito assim na v43, `truman/card_v2style.py`).
+- **Pergunta final com fundo de cinema desfocado**: a mesma sala da abertura (tela vazia, projetor, poltronas), desfocada e escurecida atrás da pergunta e dos botões (`tools/videos/fundo_pergunta.py`).
 - **Card do acervo**: redesenhado em alta resolução com o design exato do site (Grau de Feijão com os feijõezinhos, botão 🎬 Bastidores), sem destaque em nenhum botão; em mistério, título coberto pelo ingresso "???".
 - Abertura: "filme iniciando" na sala de cinema + som do picote do ingresso (versão seca). Capa com fonte grossa e legível antes do clique.
 
 ## Tela final: clique simulado (todos os vídeos, a partir de 19/12/2026)
 - Na tela final do site, 1 s depois que ela entra, um toque (ponto branco translúcido, como dedo no celular) chega ao botão "DESCUBRA SUA PRÓXIMA HISTÓRIA", aperta (encolhe 4% e preenche de creme, texto marrom), a onda do toque se espalha e o botão fica preenchido até o fim. Som: um único "tique" curto, o mesmo em todos os vídeos.
-- Último passo de todo vídeo: `python3 tools/videos/clique_final.py entrada.mp4 saida.mp4` (acha sozinho a tela final e o botão, acompanha o zoom lento da tela e mexe só nesses quadros).
+- Últimos passos de todo vídeo: `python3 tools/videos/fundo_pergunta.py entrada saida T_INICIO T_FIM T_CINEMA` e `python3 tools/videos/clique_final.py entrada.mp4 saida.mp4` (acha sozinho a tela final e o botão, acompanha o zoom lento da tela e mexe só nesses quadros).
 
 ## Música
 - **A música combina com a mensagem que está sendo passada** (aprendizado de 19/12/2026): antes de escolher, perguntar "o que esse trecho quer que a pessoa sinta?" e escolher a trilha por isso. O gancho do vídeo 3 (mistério com pulso) foi aprovado; a abertura do vídeo 1 precisava de algo que passasse a ideia de insano.
