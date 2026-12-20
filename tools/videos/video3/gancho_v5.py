@@ -104,8 +104,13 @@ def tv_frame(t):
             im = Image.new('RGB', (tw, th), (16, 12, 10)); d = ImageDraw.Draw(im)
             for y in range(0, th, 2):
                 k = abs(y / th - 0.5) * 2; d.line((0, y, tw, y), fill=(int(34 - 18 * k), int(24 - 14 * k), int(16 - 9 * k)))
-            if ta < TGONE:
-                qa = ease((ta - TQ) / 0.35)
+            if ta < TQV:   # o trecho real do filme passando na TV
+                fv = VF[int(min(len(VF) - 1, (ta - TQ) * 30 + 18))]
+                sh_, sw_ = fv.shape[:2]; cw_ = int(sh_ * tw / th); x0_ = (sw_ - cw_) // 2
+                fv = cv2.resize(fv[:, x0_:x0_ + cw_], (tw, th))[:, :, ::-1]
+                im = Image.fromarray(np.clip(fv.astype(np.float32) * 1.15 + 8, 0, 255).astype(np.uint8)); d = ImageDraw.Draw(im)
+            elif ta < TGONE:
+                qa = ease((ta - TQV) / 0.25)
                 FQQ = ImageFont.truetype(FRI, 210)
                 col = tuple(int(c * qa + 16 * (1 - qa)) for c in GOLD)
                 d.text((tw * 0.13, th * 0.12), '“', font=FQQ, fill=col)
@@ -121,7 +126,13 @@ QUOTE = 'Passei a dirigir cenas de violência muito melhor depois de começar a 
 WORDS = QUOTE.split()
 T0, T1 = 0.4, 5.0               # a frase vai sendo escrita
 TSIG, TSTRIKE = 5.3, 6.8 + PAUSA
-TSTATIC, TQ, TGONE = 12.9 + PAUSA, 13.45 + PAUSA, 16.75 + PAUSA - CORTE   # TV chia -> aspas vazias com cursor -> somem em "nunca foi dita"        # assinatura / risco vermelho
+_c = cv2.VideoCapture('/home/claude/v3/clips/vader_fala.mp4'); VF = []
+while True:
+    _ok, _f = _c.read()
+    if not _ok: break
+    VF.append(cv2.resize(_f, (640, 272)))
+TQV = 16.31 + PAUSA - CORTE   # "que nunca foi dita": a cena some e ficam as aspas vazias
+TSTATIC, TQ, TGONE = 12.9 + PAUSA, 13.45 + PAUSA, 17.16 + PAUSA - CORTE   # TV chia -> aspas vazias com cursor -> somem em "nunca foi dita"        # assinatura / risco vermelho
 TQOUT, TROOM = 7.2 + PAUSA, 7.0 + PAUSA          # frase sai / sala entra ("você acreditou")
 
 FQ = ImageFont.truetype(FRI, 72); FA = ImageFont.truetype(FRI, 200); FS = ImageFont.truetype(BAR6, 58); FB = ImageFont.truetype(BAR, 30)

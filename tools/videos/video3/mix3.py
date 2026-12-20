@@ -14,7 +14,12 @@ g, _ = sf.read(V3 + 'gancho5_audio.wav'); add(g[:int(E['g'] * SR)], 0)
 a, _ = sf.read(V3 + 'voz/a48.wav'); b, _ = sf.read(V3 + 'voz/b48.wav')
 k = 0.855 / np.abs(b).max()                     # mesmo ganho da voz do gancho
 a = a[int(17.95 * SR):] * k; a[:int(0.01 * SR)] *= np.linspace(0, 1, int(0.01 * SR))
-add(a, E['g'])
+ia = int(E['ins_a'] * SR) - int(17.95 * SR); f = int(0.02 * SR)
+a1 = a[:ia].copy(); a1[-f:] *= np.linspace(1, 0, f); a2 = a[ia:].copy(); a2[:f] *= np.linspace(0, 1, f)
+add(a1, E['g']); add(a2, E['ins'] + E['d_ins'])
+fv, _ = sf.read(V3 + 'clips/vader_fala.wav'); fv = fv[:int(E['d_ins'] * SR)]
+fv = fv / np.abs(fv).max() * 0.8; fv[:int(.15 * SR)] *= np.linspace(0, 1, int(.15 * SR))[:, None]; fv[-int(.3 * SR):] *= np.linspace(1, 0, int(.3 * SR))[:, None]
+add(fv, E['ins'])                                   # a fala original do filme
 subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', V3 + 'end.mov', '-vn', '-ar', str(SR), '-ac', '2', '/tmp/end3.wav'])
 e_, _ = sf.read('/tmp/end3.wav'); add(e_, E['end_n'])
 def whoosh(d=0.45):

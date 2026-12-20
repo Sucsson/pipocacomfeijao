@@ -37,16 +37,21 @@ G = len(GF) / FPS                       # duração do gancho
 A0 = 17.95                              # a narração "a" entra daqui (depois de "nunca foi dita")
 OFF = G - A0
 WD = [w for w in json.load(open(V3 + 'voz/a_words.json')) if w[0] >= 17.9]
-def T(i): return WD[i][0] + OFF
-def TE(i): return WD[i][1] + OFF
+INS_A, D_INS = 35.45, 3.8              # depois de "escuta o áudio original": entra a fala real do filme (No. I am your father)
+INS = INS_A + OFF
+def sh(x): return x + OFF + (D_INS if x >= INS_A else 0)
+def T(i): return sh(WD[i][0])
+def TE(i): return sh(WD[i][1])
 
 # ---------------- legendas ----------------
 FIX = {25: 'IMITOU', 30: 'LUKE,', 52: 'LUKE.', 129: '13', 174: 'BROOME,', 328: 'NO ACERVO.', 343: 'O LINK.', 97: 'CHOCOLATES,', 261: 'TERRA,'}
 toks = []; i = 0
 while i < len(WD):
     a, b, w = WD[i]; w = FIX.get(i, w.strip()).upper()
-    if i == 104: w = 'CASABLANCA,'; b = WD[105][1]; toks.append([w, a + OFF, b + OFF]); i += 2; continue
-    toks.append([w, a + OFF, b + OFF]); i += 1
+    if i == 104: w = 'CASABLANCA,'; b = WD[105][1]; toks.append([w, sh(a), sh(b)]); i += 2; continue
+    toks.append([w, sh(a), sh(b)]); i += 1
+FALA = [['NO.', INS + 0.35, INS + 0.9], ['I', INS + 1.45, INS + 1.7], ['AM', INS + 2.1, INS + 2.6], ['YOUR', INS + 2.75, INS + 3.0], ['FATHER.', INS + 3.0, INS + 3.6]]
+toks = [tk for tk in toks if tk[1] < INS] + FALA + [tk for tk in toks if tk[1] >= INS]
 CH = []; cur = []
 for tk in toks:
     cur.append(tk)
@@ -125,7 +130,7 @@ def ler(nome, ini=0.0, dur=None):
     while True:
         ok, f_ = c.read()
         if not ok or (dur and len(out) >= dur * fps): break
-        h_ = 1000; out.append(cv2.resize(f_, (int(f_.shape[1] * h_ / f_.shape[0]), h_), interpolation=cv2.INTER_AREA))
+        h_ = 1000; out.append(cv2.imencode('.jpg', cv2.resize(f_, (int(f_.shape[1] * h_ / f_.shape[0]), h_), interpolation=cv2.INTER_AREA), [cv2.IMWRITE_JPEG_QUALITY, 95])[1])
     return (out, fps)
 def placeholder(nome):
     fr = np.empty((FH, W, 3), np.uint8); fr[:] = (24, 20, 20)
@@ -141,7 +146,7 @@ def clipf(nome, t, t0, rate=1.0, ini=0.0, label=''):
     if CL[nome] is None:
         if nome not in _PH: _PH[nome] = placeholder(label or nome)
         return _PH[nome]
-    fr_, fps = CL[nome]; n = int(min(len(fr_) - 1, max(0, (t - t0) * fps * rate))); return fr_[n]
+    fr_, fps = CL[nome]; n = int(min(len(fr_) - 1, max(0, (t - t0) * fps * rate))); return cv2.imdecode(fr_[n], cv2.IMREAD_COLOR)
 
 # ---------------- fundo das animações (padrão do vídeo 1/2) ----------------
 BGA = cv2.imread('/home/claude/pipocacomfeijao/tools/videos/truman/card/bg_v2card.png')
@@ -165,7 +170,7 @@ Q = np.float32([(279, 398), (1012, 316), (1028, 1000), (279, 1000)])
 QM = np.zeros((H, W), np.float32); cv2.fillConvexPoly(QM, Q.astype(np.int32), 1.0); QM = cv2.GaussianBlur(QM, (0, 0), 3)[..., None]
 def cena_cine(t, t0):
     fr = CINE.astype(np.float32)
-    src = clipf('vader', t, t0 + 0.3, 0.8, label='O Império Contra-Ataca — Vader estende a mão')
+    src = clipf('vader_cine', t, t0 + 0.3, 0.8, label='O Império Contra-Ataca — Vader estende a mão')
     a = sm((t - t0 - 0.3) / 0.5)
     if a > 0:
         sh, sw = src.shape[:2]; M = cv2.getPerspectiveTransform(np.float32([(0, 0), (sw, 0), (sw, sh), (0, sh)]), Q)
@@ -379,6 +384,18 @@ def anim_paralela(d, im, t):
             e3 = eo((t - T(238) + 0.1) / 0.35)
             d.rounded_rectangle((330, y0 + 40, 560, y0 + 130), radius=30, fill=al(PAPER, e3)); d.polygon([(520, y0 + 130), (545, y0 + 130), (580, y0 + 160)], fill=al(PAPER, e3))
             ctext(d, y0 + 52, 'LUKE…', font(BAR, 56), al(INK, e3), 445)
+def anim_cometa(d, im, t):
+    t0 = T(252) - 0.2
+    e = eo((t - t0) / 0.4)
+    for x, y, r in STARS: d.ellipse((x - r, y - r, x + r, y + r), fill=al(CREAM, e * (0.3 + 0.5 * abs(math.sin(x * 3 + t)))))
+    # a Terra embaixo, com a borda azul
+    d.ellipse((-500, 1180, 1580, 3100), fill=al((12, 18, 30), e)); d.arc((-500, 1180, 1580, 3100), 200, 340, fill=al((90, 160, 230), e * 0.7), width=8)
+    # cometa cruzando
+    u = (t - t0) / 3.2; cx, cy = 900 - 520 * u, 420 + 260 * u
+    for k in range(40):
+        a = (1 - k / 40) * e; r = 26 * (1 - k / 45)
+        d.ellipse((cx + k * 13 - r, cy - k * 6.5 - r, cx + k * 13 + r, cy - k * 6.5 + r), fill=al((255, 220, 150), a * 0.5))
+    d.ellipse((cx - 22, cy - 22, cx + 22, cy + 22), fill=al((255, 250, 235), e))
 def anim_producao(d, im, t):
     t0 = T(285) - 0.2
     e = eo((t - t0) / 0.4)
@@ -505,12 +522,14 @@ def at(i, lead=0.18): return T(i) - lead
 S = []
 def add(t0, kind, **kw): S.append((t0, kind, kw))
 add(0, 'gancho'); add(G, 'cine')
-add(at(18), 'clip', clip='vader', ini=0, rot='O IMPÉRIO CONTRA-ATACA · 1980', cred='Imagens: O Império Contra-Ataca · Lucasfilm', label='O Império Contra-Ataca — Vader e Luke', rate=0.8)
+add(at(18), 'clip', clip='vader', ini=0, rot='O IMPÉRIO CONTRA-ATACA · 1980', cred='Imagens: O Império Contra-Ataca · Lucasfilm', label='O Império Contra-Ataca — Vader e Luke', rate=0.8, fx=.22)
 add(at(35), 'anim', fn=anim_voz)
 add(at(46), 'anim', fn=anim_audio)
+add(INS - 0.1, 'clip', clip='vader_fala', cred='Imagens e áudio: O Império Contra-Ataca · Lucasfilm', fx=.4)
+add(INS + D_INS - 0.1, 'anim', fn=anim_audio)
 add(at(74), 'anim', fn=anim_casos)
-add(at(81), 'clip', clip='forrest', rot='FORREST GUMP · 1994', cred='Imagens: Forrest Gump · Paramount Pictures', label='Forrest Gump — o banco e os chocolates')
-add(at(104), 'clip', clip='casablanca', rot='CASABLANCA · 1942', cred='Imagens: Casablanca · Warner Bros.', label='Casablanca — Ilsa e Sam no piano')
+add(at(81), 'clip', clip='forrest', fx=.6, fy=.62, zoom=1.7, rot='FORREST GUMP · 1994', cred='Imagens: Forrest Gump · Paramount Pictures', label='Forrest Gump — o banco e os chocolates')
+add(at(104), 'clip', clip='casablanca', fx=.6, rot='CASABLANCA · 1942', cred='Imagens: Casablanca · Warner Bros.', label='Casablanca — Ilsa e Sam no piano')
 add(at(116), 'anim', fn=anim_apollo)
 add(at(136), 'clip', clip='apollo13', rot='APOLLO 13 · 1995', cred='Imagens: Apollo 13 · Universal Pictures', label='Apollo 13 — "Houston, we have a problem"')
 add(at(146), 'anim', fn=anim_venceu)
@@ -521,7 +540,7 @@ add(at(192), 'anim', fn=anim_linha)
 add(at(205), 'anim', fn=anim_memoria)
 add(at(223), 'anim', fn=anim_paralela)
 add(at(244), 'clip', clip='coh_jantar', label='Trailer — o jantar', cred='Imagens: trailer oficial')
-add(at(252), 'clip', clip='coh_cometa', label='Trailer — o cometa no céu', cred='Imagens: trailer oficial')
+add(at(252), 'anim', fn=anim_cometa)
 add(at(262), 'clip', clip='coh_amigos', label='Trailer — os oito amigos', cred='Imagens: trailer oficial')
 add(at(268), 'clip', clip='coh_luz', label='Trailer — a luz cai', cred='Imagens: trailer oficial')
 add(at(276), 'img', img='casas_cometa', fx=.5, cred='Recriação · imagem ilustrativa')
@@ -545,7 +564,7 @@ def cena(j, t):
         fr = cheia(cover(IM[kw['img']], W, FH, kw.get('fx', .5), .45, 1.0 + 0.06 * (t - t0) / 4))
     elif kind == 'clip':
         src = clipf(kw['clip'], t, t0, kw.get('rate', 1.0), kw.get('ini', 0), kw.get('label', ''))
-        fr = cheia(cover(src, W, FH, kw.get('fx', .5), .5, 1.04 - 0.04 * min(1, (t - t0) / 4)))
+        fr = cheia(cover(src, W, FH, kw.get('fx', .5), kw.get('fy', .5), kw.get('zoom', 1.0) * (1.04 - 0.04 * min(1, (t - t0) / 4))))
     elif kind == 'anim':
         fr = tela_anim(kw['fn'], t)
     if kw.get('cred'): fr = credito(fr, kw['cred'])
@@ -574,7 +593,7 @@ if __name__ == '__main__':
     if os.environ.get('TESTT'):
         for t in map(float, os.environ['TESTT'].split(',')): cv2.imwrite(f'/tmp/v3_{t}.jpg', cv2.resize(frame(t), (270, 480)))
         raise SystemExit
-    json.dump({'ev': EV, 'end': END, 'g': G, 'off': OFF, 'end_n': END_N, 'cenas': [(s[0], s[1]) for s in S]}, open(V3 + 'eventos3.json', 'w'))
+    json.dump({'ev': EV, 'end': END, 'g': G, 'off': OFF, 'ins_a': INS_A, 'd_ins': D_INS, 'ins': INS, 'end_n': END_N, 'cenas': [(s[0], s[1]) for s in S]}, open(V3 + 'eventos3.json', 'w'))
     a_, b_ = int(os.environ.get('F0', 0)), int(os.environ.get('F1', int(END * FPS)))
     p = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-', '-c:v', 'libx264', '-preset', 'veryfast', '-threads', '1', '-crf', '19', '-pix_fmt', 'yuv420p', V3 + f'motion_{os.environ.get("PART", "0")}.mp4'], stdin=subprocess.PIPE)
     for i in range(a_, b_): p.stdin.write(frame(i / FPS).tobytes())
