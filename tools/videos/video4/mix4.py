@@ -147,7 +147,7 @@ def golpe(d=.35):
 def esmaga(d=.6):
     nn = int(d * SR); x_ = lp(rng.normal(0, 1, nn), 1800) * np.exp(-np.arange(nn) / SR * 7) * (1 + .6 * np.sin(2 * np.pi * 23 * np.arange(nn) / SR))
     return x_ / np.abs(x_).max()
-add(out, golpe() * .55, R_(90.55) + (18.5 - 17.3) / 0.9 - 0.17)   # adiantado: o golpe cai no movimento rápido da faca (≈1:56.36)
+add(out, golpe() * .55, R_(90.55) + (18.5 - 17.3) / 0.9 - 0.30)   # adiantado (André: v6 e v7 ainda atrasados)
 add(out, esmaga() * .4, R_(92.0) + 0.03)
 
 # tela final (a mesma do vídeo 3, com o tique do clique)
