@@ -36,12 +36,19 @@ O André vai continuar o vídeo 4 numa conversa nova (lá o Pexels/Pixabay deve 
 - **Falta:** balanço vazio (Pexels/Pixabay, 2–3 opções); animação "duas notas" do Tubarão (mar escuro, as duas notas surgindo como ondas); animação "metade do sucesso" (½) se couber; card do acervo de Berberian no padrão do vídeo 2; 3 opções de trilha por momento antes de montar (suspense alto da abertura, comédia pós-rebobinar, terror do balanço, e as viradas Psicose/Tubarão/Iluminado/Berberian); capa no padrão 3:4 (`tools/videos/capas/capas2.py`).
 
 ## Lógica do roteiro (molde: vídeo 1)
+
+> **Aviso principal (20/12/2026, regra do André para todo roteiro):** o que faz um vídeo prender é o **ponto de vista** que escolhemos para desenvolver a narrativa. Muitas vezes a ideia é esperada (todo mundo conhece o Rocky); o que gera curiosidade é a **forma de contar e a ordem em que colocamos os pontos**. Por isso:
+> - **Primeiro, despertar a curiosidade**, para a pessoa querer ver o vídeo logo de cara. Antes de escrever, perguntar: *de que ângulo essa história fica surpreendente?*
+> - **Conversar com o espectador**: falar com ele ("você aceitava?", "guarda essa resposta", "vem comigo"), colocar a pessoa dentro da situação e voltar a ela no fim.
+> - A informação vem na ordem que segura a atenção (pergunta → resposta adiada → virada), não na ordem cronológica dos fatos.
+
 1. Algo **familiar** ao público (um filme ou fenômeno que todo mundo conhece).
 2. A **curiosidade**: o que quase ninguém sabe.
 3. Como essa cultura levou a **um filme que está no acervo** do site.
 - A plataforma entra de forma natural, fazendo contexto com o vídeo inteiro, sem autopromoção gratuita.
 - O filme do acervo pode ser **revelado** (nome falado e card completo, quando o filme faz parte da história) ou ficar em **mistério** (título coberto por um ingresso "???", para levar ao link). O André decide caso a caso.
 - Sem duração fixa: narração a **3 palavras por segundo**; o tempo sai do roteiro.
+- **Várias histórias por vídeo** (dá dinamicidade), reaproveitando os encaixes dos anteriores: gatilho sem narração ou frase de choque → o espectador participa → algo familiar → a curiosidade → escalada ("E esse nem é o único / o maior… Vem comigo!") → o caso mais inacreditável ou o contrário → pista guardada ("Repara nas datas", "Guarda esse número") → "Ou seja" → filme do acervo ligado ao que veio antes → pergunta que volta ao começo.
 - Fecho: pergunta para comentar + bordão "Já me segue aqui, porque eu sigo com critério na curadoria e caos na combinação" (ou variação aprovada).
 
 ## Vídeo 3 (sessão 003) — decisões
