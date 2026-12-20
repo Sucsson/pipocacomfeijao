@@ -1,5 +1,5 @@
 import numpy as np, soundfile as sf
-sr=48000; P=1.2; import os; SOM=os.environ.get('SOM',''); TQB=6.55; C=0.76; D=18.6+P-C; t=np.arange(int(sr*D))/sr; out=np.zeros_like(t)
+sr=48000; P=1.2; import os; SOM=os.environ.get('SOM','D_relincho_natural'); TQB=6.55; C=0.76; D=18.6+P-C; t=np.arange(int(sr*D))/sr; out=np.zeros_like(t)
 def env(t0,a,r):
     e=np.zeros_like(t); m=t>=t0; x=t[m]-t0; e[m]=np.minimum(x/a,1)*np.exp(-x/r); return e
 mfade=np.clip(t/0.8,0,1)*np.clip((TQB-t)/0.04,0,1)
@@ -30,3 +30,4 @@ out=0.42*out+0.95*voz/np.max(np.abs(voz))*0.9
 if SOM:
     q,_=sf2.read(f'/home/claude/v3/som_{SOM}.wav'); i=int(TQB*sr); out[i:i+len(q)]+=0.55*q[:len(out)-i]
 sf.write(f'/home/claude/v3/gancho5_audio{SOM}.wav',np.stack([out,out],1),sr)
+sf.write('/home/claude/v3/gancho5_audio.wav',np.stack([out,out],1),sr)
