@@ -48,6 +48,14 @@ for ev in E['ev']:
     elif ev[0] == 'ticks':
         for j in range(int(ev[2] / 0.08)): add(tick(), ev[1] + j * 0.08, 0.10)
     elif ev[0] == 'pop': add(pop(), ev[1], 0.22)
+    elif ev[0] == 'satelite':   # bipe rápido de satélite/rádio para disfarçar o corte do "Sam" (e já puxa o clima da Apollo)
+        n = int(0.42 * SR); u = np.arange(n) / SR; y = np.zeros(n)
+        st = bp(rng.normal(0, 1, n), 1500, 7000) * np.exp(-u * 18) * 0.5            # estalo de rádio
+        for t0_, f_ in ((0.04, 2525), (0.17, 2475)):                                 # dois bipes (tom Quindar)
+            mk = (u >= t0_) & (u < t0_ + 0.1); w = u[mk] - t0_
+            y[mk] += np.sin(2 * np.pi * f_ * w) * np.minimum(w / 0.005, 1) * np.minimum((0.1 - w) / 0.01, 1)
+        y += st; y += 0.25 * bp(rng.normal(0, 1, n), 2000, 5000) * (np.sin(2 * np.pi * 60 * u) > 0) * np.exp(-u * 6)
+        add(y, ev[1], 0.22)
     elif ev[0] == 'glitch':   # chiado digital curto no efeito de edição do Mandela
         n = int(0.7 * SR); u = np.arange(n) / SR; z = rng.normal(0, 1, n) * (np.sin(2 * np.pi * 37 * u) > 0)
         add(bp(z, 800, 6000) * np.exp(-u * 3) * 0.6, ev[1], 0.25)

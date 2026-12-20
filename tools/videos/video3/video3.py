@@ -639,7 +639,7 @@ def frame(t):
 EV = []
 # sem som nas trocas de cena; o whoosh fica só para os bilhetes voando até os atores
 EV.append(('whoosh_bilhetes', T(306) - 0.05))
-EV += [('glitch', T(165) - 0.12), ('ticks', T(296), 0.9), ('ticks', T(289) - 0.2, 0.9), ('stamp', T(71)), ('pop', T(338) + 0.15), ('pop', T(342)), ('pop', T(347) + 0.1)]
+EV += [('satelite', sh(57.57) - 0.06), ('glitch', T(165) - 0.12), ('ticks', T(296), 0.9), ('ticks', T(289) - 0.2, 0.9), ('stamp', T(71)), ('pop', T(338) + 0.15), ('pop', T(342)), ('pop', T(347) + 0.1)]
 if __name__ == '__main__':
     if os.environ.get('CAPA'):
         fr = cena_cine(G + 2.6, G); cv2.imwrite(V3 + 'capa_video3.png', fr); raise SystemExit
