@@ -10,6 +10,9 @@ SURF = 1080  # linha do mar
 GOLD = (0.89, 0.74, 0.42); CREAM = (0.95, 0.90, 0.80)
 # batidas: nota 1 (grave) e nota 2 (meio tom acima), acelerando
 BEATS = [0.15, 1.10, 1.95, 2.55, 3.05, 3.45, 3.78, 4.04, 4.25, 4.42, 4.56, 4.68, 4.79]
+import os, json
+if os.environ.get('BEATS'): BEATS = json.loads(os.environ['BEATS'])
+FIN0 = float(os.environ.get('FIN0', 3.6))
 
 def ease(x): x = min(max(x, 0), 1); return x * x * (3 - 2 * x)
 
@@ -70,7 +73,7 @@ def ripple(ctx, cx, age, strength):
         ctx.set_source_rgba(*CREAM, al); ctx.set_line_width(3); ctx.stroke()
 
 def fin(ctx, t):
-    t0, t1 = 3.6, DUR + 0.3
+    t0, t1 = FIN0, DUR + 0.3
     if t < t0: return
     p = (t - t0) / (t1 - t0)
     x = -160 + p * (W + 320)
