@@ -1,0 +1,27 @@
+# Status do Pipoca com Feijão
+
+Atualizado em **20/12/2026**. Uma ou duas linhas por frente: o diário fica no `PLANO.md`. Ao terminar um trabalho, atualizar a linha da frente.
+
+## Visão geral
+- **Fase:** pré-lançamento. Site no ar (pipocacomfeijao.com.br) com assinatura funcionando, 4 assinantes fundadores, Instagram @pipocacomfeijao1 começando.
+- **Aposta atual:** ganhar audiência com vídeos em escala no Instagram e trocar a porta de entrada do site pela /historias (entra pelo desejo, assina pela descoberta).
+- **Gargalo principal:** a porta de entrada do site ainda é a Maratona dos 3 ingressos, que o André já decidiu substituir. Os vídeos vão levar público para um funil que ele considera errado.
+
+## Frentes
+
+| Frente | Como está | Próximo passo |
+|---|---|---|
+| **Site · porta de entrada** | /historias especificada e aprovada (`historias.md`, protótipo no Design "nova porta de entrada"), **ainda não construída**. Conta grátis continua com a Maratona. | Construir a /historias com O Lagosta, tirar a Maratona da conta grátis, boas-vindas pós-pagamento |
+| **Site · área do assinante** | Acervo com filtros especiais (Premissa, Emoção, Grau de Feijão) e avançados de múltipla escolha, sorteios, "Consulte o PCF", Meu Perfil, Comunidade (só resenhas e HYPAR), carteira no chat, filtro "Premiados" (Oscar + Cannes, 18/12), faixa de aviso para filmes pesados. "Suas 3 primeiras descobertas" já está no ar para o assinante. | Sem pendência aberta: o foco é a porta de entrada |
+| **Site · Painel de Controle** | Avisos, métricas, custos da IA, aba Supabase, importador, Instagram/pautas. | Sem pendência aberta |
+| **Acervo e curadoria** | ~510 filmes com Grau de Feijão revisado. "Onde assistir" com ChatGPT, Gemini, Grok, a planilha da amiga e correções manuais. Toni Erdmann incluído em 16/12 (Grau de Feijão 6, revisado). | ~05/01/2027 renovar "onde assistir"; meta de 80% de cobertura no lançamento |
+| **Vídeos em escala** (quadro "Descobertas do Cinema") | Vídeo 1 Truman v50 final · vídeo 2 Dorama v24 final · vídeo 3 Mandela v7 final · **vídeo 4 "O medo está no ouvido" v8 em andamento** · roteiro Tokyo Sonata guardado. Tudo na página Vídeos prontos. | Fechar o vídeo 4 (3 opções de trilha por virada do miolo) e começar a publicar |
+| **Vídeos especiais** (histórias animadas e vídeo de abertura) | Imagens de O Lagosta prontas (estilo 3D). Vídeo de abertura em produção pelo André. Pipeline Wan 2.2 em estudo (sem placa de vídeo). | Terminar o vídeo de abertura e depois o reel de O Lagosta (é a 1ª história da /historias) |
+| **Instagram · perfil e posts** | Perfil de criador configurado (17/12), bio e foto do curador. Estratégia em 3 frentes; prioridade nos vídeos em escala (meta: 1 a cada 2 dias). Posts do acervo só depois de ter audiência. | Definir a data do 1º post e o calendário das 2 primeiras semanas |
+| **Narração** | ElevenLabs assinado (30 mil créditos/mês), voz Rafael, conector ligado ao Claude. Rende cerca de 12 vídeos/mês; meta de 24. | Confirmar o custo real por vídeo depois da promoção do MCP (até 31/12) |
+| **Marca e jurídico** | MEI aberto (09/12, CNPJ). Pedido da marca nominativa "Pipoca com Feijão" no INPI em 06/12 (classe 41). | Decidir o registro do mascote como marca figurativa (R$ 440) antes do lançamento |
+| **Pagamentos** | Mercado Pago no CNPJ, só cartão, sem Pix. Mensal R$ 14,90 e Anual R$ 119,90 (R$ 9,99/mês). Fundadores em R$ 9,99. Pacotes de créditos na carteira. | Confirmar se os 4 fundadores já assinaram de novo na conta do CNPJ |
+| **Custos de IA** | Crédito mensal de API do plano Max, com avisos em US$ 20 e US$ 5. Recarga automática desligada. | Sem pendência aberta |
+
+## Decisões esperando o André
+Lista completa em `DECISOES.md` › **Pendentes de decisão** e no Painel de operações.
