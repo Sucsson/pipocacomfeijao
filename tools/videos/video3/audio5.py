@@ -18,7 +18,7 @@ out+=0.35*env(ts,0.0005,0.025)*rng.standard_normal(len(t))
 f2=np.clip((t-8.2-P)/2.5,0,1)*np.clip((18.5+P-C-t)/1.2,0,1)
 out+=f2*(0.10*np.sin(2*np.pi*73.4*t)+0.06*np.sin(2*np.pi*110*t)+0.04*np.sin(2*np.pi*146.8*t))
 # chiado da TV (só na troca de canal)
-for t0,dd in [(12.9+P,0.55)]:
+for t0,dd in [(11.1+P,0.55)]:
     m=(t>=t0)&(t<t0+dd); out[m]+=0.05*rng.standard_normal(m.sum())*np.minimum((t[m]-t0)/0.03,1)*np.minimum((t0+dd-t[m])/0.1,1)
 out=out/np.max(np.abs(out))*0.8
 import soundfile as sf2

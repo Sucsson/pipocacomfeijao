@@ -105,7 +105,7 @@ def tv_frame(t):
             for y in range(0, th, 2):
                 k = abs(y / th - 0.5) * 2; d.line((0, y, tw, y), fill=(int(34 - 18 * k), int(24 - 14 * k), int(16 - 9 * k)))
             if ta < TQV:   # o trecho real do filme passando na TV
-                fv = VF[int(min(len(VF) - 1, (ta - TQ) * 30 + 18))]
+                fv = VF[int(min(len(VF) - 1, (ta - TQ) * 24 + 18))]
                 sh_, sw_ = fv.shape[:2]; cw_ = int(sh_ * tw / th); x0_ = (sw_ - cw_) // 2
                 fv = cv2.resize(fv[:, x0_:x0_ + cw_], (tw, th))[:, :, ::-1]
                 im = Image.fromarray(np.clip(fv.astype(np.float32) * 1.15 + 8, 0, 255).astype(np.uint8)); d = ImageDraw.Draw(im)
@@ -132,7 +132,7 @@ while True:
     if not _ok: break
     VF.append(cv2.resize(_f, (640, 272)))
 TQV = 16.31 + PAUSA - CORTE   # "que nunca foi dita": a cena some e ficam as aspas vazias
-TSTATIC, TQ, TGONE = 12.9 + PAUSA, 13.45 + PAUSA, 17.16 + PAUSA - CORTE   # TV chia -> aspas vazias com cursor -> somem em "nunca foi dita"        # assinatura / risco vermelho
+TSTATIC, TQ, TGONE = 11.1 + PAUSA, 11.65 + PAUSA, 17.16 + PAUSA - CORTE   # TV chia -> aspas vazias com cursor -> somem em "nunca foi dita"        # assinatura / risco vermelho
 TQOUT, TROOM = 7.2 + PAUSA, 7.0 + PAUSA          # frase sai / sala entra ("você acreditou")
 
 FQ = ImageFont.truetype(FRI, 72); FA = ImageFont.truetype(FRI, 200); FS = ImageFont.truetype(BAR6, 58); FB = ImageFont.truetype(BAR, 30)
@@ -227,7 +227,7 @@ for i in range(frames):
     cx, cy = (TV[0] + TV[2]) / 2, (TV[1] + TV[3]) / 2
     km = ease(max(0.0, min(1.0, (t - TROOM) / 1.1)))
     px = W / 2 + 330 * (1 - km); py = H * (0.58 + 0.12 * km); sc = sc * (0.85 + 0.15 * km)
-    kz = ease((t - 12.9 - PAUSA) / 1.6); sc = sc * (1 + 0.5 * kz); py = py - H * 0.05 * kz
+    kz = ease((t - 11.1 - PAUSA) / 1.6); sc = sc * (1 + 0.5 * kz); py = py - H * 0.05 * kz
     M = np.float32([[sc, 0, px - sc * cx + dx], [0, sc, py - sc * cy]])
     fr = cv2.warpAffine(bg, M, (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE).astype(np.float32)
     lx, ly = px + dx, py

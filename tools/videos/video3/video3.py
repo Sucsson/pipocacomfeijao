@@ -37,9 +37,16 @@ G = len(GF) / FPS                       # duração do gancho
 A0 = 17.95                              # a narração "a" entra daqui (depois de "nunca foi dita")
 OFF = G - A0
 WD = [w for w in json.load(open(V3 + 'voz/a_words.json')) if w[0] >= 17.9]
-INS_A, D_INS = 35.45, 3.8              # depois de "escuta o áudio original": entra a fala real do filme (No. I am your father)
-INS = INS_A + OFF
-def sh(x): return x + OFF + (D_INS if x >= INS_A else 0)
+# falas originais dos filmes, encaixadas em pausas da narração: (tempo na narração "a", duração, arquivo bruto, início no bruto, legenda)
+FALAS = [
+    dict(a=35.45, d=3.8, raw='vader', s0=58.3, leg=[('NO.', .35, .9), ('I', 1.45, 1.7), ('AM', 2.1, 2.6), ('YOUR', 2.75, 3.0), ('FATHER.', 3.0, 3.6)]),
+    dict(a=48.83, d=5.0, raw='forrest2', s0=1.3, leg=[('MY', .1, .25), ('MOM', .25, .45), ('ALWAYS', .45, .8), ('SAID', .8, 1.1), ('LIFE', 1.1, 2.3), ('WAS', 2.3, 2.5), ('LIKE', 2.5, 2.8), ('A', 2.8, 3.1), ('BOX', 3.1, 3.4), ('OF', 3.4, 3.6), ('CHOCOLATES.', 3.6, 4.8)]),
+    dict(a=56.22, d=3.1, raw='casa', s0=23.2, leg=[('IF', .0, .2), ('SHE', .2, .4), ('CAN', .4, .6), ('STAND', .6, .9), ('IT,', .9, 1.2), ('I', 1.2, 1.3), ('CAN.', 1.3, 1.7), ('PLAY', 2.6, 2.8), ('IT!', 2.8, 3.1)]),
+    dict(a=71.48, d=1.6, raw='apollo', s0=20.5, leg=[('HOUSTON,', .1, .6), ('WE', .65, .75), ('HAVE', .75, .9), ('A', .9, 1.0), ('PROBLEM.', 1.0, 1.5)]),
+]
+def sh(x): return x + OFF + sum(f['d'] for f in FALAS if x >= f['a'])
+for f in FALAS: f['t'] = sh(f['a'] - 0.001)      # início da fala no vídeo final
+INS, D_INS, INS_A = FALAS[0]['t'], FALAS[0]['d'], FALAS[0]['a']
 def T(i): return sh(WD[i][0])
 def TE(i): return sh(WD[i][1])
 
@@ -50,8 +57,8 @@ while i < len(WD):
     a, b, w = WD[i]; w = FIX.get(i, w.strip()).upper()
     if i == 104: w = 'CASABLANCA,'; b = WD[105][1]; toks.append([w, sh(a), sh(b)]); i += 2; continue
     toks.append([w, sh(a), sh(b)]); i += 1
-FALA = [['NO.', INS + 0.35, INS + 0.9], ['I', INS + 1.45, INS + 1.7], ['AM', INS + 2.1, INS + 2.6], ['YOUR', INS + 2.75, INS + 3.0], ['FATHER.', INS + 3.0, INS + 3.6]]
-toks = [tk for tk in toks if tk[1] < INS] + FALA + [tk for tk in toks if tk[1] >= INS]
+for f in FALAS: toks += [[w, f['t'] + a, f['t'] + b] for w, a, b in f['leg']]
+toks.sort(key=lambda x: x[1])
 CH = []; cur = []
 for tk in toks:
     cur.append(tk)
@@ -142,11 +149,12 @@ def placeholder(nome):
     return pil(fr, dr)
 _PH = {}
 def clipf(nome, t, t0, rate=1.0, ini=0.0, label=''):
-    if nome not in CL: CL[nome] = ler(nome, ini)
-    if CL[nome] is None:
+    k_ = (nome, ini)
+    if k_ not in CL: CL[k_] = ler(nome, ini)
+    if CL[k_] is None:
         if nome not in _PH: _PH[nome] = placeholder(label or nome)
         return _PH[nome]
-    fr_, fps = CL[nome]; n = int(min(len(fr_) - 1, max(0, (t - t0) * fps * rate))); return cv2.imdecode(fr_[n], cv2.IMREAD_COLOR)
+    fr_, fps = CL[k_]; n = int(min(len(fr_) - 1, max(0, (t - t0) * fps * rate))); return cv2.imdecode(fr_[n], cv2.IMREAD_COLOR)
 
 # ---------------- fundo das animações (padrão do vídeo 1/2) ----------------
 BGA = cv2.imread('/home/claude/pipocacomfeijao/tools/videos/truman/card/bg_v2card.png')
@@ -219,7 +227,7 @@ def anim_voz(d, im, t):
 WAV = np.abs(np.random.default_rng(3).normal(0, 1, 64)) * np.hanning(64) * 0 + np.abs(np.sin(np.linspace(0, 19, 64))) * (0.4 + 0.6 * np.random.default_rng(4).random(64))
 SEG = [(6, 16), (24, 58)]   # "No." | "I am your father."
 def anim_audio(d, im, t):
-    t0 = T(46) - 0.2
+    t0 = INS + D_INS - 0.1                # entra só depois da fala original (sem aparecer antes e ser cortado)
     e = eo((t - t0) / 0.5)
     # cartão do áudio original
     x0, y0, x1, y1 = 90, 430, 990, 930
@@ -320,6 +328,35 @@ def anim_mandela(d, im, t):
         cx = x0 + 270
         d.ellipse((cx - 70, y0 + 150, cx + 70, y0 + 290), fill=al(col, e * 0.8))
         d.pieslice((cx - 160, y0 + 300, cx + 160, y0 + 640), 180, 360, fill=al(col, e * 0.8))
+MAND = None
+def cena_mandela(t, t0):
+    """efeito Mandela: o retrato 'falha' como lembrança — fatias deslizam, as cores se separam e ele se divide em duas versões"""
+    global MAND
+    if MAND is None: MAND = cover(cv2.imread(V3 + 'img/mandela.png'), W, FH, .5, .32)
+    z = 1.0 + 0.05 * (t - t0) / 3
+    base_ = cv2.warpAffine(MAND, np.float32([[z, 0, -540 * (z - 1)], [0, z, -600 * (z - 1)]]), (W, FH), borderMode=cv2.BORDER_REFLECT)
+    tg = T(165) - 0.05                     # "efeito Mandela"
+    g = max(0.0, 1 - abs(t - tg - 0.25) / 0.45)   # pico do glitch
+    sp = sm((t - tg) / 0.9)                # separa em duas versões
+    img = base_.astype(np.float32)
+    if sp > 0:
+        dx = int(70 * sp)
+        A = np.roll(base_, -dx, 1).astype(np.float32); B = np.roll(base_, dx, 1).astype(np.float32)
+        A[..., 0] *= 1.15; A[..., 2] *= 0.85               # versão fria
+        B[..., 2] *= 1.15; B[..., 0] *= 0.8                # versão quente
+        img = img * (1 - 0.7 * sp) + (A * 0.5 + B * 0.5) * 0.7 * sp
+    if g > 0:
+        rng = np.random.default_rng(int(t * 30))
+        out = img.copy()
+        for _ in range(int(4 + 10 * g)):               # fatias deslizando
+            y0 = int(rng.integers(0, FH - 60)); h_ = int(rng.integers(12, 90)); sx = int(rng.integers(-120, 120) * g)
+            out[y0:y0 + h_] = np.roll(img[y0:y0 + h_], sx, 1)
+        k = int(18 * g)                                 # separação RGB
+        out[..., 2] = np.roll(out[..., 2], k, 1); out[..., 0] = np.roll(out[..., 0], -k, 1)
+        out[::3] *= 1 - 0.25 * g                        # linhas de tela
+        img = out * (1 + 0.25 * g * (rng.random() > 0.6))
+    fr = cheia(np.clip(img, 0, 255).astype(np.uint8))
+    return credito(fr, 'Ilustração')
 def anim_linha(d, im, t):
     t0 = T(192) - 0.2
     pts = [(1990, T(195), 'porta'), (1994, T(198), 'faixa'), (2013, T(203), 'vela')]
@@ -521,26 +558,28 @@ while True:
 def at(i, lead=0.18): return T(i) - lead
 S = []
 def add(t0, kind, **kw): S.append((t0, kind, kw))
-add(0, 'gancho'); add(G, 'cine')
-add(at(18), 'clip', clip='vader', ini=0, rot='O IMPÉRIO CONTRA-ATACA · 1980', cred='Imagens: O Império Contra-Ataca · Lucasfilm', label='O Império Contra-Ataca — Vader e Luke', rate=0.8, fx=.22)
+add(0, 'gancho')
+# sem capa dentro do vídeo: a capa (cinema + título) fica só como capa na hora de publicar (capa_video3.png)
+add(G, 'clip', clip='vader_cine', rot='O IMPÉRIO CONTRA-ATACA · 1980', cred='Imagens: O Império Contra-Ataca · Lucasfilm', rate=1.0, fxk=[(0, .5), (25, .52)])
+add(at(12), 'clip', clip='vader', ini=0, cred='Imagens: O Império Contra-Ataca · Lucasfilm', rate=0.7, fx=.62)
+add(at(18), 'clip', clip='vader', ini=1.5, cred='Imagens: O Império Contra-Ataca · Lucasfilm', rate=0.6, fxk=[(0, .3), (70, .55)])
 add(at(35), 'anim', fn=anim_voz)
-add(at(46), 'anim', fn=anim_audio)
 add(INS - 0.1, 'clip', clip='vader_fala', cred='Imagens e áudio: O Império Contra-Ataca · Lucasfilm', fx=.4)
 add(INS + D_INS - 0.1, 'anim', fn=anim_audio)
 add(at(74), 'anim', fn=anim_casos)
-add(at(81), 'clip', clip='forrest', fx=.6, fy=.62, zoom=1.7, rot='FORREST GUMP · 1994', cred='Imagens: Forrest Gump · Paramount Pictures', label='Forrest Gump — o banco e os chocolates')
-add(at(104), 'clip', clip='casablanca', fx=.6, rot='CASABLANCA · 1942', cred='Imagens: Casablanca · Warner Bros.', label='Casablanca — Ilsa e Sam no piano')
+add(at(81), 'clip', clip='forrest', sync=(1, 0.0), fx=.6, fy=.62, zoom=1.7, rot='FORREST GUMP · 1994', cred='Imagens: Forrest Gump · Paramount Pictures', label='Forrest Gump — o banco e os chocolates')
+add(at(104), 'clip', clip='casablanca', sync=(2, 19.0), fx=.6, rot='CASABLANCA · 1942', cred='Imagens: Casablanca · Warner Bros.', label='Casablanca — Ilsa e Sam no piano')
 add(at(116), 'anim', fn=anim_apollo)
-add(at(136), 'clip', clip='apollo13', rot='APOLLO 13 · 1995', cred='Imagens: Apollo 13 · Universal Pictures', label='Apollo 13 — "Houston, we have a problem"')
+add(at(136), 'clip', clip='apollo13', sync=(3, 14.0), rot='APOLLO 13 · 1995', cred='Imagens: Apollo 13 · Universal Pictures', label='Apollo 13 — "Houston, we have a problem"')
 add(at(146), 'anim', fn=anim_venceu)
-add(at(162), 'anim', fn=anim_mandela)
+add(at(162), 'mandela')
 add(at(167), 'img', img='fiona_monitor', fx=.5, cred='Recriação · imagem ilustrativa')
 add(at(183), 'img', img='cela', fx=.45, cred='Recriação · imagem ilustrativa')
 add(at(192), 'anim', fn=anim_linha)
 add(at(205), 'anim', fn=anim_memoria)
 add(at(223), 'anim', fn=anim_paralela)
 add(at(244), 'clip', clip='coh_jantar', label='Trailer — o jantar', cred='Imagens: trailer oficial')
-add(at(252), 'anim', fn=anim_cometa)
+add(at(252), 'clip', clip='coh_cometa', cred='Imagens: trailer oficial')
 add(at(262), 'clip', clip='coh_amigos', label='Trailer — os oito amigos', cred='Imagens: trailer oficial')
 add(at(268), 'clip', clip='coh_luz', label='Trailer — a luz cai', cred='Imagens: trailer oficial')
 add(at(276), 'img', img='casas_cometa', fx=.5, cred='Recriação · imagem ilustrativa')
@@ -552,6 +591,9 @@ add(at(335), 'coment')
 END_N = TE(359) + 0.6
 add(END_N, 'end')
 END = END_N + len(ENDF) / FPS
+for k_, (t0_, kind_, kw_) in enumerate(S):
+    if kw_.get('sync'):
+        fi, cs = kw_['sync']; f = FALAS[fi]; kw_['ini'] = round((f['s0'] - cs) - (f['t'] - t0_) * kw_.get('rate', 1.0), 3)
 STARTS = [s[0] for s in S]
 def cena(j, t):
     t0, kind, kw = S[j]
@@ -559,12 +601,18 @@ def cena(j, t):
     if kind == 'cine': return cena_cine(t, t0)
     if kind == 'card': return cena_card(t, t0)
     if kind == 'coment': return cena_coment(t, t0)
+    if kind == 'mandela': return cena_mandela(t, t0)
     if kind == 'end': return ENDF[min(len(ENDF) - 1, int((t - t0) * FPS))].copy()
     if kind == 'img':
         fr = cheia(cover(IM[kw['img']], W, FH, kw.get('fx', .5), .45, 1.0 + 0.06 * (t - t0) / 4))
     elif kind == 'clip':
         src = clipf(kw['clip'], t, t0, kw.get('rate', 1.0), kw.get('ini', 0), kw.get('label', ''))
-        fr = cheia(cover(src, W, FH, kw.get('fx', .5), kw.get('fy', .5), kw.get('zoom', 1.0) * (1.04 - 0.04 * min(1, (t - t0) / 4))))
+        fx_ = kw.get('fx', .5)
+        if kw.get('fxk'):   # enquadramento por plano: [(quadro do trecho, fx)]
+            n_ = (t - t0) * 30 * kw.get('rate', 1.0)
+            for q_, f_ in kw['fxk']:
+                if n_ >= q_: fx_ = f_
+        fr = cheia(cover(src, W, FH, fx_, kw.get('fy', .5), kw.get('zoom', 1.0) * (1.04 - 0.04 * min(1, (t - t0) / 4))))
     elif kind == 'anim':
         fr = tela_anim(kw['fn'], t)
     if kw.get('cred'): fr = credito(fr, kw['cred'])
@@ -579,21 +627,23 @@ def frame(t):
         a = sm((t - (STARTS[j + 1] - X / 2)) / X); fr = cv2.addWeighted(fr, 1 - a, cena(j + 1, t), a, 0)
     if j >= 1 and t < STARTS[j] + X / 2 and kind not in ('cine', 'end') and S[j - 1][1] != 'gancho':
         a = sm((t - (STARTS[j] - X / 2)) / X); fr = cv2.addWeighted(cena(j - 1, t), 1 - a, fr, a, 0)
-    if kind == 'cine' and t < G + 0.3:
+    if j == 1 and t < G + 0.3:
         a = sm((t - G) / 0.3); fr = cv2.addWeighted(GF[-1], 1 - a, fr, a, 0)
     if kind in ('gancho', 'end'): return fr
     if kind != 'cine': fr = topo(fr)
     y = 1600 if kind in ('cine', 'card', 'coment') else 1290
     return legenda(fr, t, y)
 EV = []
-for j, (t0, kind, kw) in enumerate(S):
-    if j > 2 and kind != 'end': EV.append(('whoosh', t0 - 0.2))
-EV += [('ticks', T(296), 0.9), ('ticks', T(289) - 0.2, 0.9), ('stamp', T(71)), ('pop', T(338) + 0.15), ('pop', T(342)), ('pop', T(347) + 0.1)]
+# sem som nas trocas de cena; o whoosh fica só para os bilhetes voando até os atores
+EV.append(('whoosh_bilhetes', T(306) - 0.05))
+EV += [('glitch', T(165) - 0.05), ('ticks', T(296), 0.9), ('ticks', T(289) - 0.2, 0.9), ('stamp', T(71)), ('pop', T(338) + 0.15), ('pop', T(342)), ('pop', T(347) + 0.1)]
 if __name__ == '__main__':
+    if os.environ.get('CAPA'):
+        fr = cena_cine(G + 2.6, G); cv2.imwrite(V3 + 'capa_video3.png', fr); raise SystemExit
     if os.environ.get('TESTT'):
         for t in map(float, os.environ['TESTT'].split(',')): cv2.imwrite(f'/tmp/v3_{t}.jpg', cv2.resize(frame(t), (270, 480)))
         raise SystemExit
-    json.dump({'ev': EV, 'end': END, 'g': G, 'off': OFF, 'ins_a': INS_A, 'd_ins': D_INS, 'ins': INS, 'end_n': END_N, 'cenas': [(s[0], s[1]) for s in S]}, open(V3 + 'eventos3.json', 'w'))
+    json.dump({'ev': EV, 'end': END, 'g': G, 'off': OFF, 'falas': [dict(a=f['a'], d=f['d'], raw=f['raw'], s0=f['s0'], t=f['t']) for f in FALAS], 'end_n': END_N, 'cenas': [(s[0], s[1]) for s in S]}, open(V3 + 'eventos3.json', 'w'))
     a_, b_ = int(os.environ.get('F0', 0)), int(os.environ.get('F1', int(END * FPS)))
     p = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-', '-c:v', 'libx264', '-preset', 'veryfast', '-threads', '1', '-crf', '19', '-pix_fmt', 'yuv420p', V3 + f'motion_{os.environ.get("PART", "0")}.mp4'], stdin=subprocess.PIPE)
     for i in range(a_, b_): p.stdin.write(frame(i / FPS).tobytes())
