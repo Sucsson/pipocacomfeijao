@@ -54,7 +54,8 @@ add(out, hx * e_[:, None], t)
 
 # ---------------- trilhas da abertura ----------------
 def mp(p): return rd(p)
-sC = mp(V4 + 'trilhas/suspense_C_relogio_sintetizador.wav'); cC = mp(V4 + 'trilhas/comedia_C_assobio_ukulele.wav'); tA = mp(V4 + 'trilhas/terror_A_caixinha_de_musica.wav')
+sC = mp(V4 + 'trilhas/suspense_C_relogio_sintetizador.wav'); cC = mp('/home/claude/pipocacomfeijao/tools/videos/assets/musicas/comedia - Bag Of Tricks (Meta Sound Collection).m4a')[int(8.0 * SR):]   # escolha do André: Bag Of Tricks, já no balanço (0:08)
+tA = mp(V4 + 'trilhas/terror_A_caixinha_de_musica.wav')
 # suspense ALTO, e no "PARA TUDO" a fita para (tape stop)
 F = E['freeze']; s1 = sC[int(1.2 * SR):int((1.2 + F) * SR)]   # começa no pulso já andando
 n_ts = int(0.38 * SR); tail = sC[int((1.2 + F) * SR):int((1.2 + F) * SR) + n_ts * 3]
@@ -62,7 +63,7 @@ idx = np.cumsum(np.linspace(1.0, 0.05, n_ts)); idx = idx[idx < len(tail) - 1].as
 ts_ = tail[idx] * np.linspace(1, 0, len(idx))[:, None]
 add(mus, fade(s1, .01, 0), 0, 1.0); add(mus, ts_, F, 1.0)
 # comédia na mesma cena (depois do rebobinar)
-c0, c1 = E['com'], E['split'] + 1.0
+c0, c1 = E['com'], E['bal'] + 0.2          # do rebobinar até o fim da tela dividida (some na entrada do balanço vazio)
 cc = cC[:int((c1 - c0) * SR)]; e_ = np.ones(len(cc)); e_[-int(1.2 * SR):] = np.linspace(1, 0, int(1.2 * SR))
 add(mus, cc * e_[:, None], c0, .75)
 # terror no balanço: entra em "Agora tem alguém ali" e some na entrada do cinema

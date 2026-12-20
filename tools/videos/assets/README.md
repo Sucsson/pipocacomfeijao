@@ -15,3 +15,4 @@ Card em mistério (título coberto por "???"): ver `../video2/card.html`.
 ## Músicas da Meta Sound Collection (`musicas/`)
 Faixas que o André baixa em https://www.facebook.com/sound/collection (liberadas para uso no Facebook e no Instagram, inclusive comercial; NÃO valem para TikTok/YouTube). Nome do arquivo: `clima - Nome da faixa (Meta Sound Collection)`. Usar como opções de trilha junto com as sintetizadas (sempre 3 opções por momento antes de colocar). Nunca usar música comercial original (ex.: trilha de trailer) — mesmo baixinha é reconhecida.
 - `alegre - Sunny Day Instrumental` (3:19; entra no clima logo no começo; parte mais cheia a partir de 0:43)
+- `comedia - Bag Of Tricks` (0:58; introdução vazia até 0:08, depois balanço completo; usado na comédia do Ferris no vídeo 4)
