@@ -101,6 +101,9 @@ for kk in range(16): add(out, tick(), R(36.1) + .9 * kk / 15)                 # 
 for kk in range(11): add(out, tick(), R(50.5) + 1.2 * kk / 10)                # 0% -> 50%
 for kk in range(4): add(out, piano(329.6 if kk % 2 == 0 else 349.2), R(47.5) + kk * .28, .8)   # as duas teclas
 
+# tela final (a mesma do vídeo 3, com o tique do clique)
+add(out, rd('/home/claude/pipocacomfeijao/tools/videos/assets/tela_final_clique_audio.flac'), E['end_n'], 1.0)
+
 # ---------------- ducking da trilha sob a voz e soma ----------------
 env = np.abs(VOZ[:, 0]); env = lp(env, 6) ; env = env / (env.max() + 1e-9)
 duck = 1 - 0.55 * np.clip(env * 6, 0, 1)

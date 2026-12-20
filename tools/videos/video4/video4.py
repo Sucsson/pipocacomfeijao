@@ -138,7 +138,7 @@ def clipf(nome, tl, rate=1.0):
 def nframes(nome): return len(clip(nome))
 
 # ---------------- fundo das animações ----------------
-BGA = cv2.imread('/home/claude/pipocacomfeijao/tools/videos/truman/card/bg_v2card.png')
+BGA = cv2.imread('/home/claude/pipocacomfeijao/tools/videos/assets/fundo_quente_animacoes.png')
 def tela_anim(draw, t):
     pim = Image.fromarray(cv2.cvtColor(BGA, cv2.COLOR_BGR2RGB)).convert('RGBA'); ov = Image.new('RGBA', pim.size, (0, 0, 0, 0))
     draw(ImageDraw.Draw(ov), ov, t); pim = Image.alpha_composite(pim, ov)
@@ -340,7 +340,7 @@ def clip_raw(p):
     return out
 
 # ---------------- cinema (sala desenhada provisória: trocar pela do vídeo 3 quando chegar) ----------------
-CINE_P = V4 + 'cine_raw.png'
+CINE_P = '/home/claude/pipocacomfeijao/tools/videos/assets/sala_cinema_base.png'   # sala do vídeo 3, sem textos e com a tela vazia
 def _cine_draw():
     if os.path.exists(CINE_P): return cv2.imread(CINE_P)
     im = Image.new('RGB', (W, H), (12, 8, 9)); d = ImageDraw.Draw(im)
@@ -353,8 +353,11 @@ def _cine_draw():
             d.rounded_rectangle((x, y, x + 120, y + 200), radius=40, fill=(36 - row * 4, 14, 16))
     return cv2.cvtColor(np.array(im), cv2.COLOR_RGB2BGR)
 CINE = _cine_draw()
-Q = np.float32([(140, 360), (940, 360), (980, 1000), (100, 1000)])
+Q = np.float32([(279, 398), (1012, 316), (1028, 1000), (279, 1000)])
 QM = np.zeros((H, W), np.float32); cv2.fillConvexPoly(QM, Q.astype(np.int32), 1.0); QM = cv2.GaussianBlur(QM, (0, 0), 3)[..., None]
+def cab(d, y=116):
+    f = font(BARB, 34); s_ = "SESSÃO 004   ·   PIPOCA COM FEIJÃO"; sp = 8; tw = sum(f.getlength(c) + sp for c in s_) - sp; x = (W - tw) / 2
+    for c in s_: d.text((x, y), c, font=f, fill=(226, 206, 170, 255)); x += f.getlength(c) + sp
 def cena_cine(t, t0):
     fr = CINE.astype(np.float32)
     src = clipf('s_elev', (t - t0) * 0.35)
@@ -366,8 +369,7 @@ def cena_cine(t, t0):
     fr = fr.astype(np.uint8)
     t1 = t0 + 0.9
     def dr(d, im):
-        f = font(BARB, 34); s_ = "SESSÃO 004   ·   PIPOCA COM FEIJÃO"; sp = 8; tw = sum(f.getlength(c) + sp for c in s_) - sp; x = (W - tw) / 2
-        for c in s_: d.text((x, 116), c, font=f, fill=(226, 206, 170, 255)); x += f.getlength(c) + sp
+        cab(d)
         e = eo((t - t1) / 0.45)
         if e <= 0: return
         f = font(FRA, 52); s = 'O que dá medo no cinema'
@@ -378,7 +380,9 @@ def cena_cine(t, t0):
             f2 = font(FRA, 74); s2 = 'Não é a Imagem'; w2 = d.textlength(s2, font=f2)
             d.rectangle((540 - w2 / 2 - 26, 1130, 540 + w2 / 2 + 26, 1224), fill=al((178, 30, 36), e2))
             d.text((540 - w2 / 2, 1134), s2, font=f2, fill=al((255, 238, 225), e2))
-    return pil(fr, dr)
+    fr = pil(fr, dr)
+    if t > t0 + 0.5: fr = pill(fr, 540, 222, 'VOCÊ JÁ REPAROU?', a=eo((t - t0 - 0.5) / 0.3), size=30)
+    return fr
 
 # ---------------- abertura ----------------
 def vhs(fr, k, t):
@@ -428,17 +432,15 @@ def abertura(t):
 
 # ---------------- card, pergunta, tela final ----------------
 _CI = cv2.imread(V4 + 'card/card_berberian.png', cv2.IMREAD_UNCHANGED)
-CW = 890; CHh = int(round(CW * _CI.shape[0] / _CI.shape[1]))
+CHh = 1380; CW = int(round(CHh * _CI.shape[1] / _CI.shape[0]))   # mesmo enquadramento do card do vídeo 3 (≈958 × 1380, topo em y=175)
 _CR = cv2.resize(_CI, (CW, CHh), interpolation=cv2.INTER_AREA)
 def cena_card(t, t0):
     fr = BGA.copy().astype(np.float32)
-    e = eo((t - t0) / 0.6); s = 0.92 + 0.08 * e + 0.015 * math.sin((t - t0) * 0.8)
-    M = cv2.getRotationMatrix2D((CW / 2, CHh / 2), 6 * (1 - e), s); M[0, 2] += 95; M[1, 2] += 175 + 120 * (1 - e)
-    col = cv2.warpAffine(_CR[..., :3].astype(np.float32), M, (W, H)); a = cv2.warpAffine(_CR[..., 3].astype(np.float32) / 255, M, (W, H))[..., None] * e
-    fr = (fr * (1 - a) + col * a).astype(np.uint8)
-    y = 175 + CHh + 70
-    return pill(fr, 540, y, 'LINK NA BIO', a=eo((t - t0 - 0.5) / 0.3), size=40)
-CINEBLUR = np.clip(cv2.GaussianBlur(CINE, (0, 0), 16).astype(np.float32) * 0.75, 0, 255).astype(np.uint8)
+    e = eo((t - t0) / 0.6); y0 = 175 + int(120 * (1 - e)); x0 = (W - CW) // 2
+    a = _CR[..., 3:4].astype(np.float32) / 255 * e
+    fr[y0:y0 + CHh, x0:x0 + CW] = _CR[..., :3].astype(np.float32) * a + fr[y0:y0 + CHh, x0:x0 + CW] * (1 - a)
+    return fr.astype(np.uint8)
+CINEBLUR = cv2.imread('/home/claude/pipocacomfeijao/tools/videos/assets/fundo_pergunta_cinema.png')   # o mesmo fundo da pergunta do vídeo 3 (sala desfocada)
 def cena_perg(t, t0):
     fr = CINEBLUR.copy()
     def dr(d, im):
@@ -452,7 +454,7 @@ def cena_perg(t, t0):
             u = eo((t - t0 - 0.15 - k * 0.12) / 0.4); ctext(d, 700 + k * 98 + oy + 20 * (1 - u), ln, f, al(PAPER, e * u))
     fr = pil(fr, dr)
     return fr
-END_P = V4 + 'end.mov'
+END_P = '/home/claude/pipocacomfeijao/tools/videos/assets/tela_final_clique.mp4'   # tela final do site com o clique (igual em todos os vídeos)
 ENDF = None
 def tela_final(tl):
     global ENDF
@@ -514,7 +516,7 @@ add(R(101.2), 'card')
 add(R(105.4), 'perg')
 END_N = R(113.95) + 0.5
 add(END_N, 'end')
-END = END_N + 4.0
+END = END_N + 3.45
 STARTS = [s[0] for s in S]
 def cena(j, t):
     t0, kind, kw = S[j]
