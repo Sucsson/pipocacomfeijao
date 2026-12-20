@@ -72,7 +72,6 @@ Registro do que **vale hoje**. Criado em 20/12/2026 a partir do PLANO.md, dos do
 | P2 | **Crédito de recuperação** (`monetizacao-recuperacao.md`) | Depende da Maratona da conta grátis, que vai sair. | Desligar junto com a Maratona e pensar outra recuperação (e-mail com uma 2ª história?) |
 | P3 | **Frases de eficiência na página de planos** | "Chega de rolar o catálogo por horas sem achar nada com a sua cara." vai contra o `posicionamento.md`. | Reescrever com foco em descoberta junto com a /historias |
 | P4 | **Peso do chat** | Em 15/12 o André disse que IA é objeção, mas o chat ainda é benefício central na assinatura. | Decidir se o chat sai dos destaques da venda (continua existindo, nos bastidores) |
-| P5 | **Página pública antiga "Filmes Fora da Caixa"** | O artefato de 04/12 continua **público** e traz a lista do catálogo, com sorteio e o nome antigo: entrega de graça o que o site esconde. | Tirar do ar ou trocar por um aviso que leva ao site |
 | P6 | **README.md técnico** | Ainda fala do fórum de discussões, das prévias ilimitadas, das "3 indicações (1 trilha + 2 chat)" e de Pix. | Reescrever o resumo na próxima leva do site (não muda nada no ar) |
 | P7 | **Nome do mascote** | O curador não tem nome. Registrar como marca figurativa custa R$ 440. | Decidir antes do lançamento oficial |
 | P8 | **Data de estreia do Instagram** | Regra de ter "2 semanas prontas antes de postar" (17/12) contra a meta de 1 vídeo a cada 2 dias. Já há 3 vídeos finais e 1 quase pronto. | Estrear quando o vídeo 4 fechar, com o vídeo de abertura na frente se estiver pronto |
@@ -102,4 +101,5 @@ Registro do que **vale hoje**. Criado em 20/12/2026 a partir do PLANO.md, dos do
 | Vídeos em escala de 1:30–2:00, depois 1:30–2:35 | Sem duração fixa (3 palavras por segundo) | 18/12 |
 | Bordão "Eu sigo atrás das histórias que fogem do óbvio. Me segue pra ver a próxima." | "Já me segue aqui, porque eu sigo com critério na curadoria e caos na combinação." | 18–19/12 |
 | "Trabalhe uma etapa por conversa para economizar o plano Pro" | O André está no plano Max desde 08/12 | 08/12 |
+| Página pública antiga "Filmes Fora da Caixa" com o catálogo | Aviso de mudança com botão para o site (mesmo link, título "Pipoca com Feijão") | 20/12 |
 | Conferência agendada de "onde assistir" pelo Claude | Pausada; as outras IAs fazem e o Claude registra | 08/12 |

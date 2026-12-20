@@ -64,7 +64,7 @@ Quando dois documentos discordam, vale o de cima:
 | Briefing do mascote | Doc | Redesenho do curador (feijão de óculos e jaqueta) |
 | Auditoria do site — diagnóstico e plano de conversão | Doc | Histórico (10/12) |
 | Protótipo · Maratona Pipoca com Feijão | Página | Histórico |
-| Filmes Fora da Caixa | Página **pública** | Antiga página do catálogo (antes do site): ver DECISOES.md › Pendentes |
+| Pipoca com Feijão (antiga "Filmes Fora da Caixa") | Página **pública** | Desde 20/12/2026 é só um aviso de mudança com botão para o site (`?utm_source=pagina_antiga`) |
 
 ### Na memória do Claude
 Preferências de trabalho do André (vídeos, links diretos, publicar PRs testados etc.) e um resumo do projeto. A memória é um complemento: **a fonte oficial é o repositório**.

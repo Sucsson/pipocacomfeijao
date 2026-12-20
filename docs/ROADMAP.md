@@ -11,7 +11,7 @@ Atualizado em **20/12/2026**. As prioridades mudam quando o André decide. Esta 
 | 3 | **Tirar a Maratona da conta grátis** e criar as boas-vindas pós-pagamento | Fecha a troca de funil (mesma leva da /historias). | P1, P2 | Médio |
 | 4 | **Ritmo de 1 vídeo em escala a cada 2 dias** (pauta → roteiro → narração → montagem) | Meta da frente 2. Pede processo repetível: é para isso que serve a skill de vídeos. | Créditos do ElevenLabs (rendem ~12 vídeos/mês; a meta pede ~15) | Médio, contínuo |
 | 5 | **Reescrever a página de planos com foco em descoberta** | Alinha a venda ao posicionamento (P3, P4). | 2 | Baixo |
-| 6 | **Resolver a página pública antiga** (P5) | Risco de catálogo aberto com o nome antigo. Resolve em minutos. | Decisão do André | Muito baixo |
+| 6 | ~~Resolver a página pública antiga~~ | **Feito em 20/12/2026**: virou aviso com botão para o site. | — | — |
 | 7 | **Vídeo de abertura + reel de O Lagosta** | Fecham a vitrine do link da bio (abertura + 4 histórias). | Produção do André | Alto |
 | 8 | **Medir o funil novo**: visita → revelação → e-mail → assinatura, com origem por vídeo | Só com isso dá para decidir preço, bônus e chat com dados. | 2 | Baixo (o Painel já tem métricas) |
 | 9 | **Cobertura de "onde assistir" ≥ 80%** e renovação em ~05/01/2027 | Promessa central: o assinante precisa achar o filme. | Pesquisas das outras IAs | Médio |
