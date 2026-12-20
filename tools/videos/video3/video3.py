@@ -44,7 +44,7 @@ FALAS = [
     dict(a=56.22, d=3.1, raw='casa', s0=23.2, leg=[('IF', .0, .2), ('SHE', .2, .4), ('CAN', .4, .6), ('STAND', .6, .9), ('IT,', .9, 1.2), ('I', 1.2, 1.3), ('CAN.', 1.3, 1.7), ('PLAY', 2.6, 2.8), ('IT!', 2.8, 3.1)]),
     dict(a=71.48, d=1.6, raw='apollo', s0=20.5, leg=[('HOUSTON,', .1, .6), ('WE', .65, .75), ('HAVE', .75, .9), ('A', .9, 1.0), ('PROBLEM.', 1.0, 1.5)]),
 ]
-CORTES = [(57.38, 57.86)]   # trechos tirados da narração "a" (o "Sam" de "toca, Sam": no trecho do filme o Rick só diz "Play it")
+CORTES = [(57.57, 57.87)]   # trechos tirados da narração "a" (o "Sam" de "toca, Sam": no trecho do filme o Rick só diz "Play it")
 def sh(x): return x + OFF + sum(f['d'] for f in FALAS if x >= f['a']) - sum(b - a for a, b in CORTES if x >= b)
 for f in FALAS: f['t'] = sh(f['a'] - 0.001)      # início da fala no vídeo final
 INS, D_INS, INS_A = FALAS[0]['t'], FALAS[0]['d'], FALAS[0]['a']
@@ -338,7 +338,7 @@ def cena_mandela(t, t0):
     z = 1.0 + 0.05 * (t - t0) / 3
     base_ = cv2.warpAffine(MAND, np.float32([[z, 0, -540 * (z - 1)], [0, z, -600 * (z - 1)]]), (W, FH), borderMode=cv2.BORDER_REFLECT)
     # inverso: o retrato surge de uma lembrança quebrada (duas versões, fatias, cores separadas) e assenta nítido em "Mandela"
-    tf = T(166)                            # início de "Mandela"
+    tf = TE(166)                           # fim de "Mandela"
     g = 1 - sm((t - t0) / max(0.4, tf - t0 - 0.2))
     sp = 1 - sm((t - t0 - 0.2) / max(0.4, tf - t0 - 0.2))
     img = base_.astype(np.float32)
@@ -575,7 +575,7 @@ add(at(104), 'clip', clip='casablanca', sync=(2, 19.0), fx=.6, rot='CASABLANCA �
 add(at(116), 'anim', fn=anim_apollo)
 add(at(136), 'clip', clip='apollo13', sync=(3, 14.0), rot='APOLLO 13 · 1995', cred='Imagens: Apollo 13 · Universal Pictures', label='Apollo 13 — "Houston, we have a problem"')
 add(at(146), 'anim', fn=anim_venceu)
-add(at(162), 'mandela')
+add(T(165) - 0.12, 'mandela')   # surge junto com "efeito Mandela"
 add(at(167), 'img', img='fiona_monitor', fx=.5, cred='Recriação · imagem ilustrativa')
 add(at(183), 'img', img='cela', fx=.45, cred='Recriação · imagem ilustrativa')
 add(at(192), 'anim', fn=anim_linha)
@@ -639,7 +639,7 @@ def frame(t):
 EV = []
 # sem som nas trocas de cena; o whoosh fica só para os bilhetes voando até os atores
 EV.append(('whoosh_bilhetes', T(306) - 0.05))
-EV += [('glitch', at(162) + 0.05), ('ticks', T(296), 0.9), ('ticks', T(289) - 0.2, 0.9), ('stamp', T(71)), ('pop', T(338) + 0.15), ('pop', T(342)), ('pop', T(347) + 0.1)]
+EV += [('glitch', T(165) - 0.12), ('ticks', T(296), 0.9), ('ticks', T(289) - 0.2, 0.9), ('stamp', T(71)), ('pop', T(338) + 0.15), ('pop', T(342)), ('pop', T(347) + 0.1)]
 if __name__ == '__main__':
     if os.environ.get('CAPA'):
         fr = cena_cine(G + 2.6, G); cv2.imwrite(V3 + 'capa_video3.png', fr); raise SystemExit
