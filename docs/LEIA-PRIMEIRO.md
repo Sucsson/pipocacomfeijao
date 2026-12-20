@@ -53,8 +53,8 @@ Quando dois documentos discordam, vale o de cima:
 
 | Nome | Tipo | Situação |
 |---|---|---|
-| Pipoca com Feijão · Vídeos prontos | Página | **Vigente**: última versão de cada vídeo, com capa e botão de baixar |
-| Pipoca com Feijão · Painel de operações | Página | **Vigente**: quadro de tarefas e decisões pendentes (criado em 20/12/2026) |
+| Pipoca com Feijão · Vídeos prontos (https://claude.ai/artifact/Ks7e2pRWjUVXkGHTvFVTUS) | Página | **Vigente**: última versão de cada vídeo, com capa e botão de baixar |
+| Pipoca com Feijão · Painel de operações (https://claude.ai/artifact/YQgBoYnX3vKdZtxPZznpHc) | Planilha | **Vigente**: abas Tarefas, Decisões pendentes e Frentes (criada em 20/12/2026). Edite pelo conector Claude Docs |
 | Pipoca com Feijão – nova porta de entrada | Design | **Vigente**: protótipo aprovado da /historias |
 | Formato Arquivo — reels diários do Pipoca com Feijão | Doc | **Vigente**: manual do formato dos vídeos em escala |
 | Jornada do encantamento — roteiros do Instagram | Doc | Manual editorial dos vídeos especiais (histórias animadas) |
