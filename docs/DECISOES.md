@@ -74,7 +74,7 @@ Registro do que **vale hoje**. Criado em 20/12/2026 a partir do PLANO.md, dos do
 | P4 | **Peso do chat** | Em 15/12 o André disse que IA é objeção, mas o chat ainda é benefício central na assinatura. | Decidir se o chat sai dos destaques da venda (continua existindo, nos bastidores) |
 | P6 | **README.md técnico** | Ainda fala do fórum de discussões, das prévias ilimitadas, das "3 indicações (1 trilha + 2 chat)" e de Pix. | Reescrever o resumo na próxima leva do site (não muda nada no ar) |
 | P7 | **Nome do mascote** | O curador não tem nome. Registrar como marca figurativa custa R$ 440. | Decidir antes do lançamento oficial |
-| P8 | **Data de estreia do Instagram** | Regra de ter "2 semanas prontas antes de postar" (17/12) contra a meta de 1 vídeo a cada 2 dias. Já há 3 vídeos finais e 1 quase pronto. | Estrear quando o vídeo 4 fechar, com o vídeo de abertura na frente se estiver pronto |
+| P8 | **Data de estreia do Instagram** | Regra de ter "2 semanas prontas antes de postar" (17/12) contra a meta de 1 vídeo a cada 2 dias. Já há 4 vídeos finais (o vídeo 4 fechou em 20/12). | Estrear já, com o vídeo de abertura na frente se estiver pronto |
 | P9 | **App nas lojas** (Android/iOS) | Em avaliação desde 09/12. | Deixar para depois do lançamento |
 
 ---

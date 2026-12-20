@@ -20,7 +20,7 @@ Atualizado em **20/12/2026**. As prioridades mudam quando o André decide. Esta 
 ## Plano dos próximos 30 dias (20/12/2026 → 19/01/2027)
 
 **Semana 1 (20–26/12)**
-- Fechar o vídeo 4 (trilhas por virada) e decidir a estreia (P8).
+- ~~Fechar o vídeo 4~~ (v8 final, 20/12). Decidir a estreia (P8).
 - Resolver P5 (página antiga) e P1/P2 (bônus e recuperação).
 - Montar a pauta dos vídeos 5 a 8 (Tokyo Sonata já tem roteiro).
 
