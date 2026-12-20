@@ -13,7 +13,7 @@ Registro de tudo o que o André definiu e aprovou nos vídeos 1 e 2 (dez/2026). 
 
 Página com os vídeos finais (privada do André, uma versão por vídeo): artefato "Pipoca com Feijão · Vídeos prontos" (https://claude.ai/artifact/Ks7e2pRWjUVXkGHTvFVTUS, slug 98c3c686-0fef-4694-8b96-eeb587cd88bf). **Regra (19/12/2026): sempre que um vídeo for atualizado, a última versão substitui a anterior na página** (publish_files com o mp4 novo + index.html, removendo o antigo); vídeo novo entra como a próxima sessão.
 
-**Capa (20/12/2026, regra para todos os vídeos):** a capa é sempre a mesma que vai para o Instagram, feita à parte (como `capa_video3.png`), e é ela que aparece como pôster do vídeo na página Vídeos prontos, com botão para baixar.
+**Capa (20/12/2026, regra para todos os vídeos):** a capa é sempre a mesma que vai para o Instagram, feita à parte (como `capa_video3.png`), e é ela que aparece como pôster do vídeo na página Vídeos prontos, com botão para baixar. **Feita para a grade do perfil (3:4):** o perfil corta o topo e o pé da capa 9:16, então selo e título ficam no centro, logo abaixo da tela do cinema (selo em y≈1030, título com a 2ª linha grande, ~118 px, na faixa vermelha); a marca do topo pode ser cortada na grade. Capas 1–3 refeitas assim em 20/12/2026 (`tools/videos/capas/capas2.py`, base: fundo de cinema da capa do vídeo 3).
 
 **Nudez (Instagram):** nunca mostrar corpo nu, nem coberto por tarja/elemento gráfico (o filtro lê como nudez e limita o alcance para quem não segue). Recortar do peito para cima, mostrar o entorno ou trocar por animação.
 
