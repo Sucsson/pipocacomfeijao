@@ -1,0 +1,105 @@
+# Decisões do Pipoca com Feijão
+
+Registro do que **vale hoje**. Criado em 20/12/2026 a partir do PLANO.md, dos docs do repo e do histórico com o André.
+
+**Marcas:**
+- **APROVADO:** vale agora.
+- **EM TESTE:** no ar, sendo medido.
+- **PENDENTE:** o André ainda precisa decidir.
+- **SUPERADO:** substituído (fica registrado com a data e o que entrou no lugar).
+
+**Regras do registro:**
+- Uma decisão só muda quando o André decide de novo. Ideia nova não altera nada sozinha.
+- Ao mudar uma decisão, a antiga desce para **Superadas**, com a data.
+- O código é a verdade sobre o que está no ar. Este arquivo diz o que *deveria* estar.
+
+---
+
+## 1. Marca e posicionamento
+- **APROVADO** Nome: **Pipoca com Feijão** (antes Filmes Fora da Caixa). Pipoca com sal = o esperado; Pipoca com Feijão = a combinação inesperada, sem dizer que o convencional é ruim.
+- **APROVADO** Assinatura em todo lugar: "Critério na curadoria e caos na combinação" (com "e", caos minúsculo).
+- **APROVADO** Bio do Instagram: "Pra quem já enjoou do feijão com arroz e quer ir além da pipoca com sal 🍿" / "🎬 Descubra a história por trás dos vídeos 👇". Essa frase não vai no site.
+- **APROVADO** (15/12) O produto é a **descoberta**. A IA fica nos bastidores e a comunicação é humana. O público é quem tem curiosidade por histórias, não necessariamente cinéfilo. Nada de promessa de eficiência nem de "filme da sua vida" (`posicionamento.md`).
+- **APROVADO** Termo oficial: **"Grau de Feijão"** (F maiúsculo). Nome da assinatura: "Acervo Completo".
+- **APROVADO** Mascote: o **curador**, um feijão de óculos redondos e jaqueta de couro, sem cara de infantil. **Não existe personagem chamado "Feijão"**: Pipoca com Feijão é só o nome da marca. A pipoca saiu da identidade.
+- **APROVADO** Marca nominativa no INPI, pedida em 06/12/2026 (classe 41, pessoa física).
+
+## 2. Produto e site
+- **APROVADO** (16/12) **Nova porta de entrada: /historias.** O link da bio abre direto nela e o site tem a aba "Histórias". Página única: 5 histórias (vídeo + "Revelar a história"). A 1ª revelação é livre e a 2ª pede e-mail. Abaixo do card: "Mais N histórias como esta te esperam" (exceção à regra de esconder quantidades). A página entra no ar só com O Lagosta. Especificação em `historias.md`.
+- **APROVADO** (16/12) A Maratona vira **"Suas 3 primeiras descobertas"**, iniciação opcional do assinante (quiz → curador → filtros). Já no ar para o assinante. **Falta** tirá-la da conta grátis.
+- **APROVADO** Sem vitrine pública do catálogo. O total do acervo fica escondido (o texto de venda usa "mais de 500 filmes" e "mais de 40 países").
+- **APROVADO** Comunidade só com **resenhas e HYPAR** (sem fórum, sem comentários). Aviso fixo de spoiler.
+- **APROVADO** "Onde assistir": só o nome da plataforma com ✅, sem link, preço ou tipo de acesso. Fora do Brasil aparece "Disponível em outros países" com a plataforma e o país. Sem recomendar VPN.
+- **APROVADO** Sem classificação indicativa. Só uma faixa de aviso nos filmes claramente pesados.
+- **APROVADO** Chat **"Consulte o PCF"**: 1 crédito por mensagem e respostas curtas. Modo "só conversar" a 1 crédito por mensagem.
+- **APROVADO** Meu Perfil Cinematográfico só para assinantes. Card compartilhado igual ao do site, no tema da pessoa. Sem marca d'água com o nome do usuário.
+- **APROVADO** Regra visual dos cards: faixa da premissa com a cor que começa a cair no picote, picote real com chanfros, cor bem fraquinha nos botões.
+
+## 3. Preços e monetização
+- **APROVADO** (13/12) **Mensal R$ 14,90 · Anual R$ 119,90**, exibido como R$ 9,99/mês. Fundadores ficam no Mensal de R$ 9,99 até cancelar e podem migrar para o Anual. O plano de fundador nunca aparece em público.
+- **APROVADO** Só cartão, sem Pix, enquanto for MEI. Sem parcelamento por enquanto (reavaliar com dados).
+- **APROVADO** Créditos do chat: 10 de presente para o assinante, +10 no Anual. Amigo indicado que assina rende **5** (13/12). Primeira resenha +3. Resenha com 10 HYPAR +3 (oculto). Pacotes à venda só na carteira (5 por R$ 9,90; 10 por R$ 12,90).
+- **APROVADO** Custos de IA: teto diário, avisos de saldo em US$ 20 e US$ 5, recarga automática desligada.
+
+## 4. Acervo e curadoria
+- **APROVADO** Critérios, nesta ordem: (1) foge do óbvio; (2) disponível no Brasil ou fácil de achar fora. Plataformas de nicho valem tanto quanto as grandes.
+- **APROVADO** Divisão do trabalho: títulos novos e "onde assistir" com ChatGPT, Gemini e Grok, mais a planilha da amiga (que vale como confirmado). O Claude completa fichas, bastidores e o registro no site. O André desempata os casos divergentes. O que só uma IA achou conta como confirmado.
+- **APROVADO** Grau de Feijão: a IA propõe e o André revisa no Painel antes de aparecer.
+- **APROVADO** Meta de lançamento: pelo menos 80% do acervo com "onde assistir".
+
+## 5. Instagram
+- **APROVADO** (17/12) Estratégia em 3 frentes:
+  1. Vídeo de abertura e vídeos especiais (histórias animadas, para conversão).
+  2. **Vídeos em escala** (público; prioridade; meta de 1 a cada 2 dias).
+  3. Posts, carrosséis e stories do acervo (só depois de ter audiência).
+- **APROVADO** Não "jogar a indicação na cara": falar da história, não do rótulo. Não contar em post uma história que pode virar vídeo. Usar pouco o mascote.
+- **APROVADO** Vídeos especiais (histórias animadas): **nunca dizem o nome do filme**. Fecham com "Quer saber qual é essa história e descobrir muitas outras? Link na bio." Estilo de animação 3D de longa-metragem.
+- **APROVADO** Vídeos em escala: molde do vídeo 1 (familiar → curiosidade → filme do acervo); filme revelado ou em mistério, caso a caso; 3 palavras por segundo. Todas as regras em `docs/videos-instagram.md` e na skill de vídeos.
+- **APROVADO** Bordão de fecho em uso: "Já me segue aqui, porque eu sigo com critério na curadoria e caos na combinação."
+
+## 6. Forma de trabalhar com o Claude
+- **APROVADO** Pedido do André = autorização: executar e publicar direto, depois de testar (inclusive merge dos PRs do site). Se o sistema bloquear, avisar e mandar o link do PR.
+- **APROVADO** Ação em outro serviço: mandar o link direto da página exata.
+- **APROVADO** Prompts para outras IAs: um bloco único, pronto para copiar.
+- **APROVADO** (20/12) Toda conversa começa por `docs/LEIA-PRIMEIRO.md`. Fecha atualizando STATUS, DECISOES e o Painel de operações.
+
+---
+
+## Pendentes de decisão
+| # | Assunto | O conflito | Sugestão |
+|---|---|---|---|
+| P1 | **Bônus de +5 créditos do Anual** | Hoje só vale para quem assina até 24 h depois de completar a Maratona. Quando a Maratona sair da conta grátis, a regra fica sem gatilho. | Trocar o gatilho para "assinar até 24 h depois da 1ª revelação na /historias" ou acabar com o bônus |
+| P2 | **Crédito de recuperação** (`monetizacao-recuperacao.md`) | Depende da Maratona da conta grátis, que vai sair. | Desligar junto com a Maratona e pensar outra recuperação (e-mail com uma 2ª história?) |
+| P3 | **Frases de eficiência na página de planos** | "Chega de rolar o catálogo por horas sem achar nada com a sua cara." vai contra o `posicionamento.md`. | Reescrever com foco em descoberta junto com a /historias |
+| P4 | **Peso do chat** | Em 15/12 o André disse que IA é objeção, mas o chat ainda é benefício central na assinatura. | Decidir se o chat sai dos destaques da venda (continua existindo, nos bastidores) |
+| P5 | **Página pública antiga "Filmes Fora da Caixa"** | O artefato de 04/12 continua **público** e traz a lista do catálogo, com sorteio e o nome antigo: entrega de graça o que o site esconde. | Tirar do ar ou trocar por um aviso que leva ao site |
+| P6 | **README.md técnico** | Ainda fala do fórum de discussões, das prévias ilimitadas, das "3 indicações (1 trilha + 2 chat)" e de Pix. | Reescrever o resumo na próxima leva do site (não muda nada no ar) |
+| P7 | **Nome do mascote** | O curador não tem nome. Registrar como marca figurativa custa R$ 440. | Decidir antes do lançamento oficial |
+| P8 | **Data de estreia do Instagram** | Regra de ter "2 semanas prontas antes de postar" (17/12) contra a meta de 1 vídeo a cada 2 dias. Já há 3 vídeos finais e 1 quase pronto. | Estrear quando o vídeo 4 fechar, com o vídeo de abertura na frente se estiver pronto |
+| P9 | **App nas lojas** (Android/iOS) | Em avaliação desde 09/12. | Deixar para depois do lançamento |
+
+---
+
+## Superadas (histórico)
+| Era | Virou | Quando |
+|---|---|---|
+| Mensal R$ 9,99 → R$ 12,90 · Anual R$ 99,90 | Mensal R$ 14,90 · Anual R$ 119,90 | 08/12 → 13/12 |
+| Indicação de amigo = 15, depois 10 créditos | 5 créditos | 13/12 |
+| Pacotes 5 por R$ 1,99 / 50 por R$ 12,90; depois 40 por R$ 19,90 | 5 por R$ 9,90 / 10 por R$ 12,90, só na carteira | dez/2026 |
+| Pix para giros, indicações e créditos | Sem Pix (só cartão) | 10–11/12 |
+| Indicações grátis mensais e giros pagos | 3 grátis, depois Maratona | 06/12 → 12/12 |
+| **Maratona dos 3 ingressos como porta de entrada** | /historias + "Suas 3 primeiras descobertas" para o assinante | 15–16/12 |
+| Meu Perfil liberado na conta grátis | Só para assinantes | 13/12 |
+| Comunidade com discussões e comentários | Só resenhas e HYPAR | 10/12 |
+| Classificação indicativa / selo +18 | Faixa de aviso nos filmes pesados | 10/12 |
+| Modos "Poca" e "Jão" no chat; pipoca na identidade | Só o curador feijão | 08–10/12 |
+| Feijão antigo (mascote) | Curador de óculos e jaqueta | 13/12 |
+| "Pergunte ao PCF" | "Consulte o PCF" | 13/12 |
+| "Grau de feijão" (f minúsculo) | "Grau de Feijão" | 13/12 |
+| Paleta clara (creme, petróleo, rosa) | Paleta escura atual com dourado | dez/2026 |
+| Frases "O cinema que foge do óbvio" e "Pra quem já enjoou de pipoca com sal" no site | "Critério na curadoria e caos na combinação" (a frase do feijão com arroz foi para a bio) | 08–10/12 |
+| Vídeos especiais revelam o filme no fim | Nunca revelam o nome | 15/12 → 16/12 |
+| Vídeos em escala de 1:30–2:00, depois 1:30–2:35 | Sem duração fixa (3 palavras por segundo) | 18/12 |
+| Bordão "Eu sigo atrás das histórias que fogem do óbvio. Me segue pra ver a próxima." | "Já me segue aqui, porque eu sigo com critério na curadoria e caos na combinação." | 18–19/12 |
+| "Trabalhe uma etapa por conversa para economizar o plano Pro" | O André está no plano Max desde 08/12 | 08/12 |
+| Conferência agendada de "onde assistir" pelo Claude | Pausada; as outras IAs fazem e o Claude registra | 08/12 |

@@ -1,0 +1,45 @@
+# Roadmap do Pipoca com Feijão
+
+Atualizado em **20/12/2026**. As prioridades mudam quando o André decide. Esta é a proposta de ordem, montada com base em impacto, urgência, dependências e esforço.
+
+## As 10 prioridades
+
+| # | Prioridade | Por quê | Depende de | Esforço |
+|---|---|---|---|---|
+| 1 | **Fechar o vídeo 4 e estrear o Instagram** (3 vídeos finais + o 4) | Sem audiência, nada do resto é medido. Já há material para 1 semana de posts. | P8 | Baixo |
+| 2 | **Construir a /historias** com O Lagosta e "Mais N histórias como esta" | É para onde o link da bio vai apontar. Hoje o tráfego cai num funil que o André já rejeitou. | Reel de O Lagosta (pode entrar com o vídeo/imagem que já existe) | Alto |
+| 3 | **Tirar a Maratona da conta grátis** e criar as boas-vindas pós-pagamento | Fecha a troca de funil (mesma leva da /historias). | P1, P2 | Médio |
+| 4 | **Ritmo de 1 vídeo em escala a cada 2 dias** (pauta → roteiro → narração → montagem) | Meta da frente 2. Pede processo repetível: é para isso que serve a skill de vídeos. | Créditos do ElevenLabs (rendem ~12 vídeos/mês; a meta pede ~15) | Médio, contínuo |
+| 5 | **Reescrever a página de planos com foco em descoberta** | Alinha a venda ao posicionamento (P3, P4). | 2 | Baixo |
+| 6 | **Resolver a página pública antiga** (P5) | Risco de catálogo aberto com o nome antigo. Resolve em minutos. | Decisão do André | Muito baixo |
+| 7 | **Vídeo de abertura + reel de O Lagosta** | Fecham a vitrine do link da bio (abertura + 4 histórias). | Produção do André | Alto |
+| 8 | **Medir o funil novo**: visita → revelação → e-mail → assinatura, com origem por vídeo | Só com isso dá para decidir preço, bônus e chat com dados. | 2 | Baixo (o Painel já tem métricas) |
+| 9 | **Cobertura de "onde assistir" ≥ 80%** e renovação em ~05/01/2027 | Promessa central: o assinante precisa achar o filme. | Pesquisas das outras IAs | Médio |
+| 10 | **Marca e lançamento oficial**: mascote no INPI (P7) e fundadores na conta do CNPJ | Proteção antes de crescer. | Decisão do André | Baixo |
+
+## Plano dos próximos 30 dias (20/12/2026 → 19/01/2027)
+
+**Semana 1 (20–26/12)**
+- Fechar o vídeo 4 (trilhas por virada) e decidir a estreia (P8).
+- Resolver P5 (página antiga) e P1/P2 (bônus e recuperação).
+- Montar a pauta dos vídeos 5 a 8 (Tokyo Sonata já tem roteiro).
+
+**Semana 2 (27/12–02/01)**
+- Estrear o Instagram: 1 vídeo a cada 2 dias.
+- Construir a /historias (1ª versão com O Lagosta) e tirar a Maratona da conta grátis.
+- Atenção: a promoção de créditos do conector do ElevenLabs vai até 31/12. Gravar narrações antes disso.
+
+**Semana 3 (03–09/01)**
+- Ligar o link da bio na /historias.
+- Página de planos reescrita (P3/P4).
+- Renovar a conferência de "onde assistir" (~05/01).
+
+**Semana 4 (10–19/01)**
+- Primeira leitura de métricas: vídeos (retenção, compartilhamentos, seguidores) e funil da /historias.
+- Decidir com dados: bônus do Anual, peso do chat, frequência de vídeos.
+- Avançar no vídeo de abertura e no reel de O Lagosta.
+
+## Marcos
+- **Estreia do Instagram**: quando o vídeo 4 fechar.
+- **Troca de funil**: /historias no ar e Maratona fora da conta grátis.
+- **Lançamento oficial**: ≥ 80% com "onde assistir", vitrine do link da bio completa (abertura + 4 histórias), mascote registrado.
