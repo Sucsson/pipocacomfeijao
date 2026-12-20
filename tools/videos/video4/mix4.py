@@ -41,11 +41,14 @@ VOZ = out.copy()
 
 # ---------------- áudios originais nas pausas ----------------
 ins = {n: (t, d) for a, d, n, t in E['ins']}
+R_ = lambda x: x + E['off'] + sum(d for a, d, n, t in E['ins'] if x >= a)
 ps = rd(V4 + 'clips/a_psycho.wav'); t, d = ins['psicose']; add(out, fade(ps[:int(d * SR)], .02, .12) / np.abs(ps).max() * .8, t)
-ha = rd(V4 + 'clips/a_happy.wav'); t, d = ins['alegre']
-hx = ha[:int((d + 4.2) * SR)] / np.abs(ha).max() * .75
-env_ = np.ones(len(hx)); n0 = int(d * SR); env_[n0:] = np.linspace(1, .28, len(hx) - n0) * 1.0; env_[-int(.6 * SR):] *= np.linspace(1, 0, int(.6 * SR))
-add(out, fade(hx * env_[:, None], .03, .05), t)
+import os
+ha = rd(os.environ.get('ALEGRE', V4 + 'alegre/alegre_A_violao_e_palmas.wav'))[int(float(os.environ.get('ALEGRE_INI', 0)) * SR):]   # música alegre original (não a do trailer de 2005)
+t = E['alegre_in']; dd = R_(65.85) + 0.6 - t                                     # de "alegre" até o troféu, bem baixa no fundo
+hx = ha[:int(dd * SR)] / np.abs(ha).max() * .16
+e_ = np.ones(len(hx)); e_[:int(.4 * SR)] = np.linspace(0, 1, int(.4 * SR)); e_[-int(.7 * SR):] = np.linspace(1, 0, int(.7 * SR))
+add(out, hx * e_[:, None], t)
 
 # ---------------- trilhas da abertura ----------------
 def mp(p): return rd(p)

@@ -25,7 +25,7 @@ GW = json.load(open(V4 + 'narr/gancho_words.json')); PW = json.load(open(V4 + 'n
 T_G1, G_CUT, T_G2 = 3.0, 10.45, 16.45          # gancho até "outra música." em 3,0 s; "Ele só está atrasado." em 16,45 s
 T_P = 18.6                                       # 1º parágrafo do miolo ("A cena é a mesma...")
 R0 = 11.0; T_R = 31.4; OFF = T_R - R0            # resto a partir de "E o cinema de terror..."
-INS = [(28.03, 2.45, 'psicose'), (44.66, 1.8, 'notas'), (61.77, 2.6, 'alegre')]   # pausas com áudio original/notas
+INS = [(28.03, 2.45, 'psicose'), (44.66, 1.8, 'notas')]   # sem pausa no Iluminado: a música alegre (original nossa) entra baixa em "alegre"   # pausas com áudio original/notas
 def sh(r): return r + OFF + sum(d for a, d, _ in INS if r >= a)
 def ins_t(k): a, d, _ = INS[k]; return a + OFF + sum(dd for aa, dd, _ in INS if aa < a)
 def gt(g): return T_G1 + g if g < G_CUT else T_G2 + (g - G_CUT)
@@ -273,7 +273,7 @@ def anim_edicao(d, im, t):
         h2 = 42 * (0.5 + 0.5 * math.sin(k * 0.6 + t * 8)) + 10
         if sw < 1: d.line((x, 940 - h1 + 300 * sw, x, 940 + h1 + 300 * sw), fill=al(RED, e * (1 - sw)), width=6)
         if sw > 0: d.line((x, 940 - h2 - 300 * (1 - sw), x, 940 + h2 - 300 * (1 - sw)), fill=al(GOLD, e * sw), width=6)
-    px = 110 + 860 * min(1, (t - t0) / (ins_t(2) - t0))
+    px = 110 + 860 * min(1, (t - t0) / (R(61.77) - t0))
     d.line((px, 620, px, 1040), fill=al(CREAM, e), width=4); d.polygon([(px - 14, 610), (px + 14, 610), (px, 630)], fill=al(CREAM, e))
 
 # ---- 7. troféu em Nova York ----
@@ -494,8 +494,7 @@ add(R(47.45), 'anim', fn=anim_piada)
 add(R(49.25), 'anim', fn=anim_metade)
 add(R(53.85), 'clip', clip='s_jack', rate=.44, fx=.5, cred=CS, rot='O ILUMINADO · 1980')
 add(R(55.8), 'anim', fn=anim_edicao)
-add(ins_t(2), 'clip', clip='h_smile', fx=.55, cred=CH_, rot='MONTAGEM DE ROBERT RYANG')
-add(R(61.77), 'clip', clip='h_lap', fx=.45, cred=CH_)
+add(R(61.77), 'clip', clip='h_lap', fx=.45, cred=CH_, rot='MONTAGEM DE ROBERT RYANG')
 add(R(65.85), 'anim', fn=anim_trofeu)
 add(R(68.4), 'split')
 add(R(70.55), 'anim', fn=anim_ouvido)
@@ -558,7 +557,7 @@ def frame(t):
 # eventos de som (para a mixagem)
 EV = {'end': END, 'end_n': END_N, 'freeze': T_FREEZE, 'rew': T_REW, 'com': T_COM, 'split': T_SPLIT, 'bal': T_BAL, 'cine': T_CINE,
       'g1': T_G1, 'gcut': G_CUT, 'g2': T_G2, 'p': T_P, 'r0': R0, 'off': OFF, 'ins': [(a, d, n, ins_t(k)) for k, (a, d, n) in enumerate(INS)],
-      'terror_in': T_P + 7.0, 'card': R(101.2), 'perg': R(105.4),
+      'terror_in': T_P + 7.0, 'alegre_in': R(61.36), 'card': R(101.2), 'perg': R(105.4),
       'cenas': [(s[0], s[1], s[2].get('clip', s[2].get('fn').__name__ if s[2].get('fn') else '')) for s in S]}
 if __name__ == '__main__':
     if os.environ.get('TESTT'):
