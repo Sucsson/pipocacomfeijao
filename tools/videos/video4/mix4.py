@@ -16,6 +16,8 @@ def add(buf, x, t0, g=1.0):
     if i < 0: x = x[-i:]; i = 0
     j = min(len(buf), i + len(x)); buf[i:j] += g * x[:j - i]
 def rd(p):
+    if p.lower().endswith(('.m4a', '.mp4', '.aac')):      # faixas baixadas da Sound Collection vêm em m4a/mp4
+        subprocess.run(['ffmpeg', '-nostdin', '-v', 'error', '-y', '-i', p, '-vn', '-ar', str(SR), '/tmp/_rd.wav'], check=True); p = '/tmp/_rd.wav'
     x, sr = sf.read(p)
     if sr != SR: x = resample_poly(x, SR, sr, axis=0)
     return x
@@ -44,8 +46,8 @@ ins = {n: (t, d) for a, d, n, t in E['ins']}
 R_ = lambda x: x + E['off'] + sum(d for a, d, n, t in E['ins'] if x >= a)
 ps = rd(V4 + 'clips/a_psycho.wav'); t, d = ins['psicose']; add(out, fade(ps[:int(d * SR)], .02, .12) / np.abs(ps).max() * .8, t)
 import os
-ha = rd(os.environ.get('ALEGRE', V4 + 'alegre/alegre_A_violao_e_palmas.wav'))[int(float(os.environ.get('ALEGRE_INI', 0)) * SR):]   # música alegre original (não a do trailer de 2005)
-t = E['alegre_in']; dd = R_(65.85) + 0.6 - t                                     # de "alegre" até o troféu, bem baixa no fundo
+ha = rd(os.environ.get('ALEGRE', '/home/claude/pipocacomfeijao/tools/videos/assets/musicas/alegre - Sunny Day Instrumental (Meta Sound Collection).m4a'))[int(float(os.environ.get('ALEGRE_INI', 43)) * SR):]   # escolha do André: Sunny Day a partir de 0:43   # música alegre original (não a do trailer de 2005)
+t = E['alegre_in']; dd = R_(70.5) - t                                            # de "alegre" até o fim do trecho do Iluminado (some antes de "Ou seja")
 hx = ha[:int(dd * SR)] / np.abs(ha).max() * .16
 e_ = np.ones(len(hx)); e_[:int(.4 * SR)] = np.linspace(0, 1, int(.4 * SR)); e_[-int(.7 * SR):] = np.linspace(1, 0, int(.7 * SR))
 add(out, hx * e_[:, None], t)
