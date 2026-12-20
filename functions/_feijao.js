@@ -223,7 +223,7 @@ export default {
   "Fonte da Vida (2006)": [7,7],
   "A Mão do Diabo (Frailty, 2001)": [5,5],
   "Violência Gratuita (1997)": [6,6],
-  "Vidas em Jogo (The Game, 1997)": [5,5],
+  "Vidas em Jogo (The Game, 1997)": [5,6],
   "Spider Forest (2004)": [5,5],
   "Menina Má.com (Hard Candy, 2005)": [4,4],
   "Identidade (2003)": [4,4],
