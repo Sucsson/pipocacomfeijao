@@ -90,3 +90,8 @@ A página deve parecer continuação do vídeo, não página de vendas.
 ## Vídeo do Lagosta
 - Versão de trabalho: cenas 1–4 animadas + 5–10 com movimento de câmera, legenda embaixo, sem títulos, ~1:11, sem nome do filme; encerramento "Quer saber qual é essa história e descobrir muitas outras? Link na bio."
 - A versão final terá a narração gravada por uma amiga do André (voz real, doce e convidativa) e as cenas animadas (Kling/Wan 2.2). Na página, usar MP4 leve (≤ 720p, poucos MB) e imagem de capa.
+
+
+## Bônus do Anual e recuperação (decisão do André, 20/12/2026)
+- O bônus de +5 créditos do Anual passa a valer para quem assina o Anual até 24 h depois de deixar o e-mail na /historias (no lugar das 24 h depois da Maratona). A oferta aparece só dentro da parte de assinatura enquanto o prazo vale.
+- O crédito de recuperação (`docs/monetizacao-recuperacao.md`) sai junto com a Maratona da conta grátis. No lugar: quem deixou o e-mail e não assinou recebe, 3 dias depois (ajustável), um e-mail com mais uma história revelada e o convite para a assinatura. Um e-mail só, sem sequência.

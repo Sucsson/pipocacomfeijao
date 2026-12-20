@@ -1,3 +1,5 @@
+> **SUPERADO em 20/12/2026:** o crédito de recuperação sai junto com a Maratona da conta grátis e vira um e-mail com mais uma história revelada (ver `docs/historias.md` › Bônus do Anual e recuperação).
+
 Pipoca com Feijão — Especificação de monetização e recuperação de conversão
 
 1. Objetivo estratégico
