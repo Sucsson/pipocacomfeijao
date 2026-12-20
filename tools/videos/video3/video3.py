@@ -44,17 +44,19 @@ FALAS = [
     dict(a=56.22, d=3.1, raw='casa', s0=23.2, leg=[('IF', .0, .2), ('SHE', .2, .4), ('CAN', .4, .6), ('STAND', .6, .9), ('IT,', .9, 1.2), ('I', 1.2, 1.3), ('CAN.', 1.3, 1.7), ('PLAY', 2.6, 2.8), ('IT!', 2.8, 3.1)]),
     dict(a=71.48, d=1.6, raw='apollo', s0=20.5, leg=[('HOUSTON,', .1, .6), ('WE', .65, .75), ('HAVE', .75, .9), ('A', .9, 1.0), ('PROBLEM.', 1.0, 1.5)]),
 ]
-def sh(x): return x + OFF + sum(f['d'] for f in FALAS if x >= f['a'])
+CORTES = [(57.38, 57.86)]   # trechos tirados da narração "a" (o "Sam" de "toca, Sam": no trecho do filme o Rick só diz "Play it")
+def sh(x): return x + OFF + sum(f['d'] for f in FALAS if x >= f['a']) - sum(b - a for a, b in CORTES if x >= b)
 for f in FALAS: f['t'] = sh(f['a'] - 0.001)      # início da fala no vídeo final
 INS, D_INS, INS_A = FALAS[0]['t'], FALAS[0]['d'], FALAS[0]['a']
 def T(i): return sh(WD[i][0])
 def TE(i): return sh(WD[i][1])
 
 # ---------------- legendas ----------------
-FIX = {25: 'IMITOU', 30: 'LUKE,', 52: 'LUKE.', 129: '13', 174: 'BROOME,', 328: 'NO ACERVO.', 343: 'O LINK.', 97: 'CHOCOLATES,', 261: 'TERRA,'}
+FIX = {114: 'TOCA.', 25: 'IMITOU', 30: 'LUKE,', 52: 'LUKE.', 129: '13', 174: 'BROOME,', 328: 'NO ACERVO.', 343: 'O LINK.', 97: 'CHOCOLATES,', 261: 'TERRA,'}
 toks = []; i = 0
 while i < len(WD):
     a, b, w = WD[i]; w = FIX.get(i, w.strip()).upper()
+    if any(c0 <= a < c1 for c0, c1 in CORTES): i += 1; continue
     if i == 104: w = 'CASABLANCA,'; b = WD[105][1]; toks.append([w, sh(a), sh(b)]); i += 2; continue
     toks.append([w, sh(a), sh(b)]); i += 1
 for f in FALAS: toks += [[w, f['t'] + a, f['t'] + b] for w, a, b in f['leg']]
@@ -335,9 +337,10 @@ def cena_mandela(t, t0):
     if MAND is None: MAND = cover(cv2.imread(V3 + 'img/mandela.png'), W, FH, .5, .32)
     z = 1.0 + 0.05 * (t - t0) / 3
     base_ = cv2.warpAffine(MAND, np.float32([[z, 0, -540 * (z - 1)], [0, z, -600 * (z - 1)]]), (W, FH), borderMode=cv2.BORDER_REFLECT)
-    tg = T(165) - 0.05                     # "efeito Mandela"
-    g = max(0.0, 1 - abs(t - tg - 0.25) / 0.45)   # pico do glitch
-    sp = sm((t - tg) / 0.9)                # separa em duas versões
+    # inverso: o retrato surge de uma lembrança quebrada (duas versões, fatias, cores separadas) e assenta nítido em "Mandela"
+    tf = T(166)                            # início de "Mandela"
+    g = 1 - sm((t - t0) / max(0.4, tf - t0 - 0.2))
+    sp = 1 - sm((t - t0 - 0.2) / max(0.4, tf - t0 - 0.2))
     img = base_.astype(np.float32)
     if sp > 0:
         dx = int(70 * sp)
@@ -636,14 +639,14 @@ def frame(t):
 EV = []
 # sem som nas trocas de cena; o whoosh fica só para os bilhetes voando até os atores
 EV.append(('whoosh_bilhetes', T(306) - 0.05))
-EV += [('glitch', T(165) - 0.05), ('ticks', T(296), 0.9), ('ticks', T(289) - 0.2, 0.9), ('stamp', T(71)), ('pop', T(338) + 0.15), ('pop', T(342)), ('pop', T(347) + 0.1)]
+EV += [('glitch', at(162) + 0.05), ('ticks', T(296), 0.9), ('ticks', T(289) - 0.2, 0.9), ('stamp', T(71)), ('pop', T(338) + 0.15), ('pop', T(342)), ('pop', T(347) + 0.1)]
 if __name__ == '__main__':
     if os.environ.get('CAPA'):
         fr = cena_cine(G + 2.6, G); cv2.imwrite(V3 + 'capa_video3.png', fr); raise SystemExit
     if os.environ.get('TESTT'):
         for t in map(float, os.environ['TESTT'].split(',')): cv2.imwrite(f'/tmp/v3_{t}.jpg', cv2.resize(frame(t), (270, 480)))
         raise SystemExit
-    json.dump({'ev': EV, 'end': END, 'g': G, 'off': OFF, 'falas': [dict(a=f['a'], d=f['d'], raw=f['raw'], s0=f['s0'], t=f['t']) for f in FALAS], 'end_n': END_N, 'cenas': [(s[0], s[1]) for s in S]}, open(V3 + 'eventos3.json', 'w'))
+    json.dump({'ev': EV, 'end': END, 'g': G, 'off': OFF, 'falas': [dict(a=f['a'], d=f['d'], raw=f['raw'], s0=f['s0'], t=f['t']) for f in FALAS], 'cortes': CORTES, 'end_n': END_N, 'cenas': [(s[0], s[1]) for s in S]}, open(V3 + 'eventos3.json', 'w'))
     a_, b_ = int(os.environ.get('F0', 0)), int(os.environ.get('F1', int(END * FPS)))
     p = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-', '-c:v', 'libx264', '-preset', 'veryfast', '-threads', '1', '-crf', '19', '-pix_fmt', 'yuv420p', V3 + f'motion_{os.environ.get("PART", "0")}.mp4'], stdin=subprocess.PIPE)
     for i in range(a_, b_): p.stdin.write(frame(i / FPS).tobytes())

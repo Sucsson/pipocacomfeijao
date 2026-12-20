@@ -13,9 +13,11 @@ def add(x, t0, g=1.0):
 g, _ = sf.read(V3 + 'gancho5_audio.wav'); add(g[:int(E['g'] * SR)], 0)
 a, _ = sf.read(V3 + 'voz/a48.wav'); b, _ = sf.read(V3 + 'voz/b48.wav')
 k = 0.855 / np.abs(b).max()                     # mesmo ganho da voz do gancho
+for c0, c1 in E.get('cortes', [])[::-1]: a = np.concatenate([a[:int(c0 * SR)], a[int(c1 * SR):]])   # cortes na narração
+def ac(x): return x - sum(c1 - c0 for c0, c1 in E.get('cortes', []) if x >= c1)
 a = a[int(17.95 * SR):] * k; a[:int(0.01 * SR)] *= np.linspace(0, 1, int(0.01 * SR))
 # narração cortada em pedaços, com as falas originais dos filmes nas pausas
-cuts = [0] + [int(f['a'] * SR) - int(17.95 * SR) for f in E['falas']] + [len(a)]; fd = int(0.02 * SR)
+cuts = [0] + [int(ac(f['a']) * SR) - int(17.95 * SR) for f in E['falas']] + [len(a)]; fd = int(0.02 * SR)
 t_at = E['g']
 for k_ in range(len(cuts) - 1):
     p = a[cuts[k_]:cuts[k_ + 1]].copy()
