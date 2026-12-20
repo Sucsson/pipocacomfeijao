@@ -6,7 +6,7 @@ Atualizado em **20/12/2026**. As prioridades mudam quando o André decide. Esta 
 
 | # | Prioridade | Por quê | Depende de | Esforço |
 |---|---|---|---|---|
-| 1 | **Fechar o vídeo 4 e estrear o Instagram** (3 vídeos finais + o 4) | Sem audiência, nada do resto é medido. Já há material para 1 semana de posts. | P8 | Baixo |
+| 1 | **Chegar a 15 vídeos prontos e estrear o Instagram** (4 finais hoje) | Sem audiência, nada do resto é medido. Estrear com estoque garante o ritmo de 1 vídeo a cada 2 dias. | — | Médio |
 | 2 | **Construir a /historias** com O Lagosta e "Mais N histórias como esta" | É para onde o link da bio vai apontar. Hoje o tráfego cai num funil que o André já rejeitou. | Reel de O Lagosta (pode entrar com o vídeo/imagem que já existe) | Alto |
 | 3 | **Tirar a Maratona da conta grátis** e criar as boas-vindas pós-pagamento | Fecha a troca de funil (mesma leva da /historias). | P1, P2 | Médio |
 | 4 | **Ritmo de 1 vídeo em escala a cada 2 dias** (pauta → roteiro → narração → montagem) | Meta da frente 2. Pede processo repetível: é para isso que serve a skill de vídeos. | Créditos do ElevenLabs (rendem ~12 vídeos/mês; a meta pede ~15) | Médio, contínuo |
@@ -20,7 +20,7 @@ Atualizado em **20/12/2026**. As prioridades mudam quando o André decide. Esta 
 ## Plano dos próximos 30 dias (20/12/2026 → 19/01/2027)
 
 **Semana 1 (20–26/12)**
-- ~~Fechar o vídeo 4~~ (v8 final, 20/12). Decidir a estreia (P8).
+- ~~Fechar o vídeo 4~~ (v8 final, 20/12). Estreia decidida (20/12): só com ≥ 15 vídeos prontos.
 - Resolver P5 (página antiga) e P1/P2 (bônus e recuperação).
 - Montar a pauta dos vídeos 5 a 8 (Tokyo Sonata já tem roteiro).
 
@@ -40,6 +40,6 @@ Atualizado em **20/12/2026**. As prioridades mudam quando o André decide. Esta 
 - Avançar no vídeo de abertura e no reel de O Lagosta.
 
 ## Marcos
-- **Estreia do Instagram**: quando o vídeo 4 fechar.
+- **Estreia do Instagram**: quando houver ≥ 15 vídeos prontos (decisão de 20/12).
 - **Troca de funil**: /historias no ar e Maratona fora da conta grátis.
 - **Lançamento oficial**: ≥ 80% com "onde assistir", vitrine do link da bio completa (abertura + 4 histórias), mascote registrado.
