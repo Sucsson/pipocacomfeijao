@@ -57,6 +57,7 @@ Registro do que **vale hoje**. Criado em 20/12/2026 a partir do PLANO.md, dos do
 - **APROVADO** Não "jogar a indicação na cara": falar da história, não do rótulo. Não contar em post uma história que pode virar vídeo. Usar pouco o mascote.
 - **APROVADO** Vídeos especiais (histórias animadas): **nunca dizem o nome do filme**. Fecham com "Quer saber qual é essa história e descobrir muitas outras? Link na bio." Estilo de animação 3D de longa-metragem.
 - **APROVADO** Vídeos em escala: molde do vídeo 1 (familiar → curiosidade → filme do acervo); filme revelado ou em mistério, caso a caso; 3 palavras por segundo. Todas as regras em `docs/videos-instagram.md` e na skill de vídeos.
+- **APROVADO** (20/12) Estreia do Instagram só com **pelo menos 15 vídeos em escala prontos** (hoje 4). Até lá, seguir produzindo a série.
 - **APROVADO** Bordão de fecho em uso: "Já me segue aqui, porque eu sigo com critério na curadoria e caos na combinação."
 
 ## 6. Forma de trabalhar com o Claude
@@ -74,7 +75,6 @@ Registro do que **vale hoje**. Criado em 20/12/2026 a partir do PLANO.md, dos do
 | P4 | **Peso do chat** | Em 15/12 o André disse que IA é objeção, mas o chat ainda é benefício central na assinatura. | Decidir se o chat sai dos destaques da venda (continua existindo, nos bastidores) |
 | P6 | **README.md técnico** | Ainda fala do fórum de discussões, das prévias ilimitadas, das "3 indicações (1 trilha + 2 chat)" e de Pix. | Reescrever o resumo na próxima leva do site (não muda nada no ar) |
 | P7 | **Nome do mascote** | O curador não tem nome. Registrar como marca figurativa custa R$ 440. | Decidir antes do lançamento oficial |
-| P8 | **Data de estreia do Instagram** | Regra de ter "2 semanas prontas antes de postar" (17/12) contra a meta de 1 vídeo a cada 2 dias. Já há 4 vídeos finais (o vídeo 4 fechou em 20/12). | Estrear já, com o vídeo de abertura na frente se estiver pronto |
 | P9 | **App nas lojas** (Android/iOS) | Em avaliação desde 09/12. | Deixar para depois do lançamento |
 
 ---
@@ -104,4 +104,5 @@ Registro do que **vale hoje**. Criado em 20/12/2026 a partir do PLANO.md, dos do
 | Bônus +5 do Anual: assinar até 24 h depois de completar a Maratona | Até 24 h depois de deixar o e-mail na /historias | 20/12 |
 | Crédito único de recuperação (sorteio) para quem completa a Maratona e não assina em 5 dias | E-mail com mais uma história revelada, 3 dias depois do e-mail | 20/12 |
 | Página pública antiga "Filmes Fora da Caixa" com o catálogo | Aviso de mudança com botão para o site (mesmo link, título "Pipoca com Feijão") | 20/12 |
+| Estrear quando o vídeo 4 fechar / ter 2 semanas prontas | Estrear com ≥ 15 vídeos prontos | 17/12 → 20/12 |
 | Conferência agendada de "onde assistir" pelo Claude | Pausada; as outras IAs fazem e o Claude registra | 08/12 |
