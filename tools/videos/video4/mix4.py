@@ -128,12 +128,27 @@ BA = rd(V4 + 'raw/Berberian_00-49-29.wav'); BA = BA / np.abs(BA).max()
 grito = fade(seg(BA, 26.72, 28.35), .02, .25); add(out, grito * .55, R_(85.6) + 0.05)
 mel = np.concatenate([seg(BA, 23.66, 24.05), np.zeros((int(.2 * SR), BA.shape[1] if BA.ndim > 1 else 1))[:, 0] if BA.ndim == 1 else np.zeros((int(.2 * SR), BA.shape[1])), seg(BA, 25.02, 25.32)])
 add(out, fade(mel, .005, .08) * .8, R_(88.6) + 0.02)
-s0, s1 = R_(97.4), R_(113.08) + 0.35; n = int((s1 - s0) * SR); tt_ = np.arange(n) / SR
-f_ = 110 * (1 + .12 * np.clip(tt_ / 1.8, 0, 1)) * (1 + .003 * np.sin(2 * np.pi * .4 * tt_))
+# o "vuuu" começa no quadro em que a mão do técnico aparece no fader (dentro do plano das fichas, fonte 10,25 s, câmera lenta 0,41)
+SUBIR = (10.25 - 9.72) / 0.41; RAMPA = (10.82 - 10.25) / 0.41
+s0, s1 = R_(93.9) + SUBIR, E['perg'] + 2.8;   # some aos poucos quando entra a pergunta final
+n = int((s1 - s0) * SR); tt_ = np.arange(n) / SR
+f_ = 110 * (1 + .12 * np.clip(tt_ / RAMPA, 0, 1)) * (1 + .003 * np.sin(2 * np.pi * .4 * tt_))
 tom = sum(np.sin(2 * np.pi * np.cumsum(f_ * h) / SR + h) * a for h, a in ((1, 1), (2, .5), (3, .3), (4, .15)))
 tom = lp(tom, 1400) + .25 * bp(rng.normal(0, 1, n), 2000, 7000)          # tom de estúdio + chiado de fita
-g_ = np.clip(tt_ / 1.8, 0, 1) ** 1.5; g_[-int(.3 * SR):] *= np.linspace(1, 0, int(.3 * SR))
+g_ = np.clip(tt_ / RAMPA, 0, 1) ** 1.5; nf_ = int(2.8 * SR); g_[-nf_:] *= np.linspace(1, 0, nf_) ** 1.5
 add(mus, tom / np.abs(tom).max() * g_ * .2, s0)
+# faca no repolho: o golpe (fonte 18,5 s no plano b_repolho, velocidade 0,9) e o repolho esmagando na tigela (início de b_mush)
+def golpe(d=.35):
+    nn = int(d * SR); x_ = bp(rng.normal(0, 1, nn), 700, 5000) * np.exp(-np.arange(nn) / SR * 22)
+    for c_ in range(14):                     # estalos das folhas
+        i_ = int(rng.uniform(0, .12) * SR); L_ = int(.006 * SR); x_[i_:i_ + L_] += bp(rng.normal(0, 1, L_), 2000, 8000) * 2.5
+    tt2 = np.arange(nn) / SR; x_ += np.sin(2 * np.pi * (60 + 90 * np.exp(-tt2 * 30)) * tt2) * np.exp(-tt2 * 18) * 1.6   # baque
+    return x_ / np.abs(x_).max()
+def esmaga(d=.6):
+    nn = int(d * SR); x_ = lp(rng.normal(0, 1, nn), 1800) * np.exp(-np.arange(nn) / SR * 7) * (1 + .6 * np.sin(2 * np.pi * 23 * np.arange(nn) / SR))
+    return x_ / np.abs(x_).max()
+add(out, golpe() * .55, R_(90.55) + (18.5 - 17.3) / 0.9)
+add(out, esmaga() * .4, R_(92.0) + 0.03)
 
 # tela final (a mesma do vídeo 3, com o tique do clique)
 add(out, rd('/home/claude/pipocacomfeijao/tools/videos/assets/tela_final_clique_audio.flac'), E['end_n'], 1.0)
