@@ -39,6 +39,8 @@ Registro do que **vale hoje**. Criado em 20/12/2026 a partir do PLANO.md, dos do
 - **APROVADO** (13/12) **Mensal R$ 14,90 · Anual R$ 119,90**, exibido como R$ 9,99/mês. Fundadores ficam no Mensal de R$ 9,99 até cancelar e podem migrar para o Anual. O plano de fundador nunca aparece em público.
 - **APROVADO** Só cartão, sem Pix, enquanto for MEI. Sem parcelamento por enquanto (reavaliar com dados).
 - **APROVADO** Créditos do chat: 10 de presente para o assinante, +10 no Anual. Amigo indicado que assina rende **5** (13/12). Primeira resenha +3. Resenha com 10 HYPAR +3 (oculto). Pacotes à venda só na carteira (5 por R$ 9,90; 10 por R$ 12,90).
+- **APROVADO** (20/12) **Bônus de +5 créditos do Anual**: passa a valer para quem assina o Anual até 24 h depois de deixar o e-mail na /historias (2ª revelação). Entra junto com a /historias; até lá segue a regra da Maratona.
+- **APROVADO** (20/12) **Recuperação de quem não assina**: sai o crédito único de sorteio. Quem deixou o e-mail na /historias e não assinou recebe, depois de 3 dias (ajustável), um e-mail com mais uma história revelada e o convite para a assinatura. Entra junto com a /historias.
 - **APROVADO** Custos de IA: teto diário, avisos de saldo em US$ 20 e US$ 5, recarga automática desligada.
 
 ## 4. Acervo e curadoria
@@ -68,8 +70,6 @@ Registro do que **vale hoje**. Criado em 20/12/2026 a partir do PLANO.md, dos do
 ## Pendentes de decisão
 | # | Assunto | O conflito | Sugestão |
 |---|---|---|---|
-| P1 | **Bônus de +5 créditos do Anual** | Hoje só vale para quem assina até 24 h depois de completar a Maratona. Quando a Maratona sair da conta grátis, a regra fica sem gatilho. | Trocar o gatilho para "assinar até 24 h depois da 1ª revelação na /historias" ou acabar com o bônus |
-| P2 | **Crédito de recuperação** (`monetizacao-recuperacao.md`) | Depende da Maratona da conta grátis, que vai sair. | Desligar junto com a Maratona e pensar outra recuperação (e-mail com uma 2ª história?) |
 | P3 | **Frases de eficiência na página de planos** | "Chega de rolar o catálogo por horas sem achar nada com a sua cara." vai contra o `posicionamento.md`. | Reescrever com foco em descoberta junto com a /historias |
 | P4 | **Peso do chat** | Em 15/12 o André disse que IA é objeção, mas o chat ainda é benefício central na assinatura. | Decidir se o chat sai dos destaques da venda (continua existindo, nos bastidores) |
 | P6 | **README.md técnico** | Ainda fala do fórum de discussões, das prévias ilimitadas, das "3 indicações (1 trilha + 2 chat)" e de Pix. | Reescrever o resumo na próxima leva do site (não muda nada no ar) |
@@ -101,5 +101,7 @@ Registro do que **vale hoje**. Criado em 20/12/2026 a partir do PLANO.md, dos do
 | Vídeos em escala de 1:30–2:00, depois 1:30–2:35 | Sem duração fixa (3 palavras por segundo) | 18/12 |
 | Bordão "Eu sigo atrás das histórias que fogem do óbvio. Me segue pra ver a próxima." | "Já me segue aqui, porque eu sigo com critério na curadoria e caos na combinação." | 18–19/12 |
 | "Trabalhe uma etapa por conversa para economizar o plano Pro" | O André está no plano Max desde 08/12 | 08/12 |
+| Bônus +5 do Anual: assinar até 24 h depois de completar a Maratona | Até 24 h depois de deixar o e-mail na /historias | 20/12 |
+| Crédito único de recuperação (sorteio) para quem completa a Maratona e não assina em 5 dias | E-mail com mais uma história revelada, 3 dias depois do e-mail | 20/12 |
 | Página pública antiga "Filmes Fora da Caixa" com o catálogo | Aviso de mudança com botão para o site (mesmo link, título "Pipoca com Feijão") | 20/12 |
 | Conferência agendada de "onde assistir" pelo Claude | Pausada; as outras IAs fazem e o Claude registra | 08/12 |

@@ -40,7 +40,7 @@ Quando dois documentos discordam, vale o de cima:
 | `docs/pedidos-pesquisa.md` | Pedido padrão PCF-IMPORT v1 (ChatGPT/Gemini/Grok) | **Vigente** |
 | `curadoria/LEIA-ME.md` | Como conferir "onde assistir" e montar lotes | **Vigente** |
 | `docs/identidade-oficial.md` | Identidade, experiência e diretrizes | Vigente, **com exceções** (frases, chat e paleta mudaram depois) |
-| `docs/monetizacao-recuperacao.md` | Crédito de recuperação da conta grátis | **Vai sair** junto com a Maratona da conta grátis |
+| `docs/monetizacao-recuperacao.md` | Crédito de recuperação da conta grátis | **Superado** (20/12): vira e-mail com mais uma história |
 | `docs/funil-maratona.md`, `maratona-diretrizes-visuais.md` | Maratona dos 3 ingressos | **Em transição**: vira iniciação do assinante; a parte visual continua |
 | `docs/plano-funil-vendas.md`, `plano-funil-v5.md` | Planos de funil de 11/12 | **Superados em grande parte** (porta de entrada agora é /historias) |
 | `docs/documento-mestre.md` | Planejamento original (ainda como FDC) | **Histórico**: várias regras substituídas |
