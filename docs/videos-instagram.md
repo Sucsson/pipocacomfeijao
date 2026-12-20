@@ -20,6 +20,18 @@ Página com os vídeos finais (privada do André, uma versão por vídeo): artef
 
 **Atenção para conversas novas:** os arquivos de edição (cenas, recortes, narrações, trilhas) ficam no espaço de trabalho de cada conversa e não passam para outra. Os scripts de montagem estão em `tools/videos/` (sem mídia). Para continuar um vídeo antigo, o André reenvia as mídias; para vídeo novo, seguir este documento.
 
+## Vídeo 4 (sessão 004) — retomar numa conversa nova (20/12/2026)
+O André vai continuar o vídeo 4 numa conversa nova (lá o Pexels/Pixabay deve estar liberado). Estado:
+- **Roteiro aprovado:** `docs/roteiros/video4-trilha-terror.txt` (sem Jordan Peele/Nós; sem "porque esse vídeo é sobre ele"; sem o 1º "Agora" do balanço). Berberian Sound Studio **revelado** (o André não pediu mistério).
+- **Abertura:** 0–3 s sem narração, música de suspense ALTA + Ferris correndo para casa (Curtindo a Vida Adoidado) → narrador "PARA TUDO! Isso mesmo." → a cena congela → "...Olha a mesma cena com outra música." → **efeito rebobinar estilo VHS** (~1,5 s, linhas, desalinhamento de cor, ◀◀, som de fita rebobinando, só aqui) → a mesma cena roda com música de comédia → "Ele só está atrasado." → balanço vazio (banco de imagens) com trilha de terror entrando em "Agora tem alguém ali...".
+- **Narração (ElevenLabs, voz Rafael OnbWuebEBkyajRrZM9LQ, eleven_v4, pt-BR), flow S34zyK1MyWBKCh283Eld:**
+  - gancho (estab. 0,4), versão final: geração `dlk9rkAH2a4c7HFVkcNo` (a 1ª, `anmljlqlUwqYUYy7S1vl`, tem a frase retirada — não usar);
+  - 1º parágrafo do miolo regravado (0,6, sem "Agora,"): `qjPg67e13RIBT3uCN2AT` — usar no lugar do começo da gravação do resto;
+  - resto (0,6): `EEE6iJYQcqWaJ6WFNfKT` — usar a partir de "E o cinema de terror sabe disso há muito tempo".
+  Se não der para baixar pelo conector, pedir ao André para baixar os 3 áudios no ElevenLabs (flow acima) e anexar.
+- **Mídias que o André já gravou (reenviar na conversa nova):** Ferris (clipe "Ferris Bueller's races time and his sister", correria em ~2–5 s e ~13–16 s; cortar o selo do canal e evitar os quadros com legenda); Psicose (clipe "The Iconic Shower Scene", 1:42 — usar chuveiro, sombra atrás da cortina, faca, cortina arrancando; SEMPRE do ombro para cima, regra de nudez); Tubarão (final "Smile you son of a...", 28 s — tubarão mecânico de perto em "vivia quebrando"); O Iluminado alegre ("The Shining but it's happy", 1:00, com a música alegre) e o trailer 4K original (reserva); Berberian Sound Studio (2 gravações do trailer: repolhos esmagados, atriz gritando no microfone, rolos de fita, VU).
+- **Falta:** balanço vazio (Pexels/Pixabay, 2–3 opções); animação "duas notas" do Tubarão (mar escuro, as duas notas surgindo como ondas); animação "metade do sucesso" (½) se couber; card do acervo de Berberian no padrão do vídeo 2; 3 opções de trilha por momento antes de montar (suspense alto da abertura, comédia pós-rebobinar, terror do balanço, e as viradas Psicose/Tubarão/Iluminado/Berberian); capa no padrão 3:4 (`tools/videos/capas/capas2.py`).
+
 ## Lógica do roteiro (molde: vídeo 1)
 1. Algo **familiar** ao público (um filme ou fenômeno que todo mundo conhece).
 2. A **curiosidade**: o que quase ninguém sabe.
