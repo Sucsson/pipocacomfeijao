@@ -107,6 +107,34 @@ for kk in range(16): add(out, tick(), R(36.1) + .9 * kk / 15)                 # 
 for kk in range(11): add(out, tick(), R(50.5) + 1.2 * kk / 10)                # 0% -> 50%
 for kk in range(4): add(out, piano(329.6 if kk % 2 == 0 else 349.2), R(47.5) + kk * .28, .8)   # as duas teclas
 
+# Berberian em diante: a trilha marca a virada, segue baixa sob a narração, sobe um pouco no card e some antes da tela final
+BERB = os.environ.get('BERB', 'nenhuma')   # decisão do André: sem música no Berberian, só sons específicos (abaixo)
+if BERB and BERB != 'nenhuma':
+    b0 = R_(75.45) - 0.15; b1 = E['end_n']; n = int((b1 - b0) * SR)
+    bx = rd(BERB); bx = bx / np.abs(bx).max()
+    seg_ = int(6.4 * SR); xf = int(.6 * SR); loop = bx[:seg_].copy()     # repete o motivo com fusão suave até cobrir o trecho
+    while len(loop) < n:
+        nx = bx[int(.3 * SR):seg_].copy(); w = np.linspace(0, 1, xf)[:, None]
+        loop[-xf:] = loop[-xf:] * (1 - w) + nx[:xf] * w; loop = np.concatenate([loop, nx[xf:]])
+    loop = loop[:n]; tt_ = np.arange(n) / SR; g_ = np.full(n, .3)
+    g_[tt_ < 4.5] = .75; k_ = (tt_ >= 4.5) & (tt_ < 5.5); g_[k_] = np.linspace(.75, .3, k_.sum())
+    c_ = (tt_ >= E['card'] - b0) & (tt_ < E['card'] - b0 + 3.5); g_[c_] = .5
+    g_[:int(.3 * SR)] *= np.linspace(0, 1, int(.3 * SR)); g_[-int(1.0 * SR):] *= np.linspace(1, 0, int(1.0 * SR))
+    add(mus, loop * g_[:, None] * .7, b0)
+
+# Berberian: sons específicos (escolha do André) — o grito da atriz e o golpe na melancia (áudio do trailer),
+# e um som de estúdio que sobe de leve quando o técnico aumenta o volume (VU) e segue até "caos na combinação"
+BA = rd(V4 + 'raw/Berberian_00-49-29.wav'); BA = BA / np.abs(BA).max()
+grito = fade(seg(BA, 26.72, 28.35), .02, .25); add(out, grito * .55, R_(85.6) + 0.05)
+mel = np.concatenate([seg(BA, 23.66, 24.05), np.zeros((int(.2 * SR), BA.shape[1] if BA.ndim > 1 else 1))[:, 0] if BA.ndim == 1 else np.zeros((int(.2 * SR), BA.shape[1])), seg(BA, 25.02, 25.32)])
+add(out, fade(mel, .005, .08) * .8, R_(88.6) + 0.02)
+s0, s1 = R_(97.4), R_(113.08) + 0.35; n = int((s1 - s0) * SR); tt_ = np.arange(n) / SR
+f_ = 110 * (1 + .12 * np.clip(tt_ / 1.8, 0, 1)) * (1 + .003 * np.sin(2 * np.pi * .4 * tt_))
+tom = sum(np.sin(2 * np.pi * np.cumsum(f_ * h) / SR + h) * a for h, a in ((1, 1), (2, .5), (3, .3), (4, .15)))
+tom = lp(tom, 1400) + .25 * bp(rng.normal(0, 1, n), 2000, 7000)          # tom de estúdio + chiado de fita
+g_ = np.clip(tt_ / 1.8, 0, 1) ** 1.5; g_[-int(.3 * SR):] *= np.linspace(1, 0, int(.3 * SR))
+add(mus, tom / np.abs(tom).max() * g_ * .2, s0)
+
 # tela final (a mesma do vídeo 3, com o tique do clique)
 add(out, rd('/home/claude/pipocacomfeijao/tools/videos/assets/tela_final_clique_audio.flac'), E['end_n'], 1.0)
 

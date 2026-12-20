@@ -441,19 +441,37 @@ def cena_card(t, t0):
     fr[y0:y0 + CHh, x0:x0 + CW] = _CR[..., :3].astype(np.float32) * a + fr[y0:y0 + CHh, x0:x0 + CW] * (1 - a)
     return fr.astype(np.uint8)
 CINEBLUR = cv2.imread('/home/claude/pipocacomfeijao/tools/videos/assets/fundo_pergunta_cinema.png')   # o mesmo fundo da pergunta do vídeo 3 (sala desfocada)
+def fw(p, s, w):
+    f = ImageFont.truetype(p, s)
+    try: f.set_variation_by_axes([min(144, s), w])
+    except Exception: pass
+    return f
+PERG = [['Qual', 'trilha', 'de', 'terror'], ['você', 'não', 'consegue'], ['ouvir', 'sem', 'olhar'], ['pra', 'trás?']]
+PERG_HL = {'trilha', 'de', 'terror'}
+def perg_tempos(): return [sh(a) for a, b, w in RW if 105.4 < a < 109.0]
 def cena_perg(t, t0):
-    fr = CINEBLUR.copy()
+    """pergunta no padrão do vídeo 2: palavras entrando uma a uma com a narração, o principal em amarelo, botões de resposta"""
+    fr = CINEBLUR.copy(); ts = perg_tempos()
     def dr(d, im):
-        e = eo((t - t0) / 0.45); oy = 50 * (1 - e)
-        d.rounded_rectangle((70, 560 + oy, 1010, 1180 + oy), radius=36, fill=al((22, 18, 18), 0.92 * e), outline=al(GOLD, 0.35 * e), width=3)
-        bx, by = 540, 630 + oy
-        d.rounded_rectangle((bx - 50, by - 34, bx + 50, by + 30), radius=22, fill=al(GOLD, e)); d.polygon([(bx - 22, by + 26), (bx - 34, by + 52), (bx, by + 28)], fill=al(GOLD, e))
-        for j in (-24, 0, 24): d.ellipse((bx + j - 7, by - 7, bx + j + 7, by + 7), fill=al(INK, e))
-        f = font(FRA, 64); lines = ['Qual trilha de terror', 'você não consegue', 'ouvir sem olhar', 'pra trás?']
-        for k, ln in enumerate(lines):
-            u = eo((t - t0 - 0.15 - k * 0.12) / 0.4); ctext(d, 700 + k * 98 + oy + 20 * (1 - u), ln, f, al(PAPER, e * u))
-    fr = pil(fr, dr)
-    return fr
+        f = fw(FRA, 82, 700); y = 330; k = 0
+        for ln in PERG:
+            x = 540 - d.textlength(' '.join(ln), font=f) / 2
+            for w_ in ln:
+                a = min(1, max(0, (t - ts[k] + 0.06) / 0.16)); col = GOLD if w_ in PERG_HL and k < 4 else PAPER
+                if a > 0:
+                    d.text((x + 3, y + 4 + int(16 * (1 - a))), w_, font=f, fill=(0, 0, 0, int(160 * a)))
+                    d.text((x, y + int(16 * (1 - a))), w_, font=f, fill=col + (int(255 * a),))
+                x += d.textlength(w_ + ' ', font=f); k += 1
+            y += 104
+        tb = ts[-1] + 0.35
+        for j, (txt, bg, fg) in enumerate([("PSICOSE", (190, 30, 40), (255, 245, 235)), ("TUBARÃO", (243, 236, 226), INK), ("O ILUMINADO", GOLD, INK)]):
+            a = eo((t - tb - 0.18 * j) / 0.3)
+            if a <= 0: continue
+            sc = 0.8 + 0.2 * a; bw, bh = int(560 * sc), int(108 * sc); cx = 540; cy = 860 + j * 138
+            d.rounded_rectangle((cx - bw // 2, cy - bh // 2, cx + bw // 2, cy + bh // 2), radius=bh // 2, fill=bg + (255,))
+            ctext(d, cy - int(36 * sc), txt, font(BAR, int(64 * sc)), fg + (255,), cx)
+        if t > tb + 0.6: ctext(d, 1275, "responde aqui nos comentários ↓", font(INTR, 34), (200, 190, 175, 255))
+    return pil(fr, dr)
 END_P = '/home/claude/pipocacomfeijao/tools/videos/assets/tela_final_clique.mp4'   # tela final do site com o clique (igual em todos os vídeos)
 ENDF = None
 def tela_final(tl):
@@ -551,6 +569,7 @@ def frame(t):
         a = sm((t - T_CINE) / 0.25); fr = cv2.addWeighted(abertura(T_CINE - 0.01), 1 - a, fr, a, 0)
     if kind == 'end': return fr
     if kind != 'cine': fr = topo(fr)
+    if kind == 'perg' and t < sh(108.9) + 0.3: return fr      # pergunta escrita na tela: sem legenda (padrão do vídeo 2)
     y = 1600 if kind in ('cine', 'card', 'perg', 'split') else 1290
     if kind == 'split': y = 1700
     return legenda(fr, t, y)
