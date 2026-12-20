@@ -28,7 +28,7 @@ for k_ in range(len(cuts) - 1):
         f = E['falas'][k_]
         fv, _ = sf.read(V3 + f"raw/{f['raw']}48.wav") if f['raw'] != 'vader' else sf.read(V3 + 'raw/vader48.wav')
         fv = fv[int(f['s0'] * SR):int((f['s0'] + f['d']) * SR)].copy()
-        fv = fv / np.abs(fv).max() * 0.8; z1, z2 = int(.08 * SR), int(.25 * SR)
+        fv = fv * k if f.get('voz') else fv / np.abs(fv).max() * 0.8; z1, z2 = int(.08 * SR), int(.25 * SR)
         fv[:z1] *= np.linspace(0, 1, z1)[:, None]; fv[-z2:] *= np.linspace(1, 0, z2)[:, None]
         add(fv, t_at); t_at += f['d']                  # a fala original do filme
 subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', V3 + 'end.mov', '-vn', '-ar', str(SR), '-ac', '2', '/tmp/end3.wav'])
