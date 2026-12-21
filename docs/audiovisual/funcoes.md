@@ -1,6 +1,6 @@
 # Funções e skills audiovisuais (método da casa)
 
-Revisado em 20/12/2026. Custos fixos e únicos: ElevenLabs Starter, plano do Claude e ChatGPT Go. Nenhuma ferramenta paga nova; tudo o mais tem de ser gratuito (ver `docs/DECISOES.md`).
+Revisado em 20/12/2026. Custos fixos e únicos: ElevenLabs Starter, plano do Claude e ChatGPT Go. Nenhuma ferramenta paga nova; tudo o mais tem de ser gratuito (ver `docs/DECISOES.md`). **Os créditos do ElevenLabs são só para a narração.**
 
 Três funções dividem o trabalho:
 - **Diretor criativo** (Claude na conversa): ponto de vista, viradas, tom; escreve o briefing (`briefing-modelo.md`).
@@ -32,7 +32,7 @@ Fluxo: pauta → briefing aprovado → narração e imagens → montagem e trilh
 - Checklist rápido: tem fundo? tem movimento contínuo? cabe sem cortar nas bordas, inclusive girado ou ampliado?
 
 ## 4. Som e mixagem (técnico)
-- Trilhas do **Eleven Music** (incluído no ElevenLabs Starter; posts orgânicos liberados, anúncio pago não). Cerca de 150 créditos por opção de 20 s.
+- Trilhas de **síntese própria** (scripts `opcoes*.py`) ou da **Meta Sound Collection** (`tools/videos/assets/musicas/`). Eleven Music só com OK explícito do André, porque gasta os créditos da narração (cerca de 150 por opção de 20 s).
 - Sempre 3 opções por virada para o André escolher; descrever o som (gênero, instrumentos, andamento, energia), nunca a cena.
 - Música entra na virada, segura alguns segundos e some; momentos sem música.
 - Efeitos por função, da biblioteca `pcf_som.py` (mesmo tique para toda contagem, mesmo carimbo, mesmo baque para elementos equivalentes); sem som em etiqueta.
@@ -45,7 +45,7 @@ Fluxo: pauta → briefing aprovado → narração e imagens → montagem e trilh
 
 ## 6. Imagem e vídeo com IA (técnico)
 - Ilustrações no ChatGPT Go com `modelo-imagem-chatgpt.md` (sem nomes reais, sem personagens de estúdio, sem texto).
-- Vídeo com IA (Kling, Veo, Seedance) só pelo conector do ElevenLabs e só com orçamento: pedir a estimativa antes e avisar o custo em créditos. Prioridade dos créditos: narração > trilhas > vídeo com IA.
+- Vídeo com IA pelo conector do ElevenLabs (Kling, Veo, Seedance): fora, salvo OK explícito do André com a estimativa de créditos na mão.
 - Kling grátis (66 créditos/dia) continua como opção manual do André.
 
 ## 7. Produção e entregas (técnico)
