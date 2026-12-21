@@ -11,7 +11,12 @@ O André não deveria ter de repetir nada disto. Vale para todo vídeo novo, des
 7. **Som com dinâmica, nunca vácuo.** A trilha acompanha o vídeo inteiro: baixa sob a voz, cresce nas pausas e viradas, troca por fusão. Silêncio total só como acento muito pontual.
 8. **Efeitos e ambiência dosados, nunca omitidos.** Para criar imersão e puxar a atenção, ajustar o volume (abaixo da voz na faixa de 1–4 kHz) em vez de tirar o som. Toda cena tem algum som: ambiente do lugar, ação, música.
 9. **Trechos reais de filmes em moldura** (aprovado pelo André no vídeo 5): o trecho nítido no tamanho certo, com borda dourada, sobre o próprio trecho desfocado e escurecido, com crédito. Tela cheia só quando a fonte tem resolução para isso.
-10. **Teste antes de mostrar.** Para cada cena, perguntar: qual é a ideia? Ela acrescenta algo à frase ou só a repete? Está à altura da capa? O crítico independente reprova animação literal, redundante ou genérica (`checklist-qualidade.md`).
+10. **Vídeo real onde ele existe; ilustração só onde não há imagem real** (André, 21/12/2026, vídeo 1 v52). Nunca trocar um trecho real que mostra exatamente o que a voz diz (o Nasubi comendo ração) por uma ilustração. Dosar vídeo e imagem: nem uma sequência longa só de ilustração, nem um vídeo vazio.
+11. **Trechos de filme sempre no perfil do vídeo 5**: moldura nítida com borda dourada sobre o próprio trecho desfocado e escurecido, dando amplitude; crédito embaixo.
+12. **Cortes sem cara de colagem**: fusão entre imagens em movimento, sem quadro congelado; mesmo plano com mesmo enquadramento, sem pulo de zoom.
+13. **Ao trocar uma cena, trocar o som dela**: nenhum efeito pode sobrar de uma cena que saiu (separar a voz da trilha e limpar); cada cena nova ganha o som da própria ação.
+14. **Poucas etiquetas**: só nomes ou dados que a voz e a imagem não dão. Encher de etiquetas cansa.
+15. **Teste antes de mostrar.** Para cada cena, perguntar: qual é a ideia? Ela acrescenta algo à frase ou só a repete? Está à altura da capa? O crítico independente reprova animação literal, redundante ou genérica (`checklist-qualidade.md`).
 
 **Referência aprovada pelo André (21/12/2026): vídeo 5 v8.** É esse o nível esperado em todo vídeo: cada história com sua estética (1937 art déco e lápis, 1976 grão dos anos 70, 2024 mármore e ouro), ilustrações do ChatGPT animadas com luz, partículas, tremor de lápis, revelações por máscara e troca entre variações da mesma imagem; metáforas que vão até o fim (o esboço cercado pelas caricaturas e pelo nanquim, as janelas que viram a luz do projetor, o cachorro que vira coleira, o cabo de guerra pelo roteiro, o vinho que ergue a cidade que desaba). Ilustrações em `tools/videos/video5/arte/`, cenas em `arte5.py` e `arte5b.py`.
 
