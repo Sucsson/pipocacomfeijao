@@ -2,6 +2,8 @@
 
 Revisado em 20/12/2026. Custos fixos e únicos: ElevenLabs Starter, plano do Claude e ChatGPT Go. Nenhuma ferramenta paga nova; tudo o mais tem de ser gratuito (ver `docs/DECISOES.md`). **Os créditos do ElevenLabs são só para a narração.**
 
+**Ler primeiro `padrao-de-qualidade.md`.**
+
 Três funções dividem o trabalho:
 - **Diretor criativo** (Claude na conversa): ponto de vista, viradas, tom; escreve o briefing (`briefing-modelo.md`).
 - **Diretor técnico** (Claude na conversa): escolhe a técnica de cada cena; anima, monta, mixa, exporta.

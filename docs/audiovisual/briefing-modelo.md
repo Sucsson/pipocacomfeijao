@@ -9,6 +9,13 @@ Copiar para `docs/roteiros/videoN-briefing.md` e preencher. O André aprova; só
 - **A curiosidade que quase ninguém sabe:**
 - **Pergunta final para os comentários:**
 
+## 1b. Direção de arte (obrigatória, aprovada junto com o briefing)
+Para cada história do vídeo: época, paleta, texturas, luz, referências visuais e o emblema da abertura daquela parte. Ver `padrao-de-qualidade.md`.
+
+| História | Época e estética | Paleta e textura | Referências / emblema | Imagens a pedir ao ChatGPT |
+|---|---|---|---|---|
+| | | | | |
+
 ## 2. Viradas (cada virada = troca de música)
 | # | Virada | Tempo aprox. | O que a pessoa deve sentir | Música (descrição do som) |
 |---|---|---|---|---|
