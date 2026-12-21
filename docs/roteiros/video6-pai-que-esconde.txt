@@ -1,11 +1,11 @@
-VÍDEO 6 (sessão 006) — "O pai que esconde que está caindo" · roteiro do André, aprovado em 21/12/2026
+VÍDEO 6 (sessão 006) — "O pai que esconde que está caindo" · roteiro do André, aprovado em 21/12/2026 (revisto às 16h12: 4 frases regravadas e emendadas, ver tools/videos/video6/emenda6.py)
 Ponto de vista: existe um tipo de história que faz qualquer homem chorar — a do pai que tenta fazer o filho ficar bem mesmo quando ele próprio está desmoronando.
 Filmes (nomes NÃO falados nos três primeiros; aparecem no crédito da moldura): Aftersun (2022) · À Procura da Felicidade (2006) · A Vida é Bela (1997). Filme do acervo: Tokyo Sonata (2008), REVELADO.
 Sem pergunta de comentário no fim (vídeo emotivo e reflexivo, decisão do André).
 
 [GANCHO — estabilidade 0.4]
 Existe um tipo de história que faz qualquer homem chorar.
-Estou falando de um sentimento capaz de derrubar até o sujeito mais durão.
+Eu tô falando de um sentimento capaz de derrubar até o sujeito mais durão.
 E não é exatamente sobre despedidas, mortes ou tragédias.
 
 [RESTO — estabilidade 0.6]
@@ -13,7 +13,7 @@ Imagine que você está passando férias com sua filha.
 Você quer que aqueles dias sejam inesquecíveis. Leva a menina para passear, brincar, dançar e tenta aproveitar cada segundo ao lado dela.
 Mas existe uma coisa que ela não sabe: enquanto tenta proporcionar os dias mais felizes da vida dela, você está enfrentando uma tristeza que mal consegue suportar.
 Só que as circunstâncias podem ser ainda mais difíceis.
-Você está sem dinheiro, foi despejado e precisa dormir em abrigos.
+Você perdeu o emprego, não tem dinheiro e precisa dormir em abrigos.
 O mundo parece estar desmoronando, mas existe uma criança olhando para você e acreditando que tudo vai ficar bem.
 E você não pode simplesmente desistir. Precisa continuar lutando, porque não está tentando salvar apenas a própria vida, mas garantir um futuro melhor para quem depende de você.
 E se chegar a um ponto em que nem sequer seja possível proteger seu filho da realidade?
@@ -26,9 +26,9 @@ Em cada uma delas, existe um pai tentando fazer com que seus filhos fiquem bem, 
 E existe um filme que trabalha essa ferida de uma maneira especialmente interessante.
 Um homem perde o emprego, mas não consegue contar isso à própria família.
 Todos os dias, sai de casa fingindo que continua indo trabalhar.
-Ele acredita que admitir o fracasso significa perder também aquilo que acredita definir seu papel dentro daquela casa.
+Ele entende que admitir o fracasso significa perder também aquilo que acredita definir seu papel dentro daquela casa.
 Enquanto isso, os outros membros da família também começam a esconder seus próprios problemas. E, pouco a pouco, aquela família aparentemente normal começa a desmoronar.
 Talvez o que torne essas histórias tão poderosas seja justamente a capacidade de mostrar que, às vezes, o maior sofrimento não é enfrentar as próprias dificuldades, mas sentir que você está falhando com quem mais ama.
 Tokyo Sonata é uma dessas histórias que vão muito além do feijão com arroz.
-Se você quer descobrir mais histórias como essa, conheça o acervo do Pipoca com Feijão, o link tá na bio.
+Se você quer descobrir mais enredos como esse, conheça o acervo do Pipoca com Feijão.
 E não deixe de me seguir porque eu sigo com critério na curadoria e caos na combinação.
