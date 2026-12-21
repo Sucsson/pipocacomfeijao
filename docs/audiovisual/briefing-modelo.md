@@ -33,4 +33,4 @@ Conferir antes de aprovar: cada cena acompanha a frase? Nenhuma repete? Prende o
 - **Fatos a checar:** cada número/data com a fonte.
 
 ## 5. Créditos ElevenLabs previstos
-Narração (≈ caracteres do roteiro) + trilhas (≈ 150 créditos por opção de 20 s) + efeitos, se houver.
+Só a narração (≈ 1 crédito por caractere do roteiro). Trilhas e efeitos não gastam créditos do ElevenLabs.
