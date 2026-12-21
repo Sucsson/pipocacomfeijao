@@ -1,0 +1,36 @@
+# Briefing de 1 página (aprovar ANTES de gravar a narração)
+
+Copiar para `docs/roteiros/videoN-briefing.md` e preencher. O André aprova; só então a narração é gravada.
+
+## 1. Ideia
+- **Tema:**
+- **Filme do acervo:** (título, ano) — revelado ou em mistério?
+- **Ponto de vista:** de que ângulo o espectador entra na história? (ex.: "você acaba de se sentar numa mesa de pôquer…")
+- **A curiosidade que quase ninguém sabe:**
+- **Pergunta final para os comentários:**
+
+## 2. Viradas (cada virada = troca de música)
+| # | Virada | Tempo aprox. | O que a pessoa deve sentir | Música (descrição do som) |
+|---|---|---|---|---|
+| 1 | Gancho | 0–15 s | curiosidade imediata | |
+| 2 | | | | |
+| 3 | | | | |
+| … | Filme do acervo | | | |
+| — | Pergunta + tela final | | | (abertura/identidade) |
+
+## 3. Lista de cenas
+Uma linha por frase da narração. Tipo: ANIMAÇÃO (Remotion ou compositor), ILUSTRAÇÃO (ChatGPT, com movimento de câmera), TRECHO (gravado de tela, com crédito), CARD, PERGUNTA.
+
+| Frase da narração | Tipo | O que aparece | Movimento | Som (por função) |
+|---|---|---|---|---|
+| | | | | |
+
+Conferir antes de aprovar: cada cena acompanha a frase? Nenhuma repete? Prende o olho? Nada aparece, some e volta?
+
+## 4. Pedidos de material
+- **Ilustrações (ChatGPT Go):** quantas, quais (usar `modelo-imagem-chatgpt.md`).
+- **Trechos de tela para o André gravar:** links e minutos exatos.
+- **Fatos a checar:** cada número/data com a fonte.
+
+## 5. Créditos ElevenLabs previstos
+Narração (≈ caracteres do roteiro) + trilhas (≈ 150 créditos por opção de 20 s) + efeitos, se houver.
