@@ -232,7 +232,7 @@ def cena_piano(t):
         u = (i + 1) / N; q = np.array([P(u - .022, 0), P(u + .022, 0), P(u + .02, .6), P(u - .02, .6)], np.int32)
         cv2.fillPoly(fr, [q], (24, 24, 22), cv2.LINE_AA)
     # a tecla que não volta: uma rachadura fina nela
-    if tl > 2.5:
+    if False:   # rachadura na tecla retirada a pedido do André (21/12): parecia rabisco
         k = sm((tl - 2.5) / 0.9); u = 9.5 / N
         a_ = P(u - .01, .15 + .018); b_ = P(u + .015, .15 + .018 + .7 * k)
         cv2.line(fr, (int(a_[0]), int(a_[1])), (int(lerp(a_[0], b_[0], .5) + 9), int(lerp(a_[1], b_[1], .5))), (40, 40, 40), 2, cv2.LINE_AA)
@@ -282,7 +282,7 @@ def cena_maos(t):
     im = A8.astype(np.float32)
     pulso = 0.10 + 0.08 * math.sin(tl * 2.2)
     im = im * (1 + pulso * _JAN[..., None])
-    kf = sm((t - r(127.0)) / 0.7)
+    kf = 0.0   # linha acesa na palma retirada a pedido do André (21/12): parecia rabisco
     if kf > 0:
         gl = np.zeros(A8.shape[:2], np.float32); cv2.polylines(gl, [PALMA], False, 1.0, 5, cv2.LINE_AA)
         gl = cv2.GaussianBlur(gl, (0, 0), 6) * 2.2
