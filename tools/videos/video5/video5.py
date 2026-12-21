@@ -304,12 +304,36 @@ QM = np.zeros((H, W), np.float32); cv2.fillConvexPoly(QM, Q.astype(np.int32), 1.
 def cab(d, y=116):
     f = font(BARB, 34); s_ = "SESSÃO 005   ·   PIPOCA COM FEIJÃO"; sp = 8; tw = sum(f.getlength(c) + sp for c in s_) - sp; x = (W - tw) / 2
     for c in s_: d.text((x, y), c, font=f, fill=(226, 206, 170, 255)); x += f.getlength(c) + sp
-_MESA_ESTATICA = None
+_FUNDO_TELA = None
+def tela_cine(t, t0):
+    """o que passa na tela do cinema: uma ficha girando no foco de luz; a cada meia-volta mostra UMA IDEIA, SI MESMO, A FORTUNA"""
+    global _FUNDO_TELA
+    TW, TH = 1280, 720
+    if _FUNDO_TELA is None:
+        b = Image.new('RGBA', (TW, TH), (8, 6, 7, 255)); g = Image.new('L', (TW, TH), 0); gd = ImageDraw.Draw(g)
+        gd.polygon([(560, 0), (720, 0), (1050, TH), (230, TH)], fill=90)
+        g = g.filter(__import__('PIL.ImageFilter', fromlist=['GaussianBlur']).GaussianBlur(50))
+        b.paste(Image.new('RGBA', (TW, TH), (255, 205, 130, 255)), (0, 0), g)
+        bd = ImageDraw.Draw(b); bd.ellipse((-200, 560, TW + 200, 1100), fill=FELT + (255,)); bd.ellipse((-140, 585, TW + 140, 1080), fill=(30, 88, 52, 255))
+        _FUNDO_TELA = b
+    im = _FUNDO_TELA.copy(); d = ImageDraw.Draw(im)
+    tl = max(0, t - t0)
+    # gira rápido e vai desacelerando até parar de frente (dá 3 meias-voltas visíveis por ficha)
+    ang = 8 * math.pi * eo(tl / 2.4)                   # dourada → vermelha → preta (3x) e para de frente na A FORTUNA, segurando até o corte
+    w = abs(math.cos(ang)); kinds = ('ideia', 'si', 'fortuna'); kind = kinds[int((ang + math.pi / 2) // math.pi) % 3]
+    hop = abs(math.sin(ang)) * 26 * (1 - eo(tl / 2.4))
+    r = 170; cx, cy = 640, 330 - hop
+    sh_w = int(r * (0.55 + 0.45 * w)); d.ellipse((cx - sh_w, 615, cx + sh_w, 645), fill=(0, 0, 0, 55))
+    c = Image.new('RGBA', (2 * r + 20, 2 * r + 20), (0, 0, 0, 0)); ficha(ImageDraw.Draw(c), r + 10, r + 10, r, FCOL[kind], 1.0, kind, 0)
+    cw = max(6, int(c.width * w))
+    if w < 0.18:     # de lado: a borda da ficha
+        d.rounded_rectangle((cx - 10, cy - r, cx + 10, cy + r), radius=8, fill=FCOL[kind] + (255,))
+    else:
+        c = c.resize((cw, c.height), Image.LANCZOS); im.alpha_composite(c, (int(cx - cw / 2), int(cy - c.height / 2)))
+    return cv2.cvtColor(np.array(im.convert('RGB')), cv2.COLOR_RGB2BGR)
 def cena_cine(t, t0):
-    global _MESA_ESTATICA
-    if _MESA_ESTATICA is None: _MESA_ESTATICA = mesa_base(3.0)
     fr = CINE.astype(np.float32)
-    src = cover(_MESA_ESTATICA, 1280, 720, .5, .62, 1.0)
+    src = tela_cine(t, t0 + 0.2)
     a = sm((t - t0 - 0.2) / 0.5)
     if a > 0:
         sh_, sw = src.shape[:2]; M = cv2.getPerspectiveTransform(np.float32([(0, 0), (sw, 0), (sw, sh_), (0, sh_)]), Q)
