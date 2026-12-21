@@ -10,7 +10,7 @@ Cada item recebe: OK, FALHA (com o tempo exato, ex.: `01:23.4`) ou N/A. Uma FALH
 - [ ] Pronúncia de nomes próprios correta (ex.: Coppóla).
 - [ ] Cada virada da história fica clara (algo familiar → curiosidade → filme do acervo → pergunta).
 - [ ] O filme do acervo aparece como combinado: revelado ou em mistério (sem nome nem título no card).
-- [ ] O fecho tem a pergunta para comentar e o bordão em uso.
+- [ ] O fecho tem o bordão em uso e, **quando combinado no briefing**, a pergunta para comentar (S7: no vídeo 6 o André decidiu não ter).
 
 ## B. Cena a cena (as 3 perguntas)
 - [ ] Toda cena acompanha a frase narrada naquele momento.

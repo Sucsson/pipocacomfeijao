@@ -183,7 +183,7 @@ OBJ = [((215, 665), r(74.0)), ((470, 735), r(74.25)), ((750, 690), r(74.5))]
 _yy5, _xx5 = np.mgrid[0:A5.shape[0], 0:A5.shape[1]].astype(np.float32)
 _G5 = [np.exp(-(((_xx5 - x) / 190) ** 2 + ((_yy5 - y) / 230) ** 2)) for (x, y), _ in OBJ]
 def cena_obj(t):
-    t0 = r(73.8); tl = t - t0; dur = r(84.15) - t0
+    t0 = r(73.8); tl = t - t0; dur = r(84.45) - t0
     lit = np.full(A5.shape[:2], 0.28, np.float32)
     for g, (_, ta) in zip(_G5, OBJ): lit += 0.72 * eo((t - ta) / 0.35) * g
     lit = np.maximum(lit, 0.28 + 0.72 * eo((t - r(75.4)) / 0.8))          # "uma mesma angústia": a luz toma a mesa toda
@@ -194,7 +194,7 @@ def cena_obj(t):
 
 # 6) Tokyo Sonata · abertura: teclas de piano sob luz fria; uma tecla afunda e não volta
 def cena_piano(t):
-    t0 = r(84.15); tl = t - t0
+    t0 = r(84.45); tl = t - t0
     def dr(d, im):
         pass
     fr = np.zeros((H, W, 3), np.float32)
@@ -331,8 +331,8 @@ CENAS = [
     (r(52.5), r(59.6), cena_mold('vb_menino', r(52.5), 7.1, CREDS['vb'])),
     (r(59.6), r(66.4), cena_arame),
     (r(66.4), r(73.8), cena_mold2('vb_pai', 'vb_sorri', r(71.2), r(66.4), r(73.8), CREDS['vb'])),
-    (r(73.8), r(84.15), cena_obj),
-    (r(84.15), r(89.5), cena_piano),
+    (r(73.8), r(84.45), cena_obj),
+    (r(84.45), r(89.5), cena_piano),
     (r(89.5), r(93.65), cena_mold('tk_escrit', r(89.5), 4.15, CREDS['tk'])),
     (r(93.65), r(97.8), cena_mold('tk_sai', r(93.65), 4.15, CREDS['tk'])),
     (r(97.8), r(104.95), cena_banco),

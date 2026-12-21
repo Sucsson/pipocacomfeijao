@@ -7,10 +7,10 @@ from scipy.signal import fftconvolve, butter, sosfilt
 SR = 48000
 # viradas no tempo da narração emendada (16h12 de 21/12): mesmas do vídeo, via r() do video6.py
 VIR = [(0.0, 'gancho'), (12.9, 'aftersun'), (34.8, 'procura'), (60.43, 'vidabela'), (86.93, 'sintese'),
-       (97.28, 'tokyo'), (128.72, 'reflexao'), (142.02, 'final')]
+       (97.70, 'tokyo'), (128.72, 'reflexao'), (142.02, 'final')]
 FIM = 157.82
 # R = combinação recomendada pelo Agente 09: A onde a cor carrega a ideia, C onde a fala é densa
-RECOM = {'gancho': 'A', 'aftersun': 'A', 'sintese': 'A', 'tokyo': 'A', 'procura': 'C', 'vidabela': 'C', 'reflexao': 'C', 'final': 'C'}
+RECOM = {'gancho': 'A', 'aftersun': 'A', 'sintese': 'C', 'tokyo': 'A', 'procura': 'C', 'vidabela': 'C', 'reflexao': 'C', 'final': 'C'}
 def hz(n): return 440.0 * 2 ** ((n - 69) / 12)
 NOTE = {'C': 0, 'D': 2, 'E': 4, 'F': 5, 'G': 7, 'A': 9, 'B': 11}
 def m(s):  # 'A3', 'F#4', 'Bb2'
@@ -166,7 +166,7 @@ def secao(op, nome, dur):
         c = ch('D3', 'A3', 'D4', 'F#4', 'A4')
         if op == 'C': P.add(0, pad(c, dur, 0.45, att=1.0))
         else: P.add(0, cordas(c, dur, 0.35, att=1.5, bright=2600))
-        for j, n in enumerate(['A4', 'D5', 'F#5', 'A5', 'D6']): P.add(0.4 + j * 0.45, (caixa(m(n), 0.5, 0.45) if op == 'A' else piano(m(n), 0.8, 0.38, 1.0)), 1, 0.3 * (j - 2) / 2)
+        for j, n in enumerate(['A4', 'D5', 'F#5', 'A5', 'D6']): P.add(4.4 + j * 0.45, (caixa(m(n), 0.5, 0.45) if op == 'A' else piano(m(n), 0.8, 0.38, 1.0)), 1, 0.3 * (j - 2) / 2)
     return P.y
 
 def proposta(op):
@@ -177,9 +177,9 @@ def proposta(op):
         y = secao(op, nome, t1 - t0 + FX)
         y = reverb(y, 3.2 if nome in ('tokyo', 'gancho', 'reflexao') else 2.2, 0.45 if nome == 'tokyo' else 0.32)
         L = int((t1 - t0 + FX) * SR); y = y[:L]
-        e = np.ones(L); fi = int(FX * SR)
-        if i: e[:fi] = np.linspace(0, 1, fi)
-        e[-fi:] *= np.linspace(1, 0, fi)
+        e = np.ones(L); fi = int(FX * SR); cv = np.linspace(0, np.pi / 2, fi)
+        if i: e[:fi] = np.sin(cv)                 # fusão de potência constante (C7)
+        e[-fi:] *= np.cos(cv)
         y *= e[:, None]
         i0 = int(max(0, t0 - FX / 2) * SR); out[i0:i0 + L] += y[:len(out) - i0]
     out = hp(out.T, 35).T

@@ -37,6 +37,7 @@ Fluxo: pauta → briefing aprovado → narração e imagens → montagem e trilh
 - Checklist rápido: tem fundo? tem movimento contínuo? cabe sem cortar nas bordas, inclusive girado ou ampliado?
 
 ## 4. Som e mixagem (técnico)
+- **Agente 09 dirige e mede; a conversa principal executa a mixagem; o 09 confere** (ver `AUDIO_DIRECTION_GUIDELINES.md`). Medir com `tools/videos/lib/medir_mix.py`.
 - Trilhas: primeiro o **banco de trilhas** (`banco-trilhas.md`), depois **síntese própria** (scripts `opcoes*.py`) ou a **Meta Sound Collection** (`tools/videos/assets/musicas/`). Eleven Music só com OK explícito do André, porque gasta os créditos da narração (cerca de 150 por opção de 20 s).
 - Sempre 3 opções por virada para o André escolher; descrever o som (gênero, instrumentos, andamento, energia), nunca a cena.
 - Dinâmica, nunca vácuo: a trilha baixa sob a voz, cresce nas pausas e viradas e troca por fusão; mapa de intensidade por vídeo (onde sobe, onde desce). Corte seco só como acento.
@@ -60,6 +61,6 @@ Fluxo: pauta → briefing aprovado → narração e imagens → montagem e trilh
 - Fechamento: `videos-instagram.md`, `STATUS.md`, Painel; meta de versões até a aprovação: no máximo 5.
 
 ## 8. Controle de qualidade (crítico)
-- Roda como subagente com só três entradas: vídeo, roteiro aprovado, `checklist-qualidade.md`.
+- Roda como subagente (Agente 10) com as entradas da lista única em `docs/INDEPENDENT_CRITIC_PROTOCOL.md` §2.
 - Usa `pcf_render.folha_contato` e `medir_audio`; entrega veredito + falhas com tempo + conserto em uma linha.
 - O diretor técnico corrige e chama o crítico de novo até aprovar.
