@@ -85,10 +85,7 @@ add(out, picote(), E['cine'], .9)
 for r0, rch in ((0.0, 2.82), (39.82, 42.98), (76.40, 79.90)):      # cada abertura: o ano conta e a ficha cai
     contagem(R(r0) + .1, R(r0) + .9, 9); add(out, ficha_cai(), R(rch) + .7)
 # Stallone: o cheque rasgado e a ficha SI MESMO caindo sobre ele (mesmo som das fichas)
-add(out, rasgo(), R(60.58)); add(out, ficha_cai(), R(61.5) + .7, .8)
-# Coppola: os anos tentando (etiqueta 1977 – 2024)
-contagem(R(82.6), R(84.0), 10)
-add(out, lascas(), R(108.9))
+add(out, ficha_cai(), R(61.5) + .67, .8)
 # tela final
 add(out, rd('/home/claude/pipocacomfeijao/tools/videos/assets/tela_final_clique_audio.flac'), E['end_n'], 1.0)
 

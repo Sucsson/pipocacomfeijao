@@ -329,13 +329,14 @@ def cena_degraus(t):
 
 # ---------------- COPPOLA: a diretoria apaga a luz sobre a maquete ----------------
 def cena_diretoria(t):
-    t0 = R(85.12); tl = t - t0
+    t0 = R(80.96); tl = t - t0
     base = ART['diretoria'].astype(np.float32)
     apaga = sm((t - R(85.6)) / 1.0)
+    base = base * (0.94 + 0.06 * math.sin(t * 9) * (1 - apaga))       # o lustre tremula enquanto eles hesitam
     m = np.zeros(base.shape[:2], np.float32); cv2.ellipse(m, (520, 560), (420, 300), 0, 0, 360, 1.0, -1); m = cv2.GaussianBlur(m, (0, 0), 60)[..., None]
     fr = base * (1 - 0.75 * apaga * m) * (1 - 0.25 * apaga)
     fr = np.clip(fr, 0, 255).astype(np.uint8)
-    fr = cover(fr, W, H, .5, lerp(.42, .40, sm(tl / 1.6)), lerp(1.12, 1.0, sm(tl / 1.6)))
+    fr = cover(fr, W, H, lerp(.5, .52, sm(tl / 5.7)), lerp(.46, .38, sm(tl / 5.7)), lerp(1.22, 1.0, sm(tl / 5.7)))
     return grao(vinheta(fr), t, 0.7)
 
 # ---------------- COPPOLA: o vinho vira moedas, as moedas erguem a cidade, a cidade vira pó; o placar ----------------

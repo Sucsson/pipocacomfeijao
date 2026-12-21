@@ -291,10 +291,9 @@ def triptico(t):
         v = (t - T_PUSH) / 0.5
         if v > 0:
             vv = eo(v)
-            for k in range(3):
-                sx = 176 + k * 364; cx = lerp(sx, 540 + (k - 1) * 120, vv); cy = lerp(1600, 1390, vv)
-                for j in range(7):
-                    ficha(d, cx + (j % 2) * 6, cy - j * 22, 70, (FCOL['ideia'], FCOL['si'], FCOL['fortuna'])[k], 1, None, 1.0)
+            for k, kind in enumerate(('ideia', 'si', 'fortuna')):
+                sx = 176 + k * 364; cx = lerp(sx, 540 + (k - 1) * 150, vv); cy = lerp(1640, 1400, vv)
+                chip(im, cx, cy, 95, kind, 1.0, 1.0, (1 - vv) * 25 * (k - 1))
     return pil(fr, dr)
 
 # ---------------- cinema (abertura) ----------------
@@ -694,18 +693,12 @@ def cena_milionario(t, t0):
     tl = t - t0; z = 1.04 + 0.08 * min(1, tl / 8.5)
     img = cover(RET['milionario'], W, FH, .5, .55 - 0.08 * min(1, tl / 8.5), z)
     fr = cheia(img)
-    def dr(d, im):     # peça por peça: lascas de fichas caindo
-        rng = np.random.default_rng(21)
-        for k in range(26):
-            tk = R(108.9) + k * 0.05; v = t - tk
-            if v <= 0: continue
-            x = rng.uniform(380, 980); y = 1180 + 300 * v + 700 * v * v
-            if y > 1700: continue
-            s_ = rng.uniform(10, 22); c = [RED, GOLD, (30, 26, 28)][k % 3]
-            ang = v * rng.uniform(3, 8)
-            P = [(x + math.cos(ang + j * 2.1) * s_, y + math.sin(ang + j * 2.1) * s_) for j in range(3)]
-            d.polygon(P, fill=al(c, max(0, 1 - v / 1.4)))
-    return pil(fr, dr)
+    fecha = sm((t - R(108.6)) / 2.6)      # "peça por peça": a luz do lustre vai se fechando sobre ele
+    if fecha > 0:
+        _yy, _xx = np.ogrid[0:H, 0:W]; rad = lerp(1400, 430, fecha)
+        m = np.clip((rad - np.sqrt((_xx - 560.0) ** 2 + ((_yy - 640.0) * 0.9) ** 2)) / 260, 0, 1).astype(np.float32)
+        fr = (fr.astype(np.float32) * (0.12 + 0.88 * m)[..., None]).astype(np.uint8)
+    return fr
 
 # ---------------- card, pergunta, tela final ----------------
 _CI = cv2.imread(V5 + 'card/card_vidas.png', cv2.IMREAD_UNCHANGED)
@@ -769,24 +762,25 @@ CBR = 'Imagens: Branca de Neve e os Sete Anões · Disney (dublagem de 1938)'
 CRK = 'Imagens: Rocky · United Artists'; CMG = 'Imagens: trailer oficial de Megalópolis · Lionsgate'
 add(0, 'tri')      # abertura: tela dividida com os três em silhueta; cada um acende no próprio nome
 add(T_CINE, 'cine')
-import arte5; arte5.instala(globals())      # cenas de arte (redesenho de 21/12: nada literal; direção de arte por história)
+import arte5; arte5.instala(globals())
+import arte5b; arte5b.instala(globals())   # 2ª leva: ilustrações no lugar das cenas por código      # cenas de arte (redesenho de 21/12: nada literal; direção de arte por história)
 # Disney (1937: art déco, lápis e papel)
 add(R(0.0), 'arte', fn=abre_parte('estudio', 'ideia', 1900, 1937, R(0.0), R(2.82)))
-add(R(3.86), 'arte', fn=cena_desenho)        # o castelo a lápis, os jornais, o nanquim, as casas que viram a luz do projetor
+add(R(3.86), 'arte', fn=cena_esboco)         # o esboço do castelo; as caricaturas rindo surgem das margens; o nanquim engole a folha
+add(R(19.24), 'arte', fn=cena_casas)         # as janelas das duas casas apagam e a luz vai para o projetor
 add(R(24.28), 'arte', fn=cena_banqueiro)     # subjetivo: a cor do filme nas lentes até o "sim"
-add(R(34.32), 'clip', clip='branca', ini=1.0, fx=.5, fy=.5, cred=CBR)
+add(R(34.32), 'clip', clip='branca', ini=1.0, moldura=True, cred=CBR)
 # Stallone (1976: grão dos anos 70, Filadélfia)
 add(R(39.82), 'arte', fn=abre_parte('escadaria', 'si', 1937, 1976, R(39.82), R(42.98)))
 add(R(43.94), 'arte', fn=cena_quarto)        # o quartinho: o cachorro some e fica a coleira; dias e noites; folhas no chão
-add(R(52.86), 'arte', fn=cena_palco)         # o holofote procura um astro; o cheque rasgado; a luz volta para ele
-add(R(64.46), 'clip', clip='r_run', ini=0.5, fx=.55, fy=.5, cred=CRK)   # o treino real do Rocky ao amanhecer, emendando nos braços erguidos
-add(R(69.68), 'clip', clip='r_arms', ini=4.0, fx=.45, fy=.45, cred=CRK)
+add(R(52.86), 'arte', fn=cena_maos)          # o cabo de guerra pelo roteiro; a mão do produtor some; a ficha das luvas cai
+add(R(64.46), 'clip', clip='r_run', ini=0.5, moldura=True, cred=CRK)   # o treino real do Rocky ao amanhecer, emendando nos braços erguidos
+add(R(69.68), 'clip', clip='r_arms', ini=4.0, moldura=True, cred=CRK)
 add(R(72.98), 'clip', clip='r_dog', ini=7.6, fx=.55, fy=.55, cred=CRK)
 # Coppola (2024: mármore e ouro)
 add(R(76.40), 'arte', fn=abre_parte('cidade', 'fortuna', 1976, 2024, R(76.40), R(79.90)))
-add(R(80.96), 'clip', clip='m_city', ini=1.0, rate=.45, fx=.5, cred=CMG, anos=True)
-add(R(85.12), 'arte', fn=cena_diretoria)     # a luz se apaga sobre a maquete
-add(R(86.68), 'arte', fn=cena_vinho)         # o vinho vira moedas, as moedas erguem a cidade, a cidade vira pó; o placar
+add(R(80.96), 'arte', fn=cena_diretoria)     # décadas diante da diretoria; a luz se apaga sobre a maquete em "quis"
+add(R(86.68), 'arte', fn=cena_moedas)        # o vinho derrama moedas que ergueram a cidade; a cidade desaba; o placar
 add(R(103.06), 'milionario')
 add(R(111.62), 'card')
 add(R(121.62), 'perg')
@@ -806,7 +800,18 @@ def cena(j, t):
     if kind == 'milionario': return cena_milionario(t, t0)
     if kind == 'clip':
         src = clipf(kw['clip'], t - t0, kw.get('rate', 1.0), kw.get('ini', 0.0))
-        fr = cheia(cover(src, W, FH, kw.get('fx', .5), kw.get('fy', .5), kw.get('zoom', 1.0) * (1.06 - 0.05 * min(1, (t - t0) / 4))))
+        if kw.get('moldura'):      # fonte sem resolução para tela cheia: quadro nítido no tamanho certo sobre o próprio trecho desfocado
+            bg = cv2.GaussianBlur(cv2.resize(cover(src, W // 6, H // 6, .5, .5, 1.0), (W, H)), (0, 0), 6)
+            fr = escurece(bg, 0.62)
+            fw_ = 1020; fh_ = int(round(src.shape[0] * fw_ / src.shape[1])); z_ = 1.0 + 0.03 * min(1, (t - t0) / 4)
+            fg = cv2.resize(src, (int(fw_ * z_), int(fh_ * z_)), interpolation=cv2.INTER_AREA)
+            fg = fg[(fg.shape[0] - fh_) // 2:(fg.shape[0] - fh_) // 2 + fh_, (fg.shape[1] - fw_) // 2:(fg.shape[1] - fw_) // 2 + fw_]
+            y0_ = 700 - fh_ // 2; x0_ = (W - fw_) // 2
+            sh_ = fr[y0_ + 14:y0_ + fh_ + 14, x0_ + 10:x0_ + fw_ + 10]; fr[y0_ + 14:y0_ + fh_ + 14, x0_ + 10:x0_ + fw_ + 10] = (sh_ * 0.35).astype(np.uint8)
+            fr[y0_ - 3:y0_ + fh_ + 3, x0_ - 3:x0_ + fw_ + 3] = (60, 170, 225)
+            fr[y0_:y0_ + fh_, x0_:x0_ + fw_] = fg
+        else:
+            fr = cheia(cover(src, W, FH, kw.get('fx', .5), kw.get('fy', .5), kw.get('zoom', 1.0) * (1.06 - 0.05 * min(1, (t - t0) / 4))))
         if kw.get('esc'): fr = escurece(fr, kw['esc'] * min(1, (t - t0) / 2.5))
         if kw.get('anos'):     # há quanto tempo o Coppola tenta: 1977 -> 2024
             u = sm((t - R(82.6)) / 1.4); yy = int(round(lerp(1977, 2024, u)))
