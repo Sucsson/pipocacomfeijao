@@ -35,6 +35,7 @@ Quando dois documentos discordam, vale o de cima:
 | `docs/posicionamento.md` | Posicionamento e comunicação | **Vigente** (topo da hierarquia de marca) |
 | `docs/historias.md` | Página /historias e "Suas 3 primeiras descobertas" | **Vigente**: próximo trabalho do site |
 | `docs/videos-instagram.md` | Regras e status dos vídeos em escala | **Vigente**: ler antes de qualquer vídeo |
+| `docs/audiovisual/` | Método: funções, checklist do crítico, briefing, modelo de imagem | **Vigente**: ler `funcoes.md` antes de montar vídeo |
 | `tools/videos/assets/README.md` | Peças fixas dos vídeos | **Vigente** |
 | `docs/roteiros/` | Roteiros guardados (vídeo 4, Tokyo Sonata) | **Vigente** |
 | `docs/pedidos-pesquisa.md` | Pedido padrão PCF-IMPORT v1 (ChatGPT/Gemini/Grok) | **Vigente** |

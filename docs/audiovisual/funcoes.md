@@ -1,0 +1,60 @@
+# Funções e skills audiovisuais (método da casa)
+
+Revisado em 20/12/2026. Custos fixos e únicos: ElevenLabs Starter, plano do Claude e ChatGPT Go. Nenhuma ferramenta paga nova; tudo o mais tem de ser gratuito (ver `docs/DECISOES.md`).
+
+Três funções dividem o trabalho:
+- **Diretor criativo** (Claude na conversa): ponto de vista, viradas, tom; escreve o briefing (`briefing-modelo.md`).
+- **Diretor técnico** (Claude na conversa): escolhe a técnica de cada cena; anima, monta, mixa, exporta.
+- **Crítico audiovisual** (subagente separado, que não viu o vídeo ser feito): aplica `checklist-qualidade.md` e pode reprovar. O André só assiste a uma versão que o crítico aprovou.
+
+Fluxo: pauta → briefing aprovado → narração e imagens → montagem e trilhas → crítico → André → entrega.
+
+---
+
+## 1. Roteiro e ponto de vista (criativo)
+- O ponto de vista é o que faz o vídeo: a ideia pode ser esperada, a forma de contar gera a curiosidade.
+- Gancho conversa com o espectador e cria curiosidade nos 3 primeiros segundos.
+- Molde do vídeo 1: algo familiar → a curiosidade → o filme do acervo que nasceu disso.
+- Várias histórias por vídeo; reaproveitar os encaixes dos vídeos anteriores.
+- Narração a 3 palavras por segundo; fatos checados com fonte.
+- Erros frequentes: gravar antes de fechar a narrativa; frase de efeito que soa "coach"; autopromoção solta.
+
+## 2. Edição e cinematografia (criativo)
+- Cada cena acompanha a frase narrada; nada repetido; nada que some e volta.
+- Ritmo: trocar de plano a cada frase ou meia frase; segurar só onde há revelação.
+- Toda imagem parada ganha movimento de câmera (`ken_burns` da biblioteca).
+- Erros frequentes: imagem genérica; etiqueta que repete a narração.
+
+## 3. Motion design e animação (técnico)
+- Animação explicativa sempre que houver pergunta, linha do tempo, valor ou contagem.
+- Duas ferramentas: o compositor Python (`tools/videos/lib`) para cenas simples e o **Remotion** (`tools/videos/remotion`) para animações ricas: molas (`spring`), curvas (`Easing`), contagem, camadas com profundidade, partículas.
+- Princípios: entrar com mola ou curva, nunca "aparecer"; algo sempre se mexendo (partículas, zoom lento, brilho); um foco por vez; conteúdo acima da faixa da legenda (y < 1250).
+- Checklist rápido: tem fundo? tem movimento contínuo? cabe sem cortar nas bordas, inclusive girado ou ampliado?
+
+## 4. Som e mixagem (técnico)
+- Trilhas do **Eleven Music** (incluído no ElevenLabs Starter; posts orgânicos liberados, anúncio pago não). Cerca de 150 créditos por opção de 20 s.
+- Sempre 3 opções por virada para o André escolher; descrever o som (gênero, instrumentos, andamento, energia), nunca a cena.
+- Música entra na virada, segura alguns segundos e some; momentos sem música.
+- Efeitos por função, da biblioteca `pcf_som.py` (mesmo tique para toda contagem, mesmo carimbo, mesmo baque para elementos equivalentes); sem som em etiqueta.
+- Mixagem com abaixamento sob a voz; −14 LUFS, pico −1,5 dB (`Mix.salvar`).
+
+## 5. Cor e composição (técnico)
+- Paleta: fundo escuro, dourado, amarelo, vermelho, preto e branco.
+- Trechos de origens diferentes passam pela mesma `grade_cor` para parecerem do mesmo filme.
+- Tela cheia por padrão; moldura só se distorcer. Marca no topo sempre; etiquetas com respiro.
+
+## 6. Imagem e vídeo com IA (técnico)
+- Ilustrações no ChatGPT Go com `modelo-imagem-chatgpt.md` (sem nomes reais, sem personagens de estúdio, sem texto).
+- Vídeo com IA (Kling, Veo, Seedance) só pelo conector do ElevenLabs e só com orçamento: pedir a estimativa antes e avisar o custo em créditos. Prioridade dos créditos: narração > trilhas > vídeo com IA.
+- Kling grátis (66 créditos/dia) continua como opção manual do André.
+
+## 7. Produção e entregas (técnico)
+- Nomes: `video-N-tema-vX.mp4`, `capa-video-N.png`; scripts em `tools/videos/videoN/`; mídia em `/home/claude/videoN/`.
+- Exportar com `pcf_render.exportar` (1080×1920, 30 fps, H.264 crf 23 teto 12M, AAC 192k).
+- Cada versão: arquivo na conversa + página "Vídeos prontos" (substitui a anterior, com capa e "Baixar capa").
+- Fechamento: `videos-instagram.md`, `STATUS.md`, Painel; meta de versões até a aprovação: no máximo 5.
+
+## 8. Controle de qualidade (crítico)
+- Roda como subagente com só três entradas: vídeo, roteiro aprovado, `checklist-qualidade.md`.
+- Usa `pcf_render.folha_contato` e `medir_audio`; entrega veredito + falhas com tempo + conserto em uma linha.
+- O diretor técnico corrige e chama o crítico de novo até aprovar.

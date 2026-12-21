@@ -60,6 +60,9 @@ Registro do que **vale hoje**. Criado em 20/12/2026 a partir do PLANO.md, dos do
 - **APROVADO** (20/12) Estreia do Instagram só com **pelo menos 15 vídeos em escala prontos** (hoje 4). Até lá, seguir produzindo a série.
 - **APROVADO** Bordão de fecho em uso: "Já me segue aqui, porque eu sigo com critério na curadoria e caos na combinação."
 
+- **APROVADO** (20/12) **Custos fixos da produção de vídeo:** ElevenLabs Starter, o plano do Claude e o ChatGPT Go. Nenhuma assinatura nova; todo o resto tem de ser gratuito (Remotion, Meta Sound Collection, Kling grátis). Prioridade dos créditos do ElevenLabs: narração > trilhas (Eleven Music) > vídeo com IA.
+- **APROVADO** (20/12) **Método audiovisual:** briefing de 1 página aprovado antes da narração; crítico independente (subagente) com `docs/audiovisual/checklist-qualidade.md` antes de cada versão chegar ao André; biblioteca comum `tools/videos/lib` e Remotion (`tools/videos/remotion`) para as animações; trilhas do Eleven Music com 3 opções por virada. Detalhes em `docs/audiovisual/funcoes.md`.
+
 ## 6. Forma de trabalhar com o Claude
 - **APROVADO** Pedido do André = autorização: executar e publicar direto, depois de testar (inclusive merge dos PRs do site). Se o sistema bloquear, avisar e mandar o link do PR.
 - **APROVADO** Ação em outro serviço: mandar o link direto da página exata.
