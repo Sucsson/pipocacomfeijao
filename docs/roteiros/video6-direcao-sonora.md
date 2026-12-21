@@ -125,3 +125,64 @@ Por quê:
 - Os três mixes atuais **não devem ir para publicação** sem P1 a P4: voz pouco acima da trilha na banda da fala, viradas fora de sincronia depois da emenda e fim cortado seco.
 - P5 a P10 melhoram o vídeo sem bloquear a publicação.
 - A trilha é escolha do André (recomendação: §4); a aprovação final é do Agente 10.
+
+---
+
+## Controle final (v4)
+21/12/2026 · Etapa E · Material congelado: `video6_v4_R.mp4`, `mix_R.wav`, `mix_R_voz.wav`, `mix_R_trilha.wav` (SHA-256 conferido: OK). A síntese agora usa a proposta C (C2).
+**Não ouvi nada.** Este parecer vem da régua comum (`medir_mix.py`), de STFT em janelas locais, da reconstrução do mix a partir das faixas (mix = +2,9 dB × (voz + trilha), atrasado em 335 amostras, ou 7 ms, pelo lookahead do limitador; resíduo de −36,8 dB), da diferença entre quadros do mp4 e da leitura de `trilhas6.py`, `sfx6.py` e `mix6.py`.
+
+### Medições globais
+| Medida | wav | mp4 | Meta |
+|---|---|---|---|
+| Loudness integrado | −14,0 LUFS | −14,0 | −14 ✓ |
+| True peak | −1,7 dBTP | −1,6 | ≤ −1,5 ✓ |
+| LRA | 3,3 LU | 3,3 | — |
+| Vácuo (< −45 dBFS por > 0,4 s) | nenhum | — | ✓ |
+| Áudio | 48 kHz, estéreo, 157,82 s | AAC 197 kbps, 157,82 s (vídeo 157,80) | ✓ |
+| Fecho | o bordão termina em 156,7; fade de 157,2 a 157,8 (−26 → −48 dBFS); última amostra 0,0 | — | ✓ sem corte seco |
+
+### Régua por virada (voz − trilha em 1–4 kHz, mediana · % de quadros com a trilha acima · quanto a trilha sobe nas pausas)
+| Virada | dB | % | Sobe |
+|---|---|---|---|
+| Gancho 0–12,9 | 18,2 | 6 | 3,9 |
+| Aftersun 12,9–34,8 | 18,4 | 15 | 2,7 |
+| À Procura 34,8–60,43 | 11,7 | 13 | 3,5 |
+| A Vida é Bela 60,43–86,93 | 11,9 | 17 | 2,7 |
+| Síntese 86,93–97,7 | 13,4 | 13 | 3,6 |
+| Tokyo 97,7–128,72 | 11,5 | 14 | 3,5 |
+| Reflexão 128,72–142,02 | 11,5 | 18 | 1,3 |
+| Final 142,02–157,82 | 55,9* | 8 | 1,4 |
+
+Todas as viradas ficam ≥ 10 dB. Quase todos os quadros com a trilha acima da voz caem em fins de sílaba (voz < −50 dBFS na banda), então não há mascaramento de verdade nesses quadros. *O 55,9 do final é um artefato: a cama do final não tem nada em 1–4 kHz (cerca de −100 dB). Por isso a mediana esconde o arpejo, que é o problema B1. A média por virada também esconde trechos locais, e por isso medi também em janelas.
+
+### Efeitos (nível no mix e cobertura da voz)
+| Efeito | Tempo medido | Nível RMS | Contra a voz | Sincronia com a imagem |
+|---|---|---|---|---|
+| Rachadura | 4,70–7,55 | −31,4 dBFS (voz −17,4) | abaixo de 800 Hz; em 1–4 kHz fica 19 dB abaixo da voz ✓ | estalos em 4,70 · 5,33 · 5,95 · 6,58 · 7,20; a imagem muda em 4,70 · 5,70 · 6,70 · 7,10 (diferença entre quadros). Dois estalos ficam ~0,3 s fora 👀 |
+| MiniDV | 30,95–31,50 | −27,9 dBFS | o clique em 30,97 cai num intervalo de 0,15 s entre palavras ✓; a cauda do chiado (τ 0,12 s) passa a voz em +2,7 dB na banda de 31,10 a 31,25, no ataque da palavra seguinte | a imagem pisca de 31,00 a 31,27 ✓ |
+| Lápis | 74,20–79,45 | −36,6 dBFS | **em 1–4 kHz: voz só 6,9 dB acima (mediana), com o lápis acima da voz em 32% dos quadros de fala** (passa-banda de 1,8–7 kHz; o mapa pedia "só acima de 4 kHz") | — |
+| Chuva (piano) | 97,85–102,75 | −45,8 dBFS | 17 dB abaixo da voz na banda ✓; acima de 4 kHz fica 17 dB acima da trilha (aparece) | — |
+| Chuva (banco) | 111,20–118,15 | −45,8 dBFS | 19 dB abaixo da voz ✓ | — |
+
+Fusões: `trilhas6.py` usa seno/cosseno de 0,8 s centrado em cada virada (C7 ✓). A troca do Tokyo (97,3–98,1) envolve o corte de imagem, que a diferença de quadros acha em 97,53–97,77 ✓.
+
+### Problemas, com tempo e correção
+| # | Onde (s) | Medido | Correção concreta | Bloqueia? |
+|---|---|---|---|---|
+| **B1** | 146,0–149,25 | O arpejo do fecho ainda cai sobre a fala. As notas estão em 146,02 · 146,47 · 146,92 · 147,37 · 147,82 (`4.4 + j*0.45` a partir de 141,62). A 1ª cai sobre "além", e a 3ª, a 4ª e a 5ª, com a cauda de reverb, caem sobre "Se você quer descobrir mais enredos" (a chamada para o acervo). De 146,9 a 149,25: voz − trilha na banda = **4,0 dB** de mediana, trilha acima da voz em 32% dos quadros, abaixo de 10 dB em 68%. O C1 ("começa depois de 'vão muito além'") não se confirma na medição | Pôr as 5 notas dentro da pausa medida, de 146,45 a 146,95 (voz < −49 dBFS): `4.85 + j*0.1`, ou seja, 146,47 → 146,87, com duração de 0,8 → 0,5 s. Ou então 2 notas nessa pausa e 3 na pausa de 149,25 a 149,6. Mais −6 dB em 1–4 kHz nas notas a partir de 146,95. Meta: ≥ 10 dB de 146,9 a 149,25 | **sim** |
+| **B2** | 74,2–79,45 | O lápis ocupa a banda da voz por 5 s: mediana de 6,9 dB, abaixo da meta de 10 | `sfx6.py`, lápis: `bp(…, 4000, 9000)` no lugar de 1800–7000, e `norm_rms(x, -42)` no lugar de −38. Meta: ≥ 12 dB em 1–4 kHz nesse trecho | **sim** |
+| R1 | 31,10–31,25 | A cauda do chiado da MiniDV cobre o ataque da palavra seguinte | Chiado com τ 0,12 → 0,05 s e −30 → −34 dBFS; o clique fica como está | não |
+| R2 | 97,8–101 | P9 não foi feito: as notas do Tokyo seguem a grade fixa (97,80 · 98,83 · 99,87 · 100,90), e a imagem tem eventos em ~98,10 · 98,50 · 98,90 · 99,13 · 99,57 · 99,93 (diferença de quadros, que pode ser outro movimento) | Remedir os instantes em que as teclas afundam, agora com o corte em 97,7, e pôr as 5 primeiras notas neles, a última abafada | não |
+| R3 | pausas da reflexão e do final | A trilha sobe só 1,3–1,4 dB nas pausas, contra 2,7–3,9 nas outras viradas e +2,5 a +8,5 no protótipo | Opcional: +2 dB de ganho na trilha nas pausas 141,8–142,3 e 149,25–149,6 | não |
+| R4 | 4,7–7,2 | Dois dos cinco estalos da rachadura ficam ~0,3 s fora das mudanças da fissura | Estalos em 4,70 · 5,70 · 6,70 · 7,10 (mais um entre eles, se a fissura pedir) | não |
+| R5 | régua | A mediana por virada não pega elementos curtos (B1 e B2 passam na régua) | Sugestão ao Diretor-Geral: a régua também reportar o pior trecho de 2 s por virada | não |
+
+### O que depende da escuta do André 👂
+- Se o arpejo, depois de ir para a pausa, ainda soa como "fecho" ou fica corrido demais (0,1 s entre notas).
+- Se a chuva (−46 dBFS, sozinha acima de 4 kHz) aparece no celular ou some; e se o lápis a −42 acima de 4 kHz ainda é percebido.
+- Se a cama de ~250 Hz do asset do clique (152,25–155,7) embola com o acorde de Ré (P12; não dá para isolar, porque o clique entra no mix depois da faixa da trilha e o resíduo do limitador o mascara).
+- Se as emendas A↔C e a síntese em C soam de uma mesma família; e se os respiros curtos da reflexão bastam.
+
+### Veredito sonoro (v4)
+**REPROVADO**, por duas pendências locais de correção rápida (B1 e B2). Tudo o mais passa: loudness, true peak, sem vácuo, AAC 192k, todas as viradas ≥ 10 dB na régua, fusões de potência constante, troca de música a cada filme e fecho sem corte seco. Com B1 e B2 corrigidos e remedidos nos trechos de 146,9 a 149,25 e de 74,2 a 79,45, o parecer passa a APROVADO COM RESSALVAS (R1–R5). A aprovação final é do Agente 10.
