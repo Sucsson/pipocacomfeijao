@@ -18,6 +18,9 @@ Cada item recebe: OK, FALHA (com o tempo exato, ex.: `01:23.4`) ou N/A. Uma FALH
 - [ ] Nada aparece, é cortado por outra cena e volta depois.
 - [ ] Nenhuma imagem genérica ou pequena demais para entender.
 - [ ] Nenhum texto na tela repete a narração ou o que a própria imagem já mostra.
+- [ ] **Nenhuma animação é literal**: ela não desenha o que a frase diz nem repete o valor falado; traz uma ideia (metáfora, ponto de vista, referência da história). Animação literal ou redundante = FALHA.
+- [ ] Cada animação tem design à altura da capa (direção de arte da época da história, textura, luz, profundidade); nada de formas genéricas.
+- [ ] Uma metáfora começa e vai até o fim da ideia, sem ser cortada por animação redundante.
 
 ## C. Visual
 - [ ] Tela cheia por padrão; moldura só onde a imagem distorceria.
