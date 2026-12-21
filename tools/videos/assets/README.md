@@ -12,6 +12,9 @@
 Capa nova: `python3 ../capas/capa_sessao.py imagem_tela.png saida.png "SESSÃO 00X" "SELO?" "Linha de cima" "Título na faixa" [fx]`.
 Card em mistério (título coberto por "???"): ver `../video2/card.html`.
 
+## Banco de trilhas
+Catálogo completo (clima, instrumentos, onde já foi usada) em `docs/audiovisual/banco-trilhas.md`. As 15 faixas do Eleven Music estão em `musicas/eleven/`.
+
 ## Músicas da Meta Sound Collection (`musicas/`)
 Faixas que o André baixa em https://www.facebook.com/sound/collection (liberadas para uso no Facebook e no Instagram, inclusive comercial; NÃO valem para TikTok/YouTube). Nome do arquivo: `clima - Nome da faixa (Meta Sound Collection)`. Usar como opções de trilha junto com as sintetizadas (sempre 3 opções por momento antes de colocar). Nunca usar música comercial original (ex.: trilha de trailer) — mesmo baixinha é reconhecida.
 - `alegre - Sunny Day Instrumental` (3:19; entra no clima logo no começo; parte mais cheia a partir de 0:43)

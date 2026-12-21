@@ -63,6 +63,9 @@ for tk in toks:
     if len(cur) >= 3 or len(' '.join(x[0] for x in cur)) > 15 or tk[0][-1] in '.,?!:':
         CH.append(cur); cur = []
 if cur: CH.append(cur)
+for k in range(len(CH) - 1):
+    if CH[k][-1][0] == 'DE' and CH[k + 1][0][0] == 'VOCÊS': CH[k].append(CH[k + 1].pop(0))
+CH = [c for c in CH if c]
 def legenda(fr, t, y):
     sel = None
     for k, c in enumerate(CH):
@@ -103,7 +106,7 @@ def pill(fr, cx, cy, txt, a=1.0, size=34, bg=GOLD, fg=(25, 18, 14)):
     return pil(fr, dr)
 def credito(fr, txt, y=1202):
     def dr(d, im):
-        f = font(INTR, 21); tw = d.textlength(txt, font=f); d.text((1010 - tw, y), txt, font=f, fill=(200, 188, 165, 170))
+        f = font(INTR, 27); tw = d.textlength(txt, font=f); d.text((1012 - tw, y + 2), txt, font=f, fill=(0, 0, 0, 200)); d.text((1010 - tw, y), txt, font=f, fill=(236, 226, 204, 235))
     return pil(fr, dr)
 def cover(src, w, h, fx=0.5, fy=0.5, zoom=1.0):
     sh_, sw = src.shape[:2]; ar = w / h
@@ -191,7 +194,13 @@ def anim_mao(ano, kind, t0, tch):
         u = sm((t - t0 - 0.1) / 0.7); yy = int(round(lerp(int(ano) - 40, int(ano), u))) if kind != 'si' else int(round(lerp(1937, 1976, u)))
         if kind == 'fortuna': yy = int(round(lerp(1976, 2024, u)))
         if kind == 'ideia': yy = int(round(lerp(1900, 1937, u)))
-        ctext(d, 300 + 30 * (1 - e), str(yy), fw(FRA, 260, 700), al(GOLD, e))
+        br = math.sin(max(0, t - t0 - 0.8) * 3.2) * 10 * min(1, max(0, t - t0 - 0.8))
+        ctext(d, 300 + 30 * (1 - e) + br, str(yy), fw(FRA, 260, 700), al(GOLD, e))
+        rr = np.random.default_rng(int(ano))
+        for k in range(30):     # poeira dourada subindo devagar
+            px = rr.uniform(80, 1000); vy = rr.uniform(40, 110); ph = rr.uniform(0, 3)
+            py = 1150 - ((t - t0) * vy + ph * 300) % 900; s_ = rr.uniform(3, 7)
+            d.ellipse((px - s_, py - s_, px + s_, py + s_), fill=al(GOLD, e * rr.uniform(.15, .45)))
         # a ficha cai girando e assenta na mesa
         v = (t - tch) / 0.55
         if v > 0:
@@ -573,12 +582,12 @@ def anim_vinho(d, im, t):
             else: d.ellipse((x - 30, y - 12, x + 30, y + 12), fill=al(GOLD, e)); d.ellipse((x - 30, y - 12, x + 30, y + 12), outline=al((150, 110, 30), e), width=3)
 def anim_120(d, im, t):
     t0 = R(89.10); e = eo((t - t0) / 0.35)
-    feltro(d, e)
+    feltro(d, e, 1000)
     v = sm((t - R(89.34)) / 1.4)
     n = int(1 + 14 * v)
     for k in range(3):
         for j in range(n):
-            ficha(d, 340 + k * 200 + (j % 2) * 5, 1400 - j * 26, 90, (FCOL['fortuna'], (200, 160, 40), (60, 50, 60))[k], e, None, 1.0)
+            ficha(d, 340 + k * 200 + (j % 2) * 5, 1170 - j * 24, 90, (FCOL['fortuna'], (200, 160, 40), (60, 50, 60))[k], e, None, 1.0)
     ctext(d, 420, 'US$ ' + money(120e6 * v), fw(FRA, 120, 700), al(GOLD, e))
 def anim_bilheteria(d, im, t):
     t0 = R(96.10); e = eo((t - t0) / 0.35)
@@ -618,9 +627,13 @@ if CW > 1000: CW = 1000; CHh = int(round(CW * _CI.shape[0] / _CI.shape[1]))
 _CR = cv2.resize(_CI, (CW, CHh), interpolation=cv2.INTER_AREA)
 def cena_card(t, t0):
     fr = BGA.copy().astype(np.float32)
-    e = eo((t - t0) / 0.6); y0 = 175 + int(120 * (1 - e)); x0 = (W - CW) // 2
-    a = _CR[..., 3:4].astype(np.float32) / 255 * e
-    fr[y0:y0 + CHh, x0:x0 + CW] = _CR[..., :3].astype(np.float32) * a + fr[y0:y0 + CHh, x0:x0 + CW] * (1 - a)
+    e = eo((t - t0) / 0.6); tl = max(0, t - t0)
+    sc = 0.95 + 0.05 * sm(tl / 10.0); cw, chh = int(CW * sc), int(CHh * sc)
+    cr = cv2.resize(_CR, (cw, chh), interpolation=cv2.INTER_AREA)
+    y0 = 175 + int(120 * (1 - e)) + (CHh - chh) // 3; x0 = (W - cw) // 2
+    a = cr[..., 3:4].astype(np.float32) / 255 * e
+    gl = 1.0 + 0.10 * (0.5 + 0.5 * math.sin(tl * 2.4)) * min(1, tl / 1.5)     # brilho pulsando no card
+    fr[y0:y0 + chh, x0:x0 + cw] = np.clip(cr[..., :3].astype(np.float32) * gl, 0, 255) * a + fr[y0:y0 + chh, x0:x0 + cw] * (1 - a)
     return fr.astype(np.uint8)
 CINEBLUR = cv2.imread(TV + 'assets/fundo_pergunta_cinema.png')
 PERG = [['Se', 'o', 'mundo', 'dissesse'], ['não', 'pro', 'seu', 'sonho,'], ['qual', 'ficha', 'você'], ['empurraria', 'pra', 'mesa?']]
@@ -722,7 +735,7 @@ def cena(j, t):
         if kw.get('esc'): fr = escurece(fr, kw['esc'] * min(1, (t - t0) / 2.5))
         if kw.get('anos'):     # há quanto tempo o Coppola tenta: 1977 -> 2024
             u = sm((t - R(82.6)) / 1.4); yy = int(round(lerp(1977, 2024, u)))
-            if t > R(82.4): fr = pill(fr, 540, 250, f'1977  →  {yy}', a=eo((t - R(82.4)) / 0.3), size=40)
+            if t > R(82.4): fr = pill(fr, 540, 250, f'1977  –  {yy}', a=eo((t - R(82.4)) / 0.3), size=40)
     elif kind == 'anim':
         fr = tela_anim(kw['fn'], t)
     if kw.get('cred'): fr = credito(fr, kw['cred'])
@@ -739,8 +752,8 @@ def frame(t):
     if kind == 'cine' and t < T_CINE + 0.25:
         a = sm((t - T_CINE) / 0.25); fr = cv2.addWeighted(triptico(T_CINE - 0.01), 1 - a, fr, a, 0)
     if kind == 'end': return fr
-    if kind not in ('cine', 'mesa'): fr = topo(fr)
-    if kind == 'perg' and t < R(126.1) + 0.3: return fr      # pergunta escrita na tela: sem legenda
+    if kind != 'cine': fr = topo(fr)
+    if kind == 'perg': return fr      # pergunta escrita na tela: sem legenda nenhuma
     y = 1600 if kind in ('cine', 'card', 'perg', 'tri') else 1290
     if kind in ('mesa',): y = 1290
     return legenda(fr, t, y)

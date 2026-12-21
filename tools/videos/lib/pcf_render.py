@@ -31,7 +31,7 @@ def render_paralelo(script, dur, saida, partes=2, args=()):
 
 def exportar(video, audio, saida):
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', video, '-i', audio, '-map', '0:v', '-map', '1:a', '-c:v', 'libx264', '-preset', 'veryfast',
-                    '-crf', '23', '-maxrate', '12M', '-bufsize', '24M', '-pix_fmt', 'yuv420p', '-r', str(FPS), '-c:a', 'aac', '-b:a', '192k',
+                    '-crf', '23', '-maxrate', '12M', '-bufsize', '24M', '-pix_fmt', 'yuv420p', '-r', str(FPS), '-c:a', 'aac', '-aac_coder', 'fast', '-b:a', '192k',
                     '-ar', '48000', '-movflags', '+faststart', '-shortest', saida], check=True)
     return saida
 
