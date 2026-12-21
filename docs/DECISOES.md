@@ -79,6 +79,7 @@ Registro do que **vale hoje**. Criado em 20/12/2026 a partir do PLANO.md, dos do
 | P6 | **README.md técnico** | Ainda fala do fórum de discussões, das prévias ilimitadas, das "3 indicações (1 trilha + 2 chat)" e de Pix. | Reescrever o resumo na próxima leva do site (não muda nada no ar) |
 | P7 | **Nome do mascote** | O curador não tem nome. Registrar como marca figurativa custa R$ 440. | Decidir antes do lançamento oficial |
 | P9 | **App nas lojas** (Android/iOS) | Em avaliação desde 09/12. | Deixar para depois do lançamento |
+| P10 | **Narração grátis com VoxCPM2 (21/12)** | O VoiceStudio não libera nenhum modelo para uso comercial (o padrão, OmniVoice, é CC-BY-NC); o VoxCPM2 (um dos motores dele) é Apache-2.0, fala português e clona/cria voz. Falta saber se o português soa brasileiro e natural como o Rafael do ElevenLabs. | Rodar `tools/narracao/teste_narracao_voxcpm2.ipynb` no Kaggle (GPU T4) e comparar com a narração do vídeo 5. Não clonar a voz do Rafael (voz do ElevenLabs): usar voz criada por descrição ou a de quem autorizou |
 
 ---
 
