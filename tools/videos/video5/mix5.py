@@ -86,6 +86,56 @@ for r0, rch in ((0.0, 2.82), (39.82, 42.98), (76.40, 79.90)):      # cada abertu
     contagem(R(r0) + .1, R(r0) + .9, 9); add(out, ficha_cai(), R(rch) + .7)
 # Stallone: o cheque rasgado e a ficha SI MESMO caindo sobre ele (mesmo som das fichas)
 add(out, ficha_cai(), R(61.5) + .67, .8)
+# ---------------- som das cenas de arte (21/12): cada ação tem som, pela função ----------------
+def lapis(d):        # o teste de lápis: riscos curtos e secos no papel
+    n = int(d * SR); x = np.zeros(n)
+    for k in range(int(d * 5)):
+        i = int(rng.uniform(0, d - .3) * SR); L = int(rng.uniform(.12, .3) * SR); t_ = np.arange(L) / SR
+        x[i:i + L] += bp(rng.normal(0, 1, L), 2200, 6500) * np.sin(np.pi * t_ / t_[-1]) ** 2 * rng.uniform(.4, 1)
+    return x * .5
+def tinta(d):        # o nanquim escorrendo: um inchaço grave e úmido
+    n = int(d * SR); t_ = np.arange(n) / SR
+    return lp(rng.normal(0, 1, n), 260) * np.minimum(1, t_ / 1.2) * np.minimum(1, (d - t_) / 1.0) * 1.6 + np.sin(2 * np.pi * 48 * t_) * .25 * np.minimum(1, t_ / 2) * np.minimum(1, (d - t_) / 1.0)
+def projetor(d):     # o motor do projetor e o tremor do filme passando (24 quadros por segundo)
+    n = int(d * SR); t_ = np.arange(n) / SR
+    clac = (0.5 + 0.5 * np.sign(np.sin(2 * np.pi * 24 * t_))) * bp(rng.normal(0, 1, n), 250, 800) * .9      # só o ronco e o clac grave do carretel
+    return (clac + np.sin(2 * np.pi * 58 * t_) * .25) * np.minimum(1, t_ / 1.5) * np.minimum(1, (d - t_) / 1.5)
+def tecla():         # cada tecla da máquina de escrever
+    L = int(.05 * SR); t_ = np.arange(L) / SR
+    return bp(rng.normal(0, 1, L), 1500, 5000) * np.exp(-t_ * 90) + np.sin(2 * np.pi * 180 * t_) * np.exp(-t_ * 60) * .4
+def papel():         # o roteiro esticando no puxão
+    L = int(.45 * SR); t_ = np.arange(L) / SR
+    return bp(rng.normal(0, 1, L), 1800, 7000) * (0.5 + 0.5 * np.abs(np.sin(2 * np.pi * 23 * t_))) * np.sin(np.pi * t_ / t_[-1]) * .7
+def moeda():         # cada moeda caindo (o mesmo tilintar para todas)
+    L = int(.25 * SR); t_ = np.arange(L) / SR; f0 = rng.uniform(3200, 5200)
+    return (np.sin(2 * np.pi * f0 * t_) + .5 * np.sin(2 * np.pi * f0 * 1.51 * t_)) * np.exp(-t_ * 22) * .35
+def desaba():        # a cidade desabando: estrondo grave e moedas espalhando
+    n = int(2.2 * SR); t_ = np.arange(n) / SR
+    return (np.sin(2 * np.pi * (36 + 28 * np.exp(-t_ * 6)) * t_) * np.exp(-t_ * 2.2) + lp(rng.normal(0, 1, n), 220) * np.exp(-t_ * 2.5) * .9) * .9
+def racha():         # a ficha da fortuna rachando: estalo seco
+    L = int(.35 * SR); t_ = np.arange(L) / SR
+    return bp(rng.normal(0, 1, L), 1200, 8000) * np.exp(-t_ * 40) * 1.4 + np.sin(2 * np.pi * 90 * t_) * np.exp(-t_ * 25) * .6
+def drone(d):        # a luz fechando sobre o milionário
+    n = int(d * SR); t_ = np.arange(n) / SR
+    return (np.sin(2 * np.pi * 55 * t_) + .6 * np.sin(2 * np.pi * 82.6 * t_)) * np.minimum(1, t_ / 1.5) * np.minimum(1, (d - t_) / .6) * .5
+# Disney: o lápis, o nanquim, as janelas apagando (o mesmo clique de luz), o projetor ligando e rodando na sala do banqueiro
+add(out, lapis(R(10.8) - R(3.9)), R(3.9), .065)
+add(out, tinta(4.6), R(14.5), .18)
+CLIQ = clique_luz()      # o mesmo clique, idêntico, para cada luz que apaga
+add(out, CLIQ, R(19.44), .35); add(out, CLIQ, R(20.96), .35)
+add(out, projetor(4.4), R(20.0), .045)
+# Stallone: três dias e meio de máquina de escrever; o roteiro esticando a cada puxão
+for k in range(18): add(out, tecla(), R(50.25) + k * 0.13 + rng.uniform(0, .04), .045)
+for k in range(4): add(out, papel(), R(52.86) + 0.6 + k * 2.42, .07)
+# Coppola: a luz da diretoria apaga (mesmo clique); moedas caindo e afinando; a cidade desaba; a ficha racha; a luz fecha no milionário
+for k in range(90):
+    tk = R(86.9) + k * 0.2
+    if tk > R(95.4) and k % 4: continue
+    if tk > R(96.0): break
+    add(out, moeda(), tk + rng.uniform(0, .05), .06)
+add(out, desaba(), R(96.75), .28)
+add(out, racha(), R(100.6), .20)
+add(out, drone(R(111.5) - R(108.6)), R(108.6), .10)
 # tela final
 add(out, rd('/home/claude/pipocacomfeijao/tools/videos/assets/tela_final_clique_audio.flac'), E['end_n'], 1.0)
 
