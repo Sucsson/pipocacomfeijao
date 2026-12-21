@@ -1,10 +1,10 @@
 # Capa de sessão no padrão das capas 1–3 (feita para a grade 3:4 do perfil), a partir da capa do vídeo 3:
 # sala de cinema, moldura dourada, @ no pé; troca o cabeçalho, a imagem da tela, o selo e o título.
-# uso: python3 capa_sessao.py imagem_da_tela.png saida.png "SESSÃO 004" "VOCÊ JÁ REPAROU?" "O que dá medo no cinema" "Não é a Imagem" [fx]
+# uso: python3 capa_sessao.py imagem_da_tela.png saida.png "SESSÃO 004" "VOCÊ JÁ REPAROU?" "O que dá medo no cinema" "Não é a Imagem" [fx] [fy]
 import sys, cv2, numpy as np
 from PIL import Image, ImageDraw, ImageFont
 A = '/home/claude/pipocacomfeijao/tools/videos/assets/'; FD = '/home/claude/pipocacomfeijao/public/fonts/'
-src, out, sessao, selo, l1, l2 = sys.argv[1:7]; fx = float(sys.argv[7]) if len(sys.argv) > 7 else .5
+src, out, sessao, selo, l1, l2 = sys.argv[1:7]; fx = float(sys.argv[7]) if len(sys.argv) > 7 else .5; fy = float(sys.argv[8]) if len(sys.argv) > 8 else .5
 base = cv2.imread(A + 'capa_video3_referencia.png'); limpa = cv2.imread(A + 'sala_cinema_base.png'); H, W = base.shape[:2]
 # troca o miolo (cabeçalho e área do título) pela sala limpa, mantendo a moldura e o @ da capa original
 cap = base.copy()
@@ -14,7 +14,7 @@ cap[1105:1195, 32:W - 32] = limpa[1105:1195, 32:W - 32]
 Q = np.float32([(279, 398), (1012, 316), (1028, 1000), (279, 1000)])
 im = cv2.imread(src); qw, qh = 760, 660; sh, sw = im.shape[:2]
 if sw / sh > qw / qh: cw = int(sh * qw / qh); x0 = int(min(max(fx * sw - cw / 2, 0), sw - cw)); im = im[:, x0:x0 + cw]
-else: ch = int(sw * qh / qw); y0 = (sh - ch) // 2; im = im[y0:y0 + ch]
+else: ch = int(sw * qh / qw); y0 = int(min(max(fy * sh - ch / 2, 0), sh - ch)); im = im[y0:y0 + ch]
 M = cv2.getPerspectiveTransform(np.float32([(0, 0), (im.shape[1], 0), (im.shape[1], im.shape[0]), (0, im.shape[0])]), Q)
 wv = cv2.warpPerspective(im, M, (W, H)).astype(np.float32)
 m = np.zeros((H, W), np.float32); cv2.fillConvexPoly(m, Q.astype(np.int32), 1.0); m = cv2.GaussianBlur(m, (0, 0), 1.5)[..., None]
