@@ -106,7 +106,9 @@ def pill(fr, cx, cy, txt, a=1.0, size=34, bg=GOLD, fg=(25, 18, 14)):
     return pil(fr, dr)
 def credito(fr, txt, y=1202):
     def dr(d, im):
-        f = font(INTR, 27); tw = d.textlength(txt, font=f); d.text((1012 - tw, y + 2), txt, font=f, fill=(0, 0, 0, 200)); d.text((1010 - tw, y), txt, font=f, fill=(236, 226, 204, 235))
+        sz = 27; f = font(INTR, sz)
+        while d.textlength(txt, font=f) > 940 and sz > 18: sz -= 1; f = font(INTR, sz)
+        tw = d.textlength(txt, font=f); d.text((1012 - tw, y + 2), txt, font=f, fill=(0, 0, 0, 200)); d.text((1010 - tw, y), txt, font=f, fill=(236, 226, 204, 235))
     return pil(fr, dr)
 def cover(src, w, h, fx=0.5, fy=0.5, zoom=1.0):
     sh_, sw = src.shape[:2]; ar = w / h
@@ -513,9 +515,16 @@ def anim_cheque(d, im, t):
         s = 0.9 + 0.1 * e
         cheque(d, 540, 860 + 60 * (1 - e), None, 0, e)
     else:
-        v = eo(min(1, rip)); fall = max(0, rip - 2.6)
-        cheque(d, 315 - 120 * v, 860 + 40 * v + 900 * fall * fall, 'L', 12 * v, 1)
-        cheque(d, 765 + 120 * v, 860 + 60 * v + 900 * fall * fall, 'R', -14 * v, 1)
+        v = eo(min(1, rip)); dr_ = max(0, rip - 1.0) * 0.08        # as metades se afastam devagar e escurecem
+        a_ = max(0.35, 1 - max(0, t - R(61.4)) / 0.8 * 0.65)
+        cheque(d, 315 - 120 * v - 40 * dr_, 860 + 40 * v, 'L', 12 * v + 3 * dr_, a_)
+        cheque(d, 765 + 120 * v + 40 * dr_, 860 + 60 * v, 'R', -14 * v - 3 * dr_, a_)
+        u = (t - R(61.5)) / 0.55                                   # "ou ele mesmo fazia o Rocky": a ficha SI MESMO cai no meio
+        if u > 0:
+            pul = 1 + 0.03 * math.sin(max(0, t - R(62.1)) * 5)
+            yy = lerp(-200, 880, ob(u)); r = 170 * pul
+            d.ellipse((540 - r * .9, 1060, 540 + r * .9, 1110), fill=(0, 0, 0, int(80 * min(1, u))))
+            ficha(d, 540, yy, r, FCOL['si'], 1.0, 'si', 0)
 def anim_filmagem(d, im, t):
     t0 = R(64.46); e = eo((t - t0) / 0.35)
     # claquete batendo em "E assim foi feito"
@@ -589,6 +598,39 @@ def anim_120(d, im, t):
         for j in range(n):
             ficha(d, 340 + k * 200 + (j % 2) * 5, 1170 - j * 24, 90, (FCOL['fortuna'], (200, 160, 40), (60, 50, 60))[k], e, None, 1.0)
     ctext(d, 420, 'US$ ' + money(120e6 * v), fw(FRA, 120, 700), al(GOLD, e))
+def anim_allin(d, im, t):
+    """todas as fichas pretas da fortuna deslizam para o centro da mesa; a última vai sozinha"""
+    t0 = R(92.82); e = eo((t - t0) / 0.35); feltro(d, e, 1000)
+    rr = np.random.default_rng(7)
+    for k in range(5):
+        sx = 140 + k * 200; dl = 0.25 * k; v = eo((t - R(93.6) - dl) / 0.7)
+        cx = lerp(sx, 540 + (k - 2) * 46, v); cy = lerp(1100, 990 - abs(k - 2) * 10, v)
+        for j in range(8 - abs(k - 2)):
+            ficha(d, cx + (j % 2) * 5, cy - j * 22, 78, FCOL['fortuna'], e, None, 1.0)
+    v = eo((t - R(94.6)) / 0.6)                                 # a última ficha
+    if v > 0: ficha(d, lerp(980, 560, v), lerp(1150, 800, v) - 60 * math.sin(math.pi * v), 78, FCOL['fortuna'], 1.0, 'fortuna', 0)
+    for k in range(18):                                          # brilho sobre a pilha
+        px = rr.uniform(260, 820); ph = rr.uniform(0, 6)
+        a_ = max(0, math.sin((t - t0) * 2 + ph)) * 0.35 * e
+        d.ellipse((px - 4, 700 + (k * 37) % 300 - 4, px + 4, 700 + (k * 37) % 300 + 4), fill=al(GOLD, a_))
+def anim_placar(d, im, t):
+    """o placar: UMA IDEIA e SI MESMO brilham; A FORTUNA racha ao meio"""
+    t0 = R(99.92); e = eo((t - t0) / 0.35); feltro(d, e, 1000)
+    for k, kind in enumerate(('ideia', 'si', 'fortuna')):
+        cx = 220 + k * 320; u = eo((t - t0 - 0.12 * k) / 0.45)
+        if u <= 0: continue
+        cy = 760 + 40 * (1 - u)
+        if kind != 'fortuna':
+            g = 0.5 + 0.5 * math.sin((t - t0) * 3 + k)
+            d.ellipse((cx - 150, cy - 150, cx + 150, cy + 150), fill=al(GOLD, 0.10 + 0.12 * g * u))
+            ficha(d, cx, cy, 120, FCOL[kind], u, kind, 0)
+        else:
+            c = sm((t - R(100.6)) / 0.5); dx = 40 * c; dy = 90 * c * c
+            for side, sg in (('L', -1), ('R', 1)):
+                pg = Image.new('RGBA', (300, 300), (0, 0, 0, 0)); ficha(ImageDraw.Draw(pg), 150, 150, 120, FCOL[kind], u, kind, 0)
+                pg = pg.crop((0, 0, 150, 300)) if side == 'L' else pg.crop((150, 0, 300, 300))
+                pg = pg.rotate(-sg * 18 * c, expand=True, resample=Image.BICUBIC)
+                im.alpha_composite(pg, (int(cx + (sg - 1) * 75 + sg * dx - (pg.width - 150) / 2), int(cy - pg.height / 2 + dy)))
 def anim_bilheteria(d, im, t):
     t0 = R(96.10); e = eo((t - t0) / 0.35)
     base = 1110; hmax = 700
@@ -640,7 +682,7 @@ PERG = [['Se', 'o', 'mundo', 'dissesse'], ['não', 'pro', 'seu', 'sonho,'], ['qu
 PERG_HL = {'qual', 'ficha'}
 def perg_tempos(): return [R(a) for a, b, w in RW if 122.3 < a < 126.1]
 def cena_perg(t, t0):
-    fr = CINEBLUR.copy(); ts = perg_tempos()
+    fr = cover(CINEBLUR, W, H, .5, .5, 1.0 + 0.05 * sm((t - t0) / 9.0)); ts = perg_tempos()
     def dr(d, im):
         f = fw(FRA, 82, 700); y = 300; k = 0
         for ln in PERG:
@@ -656,7 +698,7 @@ def cena_perg(t, t0):
         for j, (txt, kind) in enumerate((("SI MESMO", 'si'), ("A FORTUNA", 'fortuna'), ("UMA IDEIA", 'ideia'))):
             a = eo((t - tb - 0.18 * j) / 0.3)
             if a <= 0: continue
-            sc = 0.8 + 0.2 * a; bw, bh = int(600 * sc), int(112 * sc); cx = 540; cy = 860 + j * 142
+            sc = (0.8 + 0.2 * a) * (1 + 0.025 * a * math.sin((t - tb) * 3 + j * 2.1)); bw, bh = int(600 * sc), int(112 * sc); cx = 540; cy = 860 + j * 142
             bg = {'si': (178, 30, 36), 'fortuna': (243, 236, 226), 'ideia': GOLD}[kind]; fg = (255, 245, 235) if kind == 'si' else INK
             d.rounded_rectangle((cx - bw // 2, cy - bh // 2, cx + bw // 2, cy + bh // 2), radius=bh // 2, fill=bg + (255,))
             ficha(d, cx - bw // 2 + bh // 2 + 4, cy, bh * .42, FCOL[kind], 1, kind, 0)
@@ -678,7 +720,7 @@ def tela_final(tl):
 # ---------------- roteiro de cenas ----------------
 S = []
 def add(t0, kind, **kw): S.append((t0, kind, kw))
-CBR = 'Imagens: Branca de Neve e os Sete Anões · Disney (dublagem brasileira de 1938)'
+CBR = 'Imagens: Branca de Neve e os Sete Anões · Disney (dublagem de 1938)'
 CRK = 'Imagens: Rocky · United Artists'; CMG = 'Imagens: trailer oficial de Megalópolis · Lionsgate'
 add(0, 'mesa')
 add(T_DIS, 'ret', nome='disney'); add(T_STA, 'ret', nome='stallone'); add(T_COP, 'ret', nome='coppola')
@@ -709,9 +751,9 @@ add(R(80.96), 'clip', clip='m_city', ini=1.0, rate=.45, fx=.5, cred=CMG, anos=Tr
 add(R(85.12), 'anim', fn=anim_estudios)
 add(R(86.68), 'anim', fn=anim_vinho)
 add(R(89.10), 'anim', fn=anim_120)
-add(R(92.82), 'clip', clip='m_sky', ini=1.6, rate=.8, fx=.5, cred=CMG)
+add(R(92.82), 'anim', fn=anim_allin)
 add(R(96.10), 'anim', fn=anim_bilheteria)
-add(R(99.92), 'clip', clip='m_ledge', ini=0.5, rate=.95, fx=.42, cred=CMG, esc=0.25)
+add(R(99.92), 'anim', fn=anim_placar)
 add(R(103.06), 'milionario')
 add(R(111.62), 'card')
 add(R(121.62), 'perg')
@@ -753,7 +795,7 @@ def frame(t):
         a = sm((t - T_CINE) / 0.25); fr = cv2.addWeighted(triptico(T_CINE - 0.01), 1 - a, fr, a, 0)
     if kind == 'end': return fr
     if kind != 'cine': fr = topo(fr)
-    if kind == 'perg': return fr      # pergunta escrita na tela: sem legenda nenhuma
+    if kind == 'perg' and t < R(126.7): return fr      # pergunta escrita na tela: sem legenda; o bordão volta a ter legenda
     y = 1600 if kind in ('cine', 'card', 'perg', 'tri') else 1290
     if kind in ('mesa',): y = 1290
     return legenda(fr, t, y)

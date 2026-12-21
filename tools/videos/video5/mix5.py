@@ -81,7 +81,7 @@ add(out, clique_luz(), .35, 1.0)
 add(out, carta(), 1.0); add(out, carta(), 1.25)
 for tt in (E['dis'], E['sta'], E['cop'], E['tri']): add(out, baque(), tt - .02, .7)
 add(out, fichas(), E['push'] + .05, 0.7)
-add(out, zumbido(E['cine'] - E['sem']), E['sem'])
+add(out, zumbido(E['cine'] - E['sem']), E['sem'], .45)
 add(out, picote(), E['cine'], .9)
 # as três mãos: o ano conta e a ficha cai na mesa
 for r0, rch in ((0.0, 2.82), (39.82, 42.98), (76.40, 79.90)):
@@ -95,7 +95,7 @@ contagem(R(44.18), R(44.88), 8)                                # US$ 106
 for f_ in (50.9, 51.25, 51.6, 52.0): add(out, tick(), R(f_))   # dias do calendário
 add(out, carimbo(), R(54.9), .35)                                   # a estrela do astro
 contagem(R(57.6), R(59.2), 12)                                 # a oferta
-add(out, rasgo(), R(60.58))
+add(out, rasgo(), R(60.58)); add(out, ficha_cai(), R(61.5) + .38, .8)          # a ficha SI MESMO assentando (mesmo som das mãos)
 add(out, claquete(), R(64.72))
 contagem(R(67.74), R(68.64), 14)                               # 28 dias
 # Coppola
