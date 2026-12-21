@@ -19,7 +19,7 @@ Ficha técnica:
 
 | Família | Arquivos | Clima | Instrumentos | Combina com | Usada em |
 |---|---|---|---|---|---|
-| Noir jazz de tensão | `noir-jazz-tensao-A/B/C` | Suspense esfumaçado, aposta alta, cresce devagar | Trompete com surdina, vassourinha, contrabaixo, piano grave | Gancho de mistério, jogo, golpe, crime, "você está numa mesa com…" | Vídeo 5 v2: A, no gancho (0 a 11,8 s), cortada seco no empurrão das fichas |
+| Noir jazz de tensão | `noir-jazz-tensao-A/B/C` | Suspense esfumaçado, aposta alta, cresce devagar | Trompete com surdina, vassourinha, contrabaixo, piano grave | Gancho de mistério, jogo, golpe, crime | Vídeo 5 v2–v3: A, no gancho (trocada na v4: o André achou pouco propícia) |
 | Orquestra de desenho anos 30 | `orquestra-desenho-anos-30-A/B/C` | Encantado e brincalhão, com um fundo de nervoso | Cordas em pizzicato, celesta, clarinete, som de gravação antiga | Animação clássica, Hollywood antiga, conto de fadas, aposta ingênua | Vídeo 5 v2: A, na virada do Disney |
 | Superação anos 70 (fanfarra) | `superacao-anos-70-fanfarra-A/B/C` | Garra de azarão, sobe até o triunfo | Caixa, baixo funk, metais em fanfarra, som analógico | Volta por cima, esporte, "ninguém acreditou", virada heroica | Vídeo 5 v2: A, na virada do Stallone |
 | Épico orquestral trágico | `epico-orquestral-tragico-A/B/C` | Grandioso e ambicioso, depois desaba em tragédia | Cordas graves, tímpanos, coro sem palavras | Megaprojeto, ambição, ruína, fracasso de bilheteria, império que cai | Vídeo 5 v2: A, na virada do Coppola |
@@ -33,6 +33,12 @@ As opções B e C de todas as famílias ainda não foram usadas: prioridade nos 
 |---|---|---|
 | `alegre - Sunny Day Instrumental` | Alegre e solar | Vídeo 4 (O Iluminado, a partir de 0:43) |
 | `comedia - Bag Of Tricks` | Comédia, travessura | Vídeo 4 (Ferris, a partir de 0:08) |
+
+## Síntese própria (`tools/videos/assets/musicas/sintese/`)
+
+| Arquivo | Clima | Usada em |
+|---|---|---|
+| `tango-sombrio` (9 s, `video5/opcoes5.py`) | Duelo dramático, tensão de aposta | Vídeo 5 v4: gancho (escolhida pelo André), cortada seco no empurrão das fichas |
 
 ## Identidade
 
