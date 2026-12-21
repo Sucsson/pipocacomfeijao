@@ -82,25 +82,12 @@ add(out, fichas(), E['push'] + .05, 0.7)
 add(out, zumbido(E['cine'] - E['sem']), E['sem'], .45)
 add(out, picote(), E['cine'], .9)
 # as três mãos: o ano conta e a ficha cai na mesa
-for r0, rch in ((0.0, 2.82), (39.82, 42.98), (76.40, 79.90)):
-    contagem(R(r0) + .1, R(r0) + .8, 9); add(out, ficha_cai(), R(rch) + .38)
-# Disney
-contagem(R(7.4), R(10.0), 14)                                  # 8 -> 83 min
-contagem(R(15.2), R(16.4), 6); contagem(R(17.0), R(18.2), 10)  # orçamento
-add(out, carimbo(), R(19.44), .35); add(out, carimbo(), R(20.96), .35)  # as duas casas hipotecadas
-# Stallone
-contagem(R(44.18), R(44.88), 8)                                # US$ 106
-for f_ in (50.9, 51.25, 51.6, 52.0): add(out, tick(), R(f_))   # dias do calendário
-add(out, carimbo(), R(54.9), .35)                                   # a estrela do astro
-contagem(R(57.6), R(59.2), 12)                                 # a oferta
-add(out, rasgo(), R(60.58)); add(out, ficha_cai(), R(61.5) + .38, .8)          # a ficha SI MESMO assentando (mesmo som das mãos)
-add(out, claquete(), R(64.72))
-contagem(R(67.74), R(68.64), 14)                               # 28 dias
-# Coppola
-contagem(R(82.6), R(84.0), 10)                                 # 1977 -> 2024
-add(out, carimbo(), R(85.3), .4)                                # os estúdios dizendo não (um carimbo só)
-contagem(R(89.34), R(90.74), 12)                               # US$ 120 milhões
-contagem(R(97.3), R(98.1), 6)                                  # 14 milhões
+for r0, rch in ((0.0, 2.82), (39.82, 42.98), (76.40, 79.90)):      # cada abertura: o ano conta e a ficha cai
+    contagem(R(r0) + .1, R(r0) + .9, 9); add(out, ficha_cai(), R(rch) + .7)
+# Stallone: o cheque rasgado e a ficha SI MESMO caindo sobre ele (mesmo som das fichas)
+add(out, rasgo(), R(60.58)); add(out, ficha_cai(), R(61.5) + .7, .8)
+# Coppola: os anos tentando (etiqueta 1977 – 2024)
+contagem(R(82.6), R(84.0), 10)
 add(out, lascas(), R(108.9))
 # tela final
 add(out, rd('/home/claude/pipocacomfeijao/tools/videos/assets/tela_final_clique_audio.flac'), E['end_n'], 1.0)

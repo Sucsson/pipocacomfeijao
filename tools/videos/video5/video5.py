@@ -324,7 +324,7 @@ def tela_cine(t, t0):
     hop = abs(math.sin(ang)) * 26 * (1 - eo(tl / 2.4))
     r = 170; cx, cy = 640, 330 - hop
     sh_w = int(r * (0.55 + 0.45 * w)); d.ellipse((cx - sh_w, 615, cx + sh_w, 645), fill=(0, 0, 0, 55))
-    c = Image.new('RGBA', (2 * r + 20, 2 * r + 20), (0, 0, 0, 0)); ficha(ImageDraw.Draw(c), r + 10, r + 10, r, FCOL[kind], 1.0, kind, 0)
+    c = Image.new('RGBA', (2 * r + 20, 2 * r + 20), (0, 0, 0, 0)); chip(c, r + 10, r + 10, r, kind)
     cw = max(6, int(c.width * w))
     if w < 0.18:     # de lado: a borda da ficha
         d.rounded_rectangle((cx - 10, cy - r, cx + 10, cy + r), radius=8, fill=FCOL[kind] + (255,))
@@ -746,7 +746,7 @@ def cena_perg(t, t0):
             sc = (0.8 + 0.2 * a) * (1 + 0.025 * a * math.sin((t - tb) * 3 + j * 2.1)); bw, bh = int(600 * sc), int(112 * sc); cx = 540; cy = 860 + j * 142
             bg = {'si': (178, 30, 36), 'fortuna': (243, 236, 226), 'ideia': GOLD}[kind]; fg = (255, 245, 235) if kind == 'si' else INK
             d.rounded_rectangle((cx - bw // 2, cy - bh // 2, cx + bw // 2, cy + bh // 2), radius=bh // 2, fill=bg + (255,))
-            ficha(d, cx - bw // 2 + bh // 2 + 4, cy, bh * .42, FCOL[kind], 1, kind, 0)
+            chip(im, cx - bw // 2 + bh // 2 + 4, cy, bh * .46, kind)
             ctext(d, cy - int(38 * sc), txt, font(BAR, int(66 * sc)), fg + (255,), cx + 30)
         if t > tb + 0.6: ctext(d, 1290, "responde aqui nos comentários ↓", font(INTR, 34), (200, 190, 175, 255))
     return pil(fr, dr)
@@ -769,34 +769,24 @@ CBR = 'Imagens: Branca de Neve e os Sete Anões · Disney (dublagem de 1938)'
 CRK = 'Imagens: Rocky · United Artists'; CMG = 'Imagens: trailer oficial de Megalópolis · Lionsgate'
 add(0, 'tri')      # abertura: tela dividida com os três em silhueta; cada um acende no próprio nome
 add(T_CINE, 'cine')
-# Disney
-add(R(0.0), 'anim', fn=anim_mao('1937', 'ideia', R(0.0), R(2.82)))
-add(R(3.86), 'anim', fn=anim_hora)
-add(R(10.84), 'anim', fn=anim_jornal)
-add(R(14.40), 'anim', fn=anim_orcamento)
-add(R(19.24), 'anim', fn=anim_casas)
-add(R(24.28), 'anim', fn=anim_sala)
-add(R(29.88), 'anim', fn=anim_chapeu)
+import arte5; arte5.instala(globals())      # cenas de arte (redesenho de 21/12: nada literal; direção de arte por história)
+# Disney (1937: art déco, lápis e papel)
+add(R(0.0), 'arte', fn=abre_parte('estudio', 'ideia', 1900, 1937, R(0.0), R(2.82)))
+add(R(3.86), 'arte', fn=cena_desenho)        # o castelo a lápis, os jornais, o nanquim, as casas que viram a luz do projetor
+add(R(24.28), 'arte', fn=cena_banqueiro)     # subjetivo: a cor do filme nas lentes até o "sim"
 add(R(34.32), 'clip', clip='branca', ini=1.0, fx=.5, fy=.5, cred=CBR)
-# Stallone
-add(R(39.82), 'anim', fn=anim_mao('1976', 'si', R(39.82), R(42.98)))
-add(R(43.94), 'anim', fn=anim_106)
-add(R(46.24), 'anim', fn=anim_cachorro)
-add(R(50.18), 'anim', fn=anim_dias)
-add(R(52.86), 'anim', fn=anim_astro)
-add(R(56.22), 'anim', fn=anim_cheque)
-add(R(64.46), 'anim', fn=anim_filmagem)
+# Stallone (1976: grão dos anos 70, Filadélfia)
+add(R(39.82), 'arte', fn=abre_parte('escadaria', 'si', 1937, 1976, R(39.82), R(42.98)))
+add(R(43.94), 'arte', fn=cena_quarto)        # o quartinho: o cachorro some e fica a coleira; dias e noites; folhas no chão
+add(R(52.86), 'arte', fn=cena_palco)         # o holofote procura um astro; o cheque rasgado; a luz volta para ele
+add(R(64.46), 'clip', clip='r_run', ini=0.5, fx=.55, fy=.5, cred=CRK)   # o treino real do Rocky ao amanhecer, emendando nos braços erguidos
 add(R(69.68), 'clip', clip='r_arms', ini=4.0, fx=.45, fy=.45, cred=CRK)
 add(R(72.98), 'clip', clip='r_dog', ini=7.6, fx=.55, fy=.55, cred=CRK)
-# Coppola
-add(R(76.40), 'anim', fn=anim_mao('2024', 'fortuna', R(76.40), R(79.90)))
+# Coppola (2024: mármore e ouro)
+add(R(76.40), 'arte', fn=abre_parte('cidade', 'fortuna', 1976, 2024, R(76.40), R(79.90)))
 add(R(80.96), 'clip', clip='m_city', ini=1.0, rate=.45, fx=.5, cred=CMG, anos=True)
-add(R(85.12), 'anim', fn=anim_estudios)
-add(R(86.68), 'anim', fn=anim_vinho)
-add(R(89.10), 'anim', fn=anim_120)
-add(R(92.82), 'anim', fn=anim_allin)
-add(R(96.10), 'anim', fn=anim_bilheteria)
-add(R(99.92), 'anim', fn=anim_placar)
+add(R(85.12), 'arte', fn=cena_diretoria)     # a luz se apaga sobre a maquete
+add(R(86.68), 'arte', fn=cena_vinho)         # o vinho vira moedas, as moedas erguem a cidade, a cidade vira pó; o placar
 add(R(103.06), 'milionario')
 add(R(111.62), 'card')
 add(R(121.62), 'perg')
@@ -821,6 +811,8 @@ def cena(j, t):
         if kw.get('anos'):     # há quanto tempo o Coppola tenta: 1977 -> 2024
             u = sm((t - R(82.6)) / 1.4); yy = int(round(lerp(1977, 2024, u)))
             if t > R(82.4): fr = pill(fr, 540, 250, f'1977  –  {yy}', a=eo((t - R(82.4)) / 0.3), size=40)
+    elif kind == 'arte':
+        fr = kw['fn'](t)
     elif kind == 'anim':
         fr = tela_anim(kw['fn'], t)
     if kw.get('cred'): fr = credito(fr, kw['cred'])
