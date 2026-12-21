@@ -3,8 +3,8 @@
 import sys, subprocess, numpy as np, soundfile as sf
 from scipy.signal import butter, sosfilt
 SR = 48000; R0 = 12.9; FIM = 157.82
-VIR = [0, 12.9, 34.8, 60.43, 86.93, 97.28, 128.72, 142.02, FIM]   # tempos depois da emenda (Agente 09, P2)
-ALVO = [-19, -19, -19, -19, -17, -19, -18.5, -17]   # síntese e final sobem um pouco
+VIR = [0, 12.9, 34.8, 60.43, 86.93, 97.70, 128.72, 142.02, FIM]   # tempos depois da emenda (Agente 09, P2)
+ALVO = [-19, -19, -22, -19, -19, -22, -21, -19]   # síntese volta a −19 (C2); À Procura, Tokyo e reflexão −3 dB (C3)   # síntese e final sobem um pouco
 M = '/home/claude/v6/'
 def carrega(p):
     raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', p, '-ac', '1', '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True).stdout
@@ -29,8 +29,23 @@ def main(trilha, dst):
         x = fala[j]; s = x + (s - x) * (a_at ** 48 if x > s else a_rel ** 48); duck[j:j + 48] = s
     dg = 10 ** (-11 * duck / 20)                                                   # ducking −11 dB (P1)
     mu = mu * (gain * dg)[:, None]
-    banda = sosfilt(butter(2, [1000, 4000], 'bandpass', fs=SR, output='sos'), mu, axis=0)   # −5 dB extra em 1–4 kHz sob a voz (P1)
-    mu = mu - banda * (1 - 10 ** (-5 / 20)) * duck[:, None]
+    # ganho de banda real de −6 dB em 1–4 kHz acionado pela voz (C3), por STFT
+    from scipy.signal import stft, istft
+    nper = 2048; f_, t_, Z = stft(mu.T, SR, nperseg=nper)
+    db = np.interp(t_, np.arange(N) / SR, duck)
+    sel = (f_ >= 1000) & (f_ <= 4000)
+    Z[:, sel, :] *= (10 ** (-6 * db / 20))[None, None, :]
+    mu = istft(Z, SR, nperseg=nper)[1].T[:N]
+    sfx_p = M + 'sfx6.wav'                       # efeitos por função (C5), já no nível certo
+    import os
+    if os.path.exists(sfx_p):
+        fx, _ = sf.read(sfx_p); fx = fx[:N]; mu[:len(fx)] += fx
+    # garantia da meta (C3): voz ≥ 10 dB acima da trilha em 1–4 kHz em toda virada; corrige com a régua comum
+    sys.path.insert(0, '/home/claude/pipocacomfeijao/tools/videos/lib'); from medir_mix import banda
+    corr = np.ones(N)
+    for a, b, d, pct, sobe in banda(voz, mu.mean(1), SR, VIR[:-1], FIM):
+        if d == d and d < 11.5: corr[int(a * SR):int(b * SR)] = 10 ** (-(11.5 - d) / 20)
+    w = int(0.8 * SR); corr = np.convolve(corr, np.ones(w) / w, 'same'); mu *= corr[:, None]
     fo = np.clip((FIM - 0.02 - np.arange(N) / SR) / 1.0, 0, 1); mu *= fo[:, None]   # fecho com fade de 1 s (P3)
     mix = mu + voz[:, None]
     cl, sr2 = sf.read('/home/claude/pipocacomfeijao/tools/videos/assets/tela_final_clique_audio.flac')   # clique da tela final
@@ -39,10 +54,15 @@ def main(trilha, dst):
     tmp = dst + '.raw.wav'; sf.write(tmp, mix.astype(np.float32), SR)
     # loudnorm em 2 passadas (linear) + limitador
     import json, re
-    r = subprocess.run(['ffmpeg', '-hide_banner', '-i', tmp, '-af', 'loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json', '-f', 'null', '-'], capture_output=True, text=True).stderr
+    pre = 'alimiter=limit=0.59:level=false:attack=2:release=60'   # pré-limite a −4,6 dBTP para a 2ª passada ficar linear (C4)
+    r = subprocess.run(['ffmpeg', '-hide_banner', '-i', tmp, '-af', pre + ',loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json', '-f', 'null', '-'], capture_output=True, text=True).stderr
     j = json.loads(r[r.rindex('{'):r.rindex('}') + 1])
-    af = (f"loudnorm=I=-14:TP=-1.5:LRA=11:measured_I={j['input_i']}:measured_TP={j['input_tp']}:measured_LRA={j['input_lra']}:"
+    af = (pre + f",loudnorm=I=-14:TP=-1.5:LRA=11:measured_I={j['input_i']}:measured_TP={j['input_tp']}:measured_LRA={j['input_lra']}:"
           f"measured_thresh={j['input_thresh']}:offset={j['target_offset']}:linear=true,alimiter=limit=0.82:level=false")
+    r2 = subprocess.run(['ffmpeg', '-hide_banner', '-y', '-i', tmp, '-af', af.replace(',alimiter=limit=0.82:level=false', '') + ':print_format=json', '-f', 'null', '-'], capture_output=True, text=True).stderr
+    mt = re.search(r'"normalization_type"\s*:\s*"(\w+)"', r2); print('normalization_type:', mt.group(1) if mt else '?')
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', tmp, '-af', af, '-ar', str(SR), dst], check=True)
+    # faixas separadas para a régua comum (S10)
+    sf.write(dst.replace('.wav', '_voz.wav'), voz.astype(np.float32), SR); sf.write(dst.replace('.wav', '_trilha.wav'), mu.astype(np.float32), SR)
 if __name__ == '__main__':
     main(sys.argv[1], sys.argv[2])

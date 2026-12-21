@@ -57,7 +57,7 @@ Não é regra fixa: o agente mede e ajusta por vídeo.
 | Loudness integrado | −14 LUFS (Instagram) | `ffmpeg -af ebur128` |
 | True peak | ≤ −1,5 dBTP | `ebur128=peak=true` |
 | Taxa / canais | 48 kHz, estéreo, AAC 192 kbps | `ffprobe` |
-| Trilha sob a voz | 15–20 dB abaixo da voz em RMS; ducking de 6–10 dB com ataque ~80 ms e retorno ~0,5–0,8 s | RMS da trilha nos trechos de fala × nas pausas |
+| Trilha sob a voz | **meta em decisão do André (P13)**: hoje garantido ≥ 10 dB de vantagem da voz em 1–4 kHz em toda virada (`mix6.py` corrige por virada); a referência de 15–20 dB nunca foi atingida; ducking de 6–10 dB com ataque ~80 ms e retorno ~0,5–0,8 s | RMS da trilha nos trechos de fala × nas pausas |
 | Mascaramento | trilha não deve ter mais energia que a voz entre 1–4 kHz nos trechos de fala | razão de energia por banda (STFT) |
 | Vácuo | nenhum trecho < −45 dBFS por mais de 0,4 s | janela de RMS |
 | Transições | fusão de 0,6–1 s entre trilhas; emendas de voz com fusão de 10–20 ms | espectrograma na emenda |
@@ -91,6 +91,11 @@ Encantamento, curiosidade, conexão humana, surpresa, reflexão, sensibilidade c
 | Música leve em história insana | abertura do vídeo 1 | escolher pela emoção do trecho, não pelo gosto geral |
 | Música comercial reconhecível | regra geral | só síntese própria ou Meta Sound Collection |
 | Eleven Music gerado sem OK | 20/12, 2.250 créditos | créditos só para narração; faixas guardadas no banco |
+| Trilha fora de sincronia depois de emenda na narração | vídeo 6 (0,4 s) | refazer os tempos das viradas com o mesmo mapa de tempo do vídeo |
+| `loudnorm linear=true` cai em modo dinâmico | vídeo 6 | pré-limitar o mix cru (~−4,6 dBTP) antes das 2 passadas e conferir `normalization_type: linear` no JSON |
+| Corte de banda por subtração de passa-banda rende só ~−2,3 dB | vídeo 6 | usar ganho de banda real por STFT acionado pela voz |
+| Arpejo/elemento melódico em cima da fala | vídeo 6, fecho | posicionar notas nas pausas da narração |
+| Vídeo sem nenhum efeito | vídeo 6 v1 | efeitos por função dosados (rachadura, MiniDV, lápis, chuva) |
 
 ## 10. Histórico de produções e aprendizados
 Registrar aqui, por vídeo, a decisão sonora e o que se aprendeu. Preferência pontual não vira regra universal: marcar "regra do André" só quando ele disser que é para sempre.
