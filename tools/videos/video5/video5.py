@@ -35,10 +35,10 @@ def money(v): return f'{int(round(v)):,}'.replace(',', '.')
 
 # ---------------- tempos da narração ----------------
 GW = json.load(open(V5 + 'narr/gancho_words.json')); RW = json.load(open(V5 + 'narr/resto_words.json'))
-T_G = 2.5                     # o gancho começa depois do gatilho sem narração
+T_G = 0.6                     # a voz entra logo: os três em silhueta já estão na tela
 def G(g): return T_G + g
 T_CINE = G(13.30)             # "Vem comigo" já sobre a sala de cinema
-T_R = 19.0                    # começo do "resto" ("O ano é 1937")
+T_R = 17.1                    # começo do "resto" ("O ano é 1937")
 def R(r): return T_R + r
 
 # ---------------- legendas ----------------
@@ -249,22 +249,43 @@ def retrato_cheio(nome, t, t0):
     z = 1.06 - 0.05 * min(1, (t - t0) / 1.2)
     return cheia(cover(RET[nome], W, FH, .5, .38, z))
 TRI = ('disney', 'stallone', 'coppola')
+_SIL = {}
+def silhueta(n, sw, sh_):
+    """o retrato no escuro: só o contorno pega uma luz quente de contraluz"""
+    if n not in _SIL:
+        img = cover(RET[n], sw, sh_, .5, .42, 1.0)
+        g = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
+        ed = cv2.Canny(cv2.GaussianBlur(g, (0, 0), 2.2), 40, 110).astype(np.float32) / 255
+        ed = cv2.GaussianBlur(ed, (0, 0), 2.5) * 2.2 + cv2.GaussianBlur(ed, (0, 0), 9) * 1.6
+        yy = np.linspace(1, 0.35, sh_, dtype=np.float32)[:, None]       # a luz vem de cima (o lustre)
+        rim = np.clip(ed * yy, 0, 1)[..., None] * np.array([60, 170, 250], np.float32)
+        base = img.astype(np.float32) * 0.07
+        _SIL[n] = (np.clip(base + rim, 0, 255).astype(np.uint8), img)
+    return _SIL[n]
+T_NOME = {'disney': T_DIS, 'stallone': T_STA, 'coppola': T_COP}
 def triptico(t):
-    """os três lado a lado; as fichas vão para o meio da mesa; o lustre pisca"""
+    """tela dividida: os três entram em silhueta, cada um acende no próprio nome; depois as fichas vão para o meio e o lustre pisca"""
     fr = np.empty((H, W, 3), np.uint8); fr[:] = (10, 8, 9)
     sw, sh_, y0 = 352, 1250, 200
     for k, n in enumerate(TRI):
-        u = eo((t - T_TRI - 0.08 * k) / 0.4)
+        u = eo((t - 0.05 - 0.12 * k) / 0.5)
         if u <= 0: continue
-        img = cover(RET[n], sw, sh_, .5, .42, 1.0)
+        sil, img = silhueta(n, sw, sh_)
+        acc = eo((t - T_NOME[n] + 0.04) / 0.35)                      # acende no nome
+        flash = max(0, 1 - abs(t - T_NOME[n] - 0.12) / 0.18) * 0.25 if t > T_NOME[n] - 0.06 else 0
+        pan = cv2.addWeighted(sil, 1 - acc, img, acc, 0) if acc > 0 else sil.copy()
+        if flash > 0: pan = cv2.addWeighted(pan, 1, np.full_like(pan, 255), flash, 0)
+        if t < T_NOME[n]:                                            # respiração leve da luz no escuro
+            pan = escurece(pan, 0.15 * (0.5 + 0.5 * math.sin(t * 2.2 + k * 1.3)))
         fl = 1.0
         if t > T_SEM:     # o lustre falha: cada retrato apaga e volta num ritmo diferente
             ph = (t - T_SEM) * (7 + 3 * k) + k * 1.7
             fl = 0.35 + 0.65 * (0.5 + 0.5 * math.copysign(1, math.sin(ph)) * (abs(math.sin(ph * 2.3)) > .25))
-        img = escurece(img, 1 - fl)
+        pan = escurece(pan, 1 - fl)
+        z = 1.0 + 0.04 * sm((t - T_NOME[n]) / 3.0)                  # aproxima devagar depois de acender
+        if z > 1.0: pan = cover(pan, sw, sh_, .5, .45, z)
         x = k * (sw + 12); yy = int(y0 - 60 * (1 - u))
-        a = u
-        fr[yy:yy + sh_, x:x + sw] = (img.astype(np.float32) * a + fr[yy:yy + sh_, x:x + sw].astype(np.float32) * (1 - a)).astype(np.uint8)
+        fr[yy:yy + sh_, x:x + sw] = (pan.astype(np.float32) * u + fr[yy:yy + sh_, x:x + sw].astype(np.float32) * (1 - u)).astype(np.uint8)
     def dr(d, im):
         # pilhas de fichas empurradas para o centro
         v = (t - T_PUSH) / 0.5
@@ -722,9 +743,7 @@ S = []
 def add(t0, kind, **kw): S.append((t0, kind, kw))
 CBR = 'Imagens: Branca de Neve e os Sete Anões · Disney (dublagem de 1938)'
 CRK = 'Imagens: Rocky · United Artists'; CMG = 'Imagens: trailer oficial de Megalópolis · Lionsgate'
-add(0, 'mesa')
-add(T_DIS, 'ret', nome='disney'); add(T_STA, 'ret', nome='stallone'); add(T_COP, 'ret', nome='coppola')
-add(T_TRI, 'tri')
+add(0, 'tri')      # abertura: tela dividida com os três em silhueta; cada um acende no próprio nome
 add(T_CINE, 'cine')
 # Disney
 add(R(0.0), 'anim', fn=anim_mao('1937', 'ideia', R(0.0), R(2.82)))
