@@ -33,7 +33,7 @@ Cada item recebe: OK, FALHA (com o tempo exato, ex.: `01:23.4`) ou N/A. Uma FALH
 - [ ] Card do acervo no padrão escuro do vídeo 2.
 - [ ] Pergunta final com fundo de cinema desfocado; tela final com o clique em "DESCUBRA SUA PRÓXIMA HISTÓRIA".
 - [ ] Nada de nudez (recorte do peito para cima).
-- [ ] Nenhuma interface de player nos trechos gravados de tela (▶, barra de progresso, miniatura de busca, título do vídeo de origem, marca d'água do canal). Varrer cada trecho a 4–5 quadros por segundo (Agente 10, 21/12).
+- [ ] Nenhuma interface de player nos trechos gravados de tela (▶, barra de progresso, miniatura de busca, título do vídeo de origem, marca d'água do canal). Varrer cada trecho a 4–5 quadros por segundo **e** buscar automaticamente o elemento no quadro inteiro (Agente 10, 21/12). Gravação de tela costuma começar **pausada** (imagem parada com ▶): descartar esse começo inteiro, nunca cobrir segurando quadros (gera engasgo).
 
 ## D. Som
 - [ ] Nenhum vácuo sonoro: a trilha muda de intensidade (baixa sob a voz, cresce nas pausas, imagens sem fala e viradas) e troca por fusão; corte seco só como acento, com algo segurando o ambiente logo depois.
