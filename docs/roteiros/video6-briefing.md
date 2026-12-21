@@ -59,5 +59,9 @@ Metáfora que costura o vídeo: **o pai como pilar da casa**. Abre com o pilar f
 
 ## 4. Material
 - 8 ilustrações no ChatGPT (bloco único enviado ao André).
-- Trechos de tela (André grava, 5–10 s cada): Aftersun (dança/resort e filmadora), À Procura da Felicidade (abrigo ou banheiro do metrô, correria), A Vida é Bela (chegada ao campo, regras do jogo), Tokyo Sonata (banco da praça/fila da sopa de terno, jantar em família).
+- Trechos de tela (André grava, 5–10 s cada, sem o som do clipe):
+  - Aftersun, sequência da dança: https://www.youtube.com/watch?v=0lFvW-PFrCw
+  - À Procura da Felicidade, banheiro do metrô: https://www.youtube.com/results?search_query=pursuit+of+happyness+bathroom+scene
+  - A Vida é Bela, tradução das regras: https://www.youtube.com/results?search_query=life+is+beautiful+translation+scene
+  - Tokyo Sonata, trailer: https://www.dailymotion.com/video/x8hkuvk (e https://www.youtube.com/results?search_query=tokyo+sonata+trailer)
 - Fatos checados: ver resumo do roteiro (Aftersun: depressão escondida do pai; À Procura: despejo e abrigos; A Vida é Bela: jogo no campo; Tokyo Sonata: Prêmio do Júri Un Certain Regard 2008, família que também esconde).

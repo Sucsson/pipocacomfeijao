@@ -38,7 +38,7 @@ Conferir antes de aprovar: cada cena acompanha a frase? Nenhuma repete? Prende o
 
 ## 4. Pedidos de material
 - **Ilustrações (ChatGPT Go):** quantas, quais (usar `modelo-imagem-chatgpt.md`).
-- **Trechos de tela para o André gravar:** links e minutos exatos.
+- **Trechos de tela para o André gravar:** sempre com o link direto de cada trecho (clipe ou busca já apontada para a cena) e o minuto quando houver. Nunca pedir só pela descrição.
 - **Fatos a checar:** cada número/data com a fonte.
 
 ## 5. Créditos ElevenLabs previstos
