@@ -2,6 +2,7 @@
 
 O André não deveria ter de repetir nada disto. Vale para todo vídeo novo, desde o briefing.
 
+0. **Roteiro começa pelo ponto de vista** (André, 21/12/2026): antes de desenvolver, escolher uma perspectiva interessante sobre o tema (não o tema em si) e dizê-la em uma frase; a abertura sempre fala com o espectador. Detalhes em `docs/videos-instagram.md`.
 1. **Cada vídeo tem a sua história e a sua estética.** Antes de qualquer cena, definir a direção de arte: época, paleta, texturas, luz, referências e emblemas de cada história do vídeo (ex.: 1937 = art déco e desenho a lápis; 1976 = grão dos anos 70 e Filadélfia; 2024 = mármore e cidade dourada). Essa direção vai no briefing e é aprovada antes da narração.
 2. **Animação nunca é literal.** Não se desenha o que a frase diz nem se repete em tela o valor falado. Cada cena nasce de uma ideia (metáfora, ponto de vista subjetivo, referência ao universo da história) que acrescenta sentido ao que se ouve.
 3. **O conteúdo tem o nível da capa.** Nada de formas genéricas, ícones soltos ou fundos lisos repetidos. Cada cena tem composição, profundidade, textura e luz.
