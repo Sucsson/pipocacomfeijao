@@ -69,6 +69,10 @@ O André vai continuar o vídeo 4 numa conversa nova (lá o Pexels/Pixabay deve 
 - **Geração pelo conector "Elevenlabs MCP"** (desde 19/12/2026): voz `OnbWuebEBkyajRrZM9LQ`, modelo `eleven_v4`, `language_code` pt-BR, `voice_settings` {stability, similarity 0.75}, 1 gravação por vez. Com a promoção do MCP (até 31/12/2026) sai ~0,5 crédito por caractere (~1.080 créditos por vídeo de 400 palavras).
 - Esticar a voz na edição (rubberband) soa "muito esquisito": se uma frase sair atropelada, **regravar só a frase** e encaixar no silêncio antes e depois.
 
+## Animações: ideia, nunca literalidade
+
+**Regra principal das animações (21/12/2026, vale para todas as edições):** a animação nunca ilustra literalmente o que a narração diz (chapéu cheio de dinheiro em "chapéu cheio de dinheiro", barras de valor em cima do valor falado, portas com X em "nenhum estúdio quis"). Cada cena nasce de uma **ideia**: metáfora, ponto de vista subjetivo ou referência ao universo da história, que acrescenta sentido ao que se ouve. O conteúdo do vídeo tem o mesmo nível de design da capa: arte com direção (época, textura, luz, profundidade), nunca formas genéricas. Cada história tem identidade visual própria (ex.: 1937 = art déco e desenho a lápis; 1976 = grão dos anos 70 e Filadélfia; 2024 = mármore e cidade dourada), inclusive nas aberturas de cada parte (a ficha de cada um traz um emblema da história, como as luvas de boxe se tocando no Stallone). Uma metáfora boa segue até o fim da ideia (continuidade), em vez de ser cortada por uma animação redundante. Fundos repetidos entre cenas (como o feltro verde) cansam: variar. O André pode gerar imagens no ChatGPT para as cenas que pedem ilustração.
+
 ## As 3 perguntas de cada cena
 1. A cena acompanha a frase que está sendo narrada?
 2. É nova (nenhuma imagem ou trecho repetido no vídeo)?

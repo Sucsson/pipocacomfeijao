@@ -21,8 +21,10 @@ Copiar para `docs/roteiros/videoN-briefing.md` e preencher. O André aprova; só
 ## 3. Lista de cenas
 Uma linha por frase da narração. Tipo: ANIMAÇÃO (Remotion ou compositor), ILUSTRAÇÃO (ChatGPT, com movimento de câmera), TRECHO (gravado de tela, com crédito), CARD, PERGUNTA.
 
-| Frase da narração | Tipo | O que aparece | Movimento | Som (por função) |
-|---|---|---|---|---|
+Regra: a coluna "Ideia da cena" vem antes de "O que aparece". Se o que aparece é o que a frase diz, a cena está errada.
+
+| Frase da narração | Ideia da cena (metáfora / ponto de vista) | Tipo | O que aparece | Movimento | Som (por função) |
+|---|---|---|---|---|---|
 | | | | | |
 
 Conferir antes de aprovar: cada cena acompanha a frase? Nenhuma repete? Prende o olho? Nada aparece, some e volta?

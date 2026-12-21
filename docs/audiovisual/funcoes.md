@@ -26,6 +26,7 @@ Fluxo: pauta → briefing aprovado → narração e imagens → montagem e trilh
 - Erros frequentes: imagem genérica; etiqueta que repete a narração.
 
 ## 3. Motion design e animação (técnico)
+- **Primeiro a ideia, depois o desenho:** nunca ilustrar literalmente a frase nem repetir valores falados. Metáfora, ponto de vista subjetivo ou referência da história; design no nível da capa, com identidade de época por história. Ver a regra em `docs/videos-instagram.md`.
 - Animação explicativa sempre que houver pergunta, linha do tempo, valor ou contagem.
 - Duas ferramentas: o compositor Python (`tools/videos/lib`) para cenas simples e o **Remotion** (`tools/videos/remotion`) para animações ricas: molas (`spring`), curvas (`Easing`), contagem, camadas com profundidade, partículas.
 - Princípios: entrar com mola ou curva, nunca "aparecer"; algo sempre se mexendo (partículas, zoom lento, brilho); um foco por vez; conteúdo acima da faixa da legenda (y < 1250).
