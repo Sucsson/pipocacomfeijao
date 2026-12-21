@@ -37,7 +37,7 @@ Fluxo: pauta → briefing aprovado → narração e imagens → montagem e trilh
 ## 4. Som e mixagem (técnico)
 - Trilhas: primeiro o **banco de trilhas** (`banco-trilhas.md`), depois **síntese própria** (scripts `opcoes*.py`) ou a **Meta Sound Collection** (`tools/videos/assets/musicas/`). Eleven Music só com OK explícito do André, porque gasta os créditos da narração (cerca de 150 por opção de 20 s).
 - Sempre 3 opções por virada para o André escolher; descrever o som (gênero, instrumentos, andamento, energia), nunca a cena.
-- Música entra na virada, segura alguns segundos e some; momentos sem música.
+- Dinâmica, nunca vácuo: a trilha baixa sob a voz, cresce nas pausas e viradas e troca por fusão; mapa de intensidade por vídeo (onde sobe, onde desce). Corte seco só como acento.
 - Efeitos por função, da biblioteca `pcf_som.py` (mesmo tique para toda contagem, mesmo carimbo, mesmo baque para elementos equivalentes); sem som em etiqueta.
 - Mixagem com abaixamento sob a voz; −14 LUFS, pico −1,5 dB (`Mix.salvar`).
 
