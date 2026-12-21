@@ -166,7 +166,7 @@ def secao(op, nome, dur):
         c = ch('D3', 'A3', 'D4', 'F#4', 'A4')
         if op == 'C': P.add(0, pad(c, dur, 0.45, att=1.0))
         else: P.add(0, cordas(c, dur, 0.35, att=1.5, bright=2600))
-        for j, n in enumerate(['A4', 'D5', 'F#5', 'A5', 'D6']): P.add(4.4 + j * 0.45, (caixa(m(n), 0.5, 0.45) if op == 'A' else piano(m(n), 0.8, 0.38, 1.0)), 1, 0.3 * (j - 2) / 2)
+        for j, n in enumerate(['A4', 'D5', 'F#5', 'A5', 'D6']): P.add(4.85 + j * 0.1, (caixa(m(n), 0.3, 0.4) if op == 'A' else piano(m(n), 0.3, 0.34, 1.0)), 1, 0.3 * (j - 2) / 2)   # arpejo na pausa 146,45–146,95 (B1)
     return P.y
 
 def proposta(op):

@@ -46,6 +46,16 @@ def main(trilha, dst):
     for a, b, d, pct, sobe in banda(voz, mu.mean(1), SR, VIR[:-1], FIM):
         if d == d and d < 11.5: corr[int(a * SR):int(b * SR)] = 10 ** (-(11.5 - d) / 20)
     w = int(0.8 * SR); corr = np.convolve(corr, np.ones(w) / w, 'same'); mu *= corr[:, None]
+    # correção local: em qualquer trecho de fala em que a trilha chegue a menos de 9 dB da voz em 1–4 kHz, baixa só ali
+    from scipy.signal import stft as _st
+    f_, t_, V = _st(voz, SR, nperseg=2048); _, _, T = _st(mu.mean(1), SR, nperseg=2048); sb = (f_ >= 1000) & (f_ <= 4000)
+    ev = 10 * np.log10((np.abs(V[sb]) ** 2).sum(0) + 1e-14); et = 10 * np.log10((np.abs(T[sb]) ** 2).sum(0) + 1e-14)
+    full = 10 * np.log10((np.abs(V) ** 2).sum(0) + 1e-14); fala = full > full.max() - 35
+    k = max(1, int(1.0 / (t_[1] - t_[0])))
+    dif = np.convolve(np.where(fala, ev - et, 0), np.ones(k), 'same') / np.maximum(np.convolve(fala.astype(float), np.ones(k), 'same'), 1)
+    red = np.where(np.convolve(fala.astype(float), np.ones(k), 'same') > k / 4, np.minimum(0, dif - 9), 0)
+    loc = 10 ** (np.interp(np.arange(N) / SR, t_, red) / 20)
+    w = int(0.4 * SR); loc = np.convolve(loc, np.ones(w) / w, 'same'); mu *= loc[:, None]
     fo = np.clip((FIM - 0.02 - np.arange(N) / SR) / 1.0, 0, 1); mu *= fo[:, None]   # fecho com fade de 1 s (P3)
     mix = mu + voz[:, None]
     cl, sr2 = sf.read('/home/claude/pipocacomfeijao/tools/videos/assets/tela_final_clique_audio.flac')   # clique da tela final

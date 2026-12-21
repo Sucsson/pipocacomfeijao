@@ -26,11 +26,21 @@ def banda(voz, tri, sr, viradas, fim):
     full = 10 * np.log10((np.abs(V) ** 2).sum(0) + 1e-14); fala = full > full.max() - 35
     tr_all = 10 * np.log10((np.abs(T) ** 2).sum(0) + 1e-14)
     lin = []
+    global PIOR; PIOR = []
     vs = list(viradas) + [fim]
     for a, b in zip(vs, vs[1:]):
         m = (t >= a) & (t < b); mf = m & fala; mp = m & ~fala
         d = ev[mf] - et[mf]
         sobe = (np.median(tr_all[mp]) - np.median(tr_all[mf])) if mp.sum() > 3 and mf.sum() > 3 else float('nan')
+        # pior trecho de 2 s (elementos curtos que a mediana esconde)
+        idx = np.where(m)[0]; pior = (float('nan'), a)
+        hop = t[1] - t[0]; k = max(1, int(2 / hop))
+        for j in range(idx[0], idx[-1] - k + 1, max(1, k // 4)):
+            mm = fala[j:j + k]
+            if mm.sum() > k // 3:
+                v = float(np.median((ev - et)[j:j + k][mm]))
+                if not (pior[0] == pior[0]) or v < pior[0]: pior = (v, t[j])
+        PIOR.append(pior)
         lin.append((a, b, float(np.median(d)) if len(d) else float('nan'), float((d < 0).mean() * 100) if len(d) else float('nan'), sobe))
     return lin
 if __name__ == '__main__':
@@ -39,5 +49,6 @@ if __name__ == '__main__':
     n = min(len(v), len(tr)); fim = float(sys.argv[5]) if len(sys.argv) > 5 else n / sr
     print(f'Loudness {I} LUFS · true peak {pk} dBTP · LRA {lra} LU · vácuo: {vacuo(y, sr) or "nenhum"}')
     print('virada (s)        voz−trilha 1–4 kHz (mediana dB) · % quadros com trilha acima · trilha sobe nas pausas (dB)')
-    for a, b, d, pct, sobe in banda(v[:n], tr[:n], sr, vir, fim):
-        print(f'{a:6.2f}–{b:6.2f}   {d:6.1f}   {pct:5.1f}%   {sobe:5.1f}')
+    L_ = banda(v[:n], tr[:n], sr, vir, fim)
+    for (a, b, d, pct, sobe), (pv, pt) in zip(L_, PIOR):
+        print(f'{a:6.2f}–{b:6.2f}   {d:6.1f}   {pct:5.1f}%   {sobe:5.1f}   pior 2 s: {pv:5.1f} dB em {pt:6.2f}')

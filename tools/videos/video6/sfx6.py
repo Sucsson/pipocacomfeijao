@@ -34,15 +34,15 @@ for k, t in enumerate(np.linspace(4.7, 7.2, 5)):
 # 2) MiniDV: clique seco do botão + chiado de fita que morre
 t0 = r(18.1); L = int(0.5 * SR); tt = np.arange(L) / SR
 cl = bp(rng.standard_normal(int(0.012 * SR)), 1500, 6000)
-hi = bp(rng.standard_normal(L), 2000, 9000) * np.exp(-tt / 0.12)
-put(t0 - 0.03, norm_rms(cl, -24)); put(t0, norm_rms(hi, -30))
+hi = bp(rng.standard_normal(L), 2000, 9000) * np.exp(-tt / 0.05)
+put(t0 - 0.03, norm_rms(cl, -24)); put(t0, norm_rms(hi, -34))
 
 # 3) lápis de cor: riscos curtos enquanto cada parte do desenho aparece
 a, b = r(60.9), r(66.2); t = a
 while t < b:
     d = rng.uniform(0.18, 0.38); L = int(d * SR); tt = np.arange(L) / SR
-    x = bp(rng.standard_normal(L), 1800, 7000) * (0.6 + 0.4 * np.sin(2 * np.pi * rng.uniform(9, 15) * tt)) * np.sin(np.pi * tt / d) ** 0.6
-    put(t, norm_rms(x, -38), rng.uniform(-0.4, 0.4)); t += d + rng.uniform(0.05, 0.25)
+    x = bp(rng.standard_normal(L), 4000, 9000) * (0.6 + 0.4 * np.sin(2 * np.pi * rng.uniform(9, 15) * tt)) * np.sin(np.pi * tt / d) ** 0.6
+    put(t, norm_rms(x, -42), rng.uniform(-0.4, 0.4)); t += d + rng.uniform(0.05, 0.25)
 
 # 4) chuva fina (piano frio e banco), com entrada e saída suaves
 for a, b in ((r(84.45), r(89.5)), (r(97.8), r(104.95))):
