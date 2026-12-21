@@ -1,0 +1,110 @@
+[
+ {
+  "arquivo": "/home/claude/video5/opcoes/gancho_C_tango_sombrio.wav",
+  "ini": 0.0,
+  "t0": 0.9,
+  "t1": 9.99,
+  "g": 0.62,
+  "fi": 0.6,
+  "fo": 0.04
+ },
+ {
+  "arquivo": "/home/claude/video5/eleven_music/gancho_C.mp3",
+  "ini": 1.0,
+  "t0": 10.29,
+  "t1": 14.5,
+  "g": 0.45,
+  "fi": 0.9,
+  "fo": 0.8
+ },
+ {
+  "arquivo": "/home/claude/video5/eleven_music/stallone_B.mp3",
+  "ini": 0.0,
+  "t0": 13.780000000000001,
+  "t1": 21.700000000000003,
+  "g": 0.5,
+  "fi": 0.25,
+  "fo": 2.2
+ },
+ {
+  "arquivo": "/home/claude/video5/eleven_music/disney_A.mp3",
+  "ini": 0.0,
+  "t0": 19.700000000000003,
+  "t1": 39.5,
+  "g": 0.55,
+  "fi": 1.8,
+  "fo": 2.0
+ },
+ {
+  "arquivo": "/home/claude/video5/eleven_music/disney_B.mp3",
+  "ini": 0.0,
+  "t0": 37.7,
+  "t1": 57.5,
+  "g": 0.55,
+  "fi": 2.0,
+  "fo": 1.6
+ },
+ {
+  "arquivo": "/home/claude/video5/eleven_music/stallone_A.mp3",
+  "ini": 5.0,
+  "t0": 55.5,
+  "t1": 71.7,
+  "g": 0.55,
+  "fi": 0.8,
+  "fo": 2.0
+ },
+ {
+  "arquivo": "/home/claude/video5/eleven_music/stallone_C.mp3",
+  "ini": 0.0,
+  "t0": 69.7,
+  "t1": 89.1,
+  "g": 0.6,
+  "fi": 2.0,
+  "fo": 1.6
+ },
+ {
+  "arquivo": "/home/claude/video5/eleven_music/stallone_A.mp3",
+  "ini": 9.0,
+  "t0": 88.30000000000001,
+  "t1": 94.1,
+  "g": 0.55,
+  "fi": 1.0,
+  "fo": 1.2
+ },
+ {
+  "arquivo": "/home/claude/video5/eleven_music/coppola_A.mp3",
+  "ini": 0.0,
+  "t0": 93.1,
+  "t1": 112.9,
+  "g": 0.55,
+  "fi": 0.8,
+  "fo": 1.8
+ },
+ {
+  "arquivo": "/home/claude/video5/eleven_music/coppola_C.mp3",
+  "ini": 1.5,
+  "t0": 107.1,
+  "t1": 120.69999999999999,
+  "g": 0.55,
+  "fi": 1.5,
+  "fo": 1.4
+ },
+ {
+  "arquivo": "/home/claude/video5/eleven_music/milionario_A.mp3",
+  "ini": 0.0,
+  "t0": 119.69999999999999,
+  "t1": 139.5,
+  "g": 0.55,
+  "fi": 1.2,
+  "fo": 2.0
+ },
+ {
+  "arquivo": "/home/claude/video5/eleven_music/milionario_B.mp3",
+  "ini": 4.0,
+  "t0": 137.3,
+  "t1": 148.58,
+  "g": 0.7,
+  "fi": 1.8,
+  "fo": 0.8
+ }
+]
