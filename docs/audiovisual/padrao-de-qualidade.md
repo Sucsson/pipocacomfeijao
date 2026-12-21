@@ -8,7 +8,8 @@ O André não deveria ter de repetir nada disto. Vale para todo vídeo novo, des
 4. **Uma metáfora vai até o fim da ideia.** Não é cortada por uma animação redundante.
 5. **Variar.** Nada de usar o mesmo fundo em várias cenas (ex.: o feltro verde em todas as aberturas).
 6. **Ilustração quando a ideia pede.** O André gera imagens no ChatGPT Go: mandar os pedidos num bloco único (`modelo-imagem-chatgpt.md`) e animar as imagens (paralaxe, luz, grão, partículas). Desenho por código fica para o que o código faz bem (Remotion: tinta, partículas, tipografia, metáforas abstratas).
-7. **Teste antes de mostrar.** Para cada cena, perguntar: qual é a ideia? Ela acrescenta algo à frase ou só a repete? Está à altura da capa? O crítico independente reprova animação literal, redundante ou genérica (`checklist-qualidade.md`).
+7. **Som com dinâmica, nunca vácuo.** A trilha acompanha o vídeo inteiro: baixa sob a voz, cresce nas pausas e viradas, troca por fusão. Silêncio total só como acento muito pontual.
+8. **Teste antes de mostrar.** Para cada cena, perguntar: qual é a ideia? Ela acrescenta algo à frase ou só a repete? Está à altura da capa? O crítico independente reprova animação literal, redundante ou genérica (`checklist-qualidade.md`).
 
 **Referência aprovada pelo André (21/12/2026): vídeo 5 v8.** É esse o nível esperado em todo vídeo: cada história com sua estética (1937 art déco e lápis, 1976 grão dos anos 70, 2024 mármore e ouro), ilustrações do ChatGPT animadas com luz, partículas, tremor de lápis, revelações por máscara e troca entre variações da mesma imagem; metáforas que vão até o fim (o esboço cercado pelas caricaturas e pelo nanquim, as janelas que viram a luz do projetor, o cachorro que vira coleira, o cabo de guerra pelo roteiro, o vinho que ergue a cidade que desaba). Ilustrações em `tools/videos/video5/arte/`, cenas em `arte5.py` e `arte5b.py`.
 

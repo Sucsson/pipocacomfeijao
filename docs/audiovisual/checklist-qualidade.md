@@ -35,7 +35,7 @@ Cada item recebe: OK, FALHA (com o tempo exato, ex.: `01:23.4`) ou N/A. Uma FALH
 - [ ] Nada de nudez (recorte do peito para cima).
 
 ## D. Som
-- [ ] A música entra em cada virada, segura alguns segundos e some; há momentos sem música.
+- [ ] Nenhum vácuo sonoro: a trilha muda de intensidade (baixa sob a voz, cresce nas pausas, imagens sem fala e viradas) e troca por fusão; corte seco só como acento, com algo segurando o ambiente logo depois.
 - [ ] Cada trecho de música combina com o que o trecho quer que a pessoa sinta.
 - [ ] Troca de música ao passar para outro filme ou obra.
 - [ ] Abertura (cinema) e gancho têm música de fundo.

@@ -4,7 +4,7 @@ Trilhas prontas para reaproveitar em qualquer vídeo, sem gastar crédito. Antes
 
 Regras de uso:
 - Para cada virada, mandar ao André 3 opções. Podem sair deste banco, da Meta Sound Collection ou da síntese própria.
-- A música entra na virada, segura alguns segundos e some.
+- A trilha não some: baixa sob a voz, cresce nas pausas e viradas, e troca por fusão (ver `videos-instagram.md`).
 - Créditos do ElevenLabs são só para narração (decisão de 20/12/2026). Este banco não gera custo novo.
 
 ## Eleven Music (`tools/videos/assets/musicas/eleven/`)

@@ -106,7 +106,7 @@ O André vai continuar o vídeo 4 numa conversa nova (lá o Pexels/Pixabay deve 
 
 ## Música
 - **A música combina com a mensagem que está sendo passada** (aprendizado de 19/12/2026): antes de escolher, perguntar "o que esse trecho quer que a pessoa sinta?" e escolher a trilha por isso. O gancho do vídeo 3 (mistério com pulso) foi aprovado; a abertura do vídeo 1 precisava de algo que passasse a ideia de insano.
-- **Não é permanente**: entra para dar o tom de cada virada, segura 4–7 s e some. Deixar **momentos sem música** (frases de impacto, "Ou seja", "Repara nas datas", o respiro antes da revelação).
+- **Dinâmica, nunca vácuo (21/12/2026, substitui "segura e some")**: a trilha acompanha o vídeo inteiro mudando de intensidade — baixa sob a narração, cresce nas pausas, nas imagens sem fala e nas viradas, e passa de uma música para a outra por fusão. Silêncio total causa estranhamento: não tirar todo o som. Corte seco só como acento pontual (ex.: o empurrão das fichas), com algo segurando o ambiente logo depois. Cada vídeo ganha um mapa de intensidade: onde o som sobe e onde desce. (Antes: entrava, segurava 4–7 s e sumia, com momentos sem música — superado.)
 - Muda a cada etapa da história, com **transição audível** ao passar para outro filme/obra.
 - Segue a **emoção da cena**, não o gênero do filme (Jurassic Park ganhou suspense/aflição; música de aventura lembrou Indiana Jones e foi rejeitada).
 - Abertura clássica (cinema) com o **tema da página** (bossa PCF); gancho com música de mistério interessante; trechos de dorama com música romântica; novela brasileira com tema nostálgico de novela (nada de música "chata").
