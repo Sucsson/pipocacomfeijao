@@ -45,3 +45,10 @@ As opções B e C de todas as famílias ainda não foram usadas: prioridade nos 
 | Arquivo | Clima | Usada em |
 |---|---|---|
 | Bossa PCF (síntese, `video2/trilha_v2.py`, trecho s13) | Bossa leve, identidade da página | Abertura do cinema nos vídeos 2 a 4 (no 5 trocada pela fanfarra B) |
+
+## Síntese própria do vídeo 6 (`tools/videos/video6/trilhas6.py`)
+| Proposta | Clima | Usada em |
+|---|---|---|
+| A · piano e cordas (Rhodes no Aftersun, caixinha na valsa, piano frio no Tokyo) | Íntimo, nostálgico, cinematográfico | Vídeo 6 final: gancho, Aftersun, Tokyo (melodia uma oitava abaixo) |
+| B · cordas | Orquestral, pesada | Não usada (cordas enchem a banda da voz) |
+| C · ambiente (pads e piano abafado) | Introspectivo, discreto | Vídeo 6 final: À Procura, A Vida é Bela, síntese, reflexão, fecho |

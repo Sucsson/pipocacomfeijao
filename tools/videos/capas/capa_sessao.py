@@ -41,10 +41,15 @@ for wt in (800,):
     try: f1.set_variation_by_axes([144, wt])
     except Exception: pass
 w1 = d.textlength(l1, font=f1); d.text((540 - w1 / 2 + 3, 1112 + 3), l1, font=f1, fill=(0, 0, 0)); d.text((540 - w1 / 2, 1112), l1, font=f1, fill=(243, 231, 207))
-f2 = F('fraunces-latin-opsz-normal.woff2', 118)
-try: f2.set_variation_by_axes([144, 800])
-except Exception: pass
-w2 = d.textlength(l2, font=f2)
+s2 = 118
+while True:   # 2ª linha cabe com respiro dentro da moldura (≤ 900 px)
+    f2 = F('fraunces-latin-opsz-normal.woff2', s2)
+    try: f2.set_variation_by_axes([144, 800])
+    except Exception: pass
+    w2 = d.textlength(l2, font=f2)
+    if w2 <= 900 or s2 <= 70: break
+    s2 -= 2
+dy = (118 - s2) * 0.55
 d.rectangle((540 - w2 / 2 - 36, 1198, 540 + w2 / 2 + 36, 1330), fill=(178, 30, 36))
-d.text((540 - w2 / 2, 1196), l2, font=f2, fill=(255, 245, 235))
+d.text((540 - w2 / 2, 1196 + dy), l2, font=f2, fill=(255, 245, 235))
 pim.save(out); print('ok', out)
