@@ -6,7 +6,7 @@
 #   m.efeito(carimbo(), 41.2); m.contagem(10.0, 11.2, 12)
 #   m.trilha('eleven_music/gancho_A.mp3', t0=0, t1=14, g=.5)       # entra, segura e some
 #   m.salvar('mix.wav')                                              # -14 LUFS, pico -1,5 dB
-import numpy as np, soundfile as sf, subprocess, tempfile, os
+import numpy as np, soundfile as sf, subprocess, tempfile, os, json
 from scipy.signal import butter, sosfilt, resample_poly
 SR = 48000
 _rng = np.random.default_rng(5)
@@ -50,7 +50,11 @@ class Mix:
         duck = 1 - abaixa * np.clip(env * 6, 0, 1)
         o = hp(self.out + self.vozb + self.mus * duck[:, None], 30)
         tmp = tempfile.mktemp(suffix='.wav'); sf.write(tmp, o / (np.abs(o).max() + 1e-9) * .9, SR)
-        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', tmp, '-af', 'loudnorm=I=-14:TP=-1.5:LRA=11', '-ar', str(SR), path], check=True)
+        r = subprocess.run(['ffmpeg', '-nostdin', '-i', tmp, '-af', 'loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json', '-f', 'null', '-'], capture_output=True, text=True).stderr
+        m = json.loads(r[r.rfind('{'):r.rfind('}') + 1])      # 2 passadas + limitador (sem ganho automático): -14 LUFS, pico < -1,5 dB
+        af = (f"loudnorm=I=-14:TP=-1.5:LRA=11:measured_I={m['input_i']}:measured_TP={m['input_tp']}:measured_LRA={m['input_lra']}"
+              f":measured_thresh={m['input_thresh']}:offset={m['target_offset']}:linear=true,alimiter=limit=0.74:attack=2:release=60:level=0")
+        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', tmp, '-af', af, '-ar', str(SR), path], check=True)
         os.remove(tmp); return path
 
 # ---------------- efeitos por função ----------------

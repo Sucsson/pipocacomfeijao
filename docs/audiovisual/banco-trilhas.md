@@ -1,0 +1,41 @@
+# Banco de trilhas
+
+Trilhas prontas para reaproveitar em qualquer vídeo, sem gastar crédito. Antes de pensar em trilha nova, procurar aqui. Ao usar uma faixa, anotar na coluna "Usada em".
+
+Regras de uso:
+- Para cada virada, mandar ao André 3 opções. Podem sair deste banco, da Meta Sound Collection ou da síntese própria.
+- A música entra na virada, segura alguns segundos e some.
+- Créditos do ElevenLabs são só para narração (decisão de 20/12/2026). Este banco não gera custo novo.
+
+## Eleven Music (`tools/videos/assets/musicas/eleven/`)
+
+Geradas em 20/12/2026 num teste feito sem o OK do André, que custou 2.250 créditos. Ficam aqui para render ao máximo e não serem refeitas.
+
+Ficha técnica:
+- Modelo `eleven_music_v2_5`, instrumentais, 20 s cada, mp3 de 192 kbps e 48 kHz.
+- Licença do plano Starter: vale para posts orgânicos e autopromoção; não vale para anúncio pago.
+- Todas estão no flow CdfyyhS19Mm2ZVtcIYwG do ElevenLabs.
+- As três versões de cada linha (A, B, C) saíram do mesmo pedido. Por isso têm o mesmo clima e variam no arranjo.
+
+| Família | Arquivos | Clima | Instrumentos | Combina com | Usada em |
+|---|---|---|---|---|---|
+| Noir jazz de tensão | `noir-jazz-tensao-A/B/C` | Suspense esfumaçado, aposta alta, cresce devagar | Trompete com surdina, vassourinha, contrabaixo, piano grave | Gancho de mistério, jogo, golpe, crime, "você está numa mesa com…" | Vídeo 5 v2: A, no gancho (0 a 11,8 s), cortada seco no empurrão das fichas |
+| Orquestra de desenho anos 30 | `orquestra-desenho-anos-30-A/B/C` | Encantado e brincalhão, com um fundo de nervoso | Cordas em pizzicato, celesta, clarinete, som de gravação antiga | Animação clássica, Hollywood antiga, conto de fadas, aposta ingênua | Vídeo 5 v2: A, na virada do Disney |
+| Superação anos 70 (fanfarra) | `superacao-anos-70-fanfarra-A/B/C` | Garra de azarão, sobe até o triunfo | Caixa, baixo funk, metais em fanfarra, som analógico | Volta por cima, esporte, "ninguém acreditou", virada heroica | Vídeo 5 v2: A, na virada do Stallone |
+| Épico orquestral trágico | `epico-orquestral-tragico-A/B/C` | Grandioso e ambicioso, depois desaba em tragédia | Cordas graves, tímpanos, coro sem palavras | Megaprojeto, ambição, ruína, fracasso de bilheteria, império que cai | Vídeo 5 v2: A, na virada do Coppola |
+| Mistério de caixa de música | `misterio-caixa-de-musica-A/B/C` | Inquietante e psicológico, a tensão aperta devagar | Caixa de música, piano esparso, tique-taque suave | Thriller psicológico, filme em mistério, card do acervo, "e se fosse com você?" | Vídeo 5 v2: A, no milionário |
+
+As opções B e C de todas as famílias ainda não foram usadas: prioridade nos próximos vídeos.
+
+## Meta Sound Collection (`tools/videos/assets/musicas/`)
+
+| Arquivo | Clima | Usada em |
+|---|---|---|
+| `alegre - Sunny Day Instrumental` | Alegre e solar | Vídeo 4 (O Iluminado, a partir de 0:43) |
+| `comedia - Bag Of Tricks` | Comédia, travessura | Vídeo 4 (Ferris, a partir de 0:08) |
+
+## Identidade
+
+| Arquivo | Clima | Usada em |
+|---|---|---|
+| Bossa PCF (síntese, `video2/trilha_v2.py`, trecho s13) | Bossa leve, identidade da página | Abertura do cinema nos vídeos 2 a 5 |
