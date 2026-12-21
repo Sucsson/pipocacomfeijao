@@ -1,0 +1,13 @@
+# Padrão de qualidade dos vídeos (ler antes de qualquer vídeo)
+
+O André não deveria ter de repetir nada disto. Vale para todo vídeo novo, desde o briefing.
+
+1. **Cada vídeo tem a sua história e a sua estética.** Antes de qualquer cena, definir a direção de arte: época, paleta, texturas, luz, referências e emblemas de cada história do vídeo (ex.: 1937 = art déco e desenho a lápis; 1976 = grão dos anos 70 e Filadélfia; 2024 = mármore e cidade dourada). Essa direção vai no briefing e é aprovada antes da narração.
+2. **Animação nunca é literal.** Não se desenha o que a frase diz nem se repete em tela o valor falado. Cada cena nasce de uma ideia (metáfora, ponto de vista subjetivo, referência ao universo da história) que acrescenta sentido ao que se ouve.
+3. **O conteúdo tem o nível da capa.** Nada de formas genéricas, ícones soltos ou fundos lisos repetidos. Cada cena tem composição, profundidade, textura e luz.
+4. **Uma metáfora vai até o fim da ideia.** Não é cortada por uma animação redundante.
+5. **Variar.** Nada de usar o mesmo fundo em várias cenas (ex.: o feltro verde em todas as aberturas).
+6. **Ilustração quando a ideia pede.** O André gera imagens no ChatGPT Go: mandar os pedidos num bloco único (`modelo-imagem-chatgpt.md`) e animar as imagens (paralaxe, luz, grão, partículas). Desenho por código fica para o que o código faz bem (Remotion: tinta, partículas, tipografia, metáforas abstratas).
+7. **Teste antes de mostrar.** Para cada cena, perguntar: qual é a ideia? Ela acrescenta algo à frase ou só a repete? Está à altura da capa? O crítico independente reprova animação literal, redundante ou genérica (`checklist-qualidade.md`).
+
+Origem: lições do vídeo 5 (21/12/2026), em que o André apontou animações literais (chapéu cheio de dinheiro, barras de valor, portas com X), fundos repetidos e cenas pobres (Butkus).

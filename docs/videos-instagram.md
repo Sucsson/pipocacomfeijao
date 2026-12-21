@@ -1,5 +1,7 @@
 # Vídeos do Instagram — formato "Descobertas do Cinema" (reels em escala)
 
+**Antes de tudo: `docs/audiovisual/padrao-de-qualidade.md`** (cada vídeo com sua estética; animação nunca literal; conteúdo no nível da capa).
+
 Registro de tudo o que o André definiu e aprovou nos vídeos 1 e 2 (dez/2026). **Vale para todo vídeo novo.** **Método (20/12/2026):** briefing de 1 página, crítico independente com checklist, biblioteca comum, Remotion e Eleven Music: ver `docs/audiovisual/` (comece por `funcoes.md`). Leia antes de roteirizar, editar ou mixar. O manual completo também está no Claude Doc "Formato Descobertas do Cinema" (seção "Regras de edição aprendidas").
 
 ## Status (20/12/2026)
