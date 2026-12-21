@@ -97,4 +97,11 @@ Registrar aqui, por vídeo, a decisão sonora e o que se aprendeu. Preferência 
 
 ### Vídeo 6 · Sessão 006 (Tokyo Sonata) — primeiro trabalho oficial do Agente 09
 - Trilhas candidatas: 3 propostas completas sintetizadas (`tools/videos/video6/trilhas6.py`, A piano+cordas / B cordas / C ambiente), cada uma com uma música por virada (gancho, Aftersun, À Procura, A Vida é Bela, síntese, Tokyo, reflexão, final), fusões de 0,8 s; mix em `mix6.py` (ducking −9 dB, −14 LUFS, TP −1,5).
-- Parecer do Agente 09 e escolha do André: ver `docs/roteiros/video6-direcao-sonora.md`.
+- Parecer do Agente 09 (21/12, só medição + leitura da partitura): `docs/roteiros/video6-direcao-sonora.md`. Recomendou combinação por virada ("R": A no gancho, Aftersun, síntese e Tokyo com a melodia uma oitava abaixo; C no À Procura, A Vida é Bela, reflexão e final), sem a B (cordas enchem 1–4 kHz). Veredito sonoro: APROVADO COM RESSALVAS, condicionado a P1–P4.
+- Correções aplicadas no mesmo dia em `mix6.py`/`trilhas6.py`: viradas nos tempos da narração emendada; ducking −11 dB com retorno 0,3 s; −5 dB em 1–4 kHz na trilha sob a voz; fade final de 1 s; nível por virada medido acima de 150 Hz; loudnorm em 2 passadas; AAC 192k.
+- Escolha do André: pendente.
+- **Aprendizados** (propostos pelo 09, registrados pelo Diretor-Geral):
+  - depois de qualquer emenda na narração, refazer os tempos das viradas da trilha com o mesmo mapa de tempo do vídeo;
+  - normalizar o nível de cada virada pelo que está acima de 150 Hz (o grave some no celular), não pelo RMS cheio;
+  - com narração densa, o retorno do ducking tem de ser mais curto que as pausas (0,3 s), senão a trilha nunca respira;
+  - cordas sustentadas disputam a banda da voz (1–4 kHz): sob fala densa, preferir texturas que deixem esse espaço livre.
