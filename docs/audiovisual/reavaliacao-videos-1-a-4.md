@@ -4,7 +4,7 @@ Régua: `padrao-de-qualidade.md` + `checklist-qualidade.md` (referência: vídeo
 
 **Veredito: os 4 reprovam no bloco B (animação literal ou genérica).** O vídeo 3 reprova também no som. O que é trecho real, ilustração do ChatGPT, gancho, card, pergunta e tela final continua de pé; o que cai são as animações desenhadas por código com formas simples.
 
-## Vídeo 1 · O Truman de verdade (v50, 2:09, −14,2 LUFS)
+## Vídeo 1 · O Truman de verdade (v50, 2:09, −14,2 LUFS) — **refeito na v52 (21/12)**
 Fica: abertura no cinema, trechos do Show de Truman e do Nasubi, placar, quarto vazio, Reality, card, pergunta, tela final.
 Refazer (≈ 40 s):
 - 0:18–0:22 mapa-múndi → Japão → ponto em Tóquio (literal, mapa chapado).
