@@ -136,6 +136,38 @@ for k in range(90):
 add(out, desaba(), R(96.75), .28)
 add(out, racha(), R(100.6), .20)
 add(out, drone(R(111.5) - R(108.6)), R(108.6), .10)
+# ---------------- ambiência dosada (21/12): imersão em volume baixo, nunca vácuo ----------------
+def cidade(d):       # a cidade lá fora: rumor grave de trânsito distante, ondulando
+    n = int(d * SR); t_ = np.arange(n) / SR
+    return bp(rng.normal(0, 1, n), 90, 520) * (0.7 + 0.3 * np.sin(2 * np.pi * 0.13 * t_ + 1)) * np.minimum(1, t_ / 1.0) * np.minimum(1, (d - t_) / 1.0) * 1.4
+def vento(d):        # o vento frio do amanhecer
+    n = int(d * SR); t_ = np.arange(n) / SR
+    return bp(rng.normal(0, 1, n), 300, 1800) * (0.5 + 0.5 * np.sin(2 * np.pi * 0.21 * t_) ** 2) * np.minimum(1, t_ / 0.8) * np.minimum(1, (d - t_) / 0.8)
+def relogio(d):      # o relógio da sala marcando a disputa (tique-taque, diferente do tique das contagens)
+    n = int(d * SR); x = np.zeros(n)
+    for k in range(int(d)):
+        for h, f0 in ((0.0, 2600), (0.5, 2100)):
+            i = int((k + h) * SR); L = int(.03 * SR)
+            if i + L < n: tt = np.arange(L) / SR; x[i:i + L] += np.sin(2 * np.pi * f0 * tt) * np.exp(-tt * 140)
+    return x * .6
+def passos(d, bpm=168):   # passadas de corrida no asfalto
+    n = int(d * SR); x = np.zeros(n); dt = 60 / bpm
+    for k in range(int(d / dt)):
+        i = int(k * dt * SR); L = int(.12 * SR)
+        if i + L < n: tt = np.arange(L) / SR; x[i:i + L] += (lp(rng.normal(0, 1, L), 180) * 3 + bp(rng.normal(0, 1, L), 1500, 4000) * .3) * np.exp(-tt * 35) * (0.8 + 0.2 * (k % 2))
+    return x
+def sala(d):         # o ar pesado de uma sala grande (tom de sala + zumbido do lustre)
+    n = int(d * SR); t_ = np.arange(n) / SR
+    return (lp(rng.normal(0, 1, n), 200) * 1.2 + np.sin(2 * np.pi * 120 * t_) * .08) * np.minimum(1, t_ / 1.0) * np.minimum(1, (d - t_) / 0.8)
+add(out, projetor(R(34.2) - R(24.2)), R(24.2), .028)            # o projetor continua rodando baixinho na sala do banqueiro
+add(out, vento(R(43.94) - R(39.7)), R(39.7), .05)                # 1976: amanhecer na escadaria
+add(out, cidade(R(52.9) - R(43.9)), R(43.9), .07)                # o quartinho: a cidade lá fora
+add(out, relogio(R(61.4) - R(52.9)), R(52.9), .035)              # o cabo de guerra: o relógio marcando
+add(out, cidade(R(64.5) - R(60.6)), R(60.6), .05)                # depois da recusa: o silêncio da sala com a cidade ao fundo
+add(out, passos(R(69.7) - R(64.5)), R(64.5), .10)                # o treino: as passadas
+add(out, vento(R(72.98) - R(69.6)), R(69.6), .045)               # no alto da escadaria
+add(out, sala(R(86.7) - R(80.9)), R(80.9), .06)                  # a diretoria
+add(out, sala(2.2), E['end_n'] - 9.6, .30)                         # a passagem do milionário para o card: o ar da sala segura o ambiente
 # tela final
 add(out, rd('/home/claude/pipocacomfeijao/tools/videos/assets/tela_final_clique_audio.flac'), E['end_n'], 1.0)
 
@@ -147,8 +179,20 @@ if TJ and os.path.exists(TJ):
         a, b = item['t0'], item['t1']; seg_ = x[int(item.get('ini', 0) * SR):int((item.get('ini', 0) + b - a) * SR)]
         add(mus, fade(seg_, item.get('fi', .3), item.get('fo', 1.0)), a, item.get('g', .5))
 
-env_ = np.abs(VOZ[:, 0]); env_ = lp(env_, 6); env_ = env_ / (env_.max() + 1e-9)
-duck = 1 - 0.55 * np.clip(env_ * 6, 0, 1)
+# dinâmica (21/12): a trilha nunca some; baixa sob a voz e cresce nas pausas, com subida lenta e descida rápida
+env_ = np.abs(VOZ[:, 0]); env_ = lp(env_, 8); env_ = env_ / (env_.max() + 1e-9)
+fala = (env_ > 0.035).astype(np.float64)[::480]                    # 100 Hz
+sg = np.zeros_like(fala); v = 0.0
+for i, f in enumerate(fala):                                        # ataque 0,12 s (baixa rápido quando a voz entra), soltura 0,7 s (sobe devagar na pausa)
+    k = 1 - np.exp(-1 / (100 * (0.12 if f > v else 0.7))); v += (f - v) * k; sg[i] = v
+sg = np.interp(np.arange(len(env_)) / 480, np.arange(len(sg)), sg)
+duck = 1 - float(os.environ.get('DUCK', '0.62')) * sg
+CV = os.environ.get('CURVA')
+if CV and os.path.exists(CV):     # mapa de intensidade da trilha: [[t, dB], ...] (sobe nas viradas sem fala, desce sob a narração)
+    pts = json.load(open(CV)); tt_ = np.arange(len(mus)) / SR
+    mus = mus * (10 ** (np.interp(tt_, [p_[0] for p_ in pts], [p_[1] for p_ in pts]) / 20))[:, None]
+# enquanto a voz fala, a trilha abre espaço na faixa das palavras (1–4 kHz) sem perder corpo
+mus = mus - bp(mus, 1000, 4000) * (0.5 * sg)[:, None]
 out += mus * duck[:, None]
 out = hp(out, 30)
 sf.write('/tmp/mix5_raw.wav', out / (np.abs(out).max() + 1e-9) * .9, SR)
