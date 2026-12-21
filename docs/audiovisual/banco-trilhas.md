@@ -21,7 +21,7 @@ Ficha técnica:
 |---|---|---|---|---|---|
 | Noir jazz de tensão | `noir-jazz-tensao-A/B/C` | Suspense esfumaçado, aposta alta, cresce devagar | Trompete com surdina, vassourinha, contrabaixo, piano grave | Gancho de mistério, jogo, golpe, crime | Vídeo 5 v2–v3: A, no gancho (trocada na v4: o André achou pouco propícia) |
 | Orquestra de desenho anos 30 | `orquestra-desenho-anos-30-A/B/C` | Encantado e brincalhão, com um fundo de nervoso | Cordas em pizzicato, celesta, clarinete, som de gravação antiga | Animação clássica, Hollywood antiga, conto de fadas, aposta ingênua | Vídeo 5 v2: A, na virada do Disney |
-| Superação anos 70 (fanfarra) | `superacao-anos-70-fanfarra-A/B/C` | Garra de azarão, sobe até o triunfo | Caixa, baixo funk, metais em fanfarra, som analógico | Volta por cima, esporte, "ninguém acreditou", virada heroica | Vídeo 5 v2: A, na virada do Stallone |
+| Superação anos 70 (fanfarra) | `superacao-anos-70-fanfarra-A/B/C` | Garra de azarão, sobe até o triunfo | Caixa, baixo funk, metais em fanfarra, som analógico | Volta por cima, esporte, "ninguém acreditou", virada heroica, abertura de cinema | Vídeo 5: A na virada do Stallone; B na abertura do cinema até o quadro de 1937 (v5, escolha do André) |
 | Épico orquestral trágico | `epico-orquestral-tragico-A/B/C` | Grandioso e ambicioso, depois desaba em tragédia | Cordas graves, tímpanos, coro sem palavras | Megaprojeto, ambição, ruína, fracasso de bilheteria, império que cai | Vídeo 5 v2: A, na virada do Coppola |
 | Mistério de caixa de música | `misterio-caixa-de-musica-A/B/C` | Inquietante e psicológico, a tensão aperta devagar | Caixa de música, piano esparso, tique-taque suave | Thriller psicológico, filme em mistério, card do acervo, "e se fosse com você?" | Vídeo 5 v2: A, no milionário |
 
@@ -44,4 +44,4 @@ As opções B e C de todas as famílias ainda não foram usadas: prioridade nos 
 
 | Arquivo | Clima | Usada em |
 |---|---|---|
-| Bossa PCF (síntese, `video2/trilha_v2.py`, trecho s13) | Bossa leve, identidade da página | Abertura do cinema nos vídeos 2 a 5 |
+| Bossa PCF (síntese, `video2/trilha_v2.py`, trecho s13) | Bossa leve, identidade da página | Abertura do cinema nos vídeos 2 a 4 (no 5 trocada pela fanfarra B) |
