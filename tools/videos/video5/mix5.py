@@ -77,9 +77,7 @@ def contagem(t0, t1, n):
     for kk in range(n): add(out, tick(), t0 + (t1 - t0) * kk / max(1, n - 1))
 
 # gatilho na mesa
-add(out, clique_luz(), .35, 1.0)
-add(out, carta(), 1.0); add(out, carta(), 1.25)
-for tt in (E['dis'], E['sta'], E['cop'], E['tri']): add(out, baque(), tt - .02, .7)
+for tt in (E['dis'], E['sta'], E['cop'], E['tri']): add(out, baque(), tt - .10, .38)   # cada silhueta acendendo: o mesmo baque, abaixo da voz
 add(out, fichas(), E['push'] + .05, 0.7)
 add(out, zumbido(E['cine'] - E['sem']), E['sem'], .45)
 add(out, picote(), E['cine'], .9)
