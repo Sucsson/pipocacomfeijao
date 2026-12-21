@@ -40,6 +40,8 @@ O André vai continuar o vídeo 4 numa conversa nova (lá o Pexels/Pixabay deve 
 
 ## Lógica do roteiro (molde: vídeo 1)
 
+> **Passo zero de todo roteiro (21/12/2026, regra do André):** antes de começar a desenvolver qualquer roteiro, parar e escolher **um ponto de vista interessante**, uma perspectiva que mude o jeito de olhar o tema. Só depois escrever. Exemplo do vídeo 6: o tema era "demitidos que fingem trabalhar" (Tokyo Sonata); a perspectiva escolhida foi "os filmes que fazem homem chorar: o pai que segura tudo sozinho pra família não ver ele cair", que quebra o estereótipo do homem que não se emociona. Ao apresentar um roteiro ao André, dizer primeiro em uma frase qual é o ponto de vista. A abertura **sempre fala com o espectador**.
+>
 > **Aviso principal (20/12/2026, regra do André para todo roteiro):** o que faz um vídeo prender é o **ponto de vista** que escolhemos para desenvolver a narrativa. Muitas vezes a ideia é esperada (todo mundo conhece o Rocky); o que gera curiosidade é a **forma de contar e a ordem em que colocamos os pontos**. Por isso:
 > - **Primeiro, despertar a curiosidade**, para a pessoa querer ver o vídeo logo de cara. Antes de escrever, perguntar: *de que ângulo essa história fica surpreendente?*
 > - **Conversar com o espectador**: falar com ele ("você aceitava?", "guarda essa resposta", "vem comigo"), colocar a pessoa dentro da situação e voltar a ela no fim.
