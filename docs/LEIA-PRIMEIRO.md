@@ -29,15 +29,17 @@ Quando dois documentos discordam, vale o de cima:
 
 | Arquivo | Assunto | Situação |
 |---|---|---|
+| `docs/AGENT_PROTOCOL.md` | Hierarquia (André → Crítico → Diretor-Geral → agentes 01–09), fluxo de aprovação e mapa dos documentos oficiais | **Vigente** (21/12) |
+| `docs/INDEPENDENT_CRITIC_PROTOCOL.md` | Agente 10: como auditar, escala de resultado, limites | **Vigente** (21/12) |
 | `docs/STATUS.md` | Estado de cada frente e prioridades | **Vigente** |
 | `docs/DECISOES.md` | Decisões vigentes, substituídas e pendentes | **Vigente** |
 | `docs/ROADMAP.md` | Próximos 30 dias e marcos | **Vigente** |
 | `docs/posicionamento.md` | Posicionamento e comunicação | **Vigente** (topo da hierarquia de marca) |
 | `docs/historias.md` | Página /historias e "Suas 3 primeiras descobertas" | **Vigente**: próximo trabalho do site |
 | `docs/videos-instagram.md` | Regras e status dos vídeos em escala | **Vigente**: ler antes de qualquer vídeo |
-| `docs/audiovisual/` | Padrão de qualidade, método, checklist do crítico, briefing, modelo de imagem | **Vigente**: ler `padrao-de-qualidade.md` antes de qualquer vídeo |
+| `docs/audiovisual/` | Padrão de qualidade, método, checklist do crítico, briefing, modelo de imagem, **direção de áudio (Agente 09, `AUDIO_DIRECTION_GUIDELINES.md`)** | **Vigente**: ler `padrao-de-qualidade.md` antes de qualquer vídeo |
 | `tools/videos/assets/README.md` | Peças fixas dos vídeos | **Vigente** |
-| `docs/roteiros/` | Roteiros guardados (vídeo 4, Tokyo Sonata) | **Vigente** |
+| `docs/roteiros/` | Roteiros, briefings e pareceres por vídeo (vídeo 4, vídeo 6 Tokyo Sonata) | **Vigente** |
 | `docs/pedidos-pesquisa.md` | Pedido padrão PCF-IMPORT v1 (ChatGPT/Gemini/Grok) | **Vigente** |
 | `curadoria/LEIA-ME.md` | Como conferir "onde assistir" e montar lotes | **Vigente** |
 | `docs/identidade-oficial.md` | Identidade, experiência e diretrizes | Vigente, **com exceções** (frases, chat e paleta mudaram depois) |

@@ -4,6 +4,8 @@ Revisado em 20/12/2026. Custos fixos e únicos: ElevenLabs Starter, plano do Cla
 
 **Ler primeiro `padrao-de-qualidade.md`.**
 
+**Atualizado em 21/12/2026:** a hierarquia geral está em `docs/AGENT_PROTOCOL.md`. O som passou para o **Agente 09** (`AUDIO_DIRECTION_GUIDELINES.md`) e o crítico é o **Agente 10** (`docs/INDEPENDENT_CRITIC_PROTOCOL.md`). As funções abaixo continuam valendo para o resto.
+
 Três funções dividem o trabalho:
 - **Diretor criativo** (Claude na conversa): ponto de vista, viradas, tom; escreve o briefing (`briefing-modelo.md`).
 - **Diretor técnico** (Claude na conversa): escolhe a técnica de cada cena; anima, monta, mixa, exporta.

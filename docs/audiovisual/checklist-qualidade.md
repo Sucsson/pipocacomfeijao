@@ -1,6 +1,6 @@
 # Checklist de qualidade dos vídeos (crítico audiovisual)
 
-Usado pelo crítico independente antes de cada versão chegar ao André. O crítico não fez o vídeo: recebe só o vídeo, o roteiro aprovado e este checklist.
+Usado pelo crítico independente (**Agente 10**, `docs/INDEPENDENT_CRITIC_PROTOCOL.md`) antes de cada versão chegar ao André. A partir do vídeo 6, o bloco D é conferido também pelo parecer sonoro do Agente 09, que o Crítico verifica por medição própria. O crítico não fez o vídeo: recebe só o vídeo, o roteiro aprovado e este checklist.
 
 Cada item recebe: OK, FALHA (com o tempo exato, ex.: `01:23.4`) ou N/A. Uma FALHA nos blocos A, B ou F reprova a versão. Nos outros blocos, mais de três falhas reprovam.
 

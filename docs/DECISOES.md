@@ -68,6 +68,8 @@ Registro do que **vale hoje**. Criado em 20/12/2026 a partir do PLANO.md, dos do
 - **APROVADO** Ação em outro serviço: mandar o link direto da página exata.
 - **APROVADO** Prompts para outras IAs: um bloco único, pronto para copiar.
 - **APROVADO** (20/12) Toda conversa começa por `docs/LEIA-PRIMEIRO.md`. Fecha atualizando STATUS, DECISOES e o Painel de operações.
+- **APROVADO** (21/12) **Hierarquia e agentes 09 e 10** (`docs/AGENT_PROTOCOL.md`): André (decide) → Agente 10 Crítico Independente (aprovação técnica e qualitativa final, `INDEPENDENT_CRITIC_PROTOCOL.md`) → Diretor-Geral (a conversa principal) → agentes 01–09. Agente 09 Diretor de Áudio (`audiovisual/AUDIO_DIRECTION_GUIDELINES.md`) participa desde o roteiro. A partir do vídeo 6, nenhum vídeo é final sem o parecer sonoro do 09 e o parecer do 10. O "crítico audiovisual" do método de 20/12 passa a ser o Agente 10 aplicado a vídeos. Os dois rodam como subagentes em contexto separado (`.claude/agents/`).
+- **APROVADO** (21/12) Pedido de trecho de filme para o André gravar vai sempre com o link direto de cada trecho.
 
 ---
 
@@ -80,6 +82,8 @@ Registro do que **vale hoje**. Criado em 20/12/2026 a partir do PLANO.md, dos do
 | P7 | **Nome do mascote** | O curador não tem nome. Registrar como marca figurativa custa R$ 440. | Decidir antes do lançamento oficial |
 | P9 | **App nas lojas** (Android/iOS) | Em avaliação desde 09/12. | Deixar para depois do lançamento |
 | P10 | **Narração grátis com VoxCPM2 (21/12)** | O VoiceStudio não libera nenhum modelo para uso comercial (o padrão, OmniVoice, é CC-BY-NC); o VoxCPM2 (um dos motores dele) é Apache-2.0, fala português e clona/cria voz. Falta saber se o português soa brasileiro e natural como o Rafael do ElevenLabs. | Rodar `tools/narracao/teste_narracao_voxcpm2.ipynb` no Kaggle (GPU T4) e comparar com a narração do vídeo 5. Não clonar a voz do Rafael (voz do ElevenLabs): usar voz criada por descrição ou a de quem autorizou |
+| P11 | **Agentes 01–08 (21/12)** | O André descreveu 9 especialidades, mas não há configuração dos agentes 01–08 no repositório, nas skills nem na memória do Claude: hoje a conversa principal exerce esses papéis guiada pelos documentos de cada área. | Configurar cada um como subagente em `.claude/agents/` (como o 09 e o 10), começando pelo 06 (audiovisual) e o 07 (curadoria), que são os mais usados |
+| P12 | **Modelo financeiro (21/12)** | O pedido lista um FINANCIAL_MODEL, mas o único documento de números (`monetizacao-recuperacao.md`) foi superado em 20/12. | Criar quando o André fechar preços e metas |
 
 ---
 
