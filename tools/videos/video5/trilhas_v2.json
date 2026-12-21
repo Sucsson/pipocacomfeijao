@@ -1,0 +1,56 @@
+[
+ {
+  "arquivo": "/home/claude/video5/eleven_music/gancho_A.mp3",
+  "ini": 0.0,
+  "t0": 0.3,
+  "t1": 11.89,
+  "g": 0.42,
+  "fi": 0.6,
+  "fo": 0.04
+ },
+ {
+  "arquivo": "/home/claude/video5/bossa_pcf.wav",
+  "ini": 0.0,
+  "t0": 15.8,
+  "t1": 20.3,
+  "g": 0.55,
+  "fi": 0.2,
+  "fo": 1.4
+ },
+ {
+  "arquivo": "/home/claude/video5/eleven_music/disney_A.mp3",
+  "ini": 0.0,
+  "t0": 19.2,
+  "t1": 29.5,
+  "g": 0.5,
+  "fi": 0.4,
+  "fo": 2.5
+ },
+ {
+  "arquivo": "/home/claude/video5/eleven_music/stallone_A.mp3",
+  "ini": 0.0,
+  "t0": 58.9,
+  "t1": 69.5,
+  "g": 0.5,
+  "fi": 0.4,
+  "fo": 2.5
+ },
+ {
+  "arquivo": "/home/claude/video5/eleven_music/coppola_A.mp3",
+  "ini": 0.0,
+  "t0": 95.5,
+  "t1": 106.0,
+  "g": 0.5,
+  "fi": 0.4,
+  "fo": 2.5
+ },
+ {
+  "arquivo": "/home/claude/video5/eleven_music/milionario_A.mp3",
+  "ini": 0.0,
+  "t0": 122.1,
+  "t1": 130.8,
+  "g": 0.5,
+  "fi": 0.6,
+  "fo": 1.8
+ }
+]
