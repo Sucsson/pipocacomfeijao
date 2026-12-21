@@ -5,9 +5,12 @@ import sys, numpy as np, soundfile as sf
 from scipy.signal import fftconvolve, butter, sosfilt
 
 SR = 48000
-VIR = [(0.0, 'gancho'), (12.9, 'aftersun'), (34.8, 'procura'), (60.2, 'vidabela'), (86.7, 'sintese'),
-       (97.05, 'tokyo'), (128.55, 'reflexao'), (141.85, 'final')]
-FIM = 158.1
+# viradas no tempo da narração emendada (16h12 de 21/12): mesmas do vídeo, via r() do video6.py
+VIR = [(0.0, 'gancho'), (12.9, 'aftersun'), (34.8, 'procura'), (60.43, 'vidabela'), (86.93, 'sintese'),
+       (97.28, 'tokyo'), (128.72, 'reflexao'), (142.02, 'final')]
+FIM = 157.82
+# R = combinação recomendada pelo Agente 09: A onde a cor carrega a ideia, C onde a fala é densa
+RECOM = {'gancho': 'A', 'aftersun': 'A', 'sintese': 'A', 'tokyo': 'A', 'procura': 'C', 'vidabela': 'C', 'reflexao': 'C', 'final': 'C'}
 def hz(n): return 440.0 * 2 ** ((n - 69) / 12)
 NOTE = {'C': 0, 'D': 2, 'E': 4, 'F': 5, 'G': 7, 'A': 9, 'B': 11}
 def m(s):  # 'A3', 'F#4', 'Bb2'
@@ -78,6 +81,9 @@ def reverb(x, sec=2.6, wet=0.35, damp=5000):
 
 # ---------------- seções ----------------
 def secao(op, nome, dur):
+    oit = 12
+    if op == 'R':
+        op = RECOM[nome]; oit = 0      # no Tokyo a melodia desce uma oitava
     P = Pista(dur)
     if nome == 'gancho':
         P.add(0, drone(m('D2'), dur + 1, 0.5))
@@ -143,7 +149,7 @@ def secao(op, nome, dur):
         for k, tt in enumerate(np.arange(0.5, dur - 1, b)):
             n = frase[k % len(frase)]
             if n:
-                if op == 'A': P.add(tt, piano(m(n) + 12, b * 1.5, 0.42, 1.0), 1, 0.3 * np.sin(k))
+                if op == 'A': P.add(tt, piano(m(n) + oit, b * 1.5, 0.42, 1.0), 1, 0.3 * np.sin(k))
                 elif op == 'B': P.add(tt, cordas([m(n) + 12], b * 1.2, 0.22, att=0.3, bright=4000, det=0.03))
                 else: P.add(tt, rhodes(m(n) + 12, b * 1.2, 0.45), 1, 0.3 * np.sin(k))
             if k % 4 == 0: P.add(tt, piano(m('E2') if (k // 4) % 2 == 0 else m('C2'), 4 * b, 0.35, 0.4), 0.8)
