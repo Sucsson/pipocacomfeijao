@@ -30,6 +30,7 @@ Quando dois documentos discordam, vale o de cima:
 | Arquivo | Assunto | Situação |
 |---|---|---|
 | `docs/AGENT_PROTOCOL.md` | Hierarquia (André → Crítico → Diretor-Geral → agentes 01–09), fluxo de aprovação e mapa dos documentos oficiais | **Vigente** (21/12) |
+| `docs/AGENTES-STATUS.md` | O que cada agente é de fato: estado, permissões, acionamento, testes e limites | **Vigente** (21/12) |
 | `docs/INDEPENDENT_CRITIC_PROTOCOL.md` | Agente 10: como auditar, escala de resultado, limites | **Vigente** (21/12) |
 | `docs/STATUS.md` | Estado de cada frente e prioridades | **Vigente** |
 | `docs/DECISOES.md` | Decisões vigentes, substituídas e pendentes | **Vigente** |
