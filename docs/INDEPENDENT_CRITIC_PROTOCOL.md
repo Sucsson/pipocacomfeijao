@@ -15,9 +15,9 @@ Onde roda: subagente `.claude/agents/agente-10-critico-independente.md`, sempre 
 ## 2. Independência (como é garantida, e o limite honesto)
 - **Entrada única: o pacote** `/home/claude/critico/<id>/`, montado por `tools/agentes/pacote_critico.py` com `material/`, `criterios/` e `PEDIDO.md`. O montador recusa arquivo de texto com sinal de parecer, versão ou correção. O filtro ajuda, mas não entende sentido: quem monta continua responsável.
 - **Parecer antes de qualquer defesa.** O Crítico não recebe parecer anterior, lista de mudanças nem conclusão do executor. A comparação com o histórico é feita depois, pelo Diretor-Geral.
-- **Permissões.** Sem Write/Edit. O porteiro (`porteiro_critico.py`) nega leitura fora do pacote e obriga todo comando a rodar na caixa (`caixa_critico.sh`): material somente leitura, sem repositório, sem conversa, sem rede; só `saida/` aceita gravação. Depois, `conferir` refaz os hashes.
+- **Permissões.** Sem Write/Edit. Por instrução, lê só o pacote e roda todo comando na caixa (`caixa_critico.sh`): material somente leitura, sem repositório, sem conversa, sem rede; só `saida/` aceita gravação. **Não há bloqueio automático** que o obrigue a usar a caixa (ver `AGENTES-STATUS.md`). Por isso, logo depois do parecer, `conferir` refaz os hashes do material e do repositório: se algo mudou, o parecer é anulado.
 - **Contaminação que não dá para bloquear:** o ambiente pode copiar para o subagente mensagens do André e as preferências salvas. O Crítico não as usa como prova e declara no parecer o que recebeu. Para auditoria realmente cega, acionar numa conversa nova, cujo pedido não conte a história da entrega.
-- **Se o porteiro não estiver ativo** (definição antiga carregada), a auditoria não vale como independente: abrir conversa nova.
+- **Se o agente não carregar pelo nome**, não há auditoria independente: não trocar por agente genérico.
 - **Limite:** o Crítico é um modelo Claude, como o executor. Reduz o viés de quem fez, mas compartilha pontos cegos, sobretudo de gosto. Em 21/12 ele elogiou traços do vídeo 6 que o André mandou tirar. Gosto, identidade e estratégia: a palavra final é do André.
 - Toda correção volta ao Crítico, com pacote novo.
 
