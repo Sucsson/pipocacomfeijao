@@ -141,6 +141,8 @@ def conserto_cartao(fr, i):
     if 1941 <= i < 2046:                                      # 1:04,7–1:08,2 placar: o contador da TV não bate com "bateu a meta"
         out = fr.copy(); mk = np.zeros(fr.shape[:2], np.uint8); mk[318:440, 680:950] = 255   # sai o contador (a parede atrás é lisa)
         out = cv2.inpaint(out, mk, 7, cv2.INPAINT_TELEA)
+        z = 1.0 + 0.8 * (1 - sm(rampa(i, 2040, 2046)))              # do peito para cima (nudez coberta só pela berinjela da TV)
+        out = recorta(out, CARD_A, z, 0, 0, pill=PILL_A, fp=(70, 255))
         kk = sm(rampa(i, 1941, 1953)) * (1 - sm(rampa(i, 2041, 2046)))    # sai a etiqueta O PLACAR, EM IENES
         out[140:236] = cv2.addWeighted(quadro_v58(1830)[140:236], kk, out[140:236], 1 - kk, 0)
         return out
