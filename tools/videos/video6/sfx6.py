@@ -26,7 +26,7 @@ def put(t, x, pan=0.0):
     out[i:i + len(x), 0] += x * np.sqrt((1 - pan) / 2) * 1.41; out[i:i + len(x), 1] += x * np.sqrt((1 + pan) / 2) * 1.41
 
 # 1) rachadura: 5 estalos graves que acompanham a fissura crescendo
-for k, t in enumerate(np.linspace(4.7, 7.2, 5)):
+for k, t in enumerate([]):   # estalos retirados junto com a rachadura desenhada (21/12)
     L = int(0.35 * SR); tt = np.arange(L) / SR
     x = rng.standard_normal(L) * np.exp(-tt / (0.03 + 0.02 * k)); x = lp(x, 700) + 0.6 * np.sin(2 * np.pi * (70 + 15 * k) * tt) * np.exp(-tt / 0.08)
     put(t + rng.uniform(-0.05, 0.05), norm_rms(x, -32 + k * 0.8), 0.35)

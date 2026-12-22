@@ -110,7 +110,7 @@ def cena_gancho(t):
     g = np.maximum((1.0 + fl - (dip + apaga) * _INT) * (1 - 0.62 * sm((t - 8.6) / 3.6)), 0.06)
     im = A1.astype(np.float32) * np.concatenate([g ** 1.7, g ** 1.3, g], 2)      # luz que apaga puxa para o laranja, nunca para o verde
     im = np.clip(im, 0, 255).astype(np.uint8)
-    im = _trinca(im, k)
+    # rachadura desenhada retirada a pedido do André (21/12): parecia rabisco; fica só a luz apagando
     dx = 0.004 * math.sin(t * 0.9); dy = 0.003 * math.sin(t * 1.3 + 1)       # câmera na mão, bem leve
     kb = ken_burns(im, t, 12.9, 1.02, 1.16, .5 + dx, .54 + dx, .40 + dy, .40 + dy)
     return grao(cheia(kb), t, 5)
