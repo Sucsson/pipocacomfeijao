@@ -6,8 +6,8 @@
 # Tempos pelo mesmo mapa r() do video6.py. uso: python3 sfx6.py saida.wav
 import sys, numpy as np, soundfile as sf
 from scipy.signal import butter, sosfilt
-SR = 48000; R0 = 12.9; FIM = 157.82
-_MAPA = [(25.28, 29.383, 4.531), (97.6, 104.697, 7.036), (133.71, 139.309, 5.128)]
+SR = 48000; R0 = 12.9; FIM = 157.90
+_MAPA = [(25.28, 29.383, 4.608), (97.6, 104.697, 7.036), (133.71, 139.309, 5.128)]
 def r(x):
     d = 0.0
     for a, b, n in _MAPA:

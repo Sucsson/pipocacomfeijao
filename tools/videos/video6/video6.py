@@ -11,14 +11,14 @@ M = '/home/claude/v6/'
 R0 = 12.9                      # o "resto" da narração começa aqui
 # texto revisto pelo André (21/12, 16h12): 4 frases regravadas e emendadas (emenda6.py). r() leva o tempo da
 # narração antiga para a nova, para que todos os cortes de cena acompanhem a voz.
-_MAPA = [(25.28, 29.383, 4.531), (97.6, 104.697, 7.036), (133.71, 139.309, 5.128)]
+_MAPA = [(25.28, 29.383, 4.608), (97.6, 104.697, 7.036), (133.71, 139.309, 5.128)]
 def r(x):
     d = 0.0
     for a, b, n in _MAPA:
         if x >= b: d += n - (b - a)
         elif x > a: d += (x - a) * (n / (b - a) - 1)
     return x + d + R0
-FIM = R0 + 144.045 + 0.9
+FIM = R0 + 144.122 + 0.9
 XF = 0.28                      # fusão entre cenas (sempre com quadros vivos dos dois lados)
 
 # ---------------- legenda ----------------
@@ -299,7 +299,7 @@ CW = 980; CHh = int(round(CW * _CI.shape[0] / _CI.shape[1]))
 _CR = cv2.resize(_CI, (CW, CHh), interpolation=cv2.INTER_AREA)
 BGQ = cv2.imread(ASSETS + 'fundo_quente_animacoes.png')
 T_CARD = r(128.95); T_FIN = r(139.45)
-T_LINK = 149.6     # "conheça" na narração emendada
+T_LINK = 149.68     # "conheça" na narração emendada
 def cena_card(t):
     tl = t - T_CARD
     fr = cover(BGQ, W, H, .5, .5, 1.0 + 0.04 * sm(tl / 10)).astype(np.float32)

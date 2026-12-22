@@ -2,8 +2,8 @@
 # uso: python3 mix6.py trilha.wav saida.wav   (nível final -14 LUFS, pico -1,5 dBTP via ffmpeg depois)
 import sys, subprocess, numpy as np, soundfile as sf
 from scipy.signal import butter, sosfilt
-SR = 48000; R0 = 12.9; FIM = 157.82
-VIR = [0, 12.9, 34.8, 60.43, 86.93, 97.70, 128.72, 142.02, FIM]   # tempos depois da emenda (Agente 09, P2)
+SR = 48000; R0 = 12.9; FIM = 157.90
+VIR = [0, 12.9, 34.8, 60.51, 87.01, 97.78, 128.80, 142.10, FIM]   # frase do despejo regravada (22/12): +0,08 s   # tempos depois da emenda (Agente 09, P2)
 ALVO = [-19, -19, -22, -19, -19, -22, -21, -19]   # síntese volta a −19 (C2); À Procura, Tokyo e reflexão −3 dB (C3)   # síntese e final sobem um pouco
 M = '/home/claude/v6/'
 def carrega(p):
@@ -60,7 +60,7 @@ def main(trilha, dst):
     mix = mu + voz[:, None]
     cl, sr2 = sf.read('/home/claude/pipocacomfeijao/tools/videos/assets/tela_final_clique_audio.flac')   # clique da tela final
     if cl.ndim == 1: cl = np.stack([cl, cl], 1)
-    i = int((R0 + 139.35) * SR); cl = cl[:N - i]; mix[i:i + len(cl)] += cl[:, :2] * 0.8
+    i = int((R0 + 139.43) * SR); cl = cl[:N - i]; mix[i:i + len(cl)] += cl[:, :2] * 0.8
     tmp = dst + '.raw.wav'; sf.write(tmp, mix.astype(np.float32), SR)
     # loudnorm em 2 passadas (linear) + limitador
     import json, re
