@@ -85,3 +85,8 @@ Tudo é imagem do ChatGPT animada ou trecho real; nada desenhado por código.
 
 ## 7. Créditos
 Narração ≈ 2.050 caracteres. Teste de ironia pendente: ElevenLabs com erro 411 em 22/12.
+
+## 8. Material recebido (22/12)
+- Ilustrações em `tools/videos/video7/arte/`: todas. A 05b (prédio de arco) substitui a 04 e a 05: as janelas se acendem em `tools/videos/video7/janelas.py`.
+- Trechos gravados pelo André: tênis, skate, chamada de vídeo, Hill Valley (carro levanta voo por volta de 20 s), praia de Ela (com o trem à noite, usado nas "oito mil pessoas" no lugar da escada do metrô), cidade e troca de turno de Metrópolis, jaula dos Macacos, teasers Retro e Nature do 100 Years (cortar garrafa e marca). Não estão no repositório.
+- Falta: voz do Rafael, escolha da capa (opção 1 cofre, opção 2 portal), trilhas.
