@@ -1,2 +1,72 @@
 # Estado real dos agentes
-Em teste em 21/12/2026; tabela definitiva após a sessão de teste.
+Atualizado em 21/12/2026, 22h. Só o Diretor-Geral altera este arquivo, e só com prova.
+
+## Os cinco estados
+Cada agente tem **um** estado: o mais alto que a **versão atual** do arquivo provou. Mudou o arquivo, volta para Configurado.
+1. **Planejado**: existe no organograma. Quem faz o trabalho é a conversa principal.
+2. **Configurado**: o arquivo do agente está em `.claude/agents/`, na `main`.
+3. **Disponível**: uma conversa nova o reconheceu pelo nome do tipo.
+4. **Testado**: executou uma tarefa real como instância separada, com as permissões previstas funcionando.
+5. **Aprovado operacionalmente**: três entregas reais seguindo o fluxo inteiro, com ganho sobre a conversa principal, e OK do André.
+
+| Agente | Estado | O que falta para subir |
+|---|---|---|
+| 01 Estratégia e Direção-Geral | Planejado | É o papel da própria conversa principal; não precisa virar subagente |
+| 02 Produto e UX | Planejado | Depois de 07 e 03 |
+| 03 Engenharia e Tecnologia | Planejado | Configurar; teste comparado |
+| 04 Marketing e Growth | Planejado | Depois da estreia do Instagram |
+| 05 Direção Criativa e Design | Planejado | Decidir se skill basta |
+| 06 Audiovisual e Narrativa | Planejado | Hoje é a skill `video-pipoca-com-feijao` na conversa principal |
+| 07 Curadoria e Pesquisa | Planejado | Configurar; teste comparado |
+| 08 BI, Finanças e Qualidade | Planejado | Não há modelo financeiro vigente (P12) |
+| **09 Direção de Áudio** | **Testado** | Fluxo completo em 3 vídeos, com o controle final do mix |
+| **10 Crítico Independente** | **Configurado** (a versão anterior estava Testada) | Conversa nova provando que o porteiro bloqueia; auditoria de um MP4 completo |
+
+## Permissões e acionamento
+| | 09 | 10 |
+|---|---|---|
+| Arquivo | `agente-09-diretor-de-audio.md` | `agente-10-critico-independente.md` |
+| Ferramentas | Read, Write, Edit, Bash, busca e páginas web | Read, Bash, busca e páginas web; sem Write/Edit |
+| Leitura | tudo | só o pacote (porteiro) |
+| Gravação | tudo; por instrução, não mexe no que não foi pedido | só `saida/` do pacote (caixa) |
+| Aciona outros agentes | não | não |
+| Quem aciona | conversa principal | conversa principal, só com o caminho do pacote |
+
+## Por que não carregavam
+Na conversa das 21h04, `agente-10-critico-independente` deu "not found". O repositório tinha sido anexado só para leitura e clonado em outra pasta, sem registro. O carregamento é feito pelo ambiente **uma vez por conversa**, depois de anexar com escrita, clonar em `/home/claude/pipocacomfeijao` e chamar `register_repo_root`; chega com atraso.
+
+| Teste (21/12) | Resultado |
+|---|---|
+| Acionar o 10 sem registro | not found |
+| Logo após o registro | not found |
+| Cópia na pasta da sessão e na pasta do usuário, segundos depois | not found |
+| Cerca de 30 min depois do registro | **09 e 10 disponíveis** e executados em instâncias separadas |
+| Agentes-sonda novos em 3 pastas, esperas de 30 s a 3 min | nunca apareceram |
+| Registrar de novo; sair e voltar à pasta | não recarrega |
+| Editar o arquivo do 10 e acionar | rodou a definição **antiga** |
+
+O registro é a causa mais provável, não a única possível: entre a falha e o sucesso também havia cópias em outras pastas, e o atraso exato não foi medido (houve uma pausa de 30 min no meio). A conversa nova de teste confirma ou derruba isso.
+
+## Isolamento do Agente 10
+| Teste | Resultado |
+|---|---|
+| Versão anterior, sem Write/Edit, gravando pelo terminal | **gravou**: a proteção antiga não existia de fato |
+| Caixa: alterar, apagar ou mover o material; gravar em `/etc`; desfazer a proteção | tudo negado |
+| Caixa: ver repositório, anexos, registro da conversa; usar a rede | vazio / sem rede |
+| Porteiro, 11 chamadas simuladas (3 permitidas, 8 proibidas) | 11 corretas |
+| Porteiro **dentro do agente** | **não provado**: depende de conversa nova |
+| Montador recebendo parecer ou critério com histórico | recusou |
+| Material adulterado depois de montado | `conferir` acusou |
+| Portão com a v9, sem parecer | BLOQUEADO |
+
+## Ensaio com o vídeo 6 (só as partes que estão no repositório)
+09 e 10 acionados juntos às 21h55, trabalhando ao mesmo tempo. O 10 levou 80 s; o 09, 167 s. Material intacto e repositório sem alteração. O 10 rodou com a definição antiga e as instruções novas dentro do pacote: ficou no pacote por instrução, não por bloqueio. Por isso é ensaio, não auditoria oficial.
+- Agente 10: **INSUFICIENTE PARA AVALIAÇÃO** do vídeo (`auditorias/2026-12-21-agente10-video6-partes.md`).
+- Comparação com os pareceres anteriores: `auditorias/2026-12-21-video6-comparacao.md`.
+
+## Limites técnicos
+- Subagente recebe cópia de mensagens do André e das preferências salvas. Não há como bloquear daqui; o Crítico declara e desconsidera. Mais limpo: conversa nova com pedido neutro.
+- Mesmo fabricante e mesma família de modelo do executor; nenhum agente ouve.
+- Sem memória entre acionamentos; só agem quando acionados; gastam o limite do plano.
+- O portão é um comando, não uma trava: quem publica sem rodá-lo passa por cima. O MP4 final não fica no Git, então cada auditoria precisa do arquivo.
+- O caminho `/home/claude/pipocacomfeijao` está fixo no porteiro e na caixa.
