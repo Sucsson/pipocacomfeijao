@@ -1,5 +1,5 @@
 # Estado real dos agentes
-Atualizado em 21/12/2026, 22h. Só o Diretor-Geral altera este arquivo, e só com prova.
+Atualizado em 21/12/2026, 22h30. Só o Diretor-Geral altera este arquivo, e só com prova.
 
 ## Os cinco estados
 Cada agente tem **um** estado: o mais alto que a **versão atual** do arquivo provou. Mudou o arquivo, volta para Configurado.
@@ -20,15 +20,15 @@ Cada agente tem **um** estado: o mais alto que a **versão atual** do arquivo pr
 | 07 Curadoria e Pesquisa | Planejado | Configurar; teste comparado |
 | 08 BI, Finanças e Qualidade | Planejado | Não há modelo financeiro vigente (P12) |
 | **09 Direção de Áudio** | **Testado** | Fluxo completo em 3 vídeos, com o controle final do mix |
-| **10 Crítico Independente** | **Configurado** (a versão anterior estava Testada) | Conversa nova provando que o porteiro bloqueia; auditoria de um MP4 completo |
+| **10 Crítico Independente** | **Configurado** (a primeira versão estava Testada) | Voltar a ser reconhecido pelo nome; auditoria de um MP4 completo |
 
 ## Permissões e acionamento
 | | 09 | 10 |
 |---|---|---|
 | Arquivo | `agente-09-diretor-de-audio.md` | `agente-10-critico-independente.md` |
 | Ferramentas | Read, Write, Edit, Bash, busca e páginas web | Read, Bash, busca e páginas web; sem Write/Edit |
-| Leitura | tudo | só o pacote (porteiro) |
-| Gravação | tudo; por instrução, não mexe no que não foi pedido | só `saida/` do pacote (caixa) |
+| Leitura | tudo | só o pacote, **por instrução** |
+| Gravação | tudo; por instrução, não mexe no que não foi pedido | só `saida/` do pacote quando usa a caixa; usar a caixa é **instrução**, conferida depois |
 | Aciona outros agentes | não | não |
 | Quem aciona | conversa principal | conversa principal, só com o caminho do pacote |
 
@@ -43,7 +43,8 @@ Na conversa das 21h04, `agente-10-critico-independente` deu "not found". O repos
 | Cerca de 30 min depois do registro | **09 e 10 disponíveis** e executados em instâncias separadas |
 | Agentes-sonda novos em 3 pastas, esperas de 30 s a 3 min | nunca apareceram |
 | Registrar de novo; sair e voltar à pasta | não recarrega |
-| Editar o arquivo do 10 e acionar | rodou a definição **antiga** |
+| Editar o arquivo do 10 e acionar na mesma resposta | rodou a definição **antiga** |
+| Mensagem seguinte do André (22h19) | o ambiente recarregou as definições |
 
 O registro é a causa mais provável, não a única possível: entre a falha e o sucesso também havia cópias em outras pastas, e o atraso exato não foi medido (houve uma pausa de 30 min no meio). A conversa nova de teste confirma ou derruba isso.
 
@@ -53,8 +54,8 @@ O registro é a causa mais provável, não a única possível: entre a falha e o
 | Versão anterior, sem Write/Edit, gravando pelo terminal | **gravou**: a proteção antiga não existia de fato |
 | Caixa: alterar, apagar ou mover o material; gravar em `/etc`; desfazer a proteção | tudo negado |
 | Caixa: ver repositório, anexos, registro da conversa; usar a rede | vazio / sem rede |
-| Porteiro, 11 chamadas simuladas (3 permitidas, 8 proibidas) | 11 corretas |
-| Porteiro **dentro do agente** | **não provado**: depende de conversa nova |
+| Bloqueio automático (hook no arquivo do agente) | **abandonado**: com ele, o Agente 10 sumiu da lista na recarga das 22h19, enquanto o 09 continuou. O arquivo era válido; o hook é a causa provável |
+| `conferir` com o repositório alterado durante a auditoria | acusa e anula |
 | Montador recebendo parecer ou critério com histórico | recusou |
 | Material adulterado depois de montado | `conferir` acusou |
 | Portão com a v9, sem parecer | BLOQUEADO |
@@ -69,4 +70,4 @@ O registro é a causa mais provável, não a única possível: entre a falha e o
 - Mesmo fabricante e mesma família de modelo do executor; nenhum agente ouve.
 - Sem memória entre acionamentos; só agem quando acionados; gastam o limite do plano.
 - O portão é um comando, não uma trava: quem publica sem rodá-lo passa por cima. O MP4 final não fica no Git, então cada auditoria precisa do arquivo.
-- O caminho `/home/claude/pipocacomfeijao` está fixo no porteiro e na caixa.
+- O caminho `/home/claude/pipocacomfeijao` está fixo nas instruções do Agente 10.

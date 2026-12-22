@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """Pacote de auditoria do Agente 10 e portão de versão final. (Sem dependências.)
   montar   --id ID --entrega "o que é" --material A B … --criterios C D … [--falta "texto" …]
-  conferir --id ID                      material intacto? parecer escrito?
+  conferir --id ID                      material e repositório intactos? parecer escrito?
   registrar --id ID --arquivo NOME --resultado R   grava em docs/auditorias/registro.json (R da escala do protocolo)
   portao   --sha HASH | --arquivo CAMINHO          sai com erro se esse arquivo exato não tiver parecer favorável"""
-import argparse, datetime, hashlib, json, os, re, shutil, sys
+import argparse, datetime, hashlib, json, os, re, shutil, subprocess, sys
 RAIZ = '/home/claude/critico'
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.realpath(__file__))))
 REG = os.path.join(REPO, 'docs/auditorias/registro.json')
@@ -18,6 +18,9 @@ def sha(p):
     with open(p, 'rb') as f:
         for b in iter(lambda: f.read(1 << 20), b''): h.update(b)
     return h.hexdigest()
+def estado_repo():   # commit + alterações, para acusar gravação no repositório durante a auditoria
+    g = lambda *c: subprocess.run(["git", "-C", REPO, *c], capture_output=True, text=True, check=True).stdout
+    return hashlib.sha256((g("rev-parse", "HEAD") + g("status", "--porcelain") + g("diff", "HEAD")).encode()).hexdigest()
 def texto(p): return p.lower().endswith(('.md', '.txt', '.json', '.py', '.html', '.csv'))
 
 def montar(a):
@@ -43,18 +46,19 @@ def montar(a):
         + f'\nEscreva o parecer em `{pac}/saida/parecer.md`.\n')
     linhas.append(f'{sha(pac + "/PEDIDO.md")}  PEDIDO.md')
     open(f'{pac}/MANIFESTO.sha256', 'w').write('\n'.join(linhas) + '\n')
-    open(f'{RAIZ}/ATIVO', 'w').write(pac); print('pacote ativo:', pac)
+    open(f'{RAIZ}/{a.id}.repo', 'w').write(estado_repo()); print('pacote:', pac)
 def conferir(a):
     pac = f'{RAIZ}/{a.id}'; ruim = []
     for l in open(f'{pac}/MANIFESTO.sha256'):
         h, n = l.rstrip('\n').split('  ', 1)
         if not os.path.isfile(f'{pac}/{n}') or sha(f'{pac}/{n}') != h: ruim.append(n)
     if ruim: sys.exit('MATERIAL ALTERADO: ' + ', '.join(ruim))
+    if open(f'{RAIZ}/{a.id}.repo').read() != estado_repo(): sys.exit('REPOSITÓRIO ALTERADO desde a montagem: parecer anulado (conferir antes de mexer no repositório)')
     if not os.path.isfile(f'{pac}/saida/parecer.md'): sys.exit('sem parecer em saida/parecer.md')
-    print('material intacto; parecer presente')
+    print('material e repositório intactos; parecer presente')
 def registrar(a):
     if a.resultado not in ESCALA: sys.exit('resultado fora da escala: ' + ' · '.join(ESCALA))
-    conferir(a); pac = f'{RAIZ}/{a.id}'
+    pac = f'{RAIZ}/{a.id}'; conferir(a)
     if a.resultado not in open(f'{pac}/saida/parecer.md').read(): sys.exit('esse resultado não aparece no parecer')
     r = json.load(open(REG)) if os.path.exists(REG) else []
     if any(x['id'] == a.id for x in r): sys.exit('id já registrado')
