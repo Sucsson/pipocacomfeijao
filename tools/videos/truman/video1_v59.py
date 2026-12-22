@@ -138,6 +138,12 @@ def conserto_cartao(fr, i):
     if 1096 <= i < 1182:                                      # 0:36,5 "Dia 1": do peito para cima; sai devagar na fusão
         z = 1.0 + 1.7 * (1 - sm(rampa(i, 1170, 1182)))
         return recorta(fr, CARD_A, z, 0, 0, pill=PILL_A, fp=(300, 268))
+    if 1941 <= i < 2046:                                      # 1:04,7–1:08,2 placar: o contador da TV não bate com "bateu a meta"
+        out = fr.copy(); mk = np.zeros(fr.shape[:2], np.uint8); mk[318:440, 680:950] = 255   # sai o contador (a parede atrás é lisa)
+        out = cv2.inpaint(out, mk, 7, cv2.INPAINT_TELEA)
+        kk = sm(rampa(i, 1941, 1953)) * (1 - sm(rampa(i, 2041, 2046)))    # sai a etiqueta O PLACAR, EM IENES
+        out[140:236] = cv2.addWeighted(quadro_v58(1830)[140:236], kk, out[140:236], 1 - kk, 0)
+        return out
     if 1540 <= i < 1790:                                      # contador (jantar) e depois ele sentado à mesa
         u = sm(rampa(i, 1690, 1712))
         z = _mix(1.0 + 0.2 * sm(rampa(i, 1540, 1563)), 1.7, u)
@@ -158,7 +164,14 @@ def moldura_reality(orig, i):
     fr[y0 + 14:y0 + fh + 14, x0 + 10:x0 + fw + 10] = (fr[y0 + 14:y0 + fh + 14, x0 + 10:x0 + fw + 10] * 0.35).astype(np.uint8)
     fr[y0 - 3:y0 + fh + 3, x0 - 3:x0 + fw + 3] = (60, 170, 225)
     fr[y0:y0 + fh, x0:x0 + fw] = cv2.resize(src, (fw, fh), interpolation=cv2.INTER_AREA)
-    fr = credito(fr, 'Imagens: Reality (2012) · Matteo Garrone')
+    fr = credito(fr, 'Imagens: Reality · Oscilloscope Laboratories')
+    pl = quadro_v58(3420)[PILL_A[1]:PILL_A[3], PILL_A[0]:PILL_A[2]]; ph, pw = pl.shape[:2]
+    if 'pm' not in TF:
+        m = np.zeros((ph, pw), np.uint8); r = ph // 2
+        cv2.rectangle(m, (r, 0), (pw - r, ph), 255, -1); cv2.circle(m, (r, r), r, 255, -1, cv2.LINE_AA); cv2.circle(m, (pw - r, r), r, 255, -1, cv2.LINE_AA)
+        TF['pm'] = cv2.GaussianBlur(m, (3, 3), 0).astype(np.float32)[..., None] / 255
+    py, px = y0 + fh - ph - 24, x0 + 26; reg = fr[py:py + ph, px:px + pw]
+    fr[py:py + ph, px:px + pw] = (pl * TF['pm'] + reg * (1 - TF['pm'])).astype(np.uint8)
     return letras(fr, orig)
 
 # ---------------- tela final com o clique em DESCUBRA SUA PRÓXIMA HISTÓRIA (peça padrão) ----------------
@@ -220,19 +233,32 @@ SRC = '/home/claude/v1r/v58.mp4'
 NOVAS = [(390, 485, c_globo, None, (468, 485)),            # entra em corte seco depois dos flashes (sem o trecho do Truman)
          (642, 767, c_cinema, (642, 656), None), (761, 918, c_toquio, None, (903, 918)),
          (2290, 2431, c_palco, (2290, 2301), (2414, 2431)),
-         (2596, 2771, c_cartaz, (2596, 2608), None), (2757, 2912, c_casa, None, (2903, 2912))]
+         (2586, 2771, c_cartaz, (2586, 2604), None), (2757, 2912, c_casa, None, (2903, 2912))]
 CRUZ = {(761, 767), (2757, 2771)}     # passagens entre duas cenas novas
+
+Q58 = {}
+def quadro_v58(j):
+    if j not in Q58:
+        c = cv2.VideoCapture(SRC); c.set(1, j); f = c.read()[1]
+        m = mascara_legenda(f[Y0L:Y1L])                     # sem a legenda dele: a legenda vem sempre do quadro atual
+        if m.any():
+            mk = np.zeros(f.shape[:2], np.uint8); mk[Y0L:Y1L] = cv2.dilate(m.astype(np.uint8) * 255, np.ones((9, 9), np.uint8))
+            f = cv2.inpaint(f, mk, 5, cv2.INPAINT_TELEA)
+        Q58[j] = f
+    return Q58[j]
 
 def quadro(orig, i, carimbo):
     if i >= TELA_FINAL: return tela_final(i)
-    if 1096 <= i < 1182 or 1540 <= i < 1872: return conserto_cartao(orig, i)
+    if 1096 <= i < 1182 or 1540 <= i < 1872 or 1941 <= i < 2046: return conserto_cartao(orig, i)
     if 3110 <= i < 3165:
         orig = carimbo(orig, i)
         if i < 3156: return orig
-    if 3156 <= i < 3327:                                       # fusões de entrada (consultório) e saída (Cannes) da v58
-        k = min(1 - (1 - rampa(i, 3156, 3166)) ** 2, 1 - rampa(i, 3318, 3327) ** 2)
+    if 3156 <= i < 3406:                                       # fusões de entrada (consultório) e saída (Cannes) da v58
         mo = moldura_reality(orig, i)
-        return mo if k >= 1 else cv2.addWeighted(mo, k, orig, 1 - k, 0)
+        if i >= 3390:                                          # saída: com o card de Cannes já limpo (a etiqueta ia até aqui)
+            k = sm(rampa(i, 3390, 3406)); return letras(cv2.addWeighted(mo, 1 - k, quadro_v58(3406), k, 0), orig)
+        k = 1 - (1 - rampa(i, 3156, 3166)) ** 2
+        return mo if k >= 1 else letras(cv2.addWeighted(mo, k, orig, 1 - k, 0), orig)
     ativas = [(a, b, fn, fi, fo) for a, b, fn, fi, fo in NOVAS if a <= i < b]
     if not ativas: return orig
     if len(ativas) == 2:                                            # fusão entre duas cenas novas
@@ -240,9 +266,11 @@ def quadro(orig, i, carimbo):
         nv = cv2.addWeighted(f1(i), 1 - k, f2(i), k, 0)
     else:
         a, b, fn, fi, fo = ativas[0]; nv = fn(i); k = 1.0
-        if fi: k = min(k, 1 - (1 - rampa(i, fi[0], fi[1])) ** 3)     # a cena antiga quase não aparece na fusão
-        if fo: k = min(k, 1 - rampa(i, fo[0], fo[1]) ** 3)
-        if k < 1: nv = cv2.addWeighted(nv, k, orig, 1 - k, 0)
+        # fusão com um quadro limpo da cena vizinha (antes/depois da fusão da v58), para não sobrar fantasma da animação antiga
+        if fi and i < fi[1]:
+            k = sm(rampa(i, fi[0], fi[1])); nv = cv2.addWeighted(nv, k, quadro_v58(fi[0] - 1), 1 - k, 0)
+        elif fo and i >= fo[0]:
+            k = sm(rampa(i, fo[0], fo[1])); nv = cv2.addWeighted(nv, 1 - k, quadro_v58(fo[1]), k, 0)
     return letras(nv, orig)
 
 def main():
