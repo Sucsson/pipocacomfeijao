@@ -142,11 +142,11 @@ def cena_amigos(n): return grao(cheia(cam_k(brilho(A10,_L10,.18+.16*math.sin(n*2
 CB,CE,CM,CP,CC='De Volta para o Futuro 2 (1989)','Ela (2013)','Metrópolis (1927), de Fritz Lang','O Planeta dos Macacos (1968)','100 Years, teaser oficial (2015)'
 def mo(n,a,b,cred,ini=0,rate=1.0): return (a,lambda t:moldura(n,t-a,b-a,cred,ini,rate))
 LN=[(0,cena_fone),(8.7,cena_arq)]                               # antes da abertura (tempo = narração)
-L2=[mo('hv_beco',N1,18.75,CB,.3),mo('hv_carro',18.75,20.9,CB,.55),mo('hb_skate',20.9,22.15,CB,.95),mo('la_tenis',22.15,23.95,CB,1.75),mo('fi_marty',23.95,25.6,CB,.1),mo('fi_tv',25.6,27.0,CB,.7),(27.0,cena_garagem),
+L2=[mo('hv_beco',N1,18.75,CB,.3),mo('hv_carro',18.75,20.9,CB,.55),mo('hb_skate',20.9,22.15,CB,.5),mo('la_tenis',22.15,23.95,CB,1.75),mo('fi_marty',23.95,25.6,CB,.1),mo('fi_tv',25.6,27.0,CB,.7),(27.0,cena_garagem),
  mo('ela_por',30.85,34.2,CE,2.3),mo('ela_bolso',34.2,36.95,CE,1.2),mo('ela_ri',36.95,39.2,CE,3.0),mo('ela_deita',39.2,42.95,CE),mo('ela_luz',42.95,46.0,CE,.4),mo('ela_trem',46.0,48.8,CE,1.0),(48.8,cena_jan),
  mo('me_trem',52.5,56.4,CM,.6),mo('me_cid',56.4,60.6,CM,1.2),mo('me_rua',60.6,62.75,CM,.5),mo('me_torre',62.75,65.45,CM,2.0),mo('sh_marcha',65.45,67.6,CM,2.9),mo('sh_elev',67.6,69.95,CM,3.0),(69.95,cena_conta_desce),
  mo('mad_agua',73.4,76.15,CP,0,.82),mo('mad_homem',76.15,78.15,CP,0,.95),mo('mad_fim',78.15,81.95,CP,0,.57),mo('mad_ri',81.95,83.05,CP,.35),(83.05,cena_feira),
- mo('na_cid',93.15,96.7,CC,1.3),mo('na_malk',96.7,97.8,CC,3.75),mo('re_malk',97.8,101.35,CC,.55,.92),mo('na_cofre',101.35,103.0,CC,3.1),mo('re_cont',103.0,104.7,CC,3.55),mo('re_vulto',104.7,106.4,CC,3.1),(106.4,cena_cofre),(108.4,cena_pedreiro)]
+ mo('na_cid',93.15,96.7,CC,1.3),mo('na_malk',96.7,97.8,CC,3.75),mo('re_malk',97.8,101.35,CC,.55,.92),mo('na_cofre',101.35,103.0,CC,3.1),mo('re_cont',103.0,104.7,CC,3.55),mo('re_vulto',104.7,106.4,CC,3.25),(106.4,cena_cofre),(108.4,cena_pedreiro)]
 CEN=[(a,f,'n') for a,f in LN]+[(N1,cena_cine,'c')]+[(v(a),f,'2') for a,f in L2]+[(T_CONTA,cena_conta,'v'),(v(113.25),cena_card,'3'),(v(119.35),cena_amigos,'3'),(T_FIN,None,'f')]
 def roda(i,t):
     a,f,k=CEN[i]; return tela_final(t-T_FIN) if k=='f' else f(t if k in 'ncv' else t-AB-(PA if k=='3' else 0))
