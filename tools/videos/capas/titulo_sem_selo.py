@@ -1,6 +1,6 @@
 # Cabeçalho e título padrão das capas (21/12/2026): "PIPOCA COM FEIJÃO · SESSÃO 00X" no topo; sem selo amarelo; bloco centrado entre a tela e o emblema; a faixa vermelha
 # começa abaixo das letras que descem (q, g, p) e envolve as da 2ª linha.
-# uso: python3 titulo_sem_selo.py capa_entrada.png saida.png "SESSÃO 007" "1ª linha" "2ª linha" [opsz: 144 nas capas 4+, 14 nas capas 1-3]
+# uso: python3 titulo_sem_selo.py capa_entrada.png saida.png "SESSÃO 007" "1ª linha" "2ª linha" [opsz: 144 em todas as capas]
 import sys, os
 from PIL import Image, ImageChops, ImageDraw, ImageFont, ImageFilter
 R = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.realpath(__file__)))))
