@@ -51,6 +51,12 @@ def main(trilha, dst):
     mu = mu * (gain * 10 ** (-11 * duck / 20))[:, None]
     f_, t_, Z = stft(mu.T, SR, nperseg=2048); db = np.interp(t_, np.arange(N) / SR, duck); sel = (f_ >= 1000) & (f_ <= 4000)
     Z[:, sel, :] *= (10 ** (-6 * db / 20))[None, None, :]; mu = istft(Z, SR, nperseg=2048)[1].T[:N]
+    # controle do Agente 09 (22/12): duas janelas abaixo do piso de 9 dB → corte local na banda da voz, rampas de 0,3 s
+    f_, t_, Z = stft(mu.T, SR, nperseg=2048)
+    for a, b, f0, f1, dbc in ((122.6, 125.2, 1000, 2000, -3.0), (93.6, 95.9, 1000, 4000, -1.5)):
+        env = np.clip(np.minimum((t_ - a + .3) / .3, (b + .3 - t_) / .3), 0, 1); bs = (f_ >= f0) & (f_ <= f1)
+        Z[:, bs, :] *= (10 ** (dbc * env / 20))[None, None, :]
+    mu = istft(Z, SR, nperseg=2048)[1].T[:N]
     mu = mu + efeitos(N)[:, None]
     corr = np.ones(N)
     for a, b, d, pct, sobe in banda(voz, mu.mean(1), SR, VIR[:-1], FIM):
@@ -64,7 +70,8 @@ def main(trilha, dst):
     loc = 10 ** (np.interp(np.arange(N) / SR, t_, red) / 20); w4 = int(.4 * SR); loc = np.convolve(loc, np.ones(w4) / w4, 'same'); mu *= loc[:, None]
     mu *= np.clip((FIM - .62 - np.arange(N) / SR) / 1.0, 0, 1)[:, None]          # fecho: fade de 1 s
     cl, _ = sf.read(CLIQUE); cl = np.stack([cl, cl], 1) if cl.ndim == 1 else cl[:, :2]
-    i = int(TELA_FINAL * SR); cl = cl[:N - i]
+    i = int(TELA_FINAL * SR); cl = cl[:N - i].copy()
+    tt = TELA_FINAL + np.arange(len(cl)) / SR; cl *= np.clip((135.4 - tt) / .3, 0, 1)[:, None]   # sem a batida grave depois que a trilha some
     novo = mu + voz[:, None]; novo[i:i + len(cl)] += cl * .8
     # gancho da v59 até 13,0 (corte seco, como aprovado) + o novo depois, emenda de 15 ms
     xf = int(.015 * SR); r = np.linspace(0, 1, xf)[:, None]

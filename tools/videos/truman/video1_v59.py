@@ -105,12 +105,12 @@ def c_casa(i):               # 92,0 "Um ano depois, a Holanda estreou o Big Brot
     return acabamento(fr, t, vhs=False)
 
 # ---------------- consertos dentro do próprio trecho (contador e DOG FOOD) ----------------
-def recorta(fr, rect, z, ax, ay, rad=14, pill=None):
+def recorta(fr, rect, z, ax, ay, rad=14, pill=None, fp=None):
     """amplia o conteúdo do cartão (rect) por z, ancorado em (ax, ay) frações; mantém os cantos e a pílula da v58"""
     x0, y0, x1, y1 = rect; w, h = x1 - x0, y1 - y0
     if z <= 1.0005: return fr
-    if pill:                                    # ponto fixo no centro da pílula, que é apagada antes de ampliar
-        fx, fy = (pill[0] + pill[2]) / 2, (pill[1] + pill[3]) / 2
+    if pill:                                    # ponto fixo no centro da pílula (ou fp), que é apagada antes de ampliar
+        fx, fy = fp if fp else ((pill[0] + pill[2]) / 2, (pill[1] + pill[3]) / 2)
         src = fr.copy(); px0, py0, px1, py1 = pill
         mk = np.zeros(fr.shape[:2], np.uint8); mk[py0 - 4:py1 + 4, px0 - 4:px1 + 4] = 255
         src = cv2.inpaint(src, mk, 9, cv2.INPAINT_TELEA)
@@ -129,15 +129,46 @@ def recorta(fr, rect, z, ax, ay, rad=14, pill=None):
     mm = cv2.GaussianBlur(m, (3, 3), 0).astype(np.float32)[..., None] / 255
     return (nv * mm + fr * (1 - mm)).astype(np.uint8)
 
-CARD_A = (70, 250, 1010, 1188); PILL_A = (98, 1107, 478, 1175)
-def conserto_contador(fr, i):     # 52,2–56,9: aproxima o trecho até o contador sair do quadro, e volta devagar no seguinte
-    z = 1.0 + 0.2 * sm(rampa(i, 1540, 1563)) * (1 - sm(rampa(i, 1690, 1712)))
-    return recorta(fr, CARD_A, z, 0.42, 1.0, pill=PILL_A)
-
+CARD_A = (70, 250, 1010, 1188); PILL_A = (98, 1107, 478, 1175); FP_PILL = ((98 + 478) / 2, (1107 + 1175) / 2)
 CARD_B = (70, 250, 1010, 1080)
-def conserto_dogfood(fr, i):      # 59,5–62,4: close no rosto e no pacote (o letreiro fica fora) e abre quando ele some
-    z = 1.0 + 0.42 * sm(rampa(i, 1768, 1790)) * (1 - sm(rampa(i, 1856, 1872)))
-    return recorta(fr, CARD_B, z, 0.38, 0.0, rad=4)
+def _mix(a, b, u): return a + (b - a) * u
+def conserto_cartao(fr, i):
+    """trechos reais dentro do cartão: tira o contador (52–56 s), a nudez (0:37 e 0:57, pedido do Agente 10 e do André)
+    e o letreiro DOG FOOD (1:00), aproximando o próprio trecho; a pílula IMAGEM DE ARQUIVO fica no lugar"""
+    if 1096 <= i < 1182:                                      # 0:36,5 "Dia 1": do peito para cima; sai devagar na fusão
+        z = 1.0 + 1.7 * (1 - sm(rampa(i, 1170, 1182)))
+        return recorta(fr, CARD_A, z, 0, 0, pill=PILL_A, fp=(300, 268))
+    if 1540 <= i < 1790:                                      # contador (jantar) e depois ele sentado à mesa
+        u = sm(rampa(i, 1690, 1712))
+        z = _mix(1.0 + 0.2 * sm(rampa(i, 1540, 1563)), 1.7, u)
+        fp = (_mix(FP_PILL[0], 620, u), _mix(FP_PILL[1], 290, u))
+        return recorta(fr, CARD_A, z, 0, 0, pill=PILL_A, fp=fp)
+    if 1790 <= i < 1872:                                      # DOG FOOD: close no rosto e no pacote, abre quando o letreiro some
+        z = 1.0 + 0.42 * (1 - sm(rampa(i, 1856, 1872)))
+        return recorta(fr, CARD_B, z, 0.38, 0.0, rad=4)
+    return fr
+
+# ---------------- Reality (1:45–1:51): moldura do vídeo 5 com crédito, sem a etiqueta que repetia a narração ----------------
+from pcf_visual import credito
+def moldura_reality(orig, i):
+    src = orig[262:1235]
+    bg = cv2.GaussianBlur(cv2.resize(cv2.resize(src, (W // 8, H // 8), interpolation=cv2.INTER_AREA), (W, H)), (0, 0), 18)
+    fr = (bg.astype(np.float32) * 0.62).astype(np.uint8)
+    fw = 1020; fh = int(round(src.shape[0] * fw / src.shape[1])); y0 = 700 - fh // 2; x0 = (W - fw) // 2
+    fr[y0 + 14:y0 + fh + 14, x0 + 10:x0 + fw + 10] = (fr[y0 + 14:y0 + fh + 14, x0 + 10:x0 + fw + 10] * 0.35).astype(np.uint8)
+    fr[y0 - 3:y0 + fh + 3, x0 - 3:x0 + fw + 3] = (60, 170, 225)
+    fr[y0:y0 + fh, x0:x0 + fw] = cv2.resize(src, (fw, fh), interpolation=cv2.INTER_AREA)
+    fr = credito(fr, 'Imagens: Reality (2012) · Matteo Garrone')
+    return letras(fr, orig)
+
+# ---------------- tela final com o clique em DESCUBRA SUA PRÓXIMA HISTÓRIA (peça padrão) ----------------
+TELA_FINAL = 3971
+TF = {}
+def tela_final(i):
+    if 'cap' not in TF: TF['cap'] = cv2.VideoCapture(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'assets', 'tela_final_clique.mp4'))
+    ok, f = TF['cap'].read()
+    if ok: TF['ult'] = f
+    return TF['ult']
 
 # ---------------- carimbo SÍNDROME DE TRUMAN: tapado com o próprio consultório limpo ----------------
 REF_LIMPO = 3108; BOX = (60, 1450, 1020, 1660)
@@ -193,9 +224,15 @@ NOVAS = [(390, 485, c_globo, None, (468, 485)),            # entra em corte seco
 CRUZ = {(761, 767), (2757, 2771)}     # passagens entre duas cenas novas
 
 def quadro(orig, i, carimbo):
-    if 1540 <= i < 1712: return conserto_contador(orig, i)
-    if 1768 <= i < 1872: return conserto_dogfood(orig, i)
-    if 3110 <= i < 3165: return carimbo(orig, i)
+    if i >= TELA_FINAL: return tela_final(i)
+    if 1096 <= i < 1182 or 1540 <= i < 1872: return conserto_cartao(orig, i)
+    if 3110 <= i < 3165:
+        orig = carimbo(orig, i)
+        if i < 3156: return orig
+    if 3156 <= i < 3327:                                       # fusões de entrada (consultório) e saída (Cannes) da v58
+        k = min(1 - (1 - rampa(i, 3156, 3166)) ** 2, 1 - rampa(i, 3318, 3327) ** 2)
+        mo = moldura_reality(orig, i)
+        return mo if k >= 1 else cv2.addWeighted(mo, k, orig, 1 - k, 0)
     ativas = [(a, b, fn, fi, fo) for a, b, fn, fi, fo in NOVAS if a <= i < b]
     if not ativas: return orig
     if len(ativas) == 2:                                            # fusão entre duas cenas novas
