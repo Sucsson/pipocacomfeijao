@@ -73,7 +73,7 @@ Registro do que **vale hoje**. Criado em 20/12/2026 a partir do PLANO.md, dos do
 - **APROVADO** (21/12) **Nenhum vídeo é final sem parecer do arquivo exato** (portão por SHA-256, `tools/agentes/pacote_critico.py`).
 - **APROVADO** (21/12) **Sugestão vem com exemplo visual e nunca é aplicada antes.** Toda sugestão de melhoria (do Claude ou de um agente) vai ao André com foto ou vídeo mostrando como ficaria, como prévia separada do arquivo oficial. Ele analisa e aprova ou não. Pedido direto dele continua sendo executado sem nova autorização.
 - **APROVADO** (21/12) **A imagem da capa é sempre criada** (ilustração própria), nunca quadro de filme. Trocar nas capas 1 (imagem nova), 3 (desenho do Scorsese que já aparece no vídeo) e 4 (desenho realista com a mesma ideia).
-- **APROVADO** (21/12) **Capas dos vídeos:** sem selo amarelo em nenhuma; cabeçalho "PIPOCA COM FEIJÃO · SESSÃO 00X" (a marca primeiro); mesma letra em todas (a das capas 4 a 6) e 2ª linha começando com maiúscula. Capa 6: foco no homem, sem criança na cena; desenho na parede um pouco maior.
+- **APROVADO** (21/12) **Capas dos vídeos:** sem selo amarelo em nenhuma; cabeçalho "PIPOCA COM FEIJÃO · SESSÃO 00X" (a marca primeiro); título todo em maiúsculas, na letra reta do cabeçalho (Barlow Condensed), para ler na miniatura. Capa 6: foco no homem, sem criança na cena; desenho na parede um pouco maior.
 - **APROVADO** (21/12) Pedido de trecho de filme para o André gravar vai sempre com o link direto de cada trecho.
 
 ---

@@ -1,3 +1,4 @@
+# HISTÓRICO: a capa 1 depois passou a usar truman/arte/estudio.png (ver docs/videos-instagram.md).
 # Refaz as capas 1-6 sem selo a partir das publicadas em 21/12 (em D/antes); na 6, desenho 20% maior e sem o boneco malformado.
 import sys, cv2, numpy as np
 sys.path.insert(0,'/home/claude/pipocacomfeijao/tools/videos/capas')
@@ -11,10 +12,10 @@ def desenho(A):
     sh=Image.new('L',B.size,0); sh.paste(mk,(px-3,py+4)); sh=sh.filter(ImageFilter.GaussianBlur(4)).point(lambda v:int(v*.4)); B.paste((25,8,0),(0,0),sh); B.paste(pap,(px,py),mk)
     h=np.array(A).astype(int).sum(2); c=np.zeros((1920,1080),np.uint8); c[300:1000,889:1012]=255
     B.paste(A,(0,0),Image.fromarray(c).filter(ImageFilter.GaussianBlur(.7))); return B
-T={1:('Ele viveu O Show de Truman','De Verdade',144),2:('O Brasil trocou a novela','Pelo Dorama',144),3:('A frase mais famosa do cinema','Nunca Foi Dita',144),4:('O que dá medo no cinema','Não é a Imagem',144),5:('O maior all in','Do Cinema',144),6:('A história que faz','Todo Homem Chorar',144)}
+T={1:('Ele viveu O Show de Truman','De Verdade'),2:('O Brasil trocou a novela','Pelo Dorama'),3:('A frase mais famosa do cinema','Nunca Foi Dita'),4:('O que dá medo no cinema','Não é a Imagem'),5:('O maior all in','Do Cinema'),6:('A história que faz','Todo Homem Chorar')}
 P=[]
-for n,(a,b,o) in T.items():
-    A=Image.open(f'{D}antes/{n}.png').convert('RGB'); N=titulo(cabecalho(desenho(A) if n==6 else A,f'SESSÃO 00{n}'),a,b,o)
+for n,(a,b) in T.items():
+    A=Image.open(f'{D}antes/{n}.png').convert('RGB'); N=titulo(cabecalho(desenho(A) if n==6 else A,f'SESSÃO 00{n}'),a,b)
     N.save(f'{D}capa-video-{n}.png'); N.resize((540,960),Image.LANCZOS).save(f'{D}capa-video-{n}.jpg',quality=88); P.append((A,N))
 F=Image.new('RGB',(6*340+20,2*604+40),(24,20,18))
 for i,(A,N) in enumerate(P):

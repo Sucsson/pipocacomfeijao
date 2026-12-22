@@ -13,9 +13,10 @@ Para cada dimensão: nota (EXCELENTE · BOM · FRACO · FALHA), a evidência (te
 6. **Técnica.** 1080×1920, 30 fps, H.264, AAC; perto de −14 LUFS, pico ≤ −1 dBTP; sem quadro preto, travado ou salto; ritmo da fala perto de 3 palavras por segundo.
 7. **Identidade.** Reconhecível como Pipoca com Feijão: marca no topo, fundo escuro com dourado, amarelo, vermelho, preto e branco; card do acervo escuro; tela final com o botão. Voz humana, sem tom de "coach".
 8. **Experiência do público.** Simule quem não conhece o canal: em que segundo a atenção cai? O que confunde? O que se sente no fim? Por que alguém salvaria, mandaria a um amigo ou seguiria?
-9. **Fatos e direitos.** Afirmações corretas; crédito nos trechos; filme do acervo como combinado no roteiro.
+9. **Capa** (quando fizer parte da entrega). Imagem criada para o canal, nunca quadro de filme; título legível na miniatura do perfil; marca antes da sessão no cabeçalho.
+10. **Fatos e direitos.** Afirmações corretas; crédito nos trechos; filme do acervo como combinado no roteiro.
 
 ## Resultado
-- FALHA em 2, 3, 4, 5 ou 9, ou qualquer defeito que envergonhe a marca no ar = **REPROVADO**.
+- FALHA em 2, 3, 4, 5, 9 ou 10, ou qualquer defeito que envergonhe a marca no ar = **REPROVADO**.
 - Correto, mas FRACO em narrativa, criatividade ou experiência do público = no máximo **APROVADO COM RESSALVAS**, dizendo o que o tornaria memorável.
 - Sem o vídeo completo com áudio = **INSUFICIENTE PARA AVALIAÇÃO** para o vídeo, mesmo que as partes disponíveis estejam boas.

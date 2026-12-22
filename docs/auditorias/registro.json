@@ -61,5 +61,47 @@
   "arquivo": "capa-video-1.png",
   "sha256": "5e31922b2d854b3beb6d6ade66df1098b599bed93a923a90e6a480851eab0aa4",
   "resultado": "APROVADO COM RESSALVAS"
+ },
+ {
+  "id": "capas-1a6-f/1",
+  "data": "2026-12-21",
+  "arquivo": "capa-video-1.png",
+  "sha256": "c7df7f826d412247d6e51a003a023d98876b501eea59cce1e5502ed39d69d142",
+  "resultado": "APROVADO"
+ },
+ {
+  "id": "capas-1a6-f/2",
+  "data": "2026-12-21",
+  "arquivo": "capa-video-2.png",
+  "sha256": "07255c0cbe43b2f3b99cf8de2a39d1385aeea202f9dd122d11f0fccf207c6ce5",
+  "resultado": "APROVADO COM RESSALVAS"
+ },
+ {
+  "id": "capas-1a6-f/3",
+  "data": "2026-12-21",
+  "arquivo": "capa-video-3.png",
+  "sha256": "e634751f6c02f41e6a8e872c181995fab183f03389c683eb9c52624b5cb98521",
+  "resultado": "REPROVADO"
+ },
+ {
+  "id": "capas-1a6-f/4",
+  "data": "2026-12-21",
+  "arquivo": "capa-video-4.png",
+  "sha256": "4f6548b4a7da50200a0d21ffe8ca8905a87f390b77487d27febb1685b5f27989",
+  "resultado": "REPROVADO"
+ },
+ {
+  "id": "capas-1a6-f/5",
+  "data": "2026-12-21",
+  "arquivo": "capa-video-5.png",
+  "sha256": "7898c7527f92cc889f4632ccd07216015ebb6cdf9ddc9e82c3b6f85806fb241c",
+  "resultado": "APROVADO COM RESSALVAS"
+ },
+ {
+  "id": "capas-1a6-f/6",
+  "data": "2026-12-21",
+  "arquivo": "capa-video-6.png",
+  "sha256": "289e7751d822d497c7a28cb697cdf740435d8da53770c848fe17c95a6fd3b2bd",
+  "resultado": "APROVADO COM RESSALVAS"
  }
 ]
