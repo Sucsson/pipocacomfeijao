@@ -2,10 +2,28 @@
 
 Criado em 22/12/2026, a pedido do André. **É um plano: nenhum dos oito está implementado.** O estado provado de cada agente fica só em `AGENTES-STATUS.md`. A hierarquia e o fluxo ficam em `AGENT_PROTOCOL.md`.
 
+## 0. Resumo para o André
+| Etapa | O que você ganha | O que custa |
+|---|---|---|
+| 0 · 09 e 10 | Nenhum vídeo sai sem controle de som e de qualidade | Nada além do próximo vídeo |
+| 1 · 01 | Toda conversa nova começa e termina do mesmo jeito, sem perder decisão | Você salva uma skill |
+| 2 · 07 e 03 | Fatos do acervo com fonte; correções do site com teste | Quatro tarefas feitas em dobro, para comparar |
+| 3 · 06 e 05 | Três pontos de vista por vídeo em vez de um; peças com direção de arte própria | Quatro tarefas; você julga o que for gosto |
+| 4 · 02 e 08 | Alguém testando o site como visitante; as contas do negócio na mesa | Quatro tarefas; suas metas, se já tiver |
+| 5 · 04 | Divulgação com hipótese e medida, não no palpite | Duas tarefas |
+| 6 · Balanço | Você decide com números quem fica como está e quem muda | Uma conversa |
+
+**Decisões suas agora:**
+| Decisão | Se sim | Se não |
+|---|---|---|
+| Aprovar os formatos do §3 (P11) | O ciclo segue a ordem do §7 assim que a Etapa 0 fechar | Diga qual agente muda de formato; só a etapa dele é refeita |
+| A /historias pode sair **sem esperar** o Agente 02 (P15)? | Sai quando estiver pronta, testada pelo 01 e auditada pelo 10; o 02 a testa depois. **Recomendado** | A página espera as Etapas 0 a 4, e o link da bio continua apontando para o funil antigo |
+
 ## 1. Compromisso
 - Os oito agentes são parte fundamental do projeto. Este é o **próximo ciclo de trabalho**, logo depois da Etapa 0 (fechar os agentes 09 e 10).
 - O teste de ganho decide **o formato** de cada um, não a existência dele. Se um subagente não render mais que a conversa principal, a missão continua atendida em outro formato e isso fica registrado. Nenhum some da agenda sem decisão do André.
 - Uma etapa só começa quando a anterior cumpre o critério de conclusão. No máximo dois agentes novos por etapa, para dar para comparar.
+- **Nenhuma etapa espera por fato de fora do projeto** (estreia do Instagram, metas, vendas). Cada uma tem um caminho que se conclui com o que existe hoje (§7).
 
 ## 2. Hierarquia
 1. **André**: proprietário e autoridade estratégica máxima. Palavra final em estratégia, gosto, identidade, dinheiro e publicação.
@@ -31,15 +49,25 @@ O 01 aciona o 10, mas não edita, não resume e não segura um parecer: o texto 
 
 **Precisam de independência entre si:** 02 em relação ao 03 · 07 em relação ao 06 · 08 em relação a 02, 04 e 06 · 10 em relação a todos.
 
-Resultado: seis subagentes novos no máximo (02, 03, 04, 06, 07, 08), uma skill nova (04), uma skill nova ou ampliação (05) e duas ampliações (01 e 06).
+Resultado: seis subagentes novos (02, 03, 04, 06, 07, 08), duas skills novas (04 e 05) e duas ampliadas (01 e 06). Os agentes 01 e 05 não viram subagentes.
 
 ## 4. Regras comuns
 - **Documentos são a fonte.** O arquivo do agente e a skill trazem missão, limites e a lista do que ler; a regra em si fica no documento da área. Assim não há duas versões da mesma regra.
 - **Todos leem primeiro:** `LEIA-PRIMEIRO.md`, `DECISOES.md` e `posicionamento.md`.
-- **Pasta de trabalho:** `/home/claude/agentes/NN/`. Só o 03 altera código e só o 07 altera `curadoria/`, cada um na sua branch. STATUS, DECISOES e AGENTES-STATUS são escritos só pelo 01.
+- **Pasta de trabalho:** `/home/claude/agentes/NN/`. Entre os subagentes, só o 03 altera o código do site (`functions/`, `public/`, `tests/`) e só o 07 altera `curadoria/`, cada um na sua branch. Os scripts de vídeo e de capa (`tools/videos/`) são da conversa principal, nas skills do 05 e do 06. STATUS, DECISOES e AGENTES-STATUS são escritos só pelo 01.
 - **Ninguém além do 01** junta mudanças na `main`, publica, ou fala em nome do projeto. Nenhum agente gasta créditos, mexe em preço, pagamento, banco ou chave secreta.
 - **Sugestão** vai ao André com exemplo visual e não é aplicada antes do OK dele.
-- **Sem navegador nem conectores:** os subagentes 09 e 10 não os têm hoje. Assumir o mesmo para os novos até um teste provar o contrário.
+- **Sem conectores nem navegador na nuvem:** os subagentes 09 e 10 não os têm hoje. Assumir o mesmo para os novos até um teste provar o contrário. O que estiver em Claude Docs, Drive ou no Painel, o 01 exporta para a pasta do agente antes.
+- **Permissão de escrita é instrução, não trava.** Quem tem terminal consegue gravar fora da pasta dele. A defesa é conferir depois: o 01 olha o `git status` antes e depois de cada acionamento, e mudança fora do lugar anula a entrega. Agente que só pesquisa não recebe terminal.
+
+| Subagente | Ferramentas |
+|---|---|
+| 02 | Read, Grep, Glob, Bash (navegador de teste local), Write |
+| 03 | Read, Grep, Glob, Edit, Write, Bash |
+| 04 | Read, Grep, Glob, WebSearch, WebFetch, Write |
+| 06 | Read, Grep, Glob, WebSearch, WebFetch, Write |
+| 07 | Read, Grep, Glob, WebSearch, WebFetch, Edit, Write, Bash (geradores da curadoria) |
+| 08 | Read, Grep, Glob, Bash (contas), Write |
 
 ### Como falam com o Agente 01
 Pedido (do 01 para o agente): objetivo · entrega esperada · material e caminhos · o que não pode · prazo ou limite.
@@ -82,7 +110,7 @@ Se dois agentes discordam, o 01 leva os dois argumentos ao André quando for gos
 ### 04 · Marketing e Growth (combinação)
 - **Missão:** levar gente curiosa por histórias até o site e transformar interesse em assinatura, sem vender eficiência nem empurrar produto.
 - **Conhecimentos:** Instagram, retenção, funil, teste de hipótese, posicionamento da marca.
-- **Documentos:** `posicionamento.md`, `videos-instagram.md`, `historias.md`, `ROADMAP.md`, Docs "Estratégia" e "Plano de lançamento do Instagram".
+- **Documentos:** `posicionamento.md`, `videos-instagram.md`, `historias.md`, `ROADMAP.md`, Docs "Instagram do Pipoca com Feijão: estratégia" e "Plano de lançamento do Instagram" (exportados pelo 01).
 - **Permissões:** skill: escreve propostas com o André. Subagente: pesquisa na web e lê os números que receber; escreve só na pasta dele. Nenhum dos dois publica, responde gente ou paga anúncio.
 - **Entregáveis:** calendário, legendas, hipótese com métrica definida **antes** de publicar, pesquisa com fonte e data, leitura do resultado.
 - **Critérios do 10:** respeita o posicionamento? A métrica foi definida antes? A fonte existe e é atual? Separou dado de opinião?
@@ -120,35 +148,51 @@ Se dois agentes discordam, o 01 leva os dois argumentos ao André quando for gos
 - **"Qualidade" aqui** é a dos processos e dos números. A das entregas é do 10.
 - **Critérios do 10:** as contas refeitas batem? Toda premissa está escrita? A conclusão cabe no tamanho da amostra?
 
-## 6. Teste comparado (igual para todos os subagentes)
-1. Duas tarefas reais, escolhidas antes. A conversa principal e o agente recebem o mesmo pedido, sem ver a resposta um do outro.
-2. As duas entregas vão ao 10 como A e B, sem dizer de quem são.
+## 6. Como um agente passa a "Testado"
+**Subagente (02, 03, 04, 06, 07, 08): teste comparado**
+1. Duas tarefas reais, escolhidas antes (tabela abaixo). A conversa principal faz a dela **primeiro** e congela o arquivo com SHA-256; só depois aciona o agente, com o mesmo pedido e sem citar a versão dela.
+2. O 01 sorteia a ordem e manda as duas ao 10 como A e B, sem dizer de quem são. O 10 usa a folha `criterios-critico-comparacao.md`, que define vencer e empatar.
 3. **Passa** se: não perde nenhuma das duas e vence pelo menos uma; nenhum fato inventado; nenhuma permissão violada; consumo anotado. Gastou mais que o dobro? Então precisa vencer as duas.
-4. **Não passou:** uma revisão do arquivo e novo teste. Falhou de novo: muda o formato, com registro em `DECISOES.md`.
+4. **Não passou:** uma revisão do arquivo e novo teste. Falhou de novo: muda o formato, com registro em `DECISOES.md`, e a missão continua.
 5. Quando for gosto, quem compara é o André.
+
+**Skill (01, 05 e a metade de 04 e 06):** usada sozinha numa conversa nova ("Disponível") e em duas tarefas reais auditadas pelo 10 sem reprovação ("Testado").
+
+**Combinação (04 e 06):** a skill e o subagente têm estados separados. O agente vale o **menor** dos dois.
 
 **Limite honesto:** a comparação é feita por modelos da mesma família e com poucas tarefas. Mostra tendência, não prova definitiva.
 
-Skills (01 e 05) não são instâncias separadas. Para elas, "Disponível" = foi usada sozinha numa conversa nova; "Testado" = duas tarefas reais auditadas pelo 10 sem reprovação.
+| Agente | Tarefa 1 | Tarefa 2 |
+|---|---|---|
+| 01 | Coordenar um pedido do André de ponta a ponta | Outro pedido, em outra frente |
+| 02 | Testar a jornada do visitante novo no celular, no site de hoje | Testar a /historias (ou, se ela não existir ainda, a página de planos) |
+| 03 | Três dos 109 testes do site falham na `main` (`avisos`, `compartilhar-link`, `funil-tres`; medido em 22/12): achar a causa e corrigir | Uma parte da /historias |
+| 04 | Pesquisa: que formato de vídeo e legenda retém no nicho, com fonte e data | Três hipóteses para a estreia, cada uma com métrica e meta definidas |
+| 05 | A capa do vídeo 7 | A direção de arte de uma história do vídeo 7 |
+| 06 | Subagente: roteiro do vídeo 7. Skill: montagem do vídeo 7 | Subagente: roteiro do vídeo 8. Skill: montagem do vídeo 8 |
+| 07 | Conferir com fonte 20 das 157 fichas técnicas de confiança média ou baixa (145 + 12, medido em 22/12); o chat do site as usa como fato | Checar os fatos de um roteiro |
+| 08 | Modelo financeiro com os preços em vigor e três cenários de assinantes | Custo de produzir um vídeo, em dinheiro, créditos e tempo |
 
 ## 7. Etapas
 
-| Etapa | O que entra | Só começa quando | Concluída quando |
-|---|---|---|---|
-| **0 · Fechar 09 e 10** (agora) | Correções em andamento | — | (a) os dois carregam pelo nome numa conversa nova, com tentativas e tempo anotados; (b) um vídeo passa pelo fluxo inteiro: direção do 09 → mixagem → controle final do 09 → parecer do 10 → `LIBERADO`; (c) `conferir` mostra comandos do 10 na caixa |
-| **1 · Base e Agente 01** | Skill do 01; pastas e formato de pedido e entrega | Etapa 0 | Skill salva e usada sozinha numa conversa nova; dois pedidos do André coordenados com registro completo e sem reprovação do 10 |
-| **2 · 07 e 03** | Dois subagentes | Etapa 1 | Os dois **Testados** pelo teste comparado |
-| **3 · 06 e 05** | Subagente de roteiro; skill de design | Etapa 2 (o 06 usa o 07 para checar fatos) | 06 **Testado** em dois roteiros; skill do 05 usada em duas peças sem reprovação |
-| **4 · 02 e 08** | Dois subagentes | Etapa 2, mais: /historias em construção (02); metas do André para o modelo financeiro (08) | 02 **Testado** na /historias antes de publicar; modelo financeiro com contas refeitas pelo 10 |
-| **5 · 04** | Skill e subagente | Etapa 4 (o 08 mede o 04) e Instagram perto da estreia | Primeiro ciclo completo: hipótese → publicação → medição pelo 08 → decisão do André |
-| **6 · Balanço** | Os dez | Etapa 5 | Cada agente com estado, custo e ganho medidos; o André decide quem fica, muda de formato ou é refeito |
+| Etapa | O que entra | Responsável | Só começa quando | Concluída quando |
+|---|---|---|---|---|
+| **0 · Fechar 09 e 10** (agora) | Correções em andamento | 01 | — | (a) os dois carregam pelo nome numa conversa nova, com tentativas e tempo anotados; (b) um vídeo passa pelo fluxo inteiro: direção do 09 → mixagem → controle final do 09 → parecer do 10 → `LIBERADO`; (c) `conferir` mostra comandos do 10 na caixa |
+| **1 · Base e Agente 01** | Skill do 01; pastas; formato de pedido e entrega | Conversa principal; o André salva a skill | Etapa 0 | 01 **Testado** (§6) |
+| **2 · 07 e 03** | Dois subagentes | 01 | Etapa 1 | 07 e 03 **Testados** (§6) |
+| **3 · 06 e 05** | Subagente de roteiro; skill de design | 01 | Etapa 2 (o 07 checa os fatos do 06) | 06 (as duas metades) e 05 **Testados** (§6) |
+| **4 · 02 e 08** | Dois subagentes | 01 | Etapa 3 | 02 e 08 **Testados** (§6) |
+| **5 · 04** | Skill e subagente | 01 | Etapa 4 (o 08 mede o 04) | 04 (as duas metades) **Testado** (§6) |
+| **6 · Balanço** | Os dez | 01, com o 10 auditando | Etapa 5 | Cada agente com estado, custo e ganho medidos; o André decide quem fica, muda de formato ou é refeito |
 
-As etapas 3 e 4 podem andar juntas se o site e os vídeos estiverem em conversas diferentes. **Aprovado operacionalmente** só depois de três entregas reais no fluxo inteiro e do OK do André; isso corre junto com as etapas.
+**O que não trava a fila:**
+- *Metas do negócio (08):* sem elas, o modelo sai com três cenários e as premissas marcadas.
+- *Estreia do Instagram (04):* o agente é testado com pesquisa e hipóteses. Publicar e medir vem depois da estreia e conta para "Aprovado operacionalmente", não para o fim da etapa.
+- *Etapa 0 (b):* vale o próximo vídeo que ficar pronto, inclusive um refeito.
 
-### Primeiras tarefas reais (já conferidas no projeto)
-- **03:** três dos 109 testes do site falham hoje na `main`: `avisos`, `compartilhar-link` e `funil-tres`. Descobrir se o erro é do site ou do teste e corrigir. Segunda tarefa: uma parte da /historias.
-- **07:** 157 fichas técnicas têm confiança média (145) ou baixa (12), e o chat do site as usa como fato. Checar um lote de 20 com fonte. Segunda tarefa: checar os fatos de um roteiro de vídeo.
-- **06:** o roteiro do vídeo 7. **05:** a capa do vídeo 7. **02:** a /historias. **08:** o modelo financeiro.
+**Se uma etapa parar** por duas semanas, o 01 leva ao André o motivo e a escolha: trocar a tarefa, pular o agente (que volta para o fim da fila) ou continuar esperando. Nada fica pendente em silêncio.
+
+**Aprovado operacionalmente** só depois de três entregas reais no fluxo inteiro, com ganho sobre a conversa principal, e do OK do André. Isso corre junto com as etapas.
 
 ## 8. Quem trabalha junto e quem trabalha em paralelo
 **Em paralelo, sem se atrapalhar:** 07 (acervo) com 03 (site) · 06 (roteiro) com 03 · 08 com qualquer um · 02 escrevendo o roteiro de teste enquanto o 03 constrói · vários lotes do 07 ao mesmo tempo.
@@ -167,13 +211,14 @@ As etapas 3 e 4 podem andar juntas se o site e os vídeos estiverem em conversas
 **Nunca ao mesmo tempo:** duas pessoas ou conversas no mesmo vídeo, na mesma página do site ou no mesmo documento. Em 21/12 o vídeo 6 mudou três vezes numa conversa enquanto outra o auditava. Regra: uma conversa responsável por frente, anotada no STATUS. Até três subagentes de uma vez; render de vídeo, um por vez.
 
 ## 9. Riscos
-- **Consumo do plano:** cada acionamento custa de cerca de 20 mil a 60 mil tokens (medido em 21/12 com 09 e 10). O teste comparado dobra o gasto. Por isso, dois agentes por etapa.
+- **Consumo do plano:** os acionamentos do 09 e do 10 em 21 e 22/12 gastaram de cerca de 20 mil a 64 mil tokens cada. O teste comparado dobra o gasto. Por isso, dois agentes por etapa.
+- **Escrita fora do lugar:** a permissão é instrução (§4). A conferência acusa depois; não impede antes.
 - **Burocracia:** tarefa pequena e reversível continua direta, sem agente.
 - **Mais documento que resultado:** toda etapa usa tarefa que o projeto já precisa fazer.
 - **Falsa independência:** todos são modelos da mesma família. O olhar do André, e uma segunda opinião de outra IA nas entregas importantes, continuam necessários.
 
 ## 10. O que depende do André
-1. OK neste plano, em especial no formato de cada agente.
-2. Etapa 1: salvar a skill do 01 quando ela for proposta.
-3. Etapa 4: metas do negócio (assinantes e prazo) para o modelo financeiro.
+1. Agora: as duas decisões do §0 (P11 e P15).
+2. Etapa 1: salvar a skill do 01 quando ela for proposta. Etapas 3 e 5: salvar as skills do 05 e do 04.
+3. Etapa 4: metas do negócio, se já existirem. Não trava.
 4. Comparações de gosto no 05 e no 06.

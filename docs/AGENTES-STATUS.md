@@ -6,7 +6,7 @@ Cada agente tem **um** estado: o mais alto que a **versão atual** do arquivo pr
 1. **Planejado**: existe no organograma e no plano. Quem faz o trabalho é a conversa principal.
 2. **Configurado**: o arquivo do subagente está em `.claude/agents/`, na `main`; ou a skill está salva na conta do André.
 3. **Disponível**: uma conversa nova reconheceu o subagente pelo nome, ou usou a skill sozinha.
-4. **Testado**: fez tarefa real com as permissões previstas funcionando. Para os subagentes 02 a 08, inclui passar no teste comparado; para as skills, duas tarefas auditadas sem reprovação (`PLANO-AGENTES.md` §6).
+4. **Testado**: fez tarefa real com as permissões previstas funcionando. Para os subagentes 02 a 08, inclui passar no teste comparado; para as skills, duas tarefas auditadas sem reprovação. Nas combinações (04 e 06), skill e subagente têm estados separados e o agente vale o menor (`PLANO-AGENTES.md` §6).
 5. **Aprovado operacionalmente**: três entregas reais seguindo o fluxo inteiro, com ganho sobre a conversa principal, e OK do André.
 
 **Planejado não é abandonado:** os agentes 01 a 08 são o próximo ciclo de trabalho.
@@ -18,7 +18,7 @@ Cada agente tem **um** estado: o mais alto que a **versão atual** do arquivo pr
 | 03 Engenharia e Tecnologia | Planejado | Subagente | 2 |
 | 04 Marketing e Growth | Planejado | Combinação | 5 |
 | 05 Direção Criativa e Design | Planejado | Skill | 3 |
-| 06 Audiovisual e Narrativa | Planejado (a skill de vídeo existe e é usada; o subagente de roteiro, não) | Combinação | 3 |
+| 06 Audiovisual e Narrativa | Planejado (skill de vídeo: Configurada, ainda sem as duas auditorias do §6; subagente de roteiro: Planejado) | Combinação | 3 |
 | 07 Curadoria e Pesquisa | Planejado | Subagente | 2 |
 | 08 BI, Finanças e Qualidade | Planejado | Subagente | 4 |
 
