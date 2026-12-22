@@ -117,5 +117,19 @@
   "arquivo": "capa-video-3.png",
   "sha256": "a0b9d45bed41c0601f2ae09c63dbafd612ab8bdf4c37b782bef4cd61125e7e6a",
   "resultado": "APROVADO COM RESSALVAS"
+ },
+ {
+  "id": "video1-v59",
+  "data": "2026-12-22",
+  "arquivo": "video-1-o-truman-de-verdade-v59.mp4",
+  "sha256": "5c1488b55920abb3b00e3aed6484d39c2b65b5f0fa37707d1516deb5d0178119",
+  "resultado": "REPROVADO"
+ },
+ {
+  "id": "video1-v60",
+  "data": "2026-12-22",
+  "arquivo": "video-1-o-truman-de-verdade-v60.mp4",
+  "sha256": "eb25415140dd1ac5f4270b5448402eebf5b03b11b208b62d6ba5c672af5a9031",
+  "resultado": "REPROVADO"
  }
 ]
