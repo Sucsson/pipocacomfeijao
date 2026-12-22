@@ -12,5 +12,47 @@
   "arquivo": "video-6-o-pai-que-segura-a-casa-v12.mp4",
   "sha256": "61d4ad8effa79a1fc66e396416314c38d129dfc2fb58565cdf8a1da65d5bc61b",
   "resultado": "APROVADO COM RESSALVAS"
+ },
+ {
+  "id": "capas-1a6-c/1",
+  "data": "2026-12-21",
+  "arquivo": "capa-video-1.png",
+  "sha256": "6aa939de7e936c2ffe98008fe9d9466c44084a27403371e5ad54eb44f7bd3829",
+  "resultado": "APROVADO COM RESSALVAS"
+ },
+ {
+  "id": "capas-1a6-c/2",
+  "data": "2026-12-21",
+  "arquivo": "capa-video-2.png",
+  "sha256": "44b39e7327e9c90504a5b4c32478846d5ffbf7ce110e6c721dc37e959f3b442d",
+  "resultado": "APROVADO COM RESSALVAS"
+ },
+ {
+  "id": "capas-1a6-c/3",
+  "data": "2026-12-21",
+  "arquivo": "capa-video-3.png",
+  "sha256": "c2c2fc4016e62bd3291a90fb03dd474c674f941caa47a2012b5892f2a5c9896c",
+  "resultado": "APROVADO"
+ },
+ {
+  "id": "capas-1a6-c/4",
+  "data": "2026-12-21",
+  "arquivo": "capa-video-4.png",
+  "sha256": "93fd2d5ee7f82d8b45347f6f48b040f88f2f8d0422c5e5f6e8bcba15c7deaadc",
+  "resultado": "APROVADO"
+ },
+ {
+  "id": "capas-1a6-c/5",
+  "data": "2026-12-21",
+  "arquivo": "capa-video-5.png",
+  "sha256": "d6e2cf176c9622d0cbd0f0a9deb6c8b7b878beb33ade4b8e84750b83b522c167",
+  "resultado": "APROVADO COM RESSALVAS"
+ },
+ {
+  "id": "capas-1a6-c/6",
+  "data": "2026-12-21",
+  "arquivo": "capa-video-6.png",
+  "sha256": "387c92c6041d84a1c0bf5b1a10bf10f77879b281f968fa0788b096b3f035b174",
+  "resultado": "APROVADO"
  }
 ]
