@@ -1,5 +1,5 @@
 # Estado real dos agentes
-Atualizado em 21/12/2026, 22h40. Só o Diretor-Geral altera este arquivo, e só com prova.
+Atualizado em 21/12/2026, 23h10. Só o Diretor-Geral altera este arquivo, e só com prova.
 
 ## Os cinco estados
 Cada agente tem **um** estado: o mais alto que a **versão atual** do arquivo provou. Mudou o arquivo, volta para Configurado.
@@ -53,7 +53,8 @@ O registro é a causa mais provável, não a única possível: entre a falha e o
 |---|---|
 | Versão anterior, sem Write/Edit, gravando pelo terminal | **gravou**: a proteção antiga não existia de fato |
 | Caixa: alterar, apagar ou mover o material; gravar em `/etc`; desfazer a proteção | tudo negado |
-| Caixa: ver repositório, anexos, registro da conversa; usar a rede | vazio / sem rede |
+| Caixa até 23h05: ver repositório e outros pacotes | **vazava**: o caminho direto dava vazio, mas uma busca geral no disco (`find / -execdir`) lia arquivos de fora; gravar, não. Descoberto porque o próprio Crítico relatou ter visto nomes de outros pacotes nas capas |
+| Caixa atual (raiz própria), mesma prova de 9 pontos | nenhum nome nem conteúdo de fora; material protegido; sem rede; ferramentas funcionando |
 | Bloqueio automático (hook no arquivo do agente) | **abandonado**: com ele, o Agente 10 sumiu da lista na recarga das 22h19, enquanto o 09 continuou. O arquivo era válido. Sem o hook, ele voltou na recarga das 22h35: causa confirmada na prática |
 | Definição atual, acionada só com o caminho do pacote (capa do vídeo 6) | seguiu o protocolo, declarou a contaminação e deu APROVADO COM RESSALVAS; material e repositório intactos. Não há registro dos comandos dele, então o uso exclusivo da caixa **não foi conferido** |
 | `conferir` com o repositório alterado durante a auditoria | acusa e anula |

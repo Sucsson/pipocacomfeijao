@@ -8,14 +8,15 @@ PAC=$(readlink -f "$1"); CMD="$2"
 export PAC CMD
 exec unshare --mount --net --pid --fork --propagation private /bin/bash -c '
 set -e
-B=/run/caixa_critico; mkdir -p $B; mount -t tmpfs none $B; mkdir $B/p $B/vazio
+B=/run/caixa_critico; mkdir -p $B; mount -t tmpfs none $B; mkdir $B/p $B/r; R=$B/r
 mount --bind "$PAC" $B/p
-for m in $(awk "{print \$2}" /proc/mounts | grep -vE "^/(proc|sys|dev)(/|$)|^/run/caixa_critico" | sort -u); do mount -o remount,bind,ro "$m" 2>/dev/null || true; done
-mount --bind / / ; mount -o remount,bind,ro /
-for d in /home /mnt /root/.claude /root/.ccr /tmp; do [ -d $d ] && mount -t tmpfs none $d; done
-mkdir -p "$PAC"; mount --bind $B/p "$PAC"; mount -o remount,bind,ro "$PAC"
-mount --bind $B/p/saida "$PAC/saida"; mount -o remount,bind,rw "$PAC/saida"
-umount $B/p; mount -t proc proc /proc
+# raiz própria: cópia somente leitura do disco, com as pastas do projeto, da conversa e dos anexos vazias
+mount --bind / $R; mount -o remount,bind,ro $R
+for d in home mnt run root/.claude root/.ccr tmp; do [ -d $R/$d ] && mount -t tmpfs none $R/$d; done
+mount --rbind /dev $R/dev; mount -t proc proc $R/proc
+mkdir -p "$R$PAC"; mount --bind $B/p "$R$PAC"; mount -o remount,bind,ro "$R$PAC"
+mount --bind $B/p/saida "$R$PAC/saida"; mount -o remount,bind,rw "$R$PAC/saida"
+cd $R; mkdir -p run/velha; pivot_root . run/velha; cd /; umount -l /run/velha
 cd "$PAC/saida"
 exec setpriv --bounding-set -all --inh-caps -all --no-new-privs env -i PATH="$PATH" HOME=/tmp LANG=C.UTF-8 /bin/bash -c "$CMD"
 '
