@@ -103,5 +103,12 @@
   "arquivo": "capa-video-6.png",
   "sha256": "289e7751d822d497c7a28cb697cdf740435d8da53770c848fe17c95a6fd3b2bd",
   "resultado": "APROVADO COM RESSALVAS"
+ },
+ {
+  "id": "capa4-g",
+  "data": "2026-12-21",
+  "arquivo": "capa-video-4.png",
+  "sha256": "06a5957dd076e1fc1334139c35dc3b1bd81751900cd735ba0a1ec20f123c5787",
+  "resultado": "APROVADO COM RESSALVAS"
  }
 ]
