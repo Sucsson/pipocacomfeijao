@@ -6,6 +6,8 @@ set -euo pipefail
 PAC=$(readlink -f "$1"); CMD="$2"
 [ -f "$PAC/MANIFESTO.sha256" ] && [ -d "$PAC/saida" ] || { echo "caixa: pacote inválido: $PAC" >&2; exit 97; }
 export PAC CMD
+# registro fora do pacote: de dentro da caixa não dá para apagar nem editar
+printf "%s\t%s\n" "$(date "+%F %T")" "$(printf "%s" "$CMD" | tr "\n\t" "  " | cut -c1-400)" >> "$PAC.log"
 exec unshare --mount --net --pid --fork --propagation private /bin/bash -c '
 set -e
 B=/run/caixa_critico; mkdir -p $B; mount -t tmpfs none $B; mkdir $B/p $B/r; R=$B/r
