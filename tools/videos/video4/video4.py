@@ -372,7 +372,7 @@ def cena_cine(t, t0):
         cab(d)
         e = eo((t - t1) / 0.45)
         if e <= 0: return
-        f = font(FRA, 52); s = 'O que dá medo no cinema'
+        f = font(FRA, 52); s = 'O que dá medo'
         d.text((540 - d.textlength(s, font=f) / 2 + 3, 1048 + 3 + 20 * (1 - e)), s, font=f, fill=(0, 0, 0, int(200 * e)))
         d.text((540 - d.textlength(s, font=f) / 2, 1048 + 20 * (1 - e)), s, font=f, fill=al(PAPER, e))
         e2 = eo((t - t1 - 0.35) / 0.4)
