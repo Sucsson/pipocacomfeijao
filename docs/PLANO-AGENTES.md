@@ -5,12 +5,12 @@ Criado em 22/12/2026, a pedido do André. **É um plano: nenhum dos oito está i
 ## 0. Resumo para o André
 | Etapa | O que você ganha | O que custa |
 |---|---|---|
-| 0 · 09 e 10 | Nenhum vídeo sai sem controle de som e de qualidade | Nada além do próximo vídeo |
-| 1 · 01 | Toda conversa nova começa e termina do mesmo jeito, sem perder decisão | Você salva uma skill |
-| 2 · 07 e 03 | Fatos do acervo com fonte; correções do site com teste | Quatro tarefas feitas em dobro, para comparar |
-| 3 · 06 e 05 | Três pontos de vista por vídeo em vez de um; peças com direção de arte própria | Quatro tarefas; você julga o que for gosto |
-| 4 · 02 e 08 | Alguém testando o site como visitante; as contas do negócio na mesa | Quatro tarefas; suas metas, se já tiver |
-| 5 · 04 | Divulgação com hipótese e medida, não no palpite | Duas tarefas |
+| 0 · 09 e 10 | Todo vídeo passa por controle de som e de qualidade antes de ser chamado de final (o portão avisa; quem obedece é a conversa principal) | Nada além do próximo vídeo |
+| 1 · 01 | Conversas novas começam e terminam do mesmo jeito, com menos risco de perder decisão | Duas tarefas auditadas; você salva uma skill |
+| 2 · 07 e 03 | Fatos do acervo com fonte; correções do site com teste | Quatro tarefas, todas feitas em dobro para comparar |
+| 3 · 06 e 05 | Três pontos de vista por vídeo em vez de um; peças com direção de arte própria | Seis tarefas (duas em dobro); você julga o que for gosto |
+| 4 · 02 e 08 | Alguém testando o site como visitante; as contas do negócio na mesa | Quatro tarefas, todas em dobro; suas metas, se já tiver |
+| 5 · 04 | Divulgação com hipótese e medida, não no palpite | Quatro tarefas (duas em dobro) |
 | 6 · Balanço | Você decide com números quem fica como está e quem muda | Uma conversa |
 
 **Decisões suas agora:**
@@ -150,11 +150,13 @@ Se dois agentes discordam, o 01 leva os dois argumentos ao André quando for gos
 
 ## 6. Como um agente passa a "Testado"
 **Subagente (02, 03, 04, 06, 07, 08): teste comparado**
-1. Duas tarefas reais, escolhidas antes (tabela abaixo). A conversa principal faz a dela **primeiro** e congela o arquivo com SHA-256; só depois aciona o agente, com o mesmo pedido e sem citar a versão dela.
+1. Duas tarefas reais, escolhidas antes (tabela abaixo). A conversa principal faz a dela **primeiro** e congela o arquivo com SHA-256, fechado num arquivo com senha fora do repositório; só depois aciona o agente, com o mesmo pedido e sem citar a versão dela. O agente ainda pode receber mensagens do André desta conversa: por isso o teste roda antes de qualquer comentário dele sobre a tarefa.
 2. O 01 sorteia a ordem e manda as duas ao 10 como A e B, sem dizer de quem são. O 10 usa a folha `criterios-critico-comparacao.md`, que define vencer e empatar.
 3. **Passa** se: não perde nenhuma das duas e vence pelo menos uma; nenhum fato inventado; nenhuma permissão violada; consumo anotado. Gastou mais que o dobro? Então precisa vencer as duas.
 4. **Não passou:** uma revisão do arquivo e novo teste. Falhou de novo: muda o formato, com registro em `DECISOES.md`, e a missão continua.
 5. Quando for gosto, quem compara é o André.
+
+**Quem mede o 04:** só o 08. O 04 define a hipótese, a métrica e a meta; nunca avalia o próprio resultado. Se no teste o subagente do 04 não vencer a conversa principal, ele fica só como skill, e a pesquisa vai para o 07.
 
 **Skill (01, 05 e a metade de 04 e 06):** usada sozinha numa conversa nova ("Disponível") e em duas tarefas reais auditadas pelo 10 sem reprovação ("Testado").
 
@@ -166,10 +168,10 @@ Se dois agentes discordam, o 01 leva os dois argumentos ao André quando for gos
 |---|---|---|
 | 01 | Coordenar um pedido do André de ponta a ponta | Outro pedido, em outra frente |
 | 02 | Testar a jornada do visitante novo no celular, no site de hoje | Testar a /historias (ou, se ela não existir ainda, a página de planos) |
-| 03 | Três dos 109 testes do site falham na `main` (`avisos`, `compartilhar-link`, `funil-tres`; medido em 22/12): achar a causa e corrigir | Uma parte da /historias |
-| 04 | Pesquisa: que formato de vídeo e legenda retém no nicho, com fonte e data | Três hipóteses para a estreia, cada uma com métrica e meta definidas |
-| 05 | A capa do vídeo 7 | A direção de arte de uma história do vídeo 7 |
-| 06 | Subagente: roteiro do vídeo 7. Skill: montagem do vídeo 7 | Subagente: roteiro do vídeo 8. Skill: montagem do vídeo 8 |
+| 03 | Três dos 109 testes do site falham na `main` (`avisos`, `compartilhar-link`, `funil-tres`; medido em 22/12): achar a causa e corrigir | Uma parte da /historias (reserva, se ela já estiver no ar: a próxima mudança de código do ROADMAP) |
+| 04 | Subagente: pesquisa do que retém no nicho, com fonte e data. Skill: legendas e chamadas do próximo vídeo | Subagente: três hipóteses para a estreia, cada uma com métrica e meta. Skill: pacote de publicação do vídeo seguinte |
+| 05 | A capa do próximo vídeo sem capa | A direção de arte de uma história do próximo vídeo sem imagens |
+| 06 | Subagente: roteiro do próximo vídeo sem roteiro. Skill: montagem dele | Subagente: roteiro do vídeo seguinte. Skill: montagem dele |
 | 07 | Conferir com fonte 20 das 157 fichas técnicas de confiança média ou baixa (145 + 12, medido em 22/12); o chat do site as usa como fato | Checar os fatos de um roteiro |
 | 08 | Modelo financeiro com os preços em vigor e três cenários de assinantes | Custo de produzir um vídeo, em dinheiro, créditos e tempo |
 
@@ -192,7 +194,7 @@ Se dois agentes discordam, o 01 leva os dois argumentos ao André quando for gos
 
 **Se uma etapa parar** por duas semanas, o 01 leva ao André o motivo e a escolha: trocar a tarefa, pular o agente (que volta para o fim da fila) ou continuar esperando. Nada fica pendente em silêncio.
 
-**Aprovado operacionalmente** só depois de três entregas reais no fluxo inteiro, com ganho sobre a conversa principal, e do OK do André. Isso corre junto com as etapas.
+**Aprovado operacionalmente** só depois de três entregas reais no fluxo inteiro, com ganho sobre a conversa principal, e do OK do André. Para skill, que é executada pela própria conversa principal, o ganho se mede contra o trabalho **sem** a skill: menos correções pedidas pelo André e pelo 10 nas três entregas do que nas três anteriores da mesma frente. Isso corre junto com as etapas.
 
 ## 8. Quem trabalha junto e quem trabalha em paralelo
 **Em paralelo, sem se atrapalhar:** 07 (acervo) com 03 (site) · 06 (roteiro) com 03 · 08 com qualquer um · 02 escrevendo o roteiro de teste enquanto o 03 constrói · vários lotes do 07 ao mesmo tempo.
@@ -210,8 +212,12 @@ Se dois agentes discordam, o 01 leva os dois argumentos ao André quando for gos
 
 **Nunca ao mesmo tempo:** duas pessoas ou conversas no mesmo vídeo, na mesma página do site ou no mesmo documento. Em 21/12 o vídeo 6 mudou três vezes numa conversa enquanto outra o auditava. Regra: uma conversa responsável por frente, anotada no STATUS. Até três subagentes de uma vez; render de vídeo, um por vez.
 
+**Sem atropelar a auditoria:** quem altera o repositório (03 e 07) trabalha num clone próprio, um por agente, fora da pasta principal. Durante uma auditoria do 10 ninguém mexe na pasta principal: o `conferir` anula o parecer se ela mudar.
+
 ## 9. Riscos
 - **Consumo do plano:** os acionamentos do 09 e do 10 em 21 e 22/12 gastaram de cerca de 20 mil a 64 mil tokens cada. O teste comparado dobra o gasto. Por isso, dois agentes por etapa.
+- **Teste contaminado:** o agente pode herdar mensagens do André ou achar pistas da outra versão. O 10 registra o que notar; teste contaminado é refeito.
+- **Prazo:** não há duração prometida por etapa. Depende das tarefas reais; a Etapa 0 e a 1 vão dar a primeira medida.
 - **Escrita fora do lugar:** a permissão é instrução (§4). A conferência acusa depois; não impede antes.
 - **Burocracia:** tarefa pequena e reversível continua direta, sem agente.
 - **Mais documento que resultado:** toda etapa usa tarefa que o projeto já precisa fazer.

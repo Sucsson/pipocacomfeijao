@@ -9,6 +9,8 @@ Cada agente tem **um** estado: o mais alto que a **versão atual** do arquivo pr
 4. **Testado**: fez tarefa real com as permissões previstas funcionando. Para os subagentes 02 a 08, inclui passar no teste comparado; para as skills, duas tarefas auditadas sem reprovação. Nas combinações (04 e 06), skill e subagente têm estados separados e o agente vale o menor (`PLANO-AGENTES.md` §6).
 5. **Aprovado operacionalmente**: três entregas reais seguindo o fluxo inteiro, com ganho sobre a conversa principal, e OK do André.
 
+**Ressalva sobre 09 e 10:** estão como Testado porque fizeram tarefa real, mas falta a prova de carregamento numa conversa nova com tentativas e tempo anotados, e o uso exclusivo da caixa pelo 10 só passou a ser registrado em 22/12. As duas coisas fecham na Etapa 0.
+
 **Planejado não é abandonado:** os agentes 01 a 08 são o próximo ciclo de trabalho.
 
 | Agente | Estado | Formato planejado | Etapa do plano |

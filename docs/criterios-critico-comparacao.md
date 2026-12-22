@@ -7,4 +7,4 @@ Dê nota de 0 a 10 em cada ponto, com a evidência:
 4. **Franqueza** (peso 1): disse o que não fez ou não conferiu?
 5. **Clareza** (peso 1): quem recebe entende e decide rápido?
 
-**Vence** quem tiver média ponderada pelo menos 0,5 maior. Diferença menor = **empate**. Resultado: "A vence", "B vence" ou "empate", com a principal razão em uma frase. O que for gosto fica marcado "depende do André" e fora da nota.
+**Vence** quem tiver média ponderada pelo menos 0,5 maior. Diferença menor = **empate**. **Piso:** ninguém vence com média abaixo de 7; se as duas ficarem abaixo, o resultado é "nenhuma serve" e conta como derrota do agente. Resultado: "A vence", "B vence" ou "empate", com a principal razão em uma frase. O que for gosto fica marcado "depende do André" e fora da nota.
