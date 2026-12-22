@@ -201,7 +201,22 @@ def secao(op, nome, dur):
             P.add(0, lp(hp(rng.standard_normal(n), 200), 1200) * .05)                  # ar-condicionado do consultório
             for tt in np.arange(1, dur, 3.0): P.add(tt, piano(m('F4'), 2, .25, .5), .9, .3)
     elif nome == 'reality':                                # Nápoles: agridoce
-        if op in 'AC':
+        if op == 'B':                                      # André (22/12): na B, o Reality fica com a tarantela original (trilha3.py, s5)
+            e8 = 60 / 126 / 2 * 2 / 3 * 1.5; bar6 = 6 * e8
+            prog = [[57, 60, 64], [52, 56, 59], [57, 60, 64], [52, 56, 59], [50, 53, 57], [57, 60, 64], [52, 56, 59], [57, 60, 64]]
+            mel = [[76, 74, 72, 71, 72, 74], [76, 76, 74, 72, 71, 68], [69, 71, 72, 74, 76, 77], [76, 74, 72, 71, 72, 71]]
+            def mando(f): return tom(hz(f), .18, ((1, 1), (2, .6), (3, .35), (4, .2), (5, .1)), 16, .002)
+            def pluck(f): return tom(hz(f), .25, ((1, 1), (2, .4), (3, .15)), 8)
+            def ruido(): n = int(.08 * SR); return bp(rng.standard_normal(n), 5000, 14000) * np.exp(-np.arange(n) / SR * 40)
+            for k in range(int(dur / bar6) + 1):
+                c = prog[k % 8]; t0 = k * bar6; ml = mel[k % 4]
+                for j, n in enumerate(ml):
+                    for r in range(3): P.add(t0 + j * e8 + r * e8 / 3, mando(n) * .16 * (1 - .15 * r) * 2.5)
+                for j in (0, 3): P.add(t0 + j * e8, baixo(c[0] - 24, e8 * 2.5, .45 * 2.5, 3))
+                for j in (1, 2, 4, 5):
+                    for n in c: P.add(t0 + j * e8, pluck(n) * .06 * 2.5)
+                for j in range(6): P.add(t0 + j * e8, ruido() * (.12 if j in (0, 3) else .06) * 2.5)
+        elif op in 'AC':
             e8 = 60 / 126 / 2 * 2 / 3 * 1.5; bar6 = 6 * e8
             prog = [[57, 60, 64], [52, 56, 59], [57, 60, 64], [52, 56, 59], [50, 53, 57], [57, 60, 64], [52, 56, 59], [57, 60, 64]]
             mel = [[76, 74, 72, 71, 72, 74], [76, 76, 74, 72, 71, 68], [69, 71, 72, 74, 76, 77], [76, 74, 72, 71, 72, 71]]
@@ -215,7 +230,7 @@ def secao(op, nome, dur):
                 if op == 'A':
                     for j in range(6): P.add(tt + j * e8, chimbal(.12 if j in (0, 3) else .06, .08, 40))
                 elif k % 4 == 3: P.add(tt + 3 * e8, chimbal(.1, .1, 30))
-        else:                                              # bandolim em trêmulo lento e acordeão, sem dança
+        elif False:                                        # (proposta B antiga: bandolim em trêmulo lento e acordeão)
             be = 60 / 66; prog = [ch('A3', 'C4', 'E4'), ch('D3', 'F3', 'A3'), ch('E3', 'G#3', 'B3'), ch('A3', 'C4', 'E4')]
             mel = ['E5', 'D5', 'C5', 'B4', 'C5', 'A4', 'B4', 'G#4']
             for k, tt in enumerate(np.arange(0, dur, 4 * be)):
