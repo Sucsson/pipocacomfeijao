@@ -131,5 +131,12 @@
   "arquivo": "video-1-o-truman-de-verdade-v60.mp4",
   "sha256": "eb25415140dd1ac5f4270b5448402eebf5b03b11b208b62d6ba5c672af5a9031",
   "resultado": "REPROVADO"
+ },
+ {
+  "id": "video1-v62",
+  "data": "2026-12-22",
+  "arquivo": "video-1-o-truman-de-verdade-v62.mp4",
+  "sha256": "0e048dbd5d8d056518703c78db028e0cb2cc7f7fa42b2937d4d844abc434d9d1",
+  "resultado": "APROVADO COM RESSALVAS"
  }
 ]
