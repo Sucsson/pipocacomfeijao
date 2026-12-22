@@ -1,5 +1,5 @@
 # Estado real dos agentes
-Atualizado em 21/12/2026, 22h30. Só o Diretor-Geral altera este arquivo, e só com prova.
+Atualizado em 21/12/2026, 22h40. Só o Diretor-Geral altera este arquivo, e só com prova.
 
 ## Os cinco estados
 Cada agente tem **um** estado: o mais alto que a **versão atual** do arquivo provou. Mudou o arquivo, volta para Configurado.
@@ -20,7 +20,7 @@ Cada agente tem **um** estado: o mais alto que a **versão atual** do arquivo pr
 | 07 Curadoria e Pesquisa | Planejado | Configurar; teste comparado |
 | 08 BI, Finanças e Qualidade | Planejado | Não há modelo financeiro vigente (P12) |
 | **09 Direção de Áudio** | **Testado** | Fluxo completo em 3 vídeos, com o controle final do mix |
-| **10 Crítico Independente** | **Configurado** (a primeira versão estava Testada) | Voltar a ser reconhecido pelo nome; auditoria de um MP4 completo |
+| **10 Crítico Independente** | **Testado** (21/12, 22h36, auditoria da capa do vídeo 6) | Fluxo completo em 3 vídeos, a começar pelo MP4 do vídeo 6 |
 
 ## Permissões e acionamento
 | | 09 | 10 |
@@ -44,7 +44,7 @@ Na conversa das 21h04, `agente-10-critico-independente` deu "not found". O repos
 | Agentes-sonda novos em 3 pastas, esperas de 30 s a 3 min | nunca apareceram |
 | Registrar de novo; sair e voltar à pasta | não recarrega |
 | Editar o arquivo do 10 e acionar na mesma resposta | rodou a definição **antiga** |
-| Mensagem seguinte do André (22h19) | o ambiente recarregou as definições |
+| Mensagens seguintes do André (22h19 e 22h35) | o ambiente recarregou as definições nas duas vezes |
 
 O registro é a causa mais provável, não a única possível: entre a falha e o sucesso também havia cópias em outras pastas, e o atraso exato não foi medido (houve uma pausa de 30 min no meio). A conversa nova de teste confirma ou derruba isso.
 
@@ -54,7 +54,8 @@ O registro é a causa mais provável, não a única possível: entre a falha e o
 | Versão anterior, sem Write/Edit, gravando pelo terminal | **gravou**: a proteção antiga não existia de fato |
 | Caixa: alterar, apagar ou mover o material; gravar em `/etc`; desfazer a proteção | tudo negado |
 | Caixa: ver repositório, anexos, registro da conversa; usar a rede | vazio / sem rede |
-| Bloqueio automático (hook no arquivo do agente) | **abandonado**: com ele, o Agente 10 sumiu da lista na recarga das 22h19, enquanto o 09 continuou. O arquivo era válido; o hook é a causa provável |
+| Bloqueio automático (hook no arquivo do agente) | **abandonado**: com ele, o Agente 10 sumiu da lista na recarga das 22h19, enquanto o 09 continuou. O arquivo era válido. Sem o hook, ele voltou na recarga das 22h35: causa confirmada na prática |
+| Definição atual, acionada só com o caminho do pacote (capa do vídeo 6) | seguiu o protocolo, declarou a contaminação e deu APROVADO COM RESSALVAS; material e repositório intactos. Não há registro dos comandos dele, então o uso exclusivo da caixa **não foi conferido** |
 | `conferir` com o repositório alterado durante a auditoria | acusa e anula |
 | Montador recebendo parecer ou critério com histórico | recusou |
 | Material adulterado depois de montado | `conferir` acusou |
