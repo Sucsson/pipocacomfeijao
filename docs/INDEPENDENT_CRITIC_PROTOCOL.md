@@ -13,11 +13,13 @@ Onde roda: subagente `.claude/agents/agente-10-critico-independente.md`, sempre 
 - Aprovação técnica do Crítico não substitui autorização do André para publicar, enviar, pagar, apagar ou mudar algo irreversível.
 
 ## 2. Independência (como é garantida, e o limite honesto)
-- **Entradas, lista única (S5):** o material congelado (com SHA-256), o roteiro/briefing aprovado e os critérios da área (para vídeo: `checklist-qualidade.md`, `padrao-de-qualidade.md`, `AUDIO_DIRECTION_GUIDELINES.md`). Modelo do pedido: `docs/audiovisual/pedido-critico.md`. Nada além disso antes do parecer próprio.
-- Recebe **primeiro o material e os critérios** (vídeo, código, página, planilha, roteiro aprovado, decisões); a justificativa do executor só depois da própria análise, se for necessária.
-- Roda em contexto novo, sem o histórico de produção. Não aceita a aprovação de um especialista (ex.: o parecer sonoro do Agente 09) como prova: verifica por conta própria.
-- **Limite:** o Crítico é o mesmo modelo (Claude) que executa, em outro contexto. Isso reduz o viés de quem fez, mas não equivale a uma pessoa ou sistema externo. Para o que exige ouvido humano (gosto musical, timbre de voz), o parecer marca "depende de escuta do André".
-- Não pode aprovar a própria correção de um executor: toda correção volta ao Crítico.
+- **Entrada única: o pacote** `/home/claude/critico/<id>/`, montado por `tools/agentes/pacote_critico.py` com `material/`, `criterios/` e `PEDIDO.md`. O montador recusa arquivo de texto com sinal de parecer, versão ou correção. O filtro ajuda, mas não entende sentido: quem monta continua responsável.
+- **Parecer antes de qualquer defesa.** O Crítico não recebe parecer anterior, lista de mudanças nem conclusão do executor. A comparação com o histórico é feita depois, pelo Diretor-Geral.
+- **Permissões.** Sem Write/Edit. O porteiro (`porteiro_critico.py`) nega leitura fora do pacote e obriga todo comando a rodar na caixa (`caixa_critico.sh`): material somente leitura, sem repositório, sem conversa, sem rede; só `saida/` aceita gravação. Depois, `conferir` refaz os hashes.
+- **Contaminação que não dá para bloquear:** o ambiente pode copiar para o subagente mensagens do André e as preferências salvas. O Crítico não as usa como prova e declara no parecer o que recebeu. Para auditoria realmente cega, acionar numa conversa nova, cujo pedido não conte a história da entrega.
+- **Se o porteiro não estiver ativo** (definição antiga carregada), a auditoria não vale como independente: abrir conversa nova.
+- **Limite:** o Crítico é um modelo Claude, como o executor. Reduz o viés de quem fez, mas compartilha pontos cegos, sobretudo de gosto. Em 21/12 ele elogiou traços do vídeo 6 que o André mandou tirar. Gosto, identidade e estratégia: a palavra final é do André.
+- Toda correção volta ao Crítico, com pacote novo.
 
 ## 3. Método: cinco avaliações por entrega
 - **A. Correção técnica**: erros, falhas, inconsistências, riscos.
@@ -27,6 +29,8 @@ Onde roda: subagente `.claude/agents/agente-10-critico-independente.md`, sempre 
 - **E. Visão integrada**: funciona junto com as outras áreas (ex.: o vídeo leva ao site que existe; o card bate com o acervo publicado)?
 Considerar custos, manutenção e efeitos colaterais.
 
+O Crítico **não é só revisor técnico**: avalia também estratégia, narrativa, criatividade, execução, identidade, experiência do público e qualidade geral, separando medido, observado e opinião. Em vídeo, usa a folha limpa `docs/audiovisual/criterios-critico-video.md`. Correto mas sem força não passa de APROVADO COM RESSALVAS.
+
 ## 4. Resultado (escala)
 - **EXCELENTE**: supera o esperado.
 - **APROVADO**: atende e pode seguir.
@@ -34,7 +38,7 @@ Considerar custos, manutenção e efeitos colaterais.
 - **REPROVADO**: volta ao executor com correções exigidas.
 - **INSUFICIENTE PARA AVALIAÇÃO**: falta material ou evidência; dizer qual.
 
-Para vídeos, o checklist define o corte: uma FALHA nos blocos A, B ou F reprova; nos outros, mais de três reprovam.
+Para vídeos, o corte está em `criterios-critico-video.md`. O `checklist-qualidade.md` continua como lista de conferência de quem monta, antes de chamar o Crítico.
 **Pendência que impede publicar = REPROVADO** (S11), inclusive nos pareceres de especialista (ex.: o sonoro do 09). "Aprovado com ressalvas" é só para o que pode ir ao ar como está.
 
 ## 5. Parecer (formato fixo)
