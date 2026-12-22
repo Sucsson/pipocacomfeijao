@@ -349,7 +349,7 @@ def cena_cine(t, t0):
         d.text((540 - d.textlength(s, font=f) / 2, 1044 + 20 * (1 - e)), s, font=f, fill=al(PAPER, e))
         e2 = eo((t - t1 - 0.35) / 0.4)
         if e2 > 0:
-            f2 = font(FRA, 70); s2 = 'da história do cinema'; w2 = d.textlength(s2, font=f2)
+            f2 = font(FRA, 70); s2 = 'da história'; w2 = d.textlength(s2, font=f2)
             d.rectangle((540 - w2 / 2 - 26, 1130, 540 + w2 / 2 + 26, 1222), fill=al((178, 30, 36), e2))
             d.text((540 - w2 / 2, 1134), s2, font=f2, fill=al((255, 238, 225), e2))
     return pil(fr, dr)

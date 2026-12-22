@@ -13,7 +13,7 @@ Criado em 22/12/2026, a pedido do André. **É um plano: nenhum dos oito está i
 | 5 · 04 | Divulgação com hipótese e medida, não no palpite | Quatro tarefas (duas em dobro) |
 | 6 · Balanço | Você decide com números quem fica como está e quem muda | Uma conversa |
 
-**Decisões suas agora:**
+**Decisões (as duas aprovadas pelo André em 22/12):**
 | Decisão | Se sim | Se não |
 |---|---|---|
 | Aprovar os formatos do §3 (P11) | O ciclo segue a ordem do §7 assim que a Etapa 0 fechar | Diga qual agente muda de formato; só a etapa dele é refeita |
@@ -224,7 +224,7 @@ Se dois agentes discordam, o 01 leva os dois argumentos ao André quando for gos
 - **Falsa independência:** todos são modelos da mesma família. O olhar do André, e uma segunda opinião de outra IA nas entregas importantes, continuam necessários.
 
 ## 10. O que depende do André
-1. Agora: as duas decisões do §0 (P11 e P15).
+1. Decisões do §0 (P11 e P15): **aprovadas em 22/12**.
 2. Etapa 1: salvar a skill do 01 quando ela for proposta. Etapas 3 e 5: salvar as skills do 05 e do 04.
 3. Etapa 4: metas do negócio, se já existirem. Não trava.
 4. Comparações de gosto no 05 e no 06.
