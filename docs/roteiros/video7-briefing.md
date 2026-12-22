@@ -18,7 +18,7 @@ Metáfora do vídeo: **a pasta de cobrança**. Cada pedido tem um desfecho visua
 | Ela (2013) | cidade limpa e solitária | coral, rosa queimado, azul | janela acesa | 4, 5 |
 | Metrópolis (1927) | expressionismo e art déco | preto e branco com dourado, riscos de película | a conta que desce | 6 |
 | O Planeta dos Macacos (1968) | deserto, película anos 60 | ocre, vermelho, grão grosso | a Terra na balança | 7 |
-| 100 Years (2115) | cinema vazio | aço, latão, vermelho escuro | porta do cofre | 8, 9 |
+| 100 Years (2115) | cinema vazio | aço, latão, vermelho escuro | porta do cofre | 8, 9, 12, 13 |
 | Fecho | o mesmo cinema, com luz | dourado | dois amigos | 10 |
 
 ## 2. Viradas e intenção sonora (o mapa do Agente 09 entra depois da aprovação)
@@ -56,6 +56,7 @@ Rafael, gancho com estabilidade 0.4 e resto 0.6. Ironia seca por marcação no t
 | ainda não venceu … cofre … segredo | — | TRECHO teaser 100 Years | teaser e cofre, sem a marca da bebida |
 | Cem anos de prazo! | a sala que espera | IMAGEM 8 | fio de luz na borda da porta |
 | pedreiro … apertado | — | IMAGEM 9 | o café fumega |
+| *(sem fala, ~2,5 s, trilha sobe)* | o cobrador faz a conta que explica o título | IMAGEM 13 → 12 | a mão escreve 2115 − 1927 = 188 num papel da pasta, com som de lápis; revelação por máscara seguindo o traço, nada desenhado por código |
 | minha indicação … não pode ver | — | CARD trancado | 100 Years, 2115 |
 | marca o amigo … 2115 | a espera que vale a pena | IMAGEM 10 | a porta abre e a luz chega aos dois |
 | seguir + bordão | — | TELA FINAL com clique | — |
@@ -80,7 +81,7 @@ Tudo é imagem do ChatGPT animada ou trecho real; nada desenhado por código.
 - 100 Years: anunciado em 18/11/2015, cofre abre sozinho em 18/11/2115; feito para uma marca de conhaque (não citar nem mostrar a marca).
 - Metrópolis em 2026: data adotada pela crítica; não achamos a data no filme.
 - Ela: 8.316 pessoas. Namoro com IA: pesquisas de 2026 confirmam que existe; os números variam.
-- 188 = 2115 − 1927. **O texto final não diz essa conta** (pendente com o André).
+- 188 = 2115 − 1927. Decisão do André (22/12): o texto fica como está, e a conta aparece escrita no papel, em animação.
 
 ## 7. Créditos
 Narração ≈ 2.050 caracteres. Teste de ironia pendente: ElevenLabs com erro 411 em 22/12.
