@@ -6,9 +6,9 @@ from scipy.signal import fftconvolve, butter, sosfilt
 
 SR = 48000
 # viradas no tempo da narração emendada (16h12 de 21/12): mesmas do vídeo, via r() do video6.py
-VIR = [(0.0, 'gancho'), (12.9, 'aftersun'), (34.8, 'procura'), (60.43, 'vidabela'), (86.93, 'sintese'),
-       (97.70, 'tokyo'), (128.72, 'reflexao'), (142.02, 'final')]
-FIM = 157.82
+VIR = [(0.0, 'gancho'), (12.9, 'aftersun'), (34.8, 'procura'), (60.51, 'vidabela'), (87.01, 'sintese'),
+       (97.78, 'tokyo'), (128.80, 'reflexao'), (142.10, 'final')]
+FIM = 157.90
 # R = combinação recomendada pelo Agente 09: A onde a cor carrega a ideia, C onde a fala é densa
 RECOM = {'gancho': 'A', 'aftersun': 'A', 'sintese': 'C', 'tokyo': 'A', 'procura': 'C', 'vidabela': 'C', 'reflexao': 'C', 'final': 'C'}
 def hz(n): return 440.0 * 2 ** ((n - 69) / 12)
