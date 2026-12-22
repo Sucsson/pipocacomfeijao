@@ -1,4 +1,4 @@
-Vou te pedir 11 imagens, uma de cada vez. Gere a imagem 1 e, quando eu escrever "próxima", gere a seguinte, até a 11.
+Vou te pedir 13 imagens, uma de cada vez. Gere a imagem 1 e, quando eu escrever "próxima", gere a seguinte, até a 13.
 
 Regras para todas: ilustração vertical 9:16, sem nenhum texto, letra, número, logotipo ou moldura. Estilo de quadrinho cinematográfico, com traço firme, sombreamento pintado, textura e luz dramática de cinema. Assunto principal no terço central, topo mais limpo e terço de baixo livre para legenda. Nenhuma pessoa real reconhecível e nenhum personagem de filme conhecido.
 
@@ -23,3 +23,7 @@ Imagem 9. O mesmo cofre gigante, agora no meio de uma parede de tijolos pela met
 Imagem 10. Dois amigos muito velhinhos, de barba branca até o chão, sentados lado a lado nas poltronas vermelhas do cinema da imagem 8, com teias de aranha e baldes de pipoca, olhando animados para a porta do cofre, que começa a se abrir e joga luz dourada no rosto deles. Clima divertido e emocionante.
 
 Imagem 11, para a capa. Um cobrador visto de costas, pequeno, de terno escuro e chapéu, com uma pasta debaixo do braço transbordando papéis em branco, bate numa porta altíssima feita de luz dourada, atrás da qual se vê uma cidade futurista. Contraste forte, preto, dourado e vermelho. Clima de mistério com humor. Deixe a figura no centro.
+
+Imagem 12 (exceção à regra de não ter números). Vista de cima de uma folha de papel amarelado e gasto, sobre a mesa de madeira escura de um cobrador, à luz de um abajur. Na folha, escrita à mão com lápis grosso, em letras grandes e bem legíveis, uma conta de subtração armada: 2115 em cima, menos 1927 embaixo, um traço e o resultado 188, circulado em vermelho. Nenhum outro texto ou número. Os números precisam estar exatamente assim: 2115, 1927 e 188. Em volta, pastas, barbante e a ponta de um telefone antigo. Conta centralizada e terço de baixo livre.
+
+Imagem 13. Exatamente a mesma imagem 12, com o mesmo enquadramento, a mesma luz e os mesmos objetos, mas com a folha em branco, sem nada escrito.
