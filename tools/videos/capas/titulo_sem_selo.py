@@ -22,11 +22,12 @@ def titulo(im, l1, l2):
     m = Image.new('L', im.size, 0); ImageDraw.Draw(m).rectangle((34, TOPO + 6, W - 35, 1362), fill=255); m = m.filter(ImageFilter.GaussianBlur(2))
     im = Image.composite(limpa, im, m)
     f1 = cabe(l1, 84, 940); f2 = cabe(l2, 118, 900)
-    b1 = f1.getbbox(l1); b2 = f2.getbbox(l2); h1 = b1[3] - b1[1]; faixa = b2[3] - b2[1] + 46; vao = 20
+    b1 = f1.getbbox(l1); b2 = f2.getbbox(l2); h1 = b1[3] - b1[1]; sobra = f2.getbbox('H')[1] - b2[1] > 4; cima, baixo = (12, 20) if sobra else (23, 23)   # acento não engorda a faixa
+    faixa = b2[3] - b2[1] + cima + baixo; vao = 20
     y = TOPO + (PE - TOPO - (h1 + vao + faixa)) / 2 - 4; x1 = W / 2 - f1.getlength(l1) / 2; x2 = W / 2 - f2.getlength(l2) / 2
     s = Image.new('L', im.size, 0); ImageDraw.Draw(s).text((x1 + 2, y - b1[1] + 4), l1, font=f1, fill=220); s = s.filter(ImageFilter.GaussianBlur(4)); im.paste((0, 0, 0), (0, 0), s)
     d = ImageDraw.Draw(im); d.text((x1, y - b1[1]), l1, font=f1, fill=(244, 233, 210))
-    t = y + h1 + vao; d.rectangle((x2 - 34, t, W - x2 + 34, t + faixa), fill=(180, 30, 36)); d.text((x2, t + 23 - b2[1]), l2, font=f2, fill=(255, 248, 240))
+    t = y + h1 + vao; d.rectangle((x2 - 34, t, W - x2 + 34, t + faixa), fill=(180, 30, 36)); d.text((x2, t + cima - b2[1]), l2, font=f2, fill=(255, 248, 240))
     return im
 def cabecalho(im, sessao):
     W, H = im.size; limpa = Image.open(R + '/tools/videos/assets/sala_cinema_base.png').convert('RGB')
