@@ -64,7 +64,7 @@ def main(trilha, dst):
     tmp = dst + '.raw.wav'; sf.write(tmp, mix.astype(np.float32), SR)
     # loudnorm em 2 passadas (linear) + limitador
     import json, re
-    pre = 'alimiter=limit=0.59:level=false:attack=2:release=60'   # pré-limite a −4,6 dBTP para a 2ª passada ficar linear (C4)
+    pre = 'alimiter=limit=0.5:level=false:attack=2:release=60'   # pré-limite a −4,6 dBTP para a 2ª passada ficar linear (C4)
     r = subprocess.run(['ffmpeg', '-hide_banner', '-i', tmp, '-af', pre + ',loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json', '-f', 'null', '-'], capture_output=True, text=True).stderr
     j = json.loads(r[r.rindex('{'):r.rindex('}') + 1])
     af = (pre + f",loudnorm=I=-14:TP=-1.5:LRA=11:measured_I={j['input_i']}:measured_TP={j['input_tp']}:measured_LRA={j['input_lra']}:"
