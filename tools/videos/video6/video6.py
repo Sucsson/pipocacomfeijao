@@ -299,6 +299,7 @@ CW = 980; CHh = int(round(CW * _CI.shape[0] / _CI.shape[1]))
 _CR = cv2.resize(_CI, (CW, CHh), interpolation=cv2.INTER_AREA)
 BGQ = cv2.imread(ASSETS + 'fundo_quente_animacoes.png')
 T_CARD = r(128.95); T_FIN = r(139.45)
+T_LINK = 149.6     # "conheça" na narração emendada
 def cena_card(t):
     tl = t - T_CARD
     fr = cover(BGQ, W, H, .5, .5, 1.0 + 0.04 * sm(tl / 10)).astype(np.float32)
@@ -311,7 +312,11 @@ def cena_card(t):
     a = cr[..., 3:4].astype(np.float32) / 255 * e
     gl = 1.0 + 0.08 * (0.5 + 0.5 * math.sin(tl * 2.4)) * min(1, tl / 1.5)
     fr[y0:y0 + chh, x0:x0 + cw] = np.clip(cr[..., :3].astype(np.float32) * gl, 0, 255) * a + fr[y0:y0 + chh, x0:x0 + cw] * (1 - a)
-    return fr.astype(np.uint8)
+    fr = fr.astype(np.uint8)
+    # "conheça o acervo": pílula LINK NA BIO abaixo da legenda (diz onde fica, sem repetir a narração; sem som)
+    k = eo((t - T_LINK) / 0.45)
+    if k > 0: fr = pill(fr, 540, 1590 + int(30 * (1 - k)), 'LINK NA BIO', a=k, size=40)
+    return fr
 
 # 11) Tela final com o clique em DESCUBRA SUA PRÓXIMA HISTÓRIA
 def cena_final(t):
@@ -326,7 +331,7 @@ CENAS = [
     (r(21.9), r(25.2), cena_mold('pr_corre', r(21.9), 3.3, CREDS['pr'])),
     (r(25.2), r(29.1), cena_mold('pr_banh', r(25.2), 3.9, CREDS['pr'])),
     (r(29.1), r(36.7), cena_metro),
-    (r(36.7), r(47.3), cena_mold2('pr_abraco', 'pr_choro', r(41.7), r(36.7), r(47.3), CREDS['pr'])),
+    (r(36.7), r(47.3), cena_mold2('pr_porta', 'pr_choro', r(41.7), r(36.7), r(47.3), CREDS['pr'])),
     (r(47.3), r(52.5), cena_mold('vb_chega', r(47.3), 5.2, CREDS['vb'])),
     (r(52.5), r(59.6), cena_mold('vb_menino', r(52.5), 7.1, CREDS['vb'])),
     (r(59.6), r(66.4), cena_arame),

@@ -146,10 +146,13 @@ def secao(op, nome, dur):
         P.add(0, (pad(ch('E2', 'B2'), dur, 0.35, att=3) if op != 'B' else cordas(ch('E2', 'B2', 'G3'), dur, 0.22, att=3, bright=900)))
         frase = ['B4', 'G4', 'E4', 'F#4', 'D4', 'E4', 'B3', None, 'C5', 'B4', 'G4', 'A4', 'F#4', None, 'E4', None]
         b = 60 / 58
-        for k, tt in enumerate(np.arange(0.5, dur - 1, b)):
+        # as 5 primeiras notas caem quando as teclas afundam na abertura (98,13 · 98,53 · 98,93 · 99,38 · 100,08 s;
+        # a seção começa em 97,70 − 0,40 de fusão); a última, a tecla que não volta, é abafada
+        t_teclas = [0.83, 1.23, 1.63, 2.08, 2.78]
+        for k, tt in enumerate(t_teclas + list(np.arange(2.78 + b, dur - 1, b))):
             n = frase[k % len(frase)]
             if n:
-                if op == 'A': P.add(tt, piano(m(n) + oit, b * 1.5, 0.42, 1.0), 1, 0.3 * np.sin(k))
+                if op == 'A': P.add(tt, piano(m(n) + oit, (0.35 if k == 4 else b * 1.5), (0.28 if k == 4 else 0.42), (0.4 if k == 4 else 1.0)), 1, 0.3 * np.sin(k))
                 elif op == 'B': P.add(tt, cordas([m(n) + 12], b * 1.2, 0.22, att=0.3, bright=4000, det=0.03))
                 else: P.add(tt, rhodes(m(n) + 12, b * 1.2, 0.45), 1, 0.3 * np.sin(k))
             if k % 4 == 0: P.add(tt, piano(m('E2') if (k // 4) % 2 == 0 else m('C2'), 4 * b, 0.35, 0.4), 0.8)
