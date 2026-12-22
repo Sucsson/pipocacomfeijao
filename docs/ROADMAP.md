@@ -17,6 +17,8 @@ Atualizado em **20/12/2026**. As prioridades mudam quando o André decide. Esta 
 | 9 | **Cobertura de "onde assistir" ≥ 80%** e renovação em ~05/01/2027 | Promessa central: o assinante precisa achar o filme. | Pesquisas das outras IAs | Médio |
 | 10 | **Marca e lançamento oficial**: mascote no INPI (P7) e fundadores na conta do CNPJ | Proteção antes de crescer. | Decisão do André | Baixo |
 
+**Operação, em paralelo (22/12):** implementação progressiva dos agentes 01 a 08, em etapas com critério de conclusão (`PLANO-AGENTES.md`). Usa tarefas que já estão nesta lista e não atrasa as prioridades 1 e 2.
+
 ## Plano dos próximos 30 dias (20/12/2026 → 19/01/2027)
 
 **Semana 1 (20–26/12)**

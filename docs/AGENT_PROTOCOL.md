@@ -7,16 +7,16 @@ Criado em 21/12/2026 (implantação dos agentes 09 e 10, pedido do André). Vale
 |---|---|---|
 | 1 | **André (proprietário)** | Decide estratégia, negócio, investimentos, identidade e prioridades. Autoriza publicar, enviar, pagar, apagar e mudanças irreversíveis. |
 | 2 | **Agente 10 · Crítico Independente** | Instância final de qualidade técnica e qualitativa. Audita os agentes 01–09 e o Diretor-Geral. Protocolo: `INDEPENDENT_CRITIC_PROTOCOL.md`. |
-| 3 | **Diretor-Geral** (a conversa principal com o Claude) | Analisa o pedido, distribui, integra, coordena correções. Não ignora uma reprovação do Crítico. |
-| 4 | **Agentes 01–09** | Executam e respondem pela qualidade do próprio trabalho (hoje só o 09 é um agente separado; ver `AGENTES-STATUS.md`). |
+| 3 | **Agente 01 · Estratégia e Direção-Geral** (o "Diretor-Geral" destes documentos: a conversa principal com o Claude) | Coordena a operação: analisa o pedido, distribui, integra, coordena correções. Propõe estratégia, não decide. Não ignora, resume nem segura uma reprovação do Crítico. |
+| 4 | **Agentes 02–09** | Especialistas: executam a missão e respondem pela qualidade do próprio trabalho (hoje só o 09 é um agente separado; ver `AGENTES-STATUS.md`). |
 
-Especialidades (nível 4):
-01 Estratégia e Direção-Geral · 02 Produto e UX · 03 Engenharia e Tecnologia · 04 Marketing e Growth · 05 Direção Criativa e Design · 06 Produção Audiovisual e Narrativa · 07 Curadoria e Pesquisa Cinematográfica · 08 BI, Finanças e Qualidade · **09 Direção de Áudio e Sound Design** (`audiovisual/AUDIO_DIRECTION_GUIDELINES.md`).
+Especialidades: **01 Estratégia e Direção-Geral (nível 3)** · nível 4: 02 Produto e UX · 03 Engenharia e Tecnologia · 04 Marketing e Growth · 05 Direção Criativa e Design · 06 Produção Audiovisual e Narrativa · 07 Curadoria e Pesquisa Cinematográfica · 08 BI, Finanças e Qualidade · **09 Direção de Áudio e Sound Design** (`audiovisual/AUDIO_DIRECTION_GUIDELINES.md`).
 
 ## 2. Como cada agente existe de fato
 O estado de cada um (Planejado · Configurado · Disponível · Testado · Aprovado operacionalmente), permissões, acionamento, testes e limites ficam só em **`AGENTES-STATUS.md`**. "Está no organograma" não quer dizer que existe.
 - Os agentes 09 e 10 são subagentes em `.claude/agents/`. Os papéis 01 a 08 são exercidos pela conversa principal: isso não é delegação e não deve ser descrito como equipe.
 - Subagentes não guardam memória entre acionamentos: a memória oficial são os documentos.
+- A implementação dos agentes 01 a 08 (formato, fichas, etapas e testes) está em **`PLANO-AGENTES.md`**.
 
 ## 3. Fluxo padrão
 1. André pede. 2. Diretor-Geral analisa e escolhe só os especialistas necessários. 3. Execução. 4. Diretor-Geral integra. 5. **Crítico audita** (material primeiro, justificativa depois). 6. Aprovado → segue; com ressalvas → registradas e tratadas; reprovado → volta ao executor. 7. Crítico reavalia. 8. Aprendizados nos documentos.

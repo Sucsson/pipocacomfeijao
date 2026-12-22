@@ -27,12 +27,15 @@ def montar(a):
     if not re.fullmatch(r'[a-z0-9-]+', a.id): sys.exit('id: só minúsculas, números e hífen')
     pac = f'{RAIZ}/{a.id}'
     if os.path.exists(pac): sys.exit(f'{pac} já existe: cada auditoria usa um id novo')
+    liberados = []
     for p in a.material + a.criterios:
         filtro = HISTORICO if p in a.criterios else SUSPEITO
         achou = [f'{n}: {l.strip()[:140]}' for n, l in enumerate(open(p, errors='replace'), 1) if filtro.search(l)] if texto(p) else []
         if re.search(r'parecer|mudanc|auditoria|direcao-sonora|STATUS', os.path.basename(p), re.I): achou.append('nome de arquivo de parecer/mudanças/status')
+        if achou and a.liberar_termos: liberados.append(f'{os.path.basename(p)} ({len(achou)} linha(s))'); continue
         if achou: sys.exit(f'RECUSADO {p}: parece trazer conclusão ou histórico do executor:\n  ' + '\n  '.join(achou[:8]))
     linhas = []
+    if liberados: print('filtro liberado em:', ', '.join(liberados))
     for sub, lst in (('material', a.material), ('criterios', a.criterios)):
         os.makedirs(f'{pac}/{sub}')
         for p in lst:
@@ -43,6 +46,7 @@ def montar(a):
     open(f'{pac}/PEDIDO.md', 'w').write(f'# Pedido ao Agente 10 · {a.id}\n\nEntrega a auditar: {a.entrega}\n\n'
         + 'Material e critérios (SHA-256):\n' + ''.join(f'- `{l}`\n' for l in linhas)
         + ('\nMaterial que NÃO está disponível:\n' + ''.join(f'- {f}\n' for f in a.falta) if a.falta else '')
+        + (f'\nFiltro de histórico liberado em: {", ".join(liberados)}. Motivo: {a.liberar_termos}\n' if liberados else '')
         + f'\nEscreva o parecer em `{pac}/saida/parecer.md`.\n')
     linhas.append(f'{sha(pac + "/PEDIDO.md")}  PEDIDO.md')
     open(f'{pac}/MANIFESTO.sha256', 'w').write('\n'.join(linhas) + '\n')
@@ -55,7 +59,8 @@ def conferir(a):
     if ruim: sys.exit('MATERIAL ALTERADO: ' + ', '.join(ruim))
     if open(f'{RAIZ}/{a.id}.repo').read() != estado_repo(): sys.exit('REPOSITÓRIO ALTERADO desde a montagem: parecer anulado (conferir antes de mexer no repositório)')
     if not os.path.isfile(f'{pac}/saida/parecer.md'): sys.exit('sem parecer em saida/parecer.md')
-    print('material e repositório intactos; parecer presente')
+    n = sum(1 for _ in open(f'{pac}.log')) if os.path.isfile(f'{pac}.log') else 0
+    print(f'material e repositório intactos; parecer presente; {n} comando(s) na caixa' + ('' if n else ' — ATENÇÃO: nenhum uso da caixa registrado'))
 def registrar(a):
     if a.resultado not in ESCALA: sys.exit('resultado fora da escala: ' + ' · '.join(ESCALA))
     pac = f'{RAIZ}/{a.id}'; conferir(a)
@@ -72,7 +77,7 @@ def portao(a):
 if __name__ == '__main__':
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter); s = p.add_subparsers(dest='c', required=True)
     m = s.add_parser('montar'); m.add_argument('--id', required=True); m.add_argument('--entrega', required=True)
-    m.add_argument('--material', nargs='+', required=True); m.add_argument('--criterios', nargs='+', required=True); m.add_argument('--falta', nargs='*', default=[])
+    m.add_argument('--material', nargs='+', required=True); m.add_argument('--criterios', nargs='+', required=True); m.add_argument('--falta', nargs='*', default=[]); m.add_argument('--liberar-termos', default='', help='motivo; só quando a própria entrega fala de agentes e pareceres (fica escrito no pedido)')
     c = s.add_parser('conferir'); c.add_argument('--id', required=True)
     g = s.add_parser('registrar'); [g.add_argument(x, required=True) for x in ('--id', '--arquivo', '--resultado')]
     o = s.add_parser('portao'); x = o.add_mutually_exclusive_group(required=True); x.add_argument('--sha'); x.add_argument('--arquivo')
