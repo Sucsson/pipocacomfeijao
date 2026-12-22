@@ -1,6 +1,6 @@
 # Capa de sessão no padrão das capas 1–3 (feita para a grade 3:4 do perfil), a partir da capa do vídeo 3:
 # sala de cinema, moldura dourada, @ no pé; troca o cabeçalho, a imagem da tela e o título (sem selo, decisão do André de 21/12/2026).
-# uso: python3 capa_sessao.py imagem_da_tela.png saida.png "SESSÃO 004" "O que dá medo no cinema" "Não é a Imagem" [fx] [fy]
+# uso: python3 capa_sessao.py imagem_da_tela.png saida.png "SESSÃO 004" "O que dá medo" "Não é a Imagem" [fx] [fy]
 import sys, cv2, numpy as np
 from PIL import Image
 A = '/home/claude/pipocacomfeijao/tools/videos/assets/'
