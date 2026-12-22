@@ -2,7 +2,7 @@
 # começa abaixo das letras que descem (q, g, p) e envolve as da 2ª linha.
 # uso: python3 titulo_sem_selo.py capa_entrada.png saida.png "SESSÃO 007" "1ª linha" "2ª linha" [opsz: 144 nas capas 4+, 14 nas capas 1-3]
 import sys, os
-from PIL import Image, ImageDraw, ImageFont, ImageFilter
+from PIL import Image, ImageChops, ImageDraw, ImageFont, ImageFilter
 R = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.realpath(__file__)))))
 TOPO, PE = 1003, 1385          # fim da tela e começo do emblema da poltrona
 def fonte(s, opsz):
@@ -10,8 +10,14 @@ def fonte(s, opsz):
 def cabe(t, s, larg, opsz):
     while fonte(s, opsz).getlength(t) > larg: s -= 1
     return fonte(s, opsz)
+def sala():   # sala limpa; escurece o borrão do retoque antigo entre o título e a poltrona (y 1190-1334)
+    im = Image.open(R + '/tools/videos/assets/sala_cinema_base.png').convert('RGB'); W, H = im.size
+    m = Image.new('L', im.size, 0); d = ImageDraw.Draw(m); d.rectangle((90, 1200, W - 90, 1420), fill=150); d.rectangle((205, 1240, 875, 1420), fill=255)
+    m = m.filter(ImageFilter.GaussianBlur(14)); corte = Image.new('L', im.size, 0); d = ImageDraw.Draw(corte)
+    d.polygon([(0, 0), (W, 0), (W, 1318), (1012, 1318), (985, 1333), (838, 1339), (800, 1334), (540, 1331), (290, 1334), (252, 1339), (100, 1333), (70, 1318), (0, 1318)], fill=255)
+    return Image.composite(Image.new('RGB', im.size, (4, 2, 3)), im, ImageChops.multiply(m, corte.filter(ImageFilter.GaussianBlur(1.2))))
 def titulo(im, l1, l2, opsz=144):
-    W, H = im.size; limpa = Image.open(R + '/tools/videos/assets/sala_cinema_base.png').convert('RGB')
+    W, H = im.size; limpa = sala()
     m = Image.new('L', im.size, 0); ImageDraw.Draw(m).rectangle((34, TOPO + 6, W - 35, 1362), fill=255); m = m.filter(ImageFilter.GaussianBlur(2))
     im = Image.composite(limpa, im, m)
     f1 = cabe(l1, 84, 940, opsz); f2 = cabe(l2, 118, 900, opsz)
