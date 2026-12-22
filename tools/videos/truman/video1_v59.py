@@ -165,7 +165,7 @@ def moldura_reality(orig, i):
     fr[y0 - 3:y0 + fh + 3, x0 - 3:x0 + fw + 3] = (60, 170, 225)
     fr[y0:y0 + fh, x0:x0 + fw] = cv2.resize(src, (fw, fh), interpolation=cv2.INTER_AREA)
     fr = credito(fr, 'Imagens: Reality · Oscilloscope Laboratories')
-    pl = quadro_v58(3420)[PILL_A[1]:PILL_A[3], PILL_A[0]:PILL_A[2]]; ph, pw = pl.shape[:2]
+    pl = quadro_v58(3420)[1109:1173, 100:438]; ph, pw = pl.shape[:2]          # a pílula exata, sem o fundo preto do card; ph, pw = pl.shape[:2]
     if 'pm' not in TF:
         m = np.zeros((ph, pw), np.uint8); r = ph // 2
         cv2.rectangle(m, (r, 0), (pw - r, ph), 255, -1); cv2.circle(m, (r, r), r, 255, -1, cv2.LINE_AA); cv2.circle(m, (pw - r, r), r, 255, -1, cv2.LINE_AA)
