@@ -11,4 +11,5 @@ export default {
   "Interestelar (2014)": "2026-12-12",
   "Alquimia das Almas (2022)": "2026-12-15",
   "Toni Erdmann (2016)": "2026-12-16",
+  "Contrastes Humanos (1941)": "2026-12-22",
 };
