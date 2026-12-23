@@ -3025,5 +3025,12 @@ export default {
 "el": "Peter Simonischek (Winfried / Toni Erdmann); Sandra Hüller (Ines; Anatomia de uma Queda, Zona de Interesse); Michael Wittenborn; Thomas Loibl; Trystan Pütter",
 "pr": "Indicado ao Oscar de Melhor Filme Estrangeiro; eleito o melhor filme de 2016 pela revista Sight & Sound; prêmio da crítica (FIPRESCI) em Cannes",
 "cu": "O pai do filme foi inspirado no pai da diretora, que também gostava de pregar peças usando dentes falsos."
+},
+"Contrastes Humanos (1941)": {
+"di": "Preston Sturges",
+"ro": "Preston Sturges",
+"el": "Joel McCrea (John L. Sullivan; Correspondente Estrangeiro); Veronica Lake (a garota; Casei-me com uma Feiticeira); Robert Warwick; William Demarest",
+"pr": "Incluído no National Film Registry, a lista de filmes preservados pela Biblioteca do Congresso dos EUA",
+"cu": "O filme que Sullivan quer fazer se chama O Brother, Where Art Thou?, título que os irmãos Coen usaram em 2000 em homenagem a ele."
 }
 };
