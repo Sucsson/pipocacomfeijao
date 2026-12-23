@@ -44,18 +44,19 @@ O André vai continuar o vídeo 4 numa conversa nova (lá o Pexels/Pixabay deve 
 
 > **Pedido de trechos de vídeo (21/12/2026, regra do André):** sempre que pedir ao André para gravar um trecho de filme, mandar junto o link direto de onde ele está (o clipe no YouTube/Dailymotion, com o minuto quando houver, ou a busca já apontada para a cena), nunca só a descrição da cena.
 
-> **Passo zero de todo roteiro (21/12/2026, regra do André):** antes de começar a desenvolver qualquer roteiro, parar e escolher **um ponto de vista interessante**, uma perspectiva que mude o jeito de olhar o tema. Só depois escrever. Exemplo do vídeo 6: o tema era "demitidos que fingem trabalhar" (Tokyo Sonata); a perspectiva escolhida foi "os filmes que fazem homem chorar: o pai que segura tudo sozinho pra família não ver ele cair", que quebra o estereótipo do homem que não se emociona. Ao apresentar um roteiro ao André, dizer primeiro em uma frase qual é o ponto de vista. A abertura **sempre fala com o espectador**.
+> **Passo zero de todo roteiro (21/12/2026, regra do André):** antes de escrever qualquer roteiro, e já com a pesquisa feita (22/12/2026), parar e escolher **um ponto de vista interessante**, uma perspectiva que mude o jeito de olhar o tema. Só depois escrever. Exemplo do vídeo 6: o tema era "demitidos que fingem trabalhar" (Tokyo Sonata); a perspectiva escolhida foi "os filmes que fazem homem chorar: o pai que segura tudo sozinho pra família não ver ele cair", que quebra o estereótipo do homem que não se emociona. Ao apresentar um roteiro ao André, dizer primeiro em uma frase qual é o ponto de vista. A abertura **sempre fala com o espectador**.
 >
 > **Aviso principal (20/12/2026, regra do André para todo roteiro):** o que faz um vídeo prender é o **ponto de vista** que escolhemos para desenvolver a narrativa. Muitas vezes a ideia é esperada (todo mundo conhece o Rocky); o que gera curiosidade é a **forma de contar e a ordem em que colocamos os pontos**. Por isso:
 > - **Primeiro, despertar a curiosidade**, para a pessoa querer ver o vídeo logo de cara. Antes de escrever, perguntar: *de que ângulo essa história fica surpreendente?*
 > - **Conversar com o espectador**: falar com ele ("você aceitava?", "guarda essa resposta", "vem comigo"), colocar a pessoa dentro da situação e voltar a ela no fim.
 > - A informação vem na ordem que segura a atenção (pergunta → resposta adiada → virada), não na ordem cronológica dos fatos.
 
-> **Formato fixo de todo vídeo (22/12/2026, regra do André):** todo roteiro tem estas partes, nesta ordem:
-> 1. **Gancho**: fala com o espectador e abre uma pergunta.
-> 2. **Virada 1 → Virada 2 → Virada 3**: cada virada sucede e **amplia** a anterior (o assunto cresce, não é só mais um exemplo do mesmo tamanho).
-> 3. **Indicação do acervo**: o filme que a 3ª virada pede.
-> 4. **Fecho**: pergunta para comentar, a informação de que o **link está na bio** e o bordão.
+> **Formato e ordem de trabalho de todo roteiro (22/12/2026, regra do André).** Cada etapa nasce da anterior:
+> 1. **Pesquisa:** estruturar o tema, checar fatos e fontes, ver o que contraria a ideia e que filmes do acervo cabem.
+> 2. **Ponto de vista:** com a pesquisa na mão, escolher o viés que o vídeo vai defender ou explorar, dito em uma frase.
+> 3. **Gancho:** prende a atenção e já explora esse viés. **O tipo de gancho varia conforme o ponto de vista** (pergunta, provocação, cena, situação, personagem…): não há modelo único. Conversa com o espectador.
+> 4. **Virada 1 → Virada 2 → Virada 3:** desenvolvem o ponto de vista. Cada uma sucede e **amplia** a anterior (o assunto cresce, não é só mais um exemplo do mesmo tamanho).
+> 5. **Preenchimento:** indicação do acervo → pergunta → link na bio → bordão.
 >
 > Entre uma parte e outra há uma **ponte**: uma frase curta que fecha a história que acabou e abre a próxima. Teste: se der para trocar as viradas de lugar sem perder nada, a sequência ainda não está pronta. A lógica abaixo (familiar → curiosidade → filme do acervo) continua valendo **dentro** deste formato. Exceção ou troca de ordem, só quando o André decidir.
 
