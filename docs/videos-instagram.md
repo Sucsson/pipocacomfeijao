@@ -58,6 +58,8 @@ O André vai continuar o vídeo 4 numa conversa nova (lá o Pexels/Pixabay deve 
 > 4. **Virada 1 → Virada 2 → Virada 3:** desenvolvem o ponto de vista. Cada uma sucede e **amplia** a anterior (o assunto cresce, não é só mais um exemplo do mesmo tamanho).
 > 5. **Preenchimento:** indicação do acervo → pergunta → link na bio → bordão.
 >
+> **Fugir de construções expositivas (22/12/2026, regra do André):** o texto não anuncia a tese nem explica o que a cena já mostra. A pessoa chega à ideia sozinha, por uma pergunta, uma situação, um diálogo ou um detalhe. Sinais de alerta: "minha hipótese é…", "ou seja…", "o X é o sintoma de Y", "isso mostra que…", conclusão logo depois do exemplo. Teste: se der para cortar a frase e a pessoa ainda entender, corte.
+>
 > Entre uma parte e outra há uma **ponte**: uma frase curta que fecha a história que acabou e abre a próxima. Teste: se der para trocar as viradas de lugar sem perder nada, a sequência ainda não está pronta. A lógica abaixo (familiar → curiosidade → filme do acervo) continua valendo **dentro** deste formato. Exceção ou troca de ordem, só quando o André decidir.
 
 1. Algo **familiar** ao público (um filme ou fenômeno que todo mundo conhece).
