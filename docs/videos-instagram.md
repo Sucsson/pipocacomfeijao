@@ -51,6 +51,14 @@ O André vai continuar o vídeo 4 numa conversa nova (lá o Pexels/Pixabay deve 
 > - **Conversar com o espectador**: falar com ele ("você aceitava?", "guarda essa resposta", "vem comigo"), colocar a pessoa dentro da situação e voltar a ela no fim.
 > - A informação vem na ordem que segura a atenção (pergunta → resposta adiada → virada), não na ordem cronológica dos fatos.
 
+> **Formato fixo de todo vídeo (22/12/2026, regra do André):** todo roteiro tem estas partes, nesta ordem:
+> 1. **Gancho**: fala com o espectador e abre uma pergunta.
+> 2. **Virada 1 → Virada 2 → Virada 3**: cada virada sucede e **amplia** a anterior (o assunto cresce, não é só mais um exemplo do mesmo tamanho).
+> 3. **Indicação do acervo**: o filme que a 3ª virada pede.
+> 4. **Fecho**: pergunta para comentar, a informação de que o **link está na bio** e o bordão.
+>
+> Entre uma parte e outra há uma **ponte**: uma frase curta que fecha a história que acabou e abre a próxima. Teste: se der para trocar as viradas de lugar sem perder nada, a sequência ainda não está pronta. A lógica abaixo (familiar → curiosidade → filme do acervo) continua valendo **dentro** deste formato. Exceção ou troca de ordem, só quando o André decidir.
+
 1. Algo **familiar** ao público (um filme ou fenômeno que todo mundo conhece).
 2. A **curiosidade**: o que quase ninguém sabe.
 3. Como essa cultura levou a **um filme que está no acervo** do site.
@@ -58,7 +66,7 @@ O André vai continuar o vídeo 4 numa conversa nova (lá o Pexels/Pixabay deve 
 - O filme do acervo pode ser **revelado** (nome falado e card completo, quando o filme faz parte da história) ou ficar em **mistério** (título coberto por um ingresso "???", para levar ao link). O André decide caso a caso.
 - Sem duração fixa: narração a **3 palavras por segundo**; o tempo sai do roteiro.
 - **Várias histórias por vídeo** (dá dinamicidade), reaproveitando os encaixes dos anteriores: gatilho sem narração ou frase de choque → o espectador participa → algo familiar → a curiosidade → escalada ("E esse nem é o único / o maior… Vem comigo!") → o caso mais inacreditável ou o contrário → pista guardada ("Repara nas datas", "Guarda esse número") → "Ou seja" → filme do acervo ligado ao que veio antes → pergunta que volta ao começo.
-- Fecho: pergunta para comentar + bordão "Já me segue aqui, porque eu sigo com critério na curadoria e caos na combinação" (ou variação aprovada).
+- Fecho: pergunta para comentar + link na bio + bordão "Já me segue aqui, porque eu sigo com critério na curadoria e caos na combinação" (ou variação aprovada).
 
 ## Vídeo 3 (sessão 003) — decisões
 - Regras novas (19/12/2026), valem para os próximos vídeos:
