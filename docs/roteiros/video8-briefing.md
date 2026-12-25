@@ -46,7 +46,7 @@ Rafael, gancho 0.4 e resto 0.6. Cúmplice no gancho, com pausa antes de "Menos n
 | cientistas, apresentador | — | TRECHO Não Olhe para Cima | a bancada do programa |
 | Percebeu?… no primeiro… no segundo… | quem ilumina o outro | IMAGEM 7 | o refletor acende e a câmera vai do palhaço ao homem sério |
 | E se o humor… festa de gala + 3 s | — | TRECHO Debi & Lóide | entrada e duelo, com a cena respirando |
-| essa cor que falta | a cor nos achados e perdidos | IMAGEM 5 | subida pelas estantes |
+| essa cor que anda sumida | a cor nos achados e perdidos | IMAGEM 5 | subida pelas estantes |
 | o carro amarelo do cinema | o refletor mudou de dono | IMAGEM 8 | luz amarela toma a plateia |
 | falta de brio… cidade sem cor | cidade de corda | IMAGEM 9 | engrenagens, só luz e movimento de câmera |
 | basquete, bombeiros | — | TRECHO A Vida em Preto e Branco | uma cena para cada frase |
@@ -70,4 +70,4 @@ Rafael, gancho 0.4 e resto 0.6. Cúmplice no gancho, com pausa antes de "Menos n
 - Reforma da lanchonete com objetivo de parecer mais sofisticada: CBS News. Não citar nem mostrar a marca.
 
 ## 7. Créditos
-Narração ≈ 2029 caracteres.
+Narração ≈ 2080 caracteres.
