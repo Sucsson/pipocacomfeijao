@@ -5,7 +5,7 @@ Cuidado: não contar nem mostrar a cena do muro (é do fim do filme).
 
 [GANCHO — estabilidade 0.4]
 Imagina que você se apaixonou por um carro amarelo. Você compraria?
-Repara no que passou pela sua cabeça. "E pra vender depois?" "Será que suja muito?"
+Provavelmente passou pela sua cabeça: "E pra vender depois?" "Será que suja muito?"
 Você pensou em tudo. Menos na cor que te fez parar pra olhar.
 
 [RESTO — estabilidade 0.6]

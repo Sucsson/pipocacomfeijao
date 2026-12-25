@@ -38,7 +38,7 @@ Rafael, gancho 0.4 e resto 0.6. Cúmplice no gancho, com pausa antes de "Menos n
 | Frase | Ideia | Tipo | O que aparece |
 |---|---|---|---|
 | Imagina… você compraria? | paixão à primeira vista | IMAGEM 1 | aproximação do vidro, reflexo amarelo pulsando |
-| Repara… menos na cor | o cálculo cobre o desejo | IMAGEM 1 → 2 | os objetos cobrem o carro por fusão até sobrar a fresta |
+| Provavelmente… menos na cor | o cálculo cobre o desejo | IMAGEM 1 → 2 | os objetos cobrem o carro por fusão até sobrar a fresta |
 | parede, sofá | a cor escondida embaixo | IMAGEM 3 | luz colorida vaza do descascado |
 | lanchonete do palhaço | o circo indo embora | IMAGEM 4 | caminhão, balões ao vento |
 | com o humor, a mesma coisa | o riso virou ferramenta | IMAGEM 6 | o facho de luz encontra o nariz |
