@@ -1,6 +1,6 @@
 # Vídeo 8 · Sessão 008 · "O mundo está ficando cinza" · briefing (25/12/2026)
 
-Roteiro: `video8-mundo-cinza.txt` (aprovado). Imagens: `video8-imagens-chatgpt.txt`. **Briefing aguardando aprovação do André; narração não gravada.**
+Roteiro: `video8-mundo-cinza.txt` (aprovado). Imagens: `video8-imagens-chatgpt.txt`. **Narração gravada em 25/12 (seção 8); falta juntar os áudios.**
 
 ## 1. Ideia
 - **Ponto de vista:** a cor pela cor, o riso pelo riso. Quando a utilidade vem antes, a qualidade da coisa deixa de ser o principal.
@@ -71,3 +71,10 @@ Rafael, gancho 0.4 e resto 0.6. Cúmplice no gancho, com pausa antes de "Menos n
 
 ## 7. Créditos
 Narração ≈ 2119 caracteres.
+
+## 8. Narração (25/12/2026)
+Rafael, eleven_v4, pt-BR, similaridade 0.75. Flow `kJLHvqkDFOrqXydfW9rC`. Cerca de 1.440 créditos.
+- Gancho (0.4): `UQ9RRe3x6Pevbg5EtaqU`, 14,6 s.
+- Resto (0.6): `ewYaqzZpoiFeaFt7ECgf`, 118,2 s. Aprovado pelo André, menos o trecho abaixo.
+- "E é essa cor que anda sumida… É o carro amarelo do cinema." (0.6): usar **inteiro** `imFd6aygpkIpiu4fmJmp`, 8,2 s, um tom só, no lugar do trecho do resto. Não usar `zzF3DHCihPR9ubwnHXVa`.
+- Falta: baixar, conferir palavra por palavra, juntar e abrir os 3 s do duelo depois de "O outro devolve."
