@@ -47,7 +47,7 @@ Rafael, gancho 0.4 e resto 0.6. Cúmplice no gancho, com pausa antes de "Menos n
 | cientistas, apresentador | — | TRECHO Não Olhe para Cima | a bancada do programa |
 | o humor virou coadjuvante | quem ilumina o outro | IMAGEM 7 | o refletor acende |
 | festa de gala + 3 s + protagonista | — | TRECHO Debi & Lóide | entrada e duelo, com a cena respirando |
-| o carro amarelo do cinema | o refletor mudou de dono | IMAGEM 8 | luz amarela toma a plateia |
+| comédia pura é como a cor + o carro amarelo do cinema | o refletor mudou de dono, e a plateia cinza ganha cor | IMAGEM 8 | luz amarela toma a plateia |
 | uma cidade onde tudo serve | cidade de corda | IMAGEM 9 | engrenagens em movimento, sem desenho por código |
 | basquete, bombeiros, lanchonete | — | TRECHO A Vida em Preto e Branco | uma cena para cada frase |
 | dois irmãos vão parar | — | CARD do acervo | padrão do vídeo 2 |
@@ -73,4 +73,4 @@ Rafael, gancho 0.4 e resto 0.6. Cúmplice no gancho, com pausa antes de "Menos n
 - **Curiosidade (PENDENTE, sugestão ao André):** Jeff Daniels é o amigo de azul-bebê em Debi & Lóide e o dono da lanchonete em A Vida em Preto e Branco.
 
 ## 7. Créditos
-Narração ≈ 2079 caracteres.
+Narração ≈ 2157 caracteres.
