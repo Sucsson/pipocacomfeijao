@@ -38,7 +38,7 @@ Rafael, gancho 0.4 e resto 0.6. Cúmplice no gancho, com pausa antes de "Menos n
 | Frase | Ideia | Tipo | O que aparece |
 |---|---|---|---|
 | Imagina… você compraria? | paixão à primeira vista | IMAGEM 1 | aproximação do vidro, reflexo amarelo pulsando |
-| Provavelmente… menos na cor | o cálculo cobre o desejo | IMAGEM 1 → 2 | os objetos cobrem o carro por fusão até sobrar a fresta |
+| Provavelmente… menos na cor | o cálculo cobre o desejo | IMAGEM 2 | corte seco; a câmera fecha na fresta amarela |
 | parede, sofá | a cor escondida embaixo | IMAGEM 3 | luz colorida vaza do descascado |
 | lanchonete do palhaço | o circo indo embora | IMAGEM 4 | caminhão, balões ao vento |
 | com o humor, a mesma coisa | o riso virou ferramenta | IMAGEM 6 | o facho de luz encontra o nariz |
@@ -85,6 +85,7 @@ Rafael, eleven_v4, pt-BR, similaridade 0.75. Flow `kJLHvqkDFOrqXydfW9rC`. Cerca 
 
 ## 9. Imagens recebidas (25/12/2026) · `tools/videos/video8/img/`
 - Prontas: 01, 03, 06, 07, 08, 09 e 10 (capa). Da 4 e da 5 vieram duas opções; em uso: `04-lanchonete` e `05-achados` (as `-opcao-b` ficam de reserva).
-- Refazer: 02 (enquadramento e carro diferentes da 01, a transição não casa), 11 (nariz com narinas, na horizontal) e 12 (horizontal).
+- Refeitas e recebidas em 25/12: `02-calculo-v2`, `11-valvula` e `12-plateia` (verticais 3:4; cortar para 9:16 no centro). As 12 estão prontas.
+- 01 → 02: o carro da 02 é outro modelo, então a passagem é por **corte** em 4,6 s (não por fusão), e a câmera fecha na fresta amarela em "Menos na cor". Teste: `tools/videos/video8/teste_gancho.py`, aguardando o André.
 - Capa montada: `tools/videos/video8/capa.png` (`capa_sessao.py ../video8/img/10-capa.jpg … "SESSÃO 008" "O mundo está" "Ficando cinza" .5 .52`), aguardando o André.
 - Falta: trechos dos filmes e trilhas.
