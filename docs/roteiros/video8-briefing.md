@@ -89,3 +89,11 @@ Rafael, eleven_v4, pt-BR, similaridade 0.75. Flow `kJLHvqkDFOrqXydfW9rC`. Cerca 
 - 01 → 02: o carro da 02 é outro modelo, então a passagem é por **corte** em 4,6 s (não por fusão), e a câmera fecha na fresta amarela em "Menos na cor". Teste: `tools/videos/video8/teste_gancho.py`, aguardando o André.
 - Capa montada: `tools/videos/video8/capa.png` (`capa_sessao.py ../video8/img/10-capa.jpg … "SESSÃO 008" "O mundo está" "Ficando cinza" .5 .52`), aguardando o André.
 - Falta: trechos dos filmes e trilhas.
+
+## 10. Prévia montada (25/12/2026)
+- `tools/videos/video8/cortes8.py` (corta as gravações do André) → `video8.py` (vídeo inteiro, mudo) → `previa_audio.py` (voz + tela final). 143,5 s; abertura de cinema de 2,4 s em 14,62 s. Card em mistério: `card/card_cor.png`.
+- Gravações recebidas: Os Vingadores, Debi & Lóide e três do filme em mistério. Como nos outros vídeos, não ficam no repositório: em conversa nova, pedir de novo ao André.
+- **Falta o trecho de Não Olhe para Cima** (46,9 a 55,6 s do vídeo; há um aviso no lugar). Não usar: Vingadores de 7,8 a 10 s (notificações do celular); caminhão dos bombeiros depois de 21,6 s, camisas do time, título e calendário do trailer (mostram o nome do filme).
+- Debi & Lóide: a bengalada cai em "Um dá uma bengalada" e a rasteira, na pausa sem voz.
+- A `05-achados-opcao-b` entrou em "E é essa cor que anda sumida".
+- Falta: aprovação da prévia e da capa, trecho que falta, 3 opções de trilha, Agentes 09 e 10. A prévia não tem parecer do Agente 10.
