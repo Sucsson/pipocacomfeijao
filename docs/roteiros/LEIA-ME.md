@@ -1,0 +1,15 @@
+# Roteiros dos vídeos
+
+Todo roteiro aprovado fica aqui, um arquivo por vídeo. Versões anteriores ficam no histórico do Git.
+
+| Vídeo | Título | Arquivo |
+|---|---|---|
+| 1 | O Truman de verdade | `video1-truman.txt` |
+| 2 | Por que o Brasil trocou a novela pelo dorama | `video2-dorama.txt` |
+| 3 | Essa frase nunca foi dita | `video3-frase-nunca-dita.txt` |
+| 4 | O medo está no ouvido | `video4-trilha-terror.txt` |
+| 5 | A mesa do all in | `video5-rocky-all-in.txt` |
+| 6 | O pai que segura a casa | `video6-pai-que-esconde.txt` |
+| 7 | O futuro tem 188 anos | `video7-188-anos.txt` |
+| 8 | O mundo está ficando cinza | `video8-mundo-cinza.txt` |
+| guardado | O Japão que finge trabalhar | `tokyo-sonata.txt` |
