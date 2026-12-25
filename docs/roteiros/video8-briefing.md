@@ -82,3 +82,9 @@ Rafael, eleven_v4, pt-BR, similaridade 0.75. Flow `kJLHvqkDFOrqXydfW9rC`. Cerca 
 - Montagem: `tools/videos/video8/narracao/narracao-video8.mp3` (137,6 s, com 3 s abertos para o duelo a partir de 82,8 s; tempos em `blocos.json` e `palavras.json`; refazer com `junta8.py`).
 - "Quer saber… o seu dia?" (0.6): usar `aOyRQEBY7kg1AMhJZhbt`, com "Comente a palavra Cor nos comentários" (não usar `BQM1KAdTUU4uHCJQSrqW`). O destaque de tela no fecho é COR.
 - Conferência por transcrição: texto completo.
+
+## 9. Imagens recebidas (25/12/2026) · `tools/videos/video8/img/`
+- Prontas: 01, 03, 06, 07, 08, 09 e 10 (capa). Da 4 e da 5 vieram duas opções; em uso: `04-lanchonete` e `05-achados` (as `-opcao-b` ficam de reserva).
+- Refazer: 02 (enquadramento e carro diferentes da 01, a transição não casa), 11 (nariz com narinas, na horizontal) e 12 (horizontal).
+- Capa montada: `tools/videos/video8/capa.png` (`capa_sessao.py ../video8/img/10-capa.jpg … "SESSÃO 008" "O mundo está" "Ficando cinza" .5 .52`), aguardando o André.
+- Falta: trechos dos filmes e trilhas.
