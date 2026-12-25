@@ -2,6 +2,8 @@
 
 Todo roteiro aprovado fica aqui, um arquivo por vídeo. Versões anteriores ficam no histórico do Git.
 
+Cópia de leitura para o André, só com os textos: Claude Doc "Roteiros dos vídeos · Pipoca com Feijão" (https://claude.ai/artifact/UbGmaPuH2SnFKFS6WLfiHP), fixado na barra lateral. Aprovou ou mudou um roteiro? Atualizar o arquivo daqui e o doc.
+
 | Vídeo | Título | Arquivo |
 |---|---|---|
 | 1 | O Truman de verdade | `video1-truman.txt` |

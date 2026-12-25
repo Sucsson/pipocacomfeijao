@@ -60,6 +60,7 @@ Quando dois documentos discordam, vale o de cima:
 |---|---|---|
 | Pipoca com Feijão · Vídeos prontos (https://claude.ai/artifact/Ks7e2pRWjUVXkGHTvFVTUS) | Página | **Vigente**: última versão de cada vídeo, com capa e botão de baixar |
 | Pipoca com Feijão · Painel de operações (https://claude.ai/artifact/YQgBoYnX3vKdZtxPZznpHc) | Planilha | **Vigente**: abas Tarefas, Decisões pendentes e Frentes (criada em 20/12/2026). Edite pelo conector Claude Docs |
+| Roteiros dos vídeos · Pipoca com Feijão (https://claude.ai/artifact/UbGmaPuH2SnFKFS6WLfiHP) | Doc | **Vigente**: só os textos de todos os roteiros; atualizar junto com `docs/roteiros/` |
 | Pipoca com Feijão – nova porta de entrada | Design | **Vigente**: protótipo aprovado da /historias |
 | Formato Arquivo — reels diários do Pipoca com Feijão | Doc | **Vigente**: manual do formato dos vídeos em escala |
 | Jornada do encantamento — roteiros do Instagram | Doc | Manual editorial dos vídeos especiais (histórias animadas) |
