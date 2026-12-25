@@ -14,7 +14,7 @@ Regra do vídeo: **o mundo é cinza com textura, e a cor só aparece onde há al
 |---|---|---|---|
 | Gancho | vitrine à noite, chuva | amarelo | 1, 2 |
 | A cor | casa, beira de estrada | cores escondidas ou indo embora | 3, 4 |
-| O riso | oficina, coxia | vermelho do nariz | 6, 7 |
+| O riso | oficina, coxia, sala de máquinas, estúdio de TV | vermelho do nariz, confete | 6, 7, 11, 12 |
 | O carro amarelo | gala; estação antiga; teatro | laranja e azul-bebê; cores esquecidas; amarelo | 5, 8 |
 | Indicação | anos 50, caixa de música | nenhuma, até a flor vermelha | 9 |
 | Capa | engarrafamento visto de cima | amarelo escorrendo | 10 |
@@ -44,7 +44,9 @@ Rafael, gancho 0.4 e resto 0.6. Cúmplice no gancho, com pausa antes de "Menos n
 | com o humor, a mesma coisa | o riso virou ferramenta | IMAGEM 6 | o facho de luz encontra o nariz |
 | vilão, gigante verde | — | TRECHO Os Vingadores | do discurso à surra |
 | cientistas, apresentador | — | TRECHO Não Olhe para Cima | a bancada do programa |
-| Percebeu?… no primeiro… no segundo… | quem ilumina o outro | IMAGEM 7 | o refletor acende e a câmera vai do palhaço ao homem sério |
+| Percebeu?… coadjuvante | quem ilumina o outro | IMAGEM 7 | o refletor acende e a câmera vai do palhaço ao homem sério |
+| No primeiro… explosão | o riso como válvula de escape | IMAGEM 11 | vapor e tremor; o jato sai pelo nariz |
+| No segundo… espetáculo | a plateia aplaude o desastre | IMAGEM 12 | confete caindo, tempestade avançando na janela |
 | E se o humor… festa de gala + 3 s | — | TRECHO Debi & Lóide | entrada e duelo, com a cena respirando |
 | essa cor que anda sumida | a cor nos achados e perdidos | IMAGEM 5 | subida pelas estantes |
 | o carro amarelo do cinema | o refletor mudou de dono | IMAGEM 8 | luz amarela toma a plateia |
