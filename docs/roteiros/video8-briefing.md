@@ -45,7 +45,7 @@ Rafael, gancho 0.4 e resto 0.6. Cúmplice no gancho, com pausa antes de "Menos n
 | vilão, gigante verde | — | TRECHO Os Vingadores | do discurso à surra |
 | cientistas, apresentador | — | TRECHO Não Olhe para Cima | a bancada do programa |
 | Percebeu?… no primeiro… no segundo… | quem ilumina o outro | IMAGEM 7 | o refletor acende e a câmera vai do palhaço ao homem sério |
-| E se a comédia… festa de gala + 3 s | — | TRECHO Debi & Lóide | entrada e duelo, com a cena respirando |
+| E se o humor… festa de gala + 3 s | — | TRECHO Debi & Lóide | entrada e duelo, com a cena respirando |
 | essa cor que falta | a cor nos achados e perdidos | IMAGEM 5 | subida pelas estantes |
 | o carro amarelo do cinema | o refletor mudou de dono | IMAGEM 8 | luz amarela toma a plateia |
 | falta de brio… cidade sem cor | cidade de corda | IMAGEM 9 | engrenagens, só luz e movimento de câmera |
