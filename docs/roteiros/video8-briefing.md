@@ -5,7 +5,7 @@ Roteiro: `video8-mundo-cinza.txt` (aprovado). Imagens: `video8-imagens-chatgpt.t
 ## 1. Ideia
 - **Ponto de vista:** a cor pela cor, o riso pelo riso. Quando a utilidade vem antes, a qualidade da coisa deixa de ser o principal.
 - **Filme do acervo:** A Vida em Preto e Branco (1998), **em mistério**: sem nome na voz, no card e no crédito dos trechos. CTA: comentar COR para receber o link por direct.
-- **Pergunta final:** qual filme colore o seu dia?
+- **Pergunta final:** qual filme é responsável por colorir o seu dia?
 
 ## 1b. Direção de arte
 Regra do vídeo: **o mundo é cinza com textura, e a cor só aparece onde há algo autêntico.** O amarelo do carro é o fio.
@@ -51,7 +51,7 @@ Rafael, gancho 0.4 e resto 0.6. Cúmplice no gancho, com pausa antes de "Menos n
 | falta de brio… cidade sem cor | cidade de corda | IMAGEM 9 | engrenagens, só luz e movimento de câmera |
 | basquete, bombeiros | — | TRECHO A Vida em Preto e Branco | uma cena para cada frase |
 | irmãos, vontade, flor vermelha | — | TRECHO A Vida em Preto e Branco | chegada dos irmãos e a flor |
-| Quer saber… comenta COR… qual filme colore o seu dia | — | CARD do acervo → PERGUNTA | card no padrão do vídeo 2, com o título oculto; depois o fundo fixo da pergunta |
+| Quer saber… comenta COR… qual filme é responsável por colorir o seu dia | — | CARD do acervo → PERGUNTA | card no padrão do vídeo 2, com o título oculto; depois o fundo fixo da pergunta |
 | mais histórias, acervo, link / bordão | — | TELA FINAL com clique | peça fixa |
 
 ## 5. Trechos (gravar a tela, 5 a 15 s cada)
