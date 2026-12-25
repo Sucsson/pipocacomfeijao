@@ -51,7 +51,7 @@ Rafael, gancho 0.4 e resto 0.6. Cúmplice no gancho, com pausa antes de "Menos n
 | falta de brio… cidade sem cor | cidade de corda | IMAGEM 9 | engrenagens, só luz e movimento de câmera |
 | basquete, bombeiros | — | TRECHO A Vida em Preto e Branco | uma cena para cada frase |
 | irmãos, vontade, flor vermelha | — | TRECHO A Vida em Preto e Branco | chegada dos irmãos e a flor |
-| Quer saber… comenta COR… qual filme sempre colore o seu dia | — | CARD do acervo → PERGUNTA | card no padrão do vídeo 2, com o título oculto; depois o fundo fixo da pergunta |
+| Quer saber… comente "Cor"… qual filme sempre colore o seu dia | — | CARD do acervo → PERGUNTA | card no padrão do vídeo 2, com o título oculto; depois o fundo fixo da pergunta |
 | mais histórias, acervo, link / bordão | — | TELA FINAL com clique | peça fixa |
 
 ## 5. Trechos (gravar a tela, 5 a 15 s cada)
@@ -73,9 +73,10 @@ Rafael, gancho 0.4 e resto 0.6. Cúmplice no gancho, com pausa antes de "Menos n
 Narração ≈ 2119 caracteres.
 
 ## 8. Narração (25/12/2026)
-Rafael, eleven_v4, pt-BR, similaridade 0.75. Flow `kJLHvqkDFOrqXydfW9rC`. Cerca de 1.580 créditos.
+Rafael, eleven_v4, pt-BR, similaridade 0.75. Flow `kJLHvqkDFOrqXydfW9rC`. Cerca de 1.740 créditos.
 - Gancho (0.4): `UQ9RRe3x6Pevbg5EtaqU`, 14,6 s.
 - Resto (0.6): `ewYaqzZpoiFeaFt7ECgf`, 118,2 s. Aprovado pelo André, menos o trecho abaixo.
 - "E é essa cor que anda sumida… É o carro amarelo do cinema." (0.6): usar **inteiro** `ypo4EoQKQfmGByNWdcyu` ("carro amarelo" entre aspas, sem pausa antes; aprovado), no lugar do trecho do resto. Reserva: `imFd6aygpkIpiu4fmJmp` (sem destaque). Não usar `zzF3DHCihPR9ubwnHXVa` nem `KW8nFJ6eYgzIz0ptA7Eb` (reticência recusada).
-- Montagem: `tools/videos/video8/narracao/narracao-video8.mp3` (135,3 s, com 3 s abertos para o duelo a partir de 82,8 s; tempos em `blocos.json` e `palavras.json`; refazer com `junta8.py`).
-- Conferência por transcrição: texto completo. PENDENTE: "Comenta COR" soa como "comenta a cor"; sugestão ao André: "Comenta a palavra COR".
+- Montagem: `tools/videos/video8/narracao/narracao-video8.mp3` (137,6 s, com 3 s abertos para o duelo a partir de 82,8 s; tempos em `blocos.json` e `palavras.json`; refazer com `junta8.py`).
+- "Quer saber… o seu dia?" (0.6): usar `aOyRQEBY7kg1AMhJZhbt`, com "Comente a palavra Cor nos comentários" (não usar `BQM1KAdTUU4uHCJQSrqW`). O destaque de tela no fecho é COR.
+- Conferência por transcrição: texto completo.
