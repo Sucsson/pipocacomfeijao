@@ -4,7 +4,7 @@ Roteiro: `video8-mundo-cinza.txt` (aprovado). Imagens: `video8-imagens-chatgpt.t
 
 ## 1. Ideia
 - **Ponto de vista:** a cor pela cor, o riso pelo riso. Quando a utilidade vem antes, a qualidade da coisa deixa de ser o principal.
-- **Filme do acervo:** A Vida em Preto e Branco (1998), revelado.
+- **Filme do acervo:** A Vida em Preto e Branco (1998), **em mistério**: sem nome na voz, no card e no crédito dos trechos. CTA: comentar COR para receber o link.
 - **Pergunta final:** qual filme colore o seu dia?
 
 ## 1b. Direção de arte
@@ -51,7 +51,7 @@ Rafael, gancho 0.4 e resto 0.6. Cúmplice no gancho, com pausa antes de "Menos n
 | falta de brio… cidade sem cor | cidade de corda | IMAGEM 9 | engrenagens, só luz e movimento de câmera |
 | basquete, bombeiros | — | TRECHO A Vida em Preto e Branco | uma cena para cada frase |
 | irmãos, vontade, flor vermelha | — | TRECHO A Vida em Preto e Branco | chegada dos irmãos e a flor |
-| mais histórias, acervo, link | — | CARD do acervo | padrão do vídeo 2 |
+| mais histórias, acervo, link | — | CARD do acervo | padrão do vídeo 2, com o título oculto |
 | pergunta / bordão | — | PERGUNTA e TELA FINAL com clique | peças fixas |
 
 ## 5. Trechos (gravar a tela, 5 a 15 s cada)
@@ -70,4 +70,4 @@ Rafael, gancho 0.4 e resto 0.6. Cúmplice no gancho, com pausa antes de "Menos n
 - Reforma da lanchonete com objetivo de parecer mais sofisticada: CBS News. Não citar nem mostrar a marca.
 
 ## 7. Créditos
-Narração ≈ 2080 caracteres.
+Narração ≈ 2164 caracteres.
