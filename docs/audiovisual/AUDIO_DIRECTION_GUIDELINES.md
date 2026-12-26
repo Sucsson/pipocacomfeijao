@@ -38,7 +38,8 @@ Regra: música melancólica não serve automaticamente a vídeo triste; épica n
 2. Para cada trecho: início, sensação em poucas palavras, nível da música, quanto ela cede à voz e como entra (corte seco em susto e ação, fusão em lembrança e calor).
 3. Só depois escolher a música, e ela tem de fazer aquela sensação: pergunta curiosa pede música que pergunta; pancada pede ação no golpe.
 4. A sensação decide a transição: mudou a sensação, muda a música; continuou, a música fica; intimidade e dúvida baixam; ação, riso e encantamento sobem.
-Modelo: `CAT` em `tools/videos/video8/trilha_sensacoes.py`; `mix8.py S` lê níveis e transições do catálogo.
+5. **O contraste tem de se ouvir** (André, 26/12, sobre a primeira tentativa: "ficou praticamente tudo uma música só"): cada bloco com instrumentos, andamento e tom próprios, tempo suficiente para ser reconhecido e volume que apareça sob a voz. Trocar só a melodia, com os mesmos instrumentos, não é trocar de música.
+Modelo: `CAT` em `tools/videos/video8/trilha_blocos.py`; `mix8.py K` lê níveis e transições do catálogo.
 
 ## 3. Mapa sonoro (por momento, não pelo vídeo inteiro)
 Para cada virada (gancho, cada história, revelação, filme do acervo, fecho), uma linha com:

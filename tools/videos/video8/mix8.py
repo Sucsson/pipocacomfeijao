@@ -12,8 +12,9 @@ FAIXAS = PASTA + '/faixas'; os.makedirs(FAIXAS, exist_ok=True); N = int(FIM * SR
 # nível de cada virada em relação à voz falando (dB, acima de 200 Hz), antes do abaixamento
 ALVO = dict(gancho=-5, abertura=-2.5, cor=-6, vingadores=-5.5, olhe=-6, sintese=-6.5, gala=-5, amarelo=-6, filme=-6, fecho=-5.5)
 DUCK = 7.0
-if op == 'S':                          # trilha por sensação: nível, abaixamento e viradas vêm do catálogo
-    from trilha_sensacoes import VIR, ALVO, CEDE, FIM
+if op in 'SK':                          # trilha por sensação: nível, abaixamento e viradas vêm do catálogo
+    from importlib import import_module
+    _m = import_module('trilha_sensacoes' if op == 'S' else 'trilha_blocos'); VIR, ALVO, CEDE, FIM = _m.VIR, _m.ALVO, _m.CEDE, _m.FIM
     nomes = [n for _, n in VIR]; ts = [t for t, _ in VIR] + [FIM]; N = int(FIM * SR); FX = .12
 if op in '123':                       # segunda rodada: bem mais discreta, no nível dos vídeos 1 e 6
     ALVO = {k: v - 4 for k, v in ALVO.items()}; ALVO.update(abertura=-3.5, gala=-7.5); DUCK = 8.0
@@ -40,20 +41,25 @@ def main():
     g = np.ones(N); alto = hp(mu.mean(1), 200)
     for a, b, n in zip(ts, ts[1:], nomes):
         i, j = int(a * SR), int(b * SR); g[i:j] = vfala / (np.sqrt(np.mean(alto[i:j] ** 2)) + 1e-9) * 10 ** (ALVO[n] / 20)
-    dk = liso(np.interp(np.arange(N) / SR, [x for a, b in zip(ts, ts[1:]) for x in (a, b - .01)], [CEDE[n] for n in nomes for _ in (0, 1)]), .12) if op == 'S' else DUCK
+    dk = liso(np.interp(np.arange(N) / SR, [x for a, b in zip(ts, ts[1:]) for x in (a, b - .01)], [CEDE[n] for n in nomes for _ in (0, 1)]), .12) if op in 'SK' else DUCK
     mu = mu * (liso(g, FX) * 10 ** (-dk * duck / 20))[:, None]
     f_, t_, Z = stft(mu.T, SR, nperseg=2048); sel = (f_ >= 1000) & (f_ <= 4000)
-    Z[:, sel, :] *= 10 ** ((-8 if op == 'C' else -4) * np.interp(t_, np.arange(N) / SR, duck) / 20)[None, None, :]
+    Z[:, sel, :] *= 10 ** ((-8 if op in 'CK' else -4) * np.interp(t_, np.arange(N) / SR, duck) / 20)[None, None, :]
     mu = istft(Z, SR, nperseg=2048)[1].T[:N]; mu = np.pad(mu, ((0, N - len(mu)), (0, 0)))
+    if op == 'K':
+        f_, t_, V = stft(voz, SR, nperseg=2048); Z = stft(mu.T, SR, nperseg=2048)[2]; sb = (f_ >= 1000) & (f_ <= 4000); fl_ = np.interp(t_, (np.arange(len(fala)) + .5) * .01, fala); q = np.ones(int(.6 / (t_[1] - t_[0])))
+        ev, em = [np.convolve(e * fl_, q, 'same') for e in ((np.abs(V[sb]) ** 2).sum(0), (np.abs(Z.mean(0)[sb]) ** 2).sum(0))]
+        cut = np.clip(10 * np.log10((ev + 1e-14) / (em + 1e-14)) - 12, -12, 0) * np.clip(fl_ * 2, 0, 1); cut = np.convolve(cut, np.ones(9) / 9, 'same')
+        Z[:, sb, :] *= (10 ** (cut / 20))[None, None, :]; mu = istft(Z, SR, nperseg=2048)[1].T[:N]; mu = np.pad(mu, ((0, N - len(mu)), (0, 0)))
     # correção local: em janelas de 1 s de fala, garante 12 dB de vantagem da voz em 1–4 kHz e 8 dB no total acima de 200 Hz
     f_, t_, V = stft(voz, SR, nperseg=2048); M = stft(mu.mean(1), SR, nperseg=2048)[2]; fl = np.interp(t_, (np.arange(len(fala)) + .5) * .01, fala) > .5
     k = int(1 / (t_[1] - t_[0])); red = np.zeros(len(t_)); K = np.ones(k); nf = np.convolve(fl, K, 'same')
-    for faixa, meta in (((f_ >= 1000) & (f_ <= 4000), 13.0), (f_ >= 200, 6.5 if op == 'S' else 9.0)):
+    for faixa, meta in (((f_ >= 1000) & (f_ <= 4000), 9.5 if op == 'K' else 13.0), (f_ >= 200, 6.5 if op == 'S' else 5.5 if op == 'K' else 9.0)):
         ev, em = [np.convolve((np.abs(X[faixa]) ** 2).sum(0) * fl, K, 'same') for X in (V, M)]
         red = np.minimum(red, np.where(nf > k * .35, 10 * np.log10((ev + 1e-14) / (em + 1e-14)) - meta, 0))
     red = np.maximum(red, -7)
     red = np.interp(np.arange(N) / SR, t_, red) * duck; mu *= liso(10 ** (red / 20), .25)[:, None]
-    if op == 'S':                        # segura só os picos graves das pancadas, para o limitador final não achatar a voz
+    if op in 'SK':                       # segura só os picos graves das pancadas, para o limitador final não achatar a voz
         from scipy.ndimage import maximum_filter1d
         teto = .75 * np.abs(voz).max(); pk_ = maximum_filter1d(np.abs(mu).max(1), int(.012 * SR)); mu *= liso(np.minimum(1, teto / (pk_ + 1e-9)), .006)[:, None]
     mix = mu + voz[:, None]; tmp = f'{FAIXAS}/cru-{op}.wav'; saida = f'{PASTA}/video8-trilha-{op}.mp3'
