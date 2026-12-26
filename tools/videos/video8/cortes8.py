@@ -5,7 +5,7 @@ C={ # nome: (gravação, início, fim, foco x)
  'nl_mesa':(6,14.6,17.5,.74),'nl_grita':(6,28.3,30.6,.5),'nl_apres':(6,124.55,128.3,.5),   # foco à direita: o logo do canal que postou fica fora do corte
  'dl_banda1':(2,0,1.4,.45),'dl_banda2':(2,3.45,4.2,.45),'dl_duelo':(2,4.65,17.75,.52),
  'pl_time':(5,7.35,9.85,.45),'pl_bomb':(4,18.75,21.45,.45),'pl_rega':(5,3.35,4.1,.5),
- 'pl_tv':(5,25.75,28.2,.5),'pl_casa':(5,28.4,29.95,.5),'pl_carro':(5,52.5,54.05,.5),'pl_moca':(5,55.0,56.5,.45),'pl_beijo':(5,61.1,61.85,.5),'pl_olha':(5,71.0,71.62,.55),'pl_rosa':(5,71.9,72.7,.5)}
+ 'pl_tv':(5,26.07,28.32,.5),'pl_casa':(5,28.4,29.95,.5),'pl_carro':(5,52.5,54.05,.5),'pl_moca':(5,55.0,56.5,.45),'pl_beijo':(5,61.1,61.85,.5),'pl_olha':(5,71.0,71.62,.55),'pl_rosa':(5,71.9,72.7,.5)}
 for n,(k,a,b,fx) in C.items():
     if len(sys.argv)>1 and not n.startswith(sys.argv[1]): continue      # python3 cortes8.py nl_  recorta só esses
     c=cv2.VideoCapture(f'cl/c{k}.mp4');c.set(0,(a+b)/2*1000);_,f=c.read();H,W=f.shape[:2]
