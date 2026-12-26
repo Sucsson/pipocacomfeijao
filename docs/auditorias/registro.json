@@ -166,5 +166,12 @@
   "arquivo": "video-8-mundo-cinza.mp4",
   "sha256": "3cb4d617327c98e6f4d253f161353204562478b0d49fc05ce504f44922dfd4c4",
   "resultado": "APROVADO COM RESSALVAS"
+ },
+ {
+  "id": "video8-master",
+  "data": "2026-12-26",
+  "arquivo": "video-8-mundo-cinza.mp4",
+  "sha256": "458ad2a6747d8307b38b659b5ed0460e15d572c873ff0ace916c75f6c396555b",
+  "resultado": "APROVADO COM RESSALVAS"
  }
 ]
