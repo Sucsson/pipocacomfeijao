@@ -92,11 +92,11 @@ Rafael, eleven_v4, pt-BR, similaridade 0.75. Flow `kJLHvqkDFOrqXydfW9rC`. Cerca 
 
 ## 10. Prévia montada (25/12/2026)
 - `tools/videos/video8/cortes8.py` (corta as gravações do André) → `video8.py` (vídeo inteiro, mudo) → `previa_audio.py` (voz + tela final). 143,5 s; abertura de cinema de 2,4 s em 14,62 s. Card em mistério: `card/card_cor.png`.
-- Gravações recebidas: Os Vingadores, Debi & Lóide e três do filme em mistério. Como nos outros vídeos, não ficam no repositório: em conversa nova, pedir de novo ao André.
-- **Falta o trecho de Não Olhe para Cima** (46,9 a 55,6 s do vídeo; há um aviso no lugar). Não usar: Vingadores de 7,8 a 10 s (notificações do celular); caminhão dos bombeiros depois de 21,6 s, camisas do time, título e calendário do trailer (mostram o nome do filme).
+- Gravações recebidas: Os Vingadores, Debi & Lóide e três do filme em mistério; Não Olhe para Cima em 26/12. Como nos outros vídeos, não ficam no repositório: em conversa nova, pedir de novo ao André.
+- **Não Olhe para Cima** (recebido em 26/12; 46,9 a 55,6 s do vídeo): é a segunda entrevista do filme, com um cientista só. Usado: mesa (14,6 s), ele gritando (28,3 s) e o apresentador falando (124,55 s), com o logo do canal fora do corte. A cena exata da narração (dois cientistas e a pergunta da ex-mulher) fica como troca opcional; o André decide. Não usar: Vingadores de 7,8 a 10 s (notificações do celular); caminhão dos bombeiros depois de 21,6 s, camisas do time, título e calendário do trailer (mostram o nome do filme).
 - Debi & Lóide: a bengalada cai em "Um dá uma bengalada" e a rasteira, na pausa sem voz.
 - A `05-achados-opcao-b` entrou em "E é essa cor que anda sumida".
-- Falta: aprovação da prévia, trecho que falta (o André manda depois), escolha da trilha, Agentes 09 e 10. A prévia não tem parecer do Agente 10.
+- Falta: aprovação da prévia, escolha da trilha, Agentes 09 e 10. A prévia não tem parecer do Agente 10.
 
 ## 11. Trilhas: 3 opções enviadas (25/12/2026), aguardando a escolha do André
 `tools/videos/video8/trilhas8.py A|B|C` e `mix8.py A|B|C` (mix de prova com a voz, −14 LUFS). Nenhum crédito do ElevenLabs. O André pode combinar por parte.
