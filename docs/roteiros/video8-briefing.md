@@ -116,7 +116,7 @@ Todos os instrumentos presos num ré; a cor é a outra nota, tocada sem precisar
 - **1 · piano** (vídeo 6) · **2 · cenas**: violão, teclado, baixo e piano (vídeos 1 e 7; recomendada) · **3 · clima**: quase só ambiente.
 - Medido: voz 17 a 22 dB acima da trilha por parte (na primeira rodada, 12 a 16). Sem parecer dos Agentes 09 e 10 ainda.
 
-## 14. Catálogo de sensações e trilha (26/12/2026), aguardando o André
+## 14. Catálogo de sensações e trilha (26/12/2026): trilha RECUSADA ("praticamente tudo uma música só")
 Música: `trilha_sensacoes.py` + `mix8.py S` (VSCO 2 CE, CC0; abertura com a bossa da página).
 
 | Início | Trecho | Sensação | Nível (dB em relação à voz) |
@@ -152,3 +152,6 @@ Música: `trilha_sensacoes.py` + `mix8.py S` (VSCO 2 CE, CC0; abertura com a bos
 | 1:57.9 | flor | encantamento | -3 |
 | 2:01.0 | pergunta | curiosidade: a conversa com quem assiste | -7 |
 | 2:10.1 | convida | acolhimento: fica por aqui | -7 |
+
+## 15. Trilha por blocos com contraste (26/12/2026), aguardando o André
+`trilha_blocos.py` + `mix8.py K`: um mundo sonoro por sensação (madeiras; piano; realejo; percussão e metais; pulso eletrônico; sala de espera; sintetizador grave; violão; cordas; piano de comédia muda; violoncelo e trompa; tecla única; flauta; orquestra). VSCO 2 CE (CC0) + instrumentos sintetizados dos vídeos 1 e 7. Música 3 a 6 dB mais presente, com corte só na faixa da voz.
