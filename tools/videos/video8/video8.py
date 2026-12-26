@@ -80,10 +80,6 @@ def cena_valvula(t):
     im=vapor(vapor(_AC['val'],t,735,825,330,-140,1.),t+.4,400,330,60,-300,.7); q=sm((t-59.4)/1.6)*(1-sm((t-61.2)/.3)); j=.0035*q
     return grao(cheia(cam_k(im,[(56.9,.24,.2,1.55),(58.7,.5,.47,1.3),(61.5,.58,.52,1.6)],t) if q<=0 else cam_k(im,[(56.9,.24+j*math.sin(t*71),.2,1.55),(58.7,.5+j*math.sin(t*71),.47+j*math.sin(t*83),1.3),(61.5,.58+j*math.sin(t*71),.52+j*math.sin(t*83),1.6)],t)),t)
 def raio(t): return sum(math.exp(-(t-a)*7)*(t>=a) for a in (61.9,62.15,64.0,65.6,65.8,66.9))*.9
-def falta(t):                        # marcação da prévia: some quando chegar o trecho
-    fr=cover(cv2.imread(ASSETS+'fundo_quente_animacoes.png'),W,H,.5,.5,1.02)
-    def dr(d,im): ctext(d,560,'FALTA ESTE TRECHO',font(BAR,84),GOLD+(255,)); ctext(d,680,'Não Olhe para Cima',font(BARB,54),PAPER+(255,)); ctext(d,760,'o programa de TV e a ex-mulher',font(INTR,36),PAPER+(200,))
-    return pil(fr,dr)
 _CI=cv2.imread(AQ+'/card/card_cor.png',cv2.IMREAD_UNCHANGED); _BQ=cv2.imread(ASSETS+'fundo_quente_animacoes.png'); N_CARD=118.5
 def cena_card(n):
     tl=n-N_CARD; fr=cover(_BQ,W,H,.5,.5,1+.04*sm(tl/7)); e=eo(tl/.55); cw=int(930*(.96+.04*sm(tl/6))); ch=int(cw*_CI.shape[0]/_CI.shape[1]); c=cv2.resize(_CI,(cw,ch),interpolation=cv2.INTER_AREA)
@@ -102,7 +98,7 @@ def cena_perg(n):
                 x+=d.textlength(w_+' ',font=f); k+=1
             y+=156
     return pil(fr,dr)
-CA,CD='Os Vingadores (2012)','Debi & Lóide (1994)'          # o filme do acervo fica em mistério: sem crédito
+CN='Não Olhe para Cima (2021)'; CA,CD='Os Vingadores (2012)','Debi & Lóide (1994)'          # o filme do acervo fica em mistério: sem crédito
 def mo(n,a,b,cred='',ini=0,rate=1.0):
     f=lambda t:moldura(n,t-a,b-a,cred,ini,rate); f.mol=True; return (a,f)
 def cena_duelo(n):                   # a bengalada cai em "Um dá uma bengalada"; a rasteira, na pausa sem voz
@@ -114,7 +110,7 @@ L2=[(N1+.001,ilus('03-parede',[(N1,.5,.5,1.0),(17.0,.55,.48,1.08),(19.6,.78,.33,
  (24.4,ilus('04-lanchonete',[(24.4,.5,.5,1.0),(26.3,.28,.33,1.35),(29.4,.26,.36,1.75),(30.8,.47,.5,1.55),(32.0,.82,.42,1.9),(33.6,.82,.42,2.05)])),
  (33.6,ilus('06-ferramentas',[(33.6,.5,.5,1.0),(36.4,.505,.52,2.0)],([(.5,.45,.2,.3)],lambda t:.1+.08*math.sin(t*3)))),
  mo('av_caos',36.35,38.75,CA),mo('av_loki',38.75,41.05,CA),mo('av_surra',41.05,44.5,CA,0,1.95),
- (44.5,falta),
+ mo('nl_mesa',44.5,47.35,CN),mo('nl_grita',47.35,49.55,CN),mo('nl_apres',49.55,53.2,CN),
  (53.2,ilus('07-coadjuvante',[(53.2,.2,.42,1.75),(54.6,.24,.42,1.65),(56.95,.74,.42,1.6)],([(.6,.33,.2,.12),(.78,.54,.2,.04)],lambda t:.35*sm((t-54.9)/.3)))),
  (56.95,cena_valvula),(61.5,ilus('12-plateia',[(61.5,.5,.24,1.7),(63.4,.5,.3,1.5),(65.2,.505,.55,1.75),(67.6,.5,.5,1.0)],([(.52,.3,.4,.26)],raio))),
  mo('dl_banda1',67.65,70.2,CD,0,.55),mo('dl_banda2',70.2,71.5,CD,0,.55),(71.5,cena_duelo),
