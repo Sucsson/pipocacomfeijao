@@ -153,5 +153,6 @@ Música: `trilha_sensacoes.py` + `mix8.py S` (VSCO 2 CE, CC0; abertura com a bos
 | 2:01.0 | pergunta | curiosidade: a conversa com quem assiste | -7 |
 | 2:10.1 | convida | acolhimento: fica por aqui | -7 |
 
-## 15. Trilha por blocos com contraste (26/12/2026), aguardando o André
+## 15. Trilha por blocos com contraste (26/12/2026): o André GOSTOU da trilha; pediu mais baixa
 `trilha_blocos.py` + `mix8.py K`: um mundo sonoro por sensação (madeiras; piano; realejo; percussão e metais; pulso eletrônico; sala de espera; sintetizador grave; violão; cordas; piano de comédia muda; violoncelo e trompa; tecla única; flauta; orquestra). VSCO 2 CE (CC0) + instrumentos sintetizados dos vídeos 1 e 7. Música 3 a 6 dB mais presente, com corte só na faixa da voz.
+- Volume (26/12): "muito alto, ofusca a imersão do espectador". Baixada 5 a 7 dB em tudo (voz 13 a 18 dB acima da música na fala), com picos e pausas contidos; aguardando ele confirmar o volume. Depois: Agentes 09 e 10, exportação final em 1080×1920 e página Vídeos prontos.

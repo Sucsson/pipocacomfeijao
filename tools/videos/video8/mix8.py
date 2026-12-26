@@ -15,6 +15,8 @@ DUCK = 7.0
 if op in 'SK':                          # trilha por sensação: nível, abaixamento e viradas vêm do catálogo
     from importlib import import_module
     _m = import_module('trilha_sensacoes' if op == 'S' else 'trilha_blocos'); VIR, ALVO, CEDE, FIM = _m.VIR, _m.ALVO, _m.CEDE, _m.FIM
+    if op == 'K':                        # André, 26/12: gostou da trilha, mas "muito alto, ofusca a imersão": tudo −6 dB, e os trechos fortes e as pausas um pouco mais
+        ALVO = {k: v - 6 - (1.5 if v > -3.5 else 0) for k, v in ALVO.items()}; CEDE = {k: v * .75 for k, v in CEDE.items()}
     nomes = [n for _, n in VIR]; ts = [t for t, _ in VIR] + [FIM]; N = int(FIM * SR); FX = .12
 if op in '123':                       # segunda rodada: bem mais discreta, no nível dos vídeos 1 e 6
     ALVO = {k: v - 4 for k, v in ALVO.items()}; ALVO.update(abertura=-3.5, gala=-7.5); DUCK = 8.0
@@ -61,7 +63,7 @@ def main():
     red = np.interp(np.arange(N) / SR, t_, red) * duck; mu *= liso(10 ** (red / 20), .25)[:, None]
     if op in 'SK':                       # segura só os picos graves das pancadas, para o limitador final não achatar a voz
         from scipy.ndimage import maximum_filter1d
-        teto = .75 * np.abs(voz).max(); pk_ = maximum_filter1d(np.abs(mu).max(1), int(.012 * SR)); mu *= liso(np.minimum(1, teto / (pk_ + 1e-9)), .006)[:, None]
+        teto = (.34 if op == 'K' else .75) * np.abs(voz).max(); pk_ = maximum_filter1d(np.abs(mu).max(1), int(.012 * SR)); mu *= liso(np.minimum(1, teto / (pk_ + 1e-9)), .006)[:, None]
     mix = mu + voz[:, None]; tmp = f'{FAIXAS}/cru-{op}.wav'; saida = f'{PASTA}/video8-trilha-{op}.mp3'
     ganho, lim = 6.0, .80                                             # acerta ganho e teto medindo o próprio mp3
     for volta in range(8):
