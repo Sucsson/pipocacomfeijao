@@ -118,7 +118,7 @@ L2=[(N1+.001,ilus('03-parede',[(N1,.5,.5,1.0),(17.0,.55,.48,1.08),(19.6,.78,.33,
  (92.1,ilus('08-carro-no-palco',[(92.1,.5,.38,1.75),(94.6,.5,.5,1.0)],([(.52,.3,.24,.2)],lambda t:.15+.12*math.sin(t*4)))),
  (94.6,ilus('09-caixa-de-musica',[(94.6,.8,.82,1.8),(96.6,.45,.62,1.45),(98.9,.5,.3,1.55),(101.2,.52,.3,1.75)])),
  mo('pl_time',101.2,104.25,'',0,.8),mo('pl_bomb',104.25,107.15,'',0,.92),mo('pl_rega',107.15,108.65,'',0,.48),
- mo('pl_tv',108.65,110.35,'',0,1.4),mo('pl_casa',110.35,111.75),mo('pl_carro',111.75,113.1),mo('pl_moca',113.1,114.4),mo('pl_beijo',114.4,115.5,'',0,.66),mo('pl_olha',115.5,116.55,'',0,.56),mo('pl_rosa',116.55,N_CARD,'',0,.4),
+ mo('pl_tv',108.65,110.35,'',0,1.3),mo('pl_casa',110.35,111.75),mo('pl_carro',111.75,113.1),mo('pl_moca',113.1,114.4),mo('pl_beijo',114.4,115.5,'',0,.66),mo('pl_olha',115.5,116.55,'',0,.56),mo('pl_rosa',116.55,N_CARD,'',0,.4),
  (N_CARD,cena_card),(N_P0,cena_perg),
  (N_P1,ilus('05-achados-opcao-b',[(N_P1,.5,.5,1.0),(130.2,.72,.36,1.55),(132.6,.7,.42,1.75)])),
  (132.6,ilus('10-capa',[(132.6,.44,.56,2.0),(137.7,.5,.5,1.0)]))]
@@ -132,7 +132,7 @@ def quadro(t):
     if xf and t<INI[i]+xf: k=sm((t-INI[i])/xf); fr=cv2.addWeighted(roda(i-1,t),1-k,fr,k,0)
     if CEN[i][2] in(1,3): return fr
     fr=topo(fr,8)
-    if CEN[i][1] is cena_perg and t-AB>125.15: return fr
+    if t-AB>125.15 and t-AB<127.79: return fr                                    # a pergunta já está escrita na tela: sem legenda, inclusive na passagem para a cena seguinte
     return legenda(fr,t,CH,y=1420 if CEN[i][1] is cena_card else 1290)
 def faixa(a):
     i0,i1,out=a; p=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','bgr24','-s',f'{W}x{H}','-r','30','-i','-','-c:v','libx264','-preset','veryfast','-crf','17','-pix_fmt','yuv420p',out],stdin=subprocess.PIPE)

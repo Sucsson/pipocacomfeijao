@@ -89,6 +89,7 @@ Encantamento, curiosidade, conexão humana, surpresa, reflexão, sensibilidade c
 - **B · Seleção**: 3 opções por virada + recomendação justificada + licença.
 - **C · Mapa sonoro** (§3) anexado ao briefing.
 - **D · Revisão da edição**: com a montagem e as faixas separadas (voz, trilha, efeitos), medir e apontar problemas com tempo e correção concreta (ex.: "de 0:41 a 0:47, baixar a trilha 3 dB: o piano em 1–2 kHz mascara a voz").
+- **Altura do volume (REGRA DO ANDRÉ, 26/12/2026, todo vídeo):** antes de o vídeo chegar a ele, os Agentes 09 e 10 analisam se a música está alta ou baixa demais, por bloco: na fala, nas pausas e nos acentos, nos saltos entre blocos e na escuta de celular (sem o grave).
 - **E · Controle final**: vídeo inteiro, mix final, veredito sonoro (APROVADO / APROVADO COM RESSALVAS / REPROVADO). Não aprova só porque a trilha é boa.
 
 ## 9. Problemas de áudio já encontrados (vídeos 1 a 5) e soluções
