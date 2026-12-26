@@ -12,6 +12,8 @@ FAIXAS = PASTA + '/faixas'; os.makedirs(FAIXAS, exist_ok=True); N = int(FIM * SR
 # nível de cada virada em relação à voz falando (dB, acima de 200 Hz), antes do abaixamento
 ALVO = dict(gancho=-5, abertura=-2.5, cor=-6, vingadores=-5.5, olhe=-6, sintese=-6.5, gala=-5, amarelo=-6, filme=-6, fecho=-5.5)
 DUCK = 7.0
+if op in '123':                       # segunda rodada: bem mais discreta, no nível dos vídeos 1 e 6
+    ALVO = {k: v - 4 for k, v in ALVO.items()}; ALVO.update(abertura=-3.5, gala=-7.5); DUCK = 8.0
 def liso(x, s): return uniform_filter1d(x, int(s * SR), mode='nearest')
 def voz_pronta():
     raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', AQ + '/narracao/narracao-video8.mp3', '-af', 'highpass=f=70,acompressor=threshold=-22dB:ratio=2.5:attack=6:release=140:knee=4',

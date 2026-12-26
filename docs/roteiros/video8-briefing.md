@@ -105,8 +105,13 @@ Rafael, eleven_v4, pt-BR, similaridade 0.75. Flow `kJLHvqkDFOrqXydfW9rC`. Cerca 
 - **C · Do banco:** Sunny Day que perde e recupera o brilho, fanfarra C, desenho anos 30 B/C, épico B, noir B/C, Bag Of Tricks, caixa de música B.
 - Medido, não ouvido: voz ≥ 10 dB acima da trilha em 1–4 kHz na mediana de cada parte; piores trechos de 5 a 9 dB (lanchonete, virada para a cidade, flor), a corrigir na mix final. Sem parecer do Agente 09 ainda.
 
-## 12. Trilha nova: "Uma nota só" (26/12/2026), aguardando o André
+## 12. Trilha "Uma nota só" (26/12/2026): RECUSADA pelo André ("tá poluindo"; o som deve ser semelhante ao dos vídeos anteriores)
 Todos os instrumentos presos num ré; a cor é a outra nota, tocada sem precisar. Código: `tools/videos/video8/trilha_tema.py`; amostras reais VSCO 2 CE (CC0, https://github.com/sgossner/VSCO-2-CE, branch SFZ, em `/home/claude/v8/inst/vsco`).
 - Direção: `docs/auditorias/video8-agente09-direcao-sonora.md`. Avaliação às cegas: `docs/auditorias/video8-trilha-a-agente10.md` (APROVADO COM RESSALVAS como direção; não é parecer de vídeo final).
 - Corrigir se o André aprovar a direção: acorde na flor (118,9 s; hoje a música cai); variação em 56–70 s e 5–14 s; identidade própria já em 70 s (Debi & Lóide); trocar os deslizes de afinação (4,4, 32,5 e 63,5 s, lembram a fita do vídeo 7); −2 a 3 dB em 1–4 kHz perto de 46,9, 51,3, 54,8 e 77,8 s; conferir Dó# contra Ré em 53–55 s.
 - Roteiro mantido sem mudança (André, 26/12).
+
+## 13. Segunda rodada (26/12/2026), aguardando a escolha do André
+`trilhas8b.py 1|2|3` + `mix8.py 1|2|3`: linguagem dos vídeos 1, 6 e 7, discreta, melodia só nas pausas da voz, bossa da página na abertura, sem clichê de gênero por filme.
+- **1 · piano** (vídeo 6) · **2 · cenas**: violão, teclado, baixo e piano (vídeos 1 e 7; recomendada) · **3 · clima**: quase só ambiente.
+- Medido: voz 17 a 22 dB acima da trilha por parte (na primeira rodada, 12 a 16). Sem parecer dos Agentes 09 e 10 ainda.
