@@ -132,7 +132,7 @@ def quadro(t):
     if xf and t<INI[i]+xf: k=sm((t-INI[i])/xf); fr=cv2.addWeighted(roda(i-1,t),1-k,fr,k,0)
     if CEN[i][2] in(1,3): return fr
     fr=topo(fr,8)
-    if CEN[i][1] is cena_perg and t-AB>125.15: return fr
+    if t-AB>125.15 and t-AB<127.79: return fr                                    # a pergunta já está escrita na tela: sem legenda, inclusive na passagem para a cena seguinte
     return legenda(fr,t,CH,y=1420 if CEN[i][1] is cena_card else 1290)
 def faixa(a):
     i0,i1,out=a; p=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','bgr24','-s',f'{W}x{H}','-r','30','-i','-','-c:v','libx264','-preset','veryfast','-crf','17','-pix_fmt','yuv420p',out],stdin=subprocess.PIPE)

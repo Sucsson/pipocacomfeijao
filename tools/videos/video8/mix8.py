@@ -64,6 +64,12 @@ def main():
     if op in 'SK':                       # segura só os picos graves das pancadas, para o limitador final não achatar a voz
         from scipy.ndimage import maximum_filter1d
         teto = (.34 if op == 'K' else .75) * np.abs(voz).max(); pk_ = maximum_filter1d(np.abs(mu).max(1), int(.012 * SR)); mu *= liso(np.minimum(1, teto / (pk_ + 1e-9)), .006)[:, None]
+    if op == 'K':                        # ajustes de altura do volume (Agente 09, 26/12): (início, fim, dB, rampa)
+        def janela(a, b, db, r=.13): x = np.arange(N) / SR; return 10 ** (db * np.clip(np.minimum((x - a + r) / r, (b + r - x) / r), 0, 1) / 20)
+        grave = np.stack([mu[:, c] - hp(mu[:, c], 200) for c in (0, 1)], 1)
+        mu = mu + grave * (janela(36.1, 38.55, -5) - 1)[:, None]                                       # o tambor entrava de susto
+        mu = mu * (janela(94.45, 96.9, -1) * janela(140.15, 143.4, -3))[:, None]                       # orgulho e final um pouco abaixo da voz
+        voz = voz * janela(113.55, 120.35, 2.5)                                                        # a voz caía no trecho da flor
     mix = mu + voz[:, None]; tmp = f'{FAIXAS}/cru-{op}.wav'; saida = f'{PASTA}/video8-trilha-{op}.mp3'
     ganho, lim = 6.0, .80                                             # acerta ganho e teto medindo o próprio mp3
     for volta in range(8):

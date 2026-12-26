@@ -5,6 +5,7 @@ import sys, os, numpy as np, soundfile as sf
 AQ = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [AQ, AQ+'/../truman', AQ+'/../video6', AQ+'/../video7']
 from trilha_sensacoes import (Pista, SR, N, FIM, m, filt, bumbo, timpano, caixa, pand, chocalho, madeira, bastao, ac, anda, cresce, corre, sala, GOLPES, BENG, DEVOLVE, TOMBO)
 import trilhas7 as t7, trilhas1 as t1
+BENG = 82.84                                            # o chapéu salta em 82,83 s (Agente 09)
 CAT = [  # início, nome, sensação · mundo sonoro, nível, cede à voz, fusão
  (0.00, 'curioso',  'curiosidade · madeiras e pizzicato, ré',                      -4,  5, 0),
  (14.62, 'abertura', 'a casa do canal · bossa da página',                          -3,  5, .15),
