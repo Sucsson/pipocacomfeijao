@@ -98,9 +98,15 @@ Rafael, eleven_v4, pt-BR, similaridade 0.75. Flow `kJLHvqkDFOrqXydfW9rC`. Cerca 
 - A `05-achados-opcao-b` entrou em "E é essa cor que anda sumida".
 - Falta: aprovação da prévia, escolha da trilha, Agentes 09 e 10. A prévia não tem parecer do Agente 10.
 
-## 11. Trilhas: 3 opções enviadas (25/12/2026), aguardando a escolha do André
+## 11. Trilhas A, B e C (25/12/2026): RECUSADAS pelo André ("muito genérico, e já foi bastante utilizado nos vídeos anteriores")
 `tools/videos/video8/trilhas8.py A|B|C` e `mix8.py A|B|C` (mix de prova com a voz, −14 LUFS). Nenhum crédito do ElevenLabs. O André pode combinar por parte.
 - **A · Cada cena com a sua banda:** soul, elevador e realejo, tambores, vinheta de TV, big band, caixinha de música.
 - **B · O tema do carro amarelo (recomendada):** uma melodia só, apagada nas partes cinzas e inteira na gala, na flor e no fim.
 - **C · Do banco:** Sunny Day que perde e recupera o brilho, fanfarra C, desenho anos 30 B/C, épico B, noir B/C, Bag Of Tricks, caixa de música B.
 - Medido, não ouvido: voz ≥ 10 dB acima da trilha em 1–4 kHz na mediana de cada parte; piores trechos de 5 a 9 dB (lanchonete, virada para a cidade, flor), a corrigir na mix final. Sem parecer do Agente 09 ainda.
+
+## 12. Trilha nova: "Uma nota só" (26/12/2026), aguardando o André
+Todos os instrumentos presos num ré; a cor é a outra nota, tocada sem precisar. Código: `tools/videos/video8/trilha_tema.py`; amostras reais VSCO 2 CE (CC0, https://github.com/sgossner/VSCO-2-CE, branch SFZ, em `/home/claude/v8/inst/vsco`).
+- Direção: `docs/auditorias/video8-agente09-direcao-sonora.md`. Avaliação às cegas: `docs/auditorias/video8-trilha-a-agente10.md` (APROVADO COM RESSALVAS como direção; não é parecer de vídeo final).
+- Corrigir se o André aprovar a direção: acorde na flor (118,9 s; hoje a música cai); variação em 56–70 s e 5–14 s; identidade própria já em 70 s (Debi & Lóide); trocar os deslizes de afinação (4,4, 32,5 e 63,5 s, lembram a fita do vídeo 7); −2 a 3 dB em 1–4 kHz perto de 46,9, 51,3, 54,8 e 77,8 s; conferir Dó# contra Ré em 53–55 s.
+- Roteiro mantido sem mudança (André, 26/12).
