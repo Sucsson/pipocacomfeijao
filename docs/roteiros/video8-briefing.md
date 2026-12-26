@@ -111,7 +111,44 @@ Todos os instrumentos presos num ré; a cor é a outra nota, tocada sem precisar
 - Corrigir se o André aprovar a direção: acorde na flor (118,9 s; hoje a música cai); variação em 56–70 s e 5–14 s; identidade própria já em 70 s (Debi & Lóide); trocar os deslizes de afinação (4,4, 32,5 e 63,5 s, lembram a fita do vídeo 7); −2 a 3 dB em 1–4 kHz perto de 46,9, 51,3, 54,8 e 77,8 s; conferir Dó# contra Ré em 53–55 s.
 - Roteiro mantido sem mudança (André, 26/12).
 
-## 13. Segunda rodada (26/12/2026), aguardando a escolha do André
+## 13. Segunda rodada (26/12/2026): superada pelo método da seção 14
 `trilhas8b.py 1|2|3` + `mix8.py 1|2|3`: linguagem dos vídeos 1, 6 e 7, discreta, melodia só nas pausas da voz, bossa da página na abertura, sem clichê de gênero por filme.
 - **1 · piano** (vídeo 6) · **2 · cenas**: violão, teclado, baixo e piano (vídeos 1 e 7; recomendada) · **3 · clima**: quase só ambiente.
 - Medido: voz 17 a 22 dB acima da trilha por parte (na primeira rodada, 12 a 16). Sem parecer dos Agentes 09 e 10 ainda.
+
+## 14. Catálogo de sensações e trilha (26/12/2026), aguardando o André
+Música: `trilha_sensacoes.py` + `mix8.py S` (VSCO 2 CE, CC0; abertura com a bossa da página).
+
+| Início | Trecho | Sensação | Nível (dB em relação à voz) |
+|---|---|---|---|
+| 0:00.0 | curioso | curiosidade: uma pergunta no ar | -6 |
+| 0:04.6 | calculo | dúvida: a cabeça fazendo conta | -8 |
+| 0:10.1 | virada1 | suspensão, e a vontade reaparece | -8 |
+| 0:14.6 | abertura | convite: a casa do canal | -3.5 |
+| 0:17.1 | casa | ironia: rotina comportada demais | -9 |
+| 0:26.8 | parque | nostalgia: lembrança de infância | -7 |
+| 0:32.4 | perda | perda: a cor vai embora | -9 |
+| 0:36.0 | suspeita | expectativa: tem coisa vindo | -8 |
+| 0:38.7 | colapso | perigo: urgência | -4 |
+| 0:41.1 | deus | arrogância: o vilão se acha enorme | -4 |
+| 0:43.5 | hulk | ação: pancada atrás de pancada | -1.5 |
+| 0:46.1 | tapete | graça: o vilão estatelado | -7 |
+| 0:47.0 | alarme | alarme: ninguém está ouvindo | -6 |
+| 0:51.9 | absurdo | absurdo: conversa fiada no fim do mundo | -8 |
+| 0:55.6 | percebeu | curiosidade: cair a ficha | -8 |
+| 0:59.3 | tensao | tensão que cresce até explodir | -6 |
+| 1:03.9 | critica | incômodo: aplaudir a tragédia | -8 |
+| 1:10.0 | ese | possibilidade: abre uma janela | -7 |
+| 1:13.8 | gala | elegância: todo mundo igual | -8 |
+| 1:17.0 | amigos | travessura: chegaram os dois | -6 |
+| 1:22.2 | duelo | riso solto: a briga boba | -3 |
+| 1:27.8 | sumida | saudade | -9 |
+| 1:30.4 | coragem | coragem que cresce | -6 |
+| 1:34.5 | amarelo | orgulho: a cor inteira | -4 |
+| 1:37.0 | convite | mistério: vem um segredo | -9 |
+| 1:41.2 | cidade | frieza: tudo certinho, nada vivo | -9 |
+| 1:51.0 | irmaos | estranhamento: algo saiu do lugar | -9 |
+| 1:53.5 | vontade | delicadeza: a primeira vontade | -7 |
+| 1:57.9 | flor | encantamento | -3 |
+| 2:01.0 | pergunta | curiosidade: a conversa com quem assiste | -7 |
+| 2:10.1 | convida | acolhimento: fica por aqui | -7 |

@@ -32,6 +32,14 @@ Responder por escrito, uma linha cada:
 
 Regra: música melancólica não serve automaticamente a vídeo triste; épica não serve automaticamente a história grande. A pergunta é "o que **este** trecho quer que a pessoa sinta?" (aprendizado de 19/12).
 
+## 2b. Catálogo de sensações (REGRA DO ANDRÉ, 26/12/2026, vale para todo vídeo; vem antes de qualquer trilha)
+"Primeiro catalogar o perfil de sensação daquele trecho e encaixar a trilha. Deve se fazer isso com todo vídeo. Assim fica mais fácil quando transicionar a trilha ou quando deixar e quando diminuir."
+1. Dividir o vídeo em trechos pela **sensação**, não pelo filme: um filme pode ter três (perigo, arrogância, ação). Olhar a frase, a imagem e o gesto.
+2. Para cada trecho: início, sensação em poucas palavras, nível da música, quanto ela cede à voz e como entra (corte seco em susto e ação, fusão em lembrança e calor).
+3. Só depois escolher a música, e ela tem de fazer aquela sensação: pergunta curiosa pede música que pergunta; pancada pede ação no golpe.
+4. A sensação decide a transição: mudou a sensação, muda a música; continuou, a música fica; intimidade e dúvida baixam; ação, riso e encantamento sobem.
+Modelo: `CAT` em `tools/videos/video8/trilha_sensacoes.py`; `mix8.py S` lê níveis e transições do catálogo.
+
 ## 3. Mapa sonoro (por momento, não pelo vídeo inteiro)
 Para cada virada (gancho, cada história, revelação, filme do acervo, fecho), uma linha com:
 - **Função** do trecho e **emoção** buscada.
