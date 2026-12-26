@@ -293,7 +293,7 @@ def cena_maos(t):
     fr = luz(fr, sm(tl / 0.9) * 0.6 + 0.4)
     return grao(fr, t, 5)
 
-# 10) Card do acervo (padrão escuro do vídeo 2) sobre o fundo quente
+# 10) Card do acervo (padrão escuro do vídeo 2) sobre o fundo quente; topo em 245 (era 330) porque a linha do Grau de Feijão deixou o card mais alto
 _CI = cv2.imread(M + 'card_tokyo.png', cv2.IMREAD_UNCHANGED)
 CW = 980; CHh = int(round(CW * _CI.shape[0] / _CI.shape[1]))
 _CR = cv2.resize(_CI, (CW, CHh), interpolation=cv2.INTER_AREA)
@@ -306,7 +306,7 @@ def cena_card(t):
     e = eo(tl / 0.6)
     sc = 0.95 + 0.05 * sm(tl / 8.0); cw, chh = int(CW * sc), int(CHh * sc)
     cr = cv2.resize(_CR, (cw, chh), interpolation=cv2.INTER_AREA)
-    y0 = 330 + int(120 * (1 - e)) + (CHh - chh) // 2; x0 = (W - cw) // 2
+    y0 = 245 + int(120 * (1 - e)) + (CHh - chh) // 2; x0 = (W - cw) // 2
     sh = np.zeros((H, W), np.float32); cv2.rectangle(sh, (x0 + 10, y0 + 24), (x0 + cw + 10, y0 + chh + 24), 1.0, -1)
     fr *= 1 - 0.55 * e * cv2.GaussianBlur(sh, (0, 0), 26)[..., None]
     a = cr[..., 3:4].astype(np.float32) / 255 * e
