@@ -87,7 +87,7 @@ Rafael, eleven_v4, pt-BR, similaridade 0.75. Flow `kJLHvqkDFOrqXydfW9rC`. Cerca 
 - Prontas: 01, 03, 06, 07, 08, 09 e 10 (capa). Da 4 e da 5 vieram duas opções; em uso: `04-lanchonete` e `05-achados` (as `-opcao-b` ficam de reserva).
 - Refeitas e recebidas em 25/12: `02-calculo-v2`, `11-valvula` e `12-plateia` (verticais 3:4; cortar para 9:16 no centro). As 12 estão prontas.
 - 01 → 02: o carro da 02 é outro modelo, então a passagem é por **corte** em 4,6 s (não por fusão), e a câmera fecha na fresta amarela em "Menos na cor". Teste: `tools/videos/video8/teste_gancho.py`, aguardando o André.
-- Capa montada: `tools/videos/video8/capa.png` (`capa_sessao.py ../video8/img/10-capa.jpg … "SESSÃO 008" "O mundo está" "Ficando cinza" .5 .52`), aguardando o André.
+- Capa montada: `tools/videos/video8/capa.png` (`capa_sessao.py ../video8/img/10-capa.jpg … "SESSÃO 008" "O mundo está" "Ficando cinza" .5 .52`), **aprovada pelo André (25/12/2026)**.
 - Falta: trechos dos filmes e trilhas.
 
 ## 10. Prévia montada (25/12/2026)
@@ -96,4 +96,11 @@ Rafael, eleven_v4, pt-BR, similaridade 0.75. Flow `kJLHvqkDFOrqXydfW9rC`. Cerca 
 - **Falta o trecho de Não Olhe para Cima** (46,9 a 55,6 s do vídeo; há um aviso no lugar). Não usar: Vingadores de 7,8 a 10 s (notificações do celular); caminhão dos bombeiros depois de 21,6 s, camisas do time, título e calendário do trailer (mostram o nome do filme).
 - Debi & Lóide: a bengalada cai em "Um dá uma bengalada" e a rasteira, na pausa sem voz.
 - A `05-achados-opcao-b` entrou em "E é essa cor que anda sumida".
-- Falta: aprovação da prévia e da capa, trecho que falta, 3 opções de trilha, Agentes 09 e 10. A prévia não tem parecer do Agente 10.
+- Falta: aprovação da prévia, trecho que falta (o André manda depois), escolha da trilha, Agentes 09 e 10. A prévia não tem parecer do Agente 10.
+
+## 11. Trilhas: 3 opções enviadas (25/12/2026), aguardando a escolha do André
+`tools/videos/video8/trilhas8.py A|B|C` e `mix8.py A|B|C` (mix de prova com a voz, −14 LUFS). Nenhum crédito do ElevenLabs. O André pode combinar por parte.
+- **A · Cada cena com a sua banda:** soul, elevador e realejo, tambores, vinheta de TV, big band, caixinha de música.
+- **B · O tema do carro amarelo (recomendada):** uma melodia só, apagada nas partes cinzas e inteira na gala, na flor e no fim.
+- **C · Do banco:** Sunny Day que perde e recupera o brilho, fanfarra C, desenho anos 30 B/C, épico B, noir B/C, Bag Of Tricks, caixa de música B.
+- Medido, não ouvido: voz ≥ 10 dB acima da trilha em 1–4 kHz na mediana de cada parte; piores trechos de 5 a 9 dB (lanchonete, virada para a cidade, flor), a corrigir na mix final. Sem parecer do Agente 09 ainda.
