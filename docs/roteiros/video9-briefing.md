@@ -1,6 +1,6 @@
 # Vídeo 9 · Sessão 009 · "Pra variar, sua mãe está certa" · briefing (27/12/2026)
 
-Roteiro: `video9-sua-mae-esta-certa.txt`. Imagens: `video9-imagens-chatgpt.txt`. **Aguardando o André aprovar este briefing; narração ainda não gravada.**
+Roteiro: `video9-sua-mae-esta-certa.txt`. Imagens: `video9-imagens-chatgpt.txt`. **RASCUNHO: o André ainda vai desenvolver o roteiro (27/12/2026). Revisar tudo quando o texto fechar; não gravar narração nem gerar imagens antes disso.**
 
 ## 1. Ideia
 - **Ponto de vista:** ninguém pula por convicção; a convicção chega depois do pulo.
