@@ -37,7 +37,7 @@ Quando dois documentos discordam, vale o de cima:
 | `docs/DECISOES.md` | Decisões vigentes, substituídas e pendentes | **Vigente** |
 | `docs/ROADMAP.md` | Próximos 30 dias e marcos | **Vigente** |
 | `docs/posicionamento.md` | Posicionamento e comunicação | **Vigente** (topo da hierarquia de marca) |
-| `docs/porta-de-entrada.md` | Conta grátis: 1 ingresso + 12 títulos; filmes já marcados | **Vigente** (28/12) |
+| `docs/porta-de-entrada.md` | Conta grátis: 1 ingresso + 9 títulos; filmes já marcados | **Vigente** (28/12) |
 | `docs/historias.md` | Página /historias e "Suas 3 primeiras descobertas" | **Vigente**: próximo trabalho do site |
 | `docs/videos-instagram.md` | Regras e status dos vídeos em escala | **Vigente**: ler antes de qualquer vídeo |
 | `docs/audiovisual/` | Padrão de qualidade, método, checklist do crítico, briefing, modelo de imagem, **direção de áudio (Agente 09, `AUDIO_DIRECTION_GUIDELINES.md`)** | **Vigente**: ler `padrao-de-qualidade.md` antes de qualquer vídeo |

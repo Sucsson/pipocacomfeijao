@@ -1,4 +1,4 @@
-// 28/12/2026 (André): nova porta de entrada: 1 ingresso (com nova rodada no 👎) + 12 títulos na conta grátis; Perfil aberto, chat
+// 28/12/2026 (André): nova porta de entrada: 1 ingresso (com nova rodada no 👎) + 9 títulos na conta grátis; Perfil aberto, chat
 // fechado; filmes marcados nunca são a primeira indicação e aparecem em cinza. docs/porta-de-entrada.md
 import fs from 'fs';
 import { JSDOM } from 'jsdom';
@@ -29,19 +29,19 @@ const CAT = (await import(R + '/_catalog.js')).default, D = await import(R + '/_
 const trl = await import(R + '/api/trilha.js'), deg = await import(R + '/api/degusta.js');
 const call = async (mod, body, tok) => { const req = new Request('https://s.test/x', { method: body ? 'POST' : 'GET', headers: { authorization: 'Bearer ' + tok }, body: body ? JSON.stringify(body) : undefined }); const r = await (body ? mod.onRequestPost : mod.onRequestGet)({ request: req, env }); return { s: r.status, j: await r.json() }; };
 
-// 1. Os 12
+// 1. Os 9
 let bom = true, varia = true;
 for (const a of ['re-T-e-n-x-x-m', 'p-*-x-tvlho-n-b-c', 'g-EX-c-v-c-u-l', 'a-*-e-n-x-o-m']) {
-  const L = D.escolherDoze(a); if (L.length !== 12 || new Set(L).size !== 12) bom = false;
-  const { default: CUR } = await import(R + '/_curadoria.js'); const n = {}; L.forEach((t) => { const p = CUR[t][1][0]; n[p] = (n[p] || 0) + 1; }); if (Object.keys(n).length !== 9 || Object.values(n).some((x) => x > 2)) varia = false;
+  const L = D.escolherDoze(a); if (L.length !== 9 || new Set(L).size !== 9) bom = false;
+  const { default: CUR } = await import(R + '/_curadoria.js'); const n = {}; L.forEach((t) => { const p = CUR[t][1][0]; n[p] = (n[p] || 0) + 1; }); if (Object.keys(n).length !== 9 || Object.values(n).some((x) => x > 1)) varia = false;
 }
-{ const { grauPublico } = await import(R + '/_grau.js'); let fx = true; for (const a of ['re-T-e-n-x-x-m', 'p-*-x-n-n-b-c', 'g-EX-c-n-c-u-l']) for (let i = 0; i < 10; i++) { const n = {}; D.escolherDoze(a).forEach((t) => { const g = grauPublico(t), k = g <= 3 ? 1 : g <= 6 ? 4 : g <= 8 ? 7 : 9; n[k] = (n[k] || 0) + 1; }); if (Object.keys(n).length < 3 || Math.max(...Object.values(n)) > 6) fx = false; } ok(fx, 'os 12 variam o Grau de Feijão (nenhum filtro de grau abre quase todos)'); }
-ok(bom, 'sempre 12 títulos, sem repetir'); ok(varia, 'os 12 cobrem as 9 premissas (3 delas com 2 filmes)');
-let r = await call(deg, null, 'tA'); ok(r.s === 409, 'sem o ingresso, os 12 não abrem');
+{ const { grauPublico } = await import(R + '/_grau.js'); let fx = true; for (const a of ['re-T-e-n-x-x-m', 'p-*-x-n-n-b-c', 'g-EX-c-n-c-u-l']) for (let i = 0; i < 10; i++) { const n = {}; D.escolherDoze(a).forEach((t) => { const g = grauPublico(t), k = g <= 3 ? 1 : g <= 6 ? 4 : g <= 8 ? 7 : 9; n[k] = (n[k] || 0) + 1; }); if (Object.keys(n).length < 3 || Math.max(...Object.values(n)) > 5) fx = false; } ok(fx, 'os 9 variam o Grau de Feijão (nenhum filtro de grau abre quase todos)'); }
+ok(bom, 'sempre 9 títulos, sem repetir'); ok(varia, 'os 9 cobrem as 9 premissas (1 de cada)');
+let r = await call(deg, null, 'tA'); ok(r.s === 409, 'sem o ingresso, os 9 não abrem');
 r = await call(trl, { answers: 're-T-e-n-x-x-m' }, 'tA'); const t1 = r.j.film.t;
 ok(r.s === 200 && r.j.films.length === 1 && T.promo_credits.length === 1, 'quiz: 1 ingresso; começam as 24 h do bônus do Anual');
 r = await call(deg, null, 'tA'); const doze = r.j.films.map((x) => x[0]);
-ok(r.s === 200 && doze.length === 12 && r.j.films.every((x) => x.length === 27) && !doze.includes(t1) && r.j.trocas === 1, '12 títulos no formato do catálogo, sem repetir o ingresso');
+ok(r.s === 200 && doze.length === 9 && r.j.films.every((x) => x.length === 27) && !doze.includes(t1) && r.j.trocas === 1, '9 títulos no formato do catálogo, sem repetir o ingresso');
 await call(trl, { answers: 'g-EX-c-v-c-u-l' }, 'tA');
 T.user_state.push({ user_id: 'id-ana@ex.com', marks: { [doze[0]]: 'bom', [doze[1]]: 'ruim' } });
 r = await call(deg, null, 'tA'); ok(JSON.stringify(r.j.films.map((x) => x[0])) === JSON.stringify(doze), 'refazer o quiz ou marcar filmes nunca abre um 13º título');
@@ -97,17 +97,17 @@ q().querySelector('[data-gv=ruim]').click(); await sleep(20);
 ok(!q().querySelector('[data-gnova]') && /já usou a sua nova descoberta/.test(q().textContent), 'no segundo 👎 não oferece outra troca');
 q().querySelector('[data-gv=ruim]').click(); await sleep(20);
 const gp = (p) => q().querySelector(`[data-gp="${p}"]`), cards = () => q().querySelectorAll('.grdoze>li').length;
-gp('T').click(); await sleep(20); const nT = cards(); ok(nT >= 1 && nT <= 2 && gp('T').getAttribute('aria-pressed') === 'true' && new RegExp('^' + nT + ' de 12').test(q().querySelector('.grprog').textContent), 'filtrar a premissa abre o filme dela e conta no progresso');
-gp('M').click(); await sleep(20); ok(cards() > nT, 'dá para combinar premissas');
+gp('T').click(); await sleep(20); const nT = cards(); ok(nT === 1 && /A premissa/.test(q().querySelector('.grpx').textContent) && q().querySelector('.grpq').textContent.length > 20 && gp('T').getAttribute('aria-pressed') === 'true' && new RegExp('^' + nT + ' de 9').test(q().querySelector('.grprog').textContent), 'tocar na premissa explica o sentido, abre o filme dela e conta no progresso');
+gp('M').click(); await sleep(20); ok(cards() === 1 && q().querySelectorAll('.grpx').length === 1 && /Mundos imaginários/.test(q().querySelector('.grpx').textContent), 'uma premissa por vez');
 d.getElementById('clr').click(); await sleep(20); ok(!cards() && gp('T').classList.contains('ab'), 'limpar esconde os filmes, mas a premissa fica como descoberta');
 const muda = async (id, v) => { const el = d.getElementById(id); el.value = v; el.dispatchEvent(new d.defaultView.Event('change', { bubbles: true })); await sleep(20); };
 ok(q().contains(d.getElementById('bar')) && d.body.classList.contains('gfilt') && ['sent', 'feij', 'gen', 'ano', 'dur', 'nota', 'orig', 'osc', 'q'].every((x) => q().contains(d.getElementById(x))) && [...d.getElementById('gen').options].some((o) => o.value === 'Drama') && /Brasil|América do Sul/.test(d.getElementById('mcPop').textContent), 'todos os filtros do site na conta grátis, com as opções do acervo');
 for (const v of ['1', '4', '7', '9']) { await muda('feij', v); const [a, b] = { 1: [1, 3], 4: [4, 6], 7: [7, 8], 9: [9, 10] }[v]; const { grauPublico } = await import(R + '/_grau.js'); if (cards() !== DZ.filter((t) => grauPublico(t) >= a && grauPublico(t) <= b).length) ok(false, 'Grau de Feijão ' + v); }
-await muda('feij', '9'); await muda('nota', '-6'); await muda('dur', 'c'); ok(!cards() && /Nenhum dos seus 12 títulos/.test(q().textContent) && q().querySelector('.grvazio [data-paywall]'), 'combinação sem filme: convite para as descobertas ilimitadas');
+await muda('feij', '9'); await muda('nota', '-6'); await muda('dur', 'c'); ok(!cards() && /Nenhum dos seus 9 títulos/.test(q().textContent) && q().querySelector('.grvazio [data-paywall]'), 'combinação sem filme: convite para as descobertas ilimitadas');
 d.getElementById('clr').click(); await sleep(20);
-for (const p of 'ETRAIXSDM') { gp(p).click(); } await sleep(20); ok(cards() === 12 && /12 de 12/.test(q().querySelector('.grprog').textContent), 'as 9 premissas somam os 12 títulos');
+let umCada = true; for (const p of 'ETRAIXSDM') { if (gp(p).getAttribute('aria-pressed') !== 'true') gp(p).click(); await sleep(5); if (cards() !== 1) umCada = false; } ok(umCada && /9 de 9/.test(q().querySelector('.grprog').textContent), 'as 9 premissas somam os 9 títulos');
 q().querySelector('.grdoze>li [data-v=bom]').click(); await sleep(20);
-ok(q().querySelector('.grdoze>li').classList.contains('visto') , 'marcado nos 12: fica cinza');
+ok(q().querySelector('.grdoze>li').classList.contains('visto') , 'marcado nos 9: fica cinza');
 const alfa = CAT.slice(0, 40).map((x) => x[0]).sort((a, b) => a.localeCompare(b, 'pt', { sensitivity: 'base', numeric: true }));
 d = await abre(true, { [alfa[0]]: 'bom', [alfa[1]]: 'ruim' });
 ok(!d.getElementById('quota').contains(d.getElementById('bar')), 'assinante: a barra fica no lugar dela');

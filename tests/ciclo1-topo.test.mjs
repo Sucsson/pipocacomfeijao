@@ -10,7 +10,7 @@ const txt = (s) => s.replace(/<[^>]+>/g, '').replace(/&nbsp;/g, ' ').replace(/\s
 // 10/12/2026 (revisão da D2): título, texto, CTA, informação e assinatura discreta; a frase do Instagram não vai no site
 // 11/12/2026 (André, home enxuta): título, texto das 7 perguntas, CTA "Descobrir meus 3 filmes grátis" e microtexto; a assinatura da marca foi para o rodapé
 // 11/12/2026 (André): topo = marca + frase menor logo abaixo → título → "Resgatar meu ingresso" → "Grátis · Sem cartão · Resultado na hora"
-const ordem = ['Descubra sua próxima maratona', 'Um ingresso escolhido para você e 12 títulos do acervo', 'Resgatar meu ingresso', 'Grátis · Sem cartão · Resultado na hora'];
+const ordem = ['Descubra sua próxima maratona', 'Um ingresso escolhido para você e 9 títulos do acervo', 'Resgatar meu ingresso', 'Grátis · Sem cartão · Resultado na hora'];
 const pos = ordem.map((t) => txt(hero).indexOf(t));
 ok(pos.every((p) => p >= 0) && pos.every((p, i) => !i || p > pos[i - 1]), 'topo do visitante: título, CTA e microtexto, nesta ordem');
 ok(!/já enjoou/.test(hero), 'frase do Instagram fora do topo do site');

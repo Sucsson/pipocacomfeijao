@@ -2,7 +2,7 @@
 //   1. teto diário de gasto com IA (soma de todo mundo, dia de Brasília). Passou: o chat da conta grátis e o
 //      Meu Perfil da conta grátis pausam até a meia-noite (assinantes e o dono continuam). Valor no Painel (Chat com IA).
 //   2. conta grátis: no máximo GRATIS_TOTAL mensagens no chat em toda a vida da conta.
-//   3. Meu Perfil na conta grátis: no máximo PERFIL_GRATIS_DIA gerações por dia (3 desde 28/12/2026: monta com o quiz e atualiza com os 12 títulos).
+//   3. Meu Perfil na conta grátis: no máximo PERFIL_GRATIS_DIA gerações por dia (3 desde 28/12/2026: monta com o quiz e atualiza com os 9 títulos).
 import { db, notify } from './_lib.js';
 import { usdChat, usdEvento } from './_saldo_ia.js';
 
