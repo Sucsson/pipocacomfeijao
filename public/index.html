@@ -2975,6 +2975,19 @@ body.chatoff #chatFab,body.chatoff #chatShow,body.chatoff #chatHide{display:none
 .grcab{margin:34px 0 12px}.mara.grat .grcab h3{margin:0 0 4px}.grcab p{margin:0;font:400 15px/1.45 Inter,sans-serif;max-width:60ch}
 .grprog{display:flex;align-items:center;gap:10px;margin-top:12px;max-width:340px;font:600 13px Inter,sans-serif}
 .grprog i{flex:1;height:7px;border-radius:9px;background:rgba(255,215,106,.25);overflow:hidden}.grprog i b{display:block;height:100%;border-radius:9px;background:#ffd76a;transition:width .3s}
+.grprem{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:16px 0}
+.grprem button{display:grid;justify-items:center;align-content:start;gap:5px;min-height:112px;padding:12px 6px 10px;border:1.5px solid color-mix(in oklab,var(--c1) 45%,light-dark(#ecd9b4,#4a4036));border-radius:14px;background:color-mix(in oklab,var(--c1) 16%,light-dark(#fffaf2,#221e1b));color:light-dark(#2b1611,#f3e7cf);cursor:pointer;text-align:center;touch-action:manipulation;transition:transform .15s,box-shadow .15s}
+.grprem svg{width:38px;height:38px}
+.grprem svg .ln{fill:none;stroke:color-mix(in oklab,var(--c1) 75%,light-dark(#2b1611,#fff6e6));stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}.grprem svg .fl{fill:color-mix(in srgb,var(--c1) 28%,transparent)}.grprem svg .ac{fill:color-mix(in oklab,var(--c1) 75%,light-dark(#2b1611,#fff6e6))}
+.grprem span{font:800 15px/1.12 var(--cond);letter-spacing:.4px;overflow-wrap:anywhere}.grprem small{margin-top:auto;font:500 12px Inter,sans-serif;opacity:.78}
+.grprem button[aria-pressed=true]{border-color:#ffd76a;box-shadow:0 0 0 2.5px #ffd76a;background:color-mix(in oklab,var(--c1) 34%,light-dark(#fffaf2,#221e1b))}
+.grprem button:focus-visible{outline:3px solid #ffd76a;outline-offset:4px}@media(hover:hover){.grprem button:hover{transform:translateY(-2px)}}
+@media(max-width:374px){.grprem{gap:7px}.grprem button{padding:10px 3px 8px}.grprem span{font-size:13.5px;letter-spacing:0}}
+@media(min-width:900px){.grprem{grid-template-columns:repeat(9,minmax(0,1fr))}}
+.grsel{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 10px}.grsel p{margin:0;font:600 14.5px Inter,sans-serif}.grsel .lnk{min-height:44px;color:#ffd76a}
+.grvazio{margin:0;padding:26px 16px;border:1.5px dashed rgba(255,215,106,.45);border-radius:14px;text-align:center;font:500 15px Inter,sans-serif}
+.qind ul.grdoze>li{animation:mpop .35s cubic-bezier(.2,.8,.2,1) both}@media(prefers-reduced-motion:reduce){.qind ul.grdoze>li{animation:none}.grprem button{transition:none}}
+@media(min-width:900px){.qind ul.grdoze.poucos{grid-template-columns:repeat(auto-fit,minmax(0,380px));justify-content:center}}
 .grperf{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin:22px 0;padding:16px 0;border-block:1px solid rgba(255,215,106,.3)}
 .grperf p{margin:4px 0 0;font:400 14px/1.45 Inter,sans-serif}
 .grfecho{max-width:560px;margin:26px auto 6px;text-align:center}.grfecho p{margin:0 0 14px;font:400 15px/1.5 Inter,sans-serif}
@@ -3004,7 +3017,7 @@ body.chatoff #chatFab,body.chatoff #chatShow,body.chatoff #chatHide{display:none
 <section class="vsec como" id="como" aria-labelledby="comoT"><p class="vkick">Como funciona</p><h2 id="comoT">Do seu humor atual ao filme certo em 1 minuto.</h2>
 <ol class="passos">
 <li><span class="pn" aria-hidden="true">1</span><b>Conte o que você quer sentir</b><p>Responda a 7 perguntas rápidas sobre seu momento, seus gostos e o tipo de experiência que procura. Você também escolhe seu Grau de Feijão: de 1 a 10, o quanto está disposto a sair do convencional.</p></li>
-<li><span class="pn" aria-hidden="true">2</span><b>Resgate seu ingresso e abra 12 títulos</b><p>Deixe seu e-mail e descubra um filme escolhido entre mais de 500 títulos de mais de 40 países, com o motivo da escolha. Já viu? A gente busca outro. Junto com ele, 12 títulos do acervo ficam abertos para você conhecer a curadoria.</p></li>
+<li><span class="pn" aria-hidden="true">2</span><b>Resgate seu ingresso e abra 12 títulos</b><p>Deixe seu e-mail e descubra um filme escolhido entre mais de 500 títulos de mais de 40 países, com o motivo da escolha. Já viu? A gente busca outro. Junto com ele, você descobre 12 títulos do acervo filtrando as premissas que te chamam.</p></li>
 <li><span class="pn" aria-hidden="true">3</span><b>Descubra muito além das indicações</b><p>O ingresso e o que você marca nos 12 títulos formam o seu Perfil Cinematográfico, um retrato do seu gosto. Com a assinatura, você desbloqueia o catálogo completo e o curador no chat, sempre que quiser.</p></li>
 </ol>
 </section>
