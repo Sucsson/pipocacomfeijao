@@ -504,13 +504,12 @@ function gratLoad() {
     .catch(() => { if (GRT.k !== k) return; if (GRT.n++ < 2) { setTimeout(() => { if (GRT.k === k) { GRT.st = ''; gratLoad(); } }, 900 * GRT.n); return; } GRT.st = 'erro'; if (!FULL()) showQuota(); });
 }
 // 28/12/2026 (André): os 9 títulos só aparecem filtrando, com TODOS os filtros do site: as 9 premissas em botões (cada
-// uma explica o seu sentido e mostra o seu filme) e a barra ORIGINAL do acervo (#bar: busca, Emoção, Grau de Feijão e avançados), que entra na página da conta
+// uma só explica o seu sentido) e a barra ORIGINAL do acervo (#bar: busca, Premissa, Emoção, Grau de Feijão e avançados), que entra na página da conta
 // grátis e vale sobre os 9. O que já foi descoberto fica anotado neste aparelho.
-const GRS_K = () => GRT_K() + ':sel', GRV_K = () => GRT_K() + ':abertos';
+const GRV_K = () => GRT_K() + ':abertos';
 var GR_CASA = null, GR_OPC = '';
 const gratOn = () => !FULL() && !!SESSION && !!(GRT.films && $('grres'));
 const gratPrem = (d) => premOf(d)[0] || 'E';
-const gratSel = () => (!FULL() && GRT.films ? (LS.get(GRS_K(), []) || []).filter((p) => GRT.films.some((d) => gratPrem(d) === p)) : []);
 const gratAbertos = () => { const v = new Set(LS.get(GRV_K(), []) || []); return (GRT.films || []).filter((d) => v.has(d[0]) || st(d)); };
 // A barra sai da página da conta grátis antes de cada redesenho (senão seria apagada junto) e volta para o lugar dela no modo assinante.
 function gratBarraSai() { const b = $('bar'); if (GR_CASA && b && quotaEl.contains(b)) GR_CASA.after(b); document.body.classList.remove('gfilt'); }
@@ -525,7 +524,7 @@ function gratStubs() {
   const F = GRT.filtros || { g: [], p: [], a: [] }, L = (o) => Object.assign(Array(27).fill(''), { 5: 'Não identificado', 8: 'Indefinido', 9: null, 11: 90 }, o);
   return [...F.g.map((g) => L({ 8: g })), ...F.p.map((c) => L({ 5: c })), ...F.a.map((y) => L({ 4: y }))];
 }
-// 28/12/2026 (André): ao tocar na premissa, abre a explicação dela e, junto, o filme. Uma por vez.
+// 28/12/2026 (André): tocar na premissa abre SÓ a explicação dela (uma por vez). O filme aparece pelos filtros, que incluem o de premissa.
 const PREMTX = {
   E: ['E se uma única coisa estivesse fora do lugar?', 'O filme muda uma regra do mundo e leva essa mudança a sério até o fim. Todo o resto continua parecido com a nossa vida, e é por isso que mexe tanto: dá para se imaginar ali dentro.', 'começa conversas com “tá, mas imagina se…”'],
   T: ['E se o tempo resolvesse não andar em linha reta?', 'Dias que se repetem, visitas ao passado, histórias contadas de trás para a frente. Aqui, a ordem dos acontecimentos faz parte do enigma, e cada peça muda o que você achava que tinha entendido.', 'gosta de montar o quebra-cabeça enquanto assiste'],
@@ -537,34 +536,31 @@ const PREMTX = {
   D: ['E se tudo mudasse por causa de um acaso?', 'Um engano, um encontro, uma decisão pequena, e a vida toma um rumo que ninguém escreveria num plano. Nada precisa ser mágico: basta a sucessão de coisas improváveis que a vida apronta.', 'adora quando a história vai parar onde ninguém esperava'],
   M: ['Que lugar existiria se ninguém dissesse “isso não dá”?', 'Mundos inventados do zero, com criaturas, leis e paisagens próprias. Você entra sem mapa, aprende as regras junto com o personagem e, quando percebe, já não quer voltar.', 'sente falta da época em que tudo parecia possível'],
 };
-function gratFiltra(p) {
-  const abre = !gratSel().includes(p); LS.set(GRS_K(), abre ? [p] : []); KEEP.clear(); GRT.novo = abre ? p : '';
-  if (abre) track('filtro', 0, 'prem=' + p); render(); GRT.novo = '';
-  const x = abre && quotaEl.querySelector('.grpx'); if (!x) return;
+function gratExplica(p) {
+  const abre = GRT.px !== p; GRT.px = abre ? p : ''; if (abre) track('filtro', 0, 'explica=' + p); gratPremissa(abre);
+  const x = abre && $('grpx').firstElementChild; if (!x) return;
   const topo = x.getBoundingClientRect().top; if (topo > innerHeight * 0.55 || topo < 0) try { x.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }); } catch (e) {}
 }
-const gratPremHTML = (p, d) => { const [perg, tx, se] = PREMTX[p];
-  return `<article class="grpx${GRT.novo === p ? ' novo' : ''}" style="--c1:${PREM[p][0]}"><div class="grpt"><svg class="grpi" viewBox="0 0 64 64" aria-hidden="true" style="--c:var(--c1)">${ICON[p]}</svg><button type="button" class="grpf" data-gp="${p}" aria-label="Fechar">×</button>`
-    + `<p class="grpk">A premissa</p><h4>${esc(PREM[p][1])}</h4><p class="grpq">${esc(perg)}</p><p class="grpd">${esc(tx)}</p><p class="grps"><b>É para você que</b> ${esc(se)}.</p></div>`
-    + (d ? `<div class="grpfm"><p class="grpk2">O filme que escolhemos para você</p><ul class="qcards grdoze poucos">${item(d, true)}</ul></div>` : '<div class="grpfm"><p class="grvazio">O filme desta premissa não passa pelos outros filtros que você marcou.</p></div>') + '</article>'; };
-// Só o resultado, o contador e os botões: a busca não perde o cursor enquanto a pessoa digita.
+function gratPremissa(novo) {
+  const p = GRT.px, tx = p && PREMTX[p];
+  quotaEl.querySelectorAll('.grprem [data-gp]').forEach((b) => { const on = b.dataset.gp === p; b.setAttribute('aria-expanded', String(on)); b.querySelector('small').textContent = on ? 'Fechar' : 'O que significa?'; });
+  $('grpx').innerHTML = !tx ? '' : `<article class="grpx${novo ? ' novo' : ''}" style="--c1:${PREM[p][0]}"><div class="grpt"><svg class="grpi" viewBox="0 0 64 64" aria-hidden="true" style="--c:var(--c1)">${ICON[p]}</svg><button type="button" class="grpf" data-gp="${p}" aria-label="Fechar">×</button>`
+    + `<p class="grpk">A premissa</p><h4>${esc(PREM[p][1])}</h4><p class="grpq">${esc(tx[0])}</p><p class="grpd">${esc(tx[1])}</p><p class="grps"><b>É para você que</b> ${esc(tx[2])}.</p></div></article>`;
+}
+// Só o resultado e o contador: a busca não perde o cursor enquanto a pessoa digita. No filtro de premissa vale a principal (1 filme para cada).
 function gratRes() {
-  const F = GRT.films, sel = gratSel().slice(0, 1), t0 = norm(q.value.trim()), t = t0.length > 1 ? t0 : '', filt = !!(t || FILT.some((x) => x.value)), ativo = !!sel.length || filt;
-  const L = !ativo ? [] : F.filter((d) => (!sel.length || sel[0] === gratPrem(d)) && ok(d, t)).sort((a, b) => noFim(a) - noFim(b));
+  const F = GRT.films, t0 = norm(q.value.trim()), t = t0.length > 1 ? t0 : '', ativo = !!(t || FILT.some((x) => x.value));
+  const L = !ativo ? [] : F.filter((d) => (!selPr.value || selPr.value === gratPrem(d)) && ok(d, t)).sort((a, b) => noFim(a) - noFim(b));
   const v = new Set(LS.get(GRV_K(), []) || []), novos = L.filter((d) => !v.has(d[0]));
   if (novos.length) { novos.forEach((d) => { v.add(d[0]); descAdd(d[0], 'premissa'); }); LS.set(GRV_K(), [...v]); track('degusta', 1); }
-  const ab = gratAbertos(), n = ab.length;
+  const n = gratAbertos().length;
   $('grprog').innerHTML = `<i><b style="width:${Math.round(n / F.length * 100)}%"></b></i><span>${n} de ${F.length} descobertos</span>`;
-  quotaEl.querySelectorAll('.grprem [data-gp]').forEach((b) => { const foi = ab.some((d) => gratPrem(d) === b.dataset.gp);
-    b.setAttribute('aria-pressed', String(sel[0] === b.dataset.gp)); b.classList.toggle('ab', foi); b.querySelector('small').textContent = foi ? '✓ Descoberto' : 'Descobrir'; });
-  $('grpx').innerHTML = sel.length ? gratPremHTML(sel[0], L[0]) : '';
-  $('grres').innerHTML = sel.length ? '' : L.length ? `<p class="grsel">${L.length === 1 ? 'Este é o filme' : `Estes são os ${L.length} filmes`} da sua escolha</p><ul class="qcards grdoze${L.length < 3 ? ' poucos' : ''}">${L.map((d) => item(d, true)).join('')}</ul>`
+  $('grres').innerHTML = L.length ? `<p class="grsel">${L.length === 1 ? 'Este é o filme' : `Estes são os ${L.length} filmes`} da sua escolha</p><ul class="qcards grdoze${L.length < 3 ? ' poucos' : ''}">${L.map((d) => item(d, true)).join('')}</ul>`
     : ativo ? '<div class="grvazio"><p>Nenhum dos seus 9 títulos tem essa combinação. Tente tirar um filtro, ou explore o acervo completo.</p><button type="button" class="grilim" data-paywall>✨ Descobertas ilimitadas</button></div>'
-      : '<p class="grvazio">👆 Escolha uma premissa ou use os filtros para descobrir os filmes.</p>';
+      : '<p class="grvazio">👆 Use os filtros para descobrir os filmes.</p>';
 }
-const gratFiltroHTML = () => '<div class="grprog" id="grprog" role="status"></div>'
-  + `<div class="grprem" role="group" aria-label="Filtrar por premissa">${Object.keys(PREM).filter((p) => GRT.films.some((d) => gratPrem(d) === p)).map((p) => `<button type="button" data-gp="${p}" aria-pressed="false" style="--c1:${PREM[p][0]}"><svg viewBox="0 0 64 64" aria-hidden="true" style="--c:var(--c1)">${ICON[p]}</svg><span>${esc(PREM[p][1])}</span><small></small></button>`).join('')}</div>`
-  + '<div id="grpx" aria-live="polite"></div><div id="grbar"></div><div id="grres" aria-live="polite"></div>';
+const gratFiltroHTML = () => `<div class="grprem" role="group" aria-label="O que significa cada premissa">${Object.keys(PREM).map((p) => `<button type="button" data-gp="${p}" aria-expanded="false" aria-controls="grpx" style="--c1:${PREM[p][0]}"><svg viewBox="0 0 64 64" aria-hidden="true" style="--c:var(--c1)">${ICON[p]}</svg><span>${esc(PREM[p][1])}</span><small></small></button>`).join('')}</div>`
+  + '<div id="grpx" aria-live="polite"></div><p class="grfk">Agora, encontre os seus filmes</p><div class="grprog" id="grprog" role="status"></div><div id="grbar"></div><div id="grres" aria-live="polite"></div>';
 const gratVoto = (f) => { const v = MK[f.t], n = GRT.trocas;
   return `<div class="grvoto" data-t="${esc(f.t)}"><p>${v === 'bom' ? 'Anotado: esse combina com você.' : v === 'ruim' ? 'Anotado: esse não entra mais nas suas indicações.' : n > 0 ? 'Já viu ou não combina com você? Toque no 👎 e a gente busca outro.' : 'Esta é a sua nova descoberta. O que achou?'}</p>`
     + `<div class="grbts"><button type="button" data-gv="bom" aria-pressed="${v === 'bom'}" aria-label="Gostei">👍</button><button type="button" data-gv="ruim" aria-pressed="${v === 'ruim'}" aria-label="Já vi ou não combina">👎</button><button type="button" class="shb" data-share="${esc(f.t)}">📤 Compartilhar</button></div>`
@@ -579,11 +575,11 @@ function gratDraw(pend) {
   quotaEl.innerHTML = `<section class="mara qind grat" aria-label="Sua conta grátis">${fol.replace('class="follow"', 'class="follow mfol"')}<p class="mk">🎟️ Seu ingresso</p>`
     + `<div class="gring">${f ? tkvTicket(f, 'Meu ingresso') + gratVoto(f) : QIND_DONE === lk ? '<p class="mtkm">Não consegui mostrar seu ingresso agora.</p><button type="button" class="y" data-mrel>Tentar de novo</button>' : '<p class="mtkm">Carregando seu ingresso…</p>'}${LIM}</div>`
     + (fs.length > 1 ? `<p class="mk grsep">Seus outros ingressos</p><div class="groutros">${fs.slice(1).map((x) => tkvTicket(x, 'Meu ingresso')).join('')}</div>` : '') + promoHTML()
-    + `<div class="grcab"><h3>9 títulos para descobrir</h3><p>Que tipo de história te chama agora? Toque em uma premissa para entender o que ela significa e descobrir o filme que escolhemos para você, ou use os outros filtros. Marque 👍 ou 👎 nos que já viu.</p></div>`
+    + `<div class="grcab"><h3>9 títulos para descobrir</h3><p>Que tipo de história te chama agora? Toque em uma premissa para entender o que ela significa. Depois, use os filtros para encontrar os filmes: há 1 de cada premissa. Marque 👍 ou 👎 nos que já viu.</p></div>`
     + (doze ? gratFiltroHTML() : GRT.st === 'erro' ? '<p class="mtkm">Os títulos não carregaram agora.</p><button type="button" class="y" data-gre>Tentar de novo</button>' : '<p class="mtkm">Escolhendo os seus 9 títulos…</p>')
     + '<div class="grperf"><div><b>🎞️ Meu Perfil Cinematográfico</b><p>Seu ingresso e o que você marca aqui formam o retrato do seu gosto.</p></div><button type="button" class="y" data-perfil>Ver meu perfil</button></div>'
     + `<div class="grfecho"><h3>Isto é só uma amostra</h3><p>O acervo completo tem mais de 500 filmes que fogem do óbvio, de mais de 40 países. Lá você combina premissa, emoção e Grau de Feijão, sorteia e conversa com o curador.</p>${LIM}</div></section>`;
-  if (doze) { gratBarraEntra(); render(); }
+  if (doze) { gratBarraEntra(); gratPremissa(false); render(); }
   const ul = quotaEl.querySelector('.grdoze'); if (ul && sx) ul.scrollLeft = sx;
 }
 const trRedraw = () => { if (dTrilha.open && TR && TR.ph === 'ticket' && !FULL()) trDraw(); };
@@ -601,7 +597,7 @@ async function gratTrocar(b) {
 document.addEventListener('click', (e) => {
   const v = e.target.closest('[data-gv]'); if (v) { const t = v.closest('.grvoto').dataset.t; rate(t, v.dataset.gv); if (MK[t]) track('trilha_aval', MK[t] === 'bom' ? 1 : 2, t); clearTimeout(TR_CHAMA); showQuota(); trRedraw(); return; }
   const n = e.target.closest('[data-gnova]'); if (n) { gratTrocar(n); return; }
-  const gp = e.target.closest('[data-gp]'); if (gp) { gratFiltra(gp.dataset.gp); return; }
+  const gp = e.target.closest('[data-gp]'); if (gp) { gratExplica(gp.dataset.gp); return; }
   if (e.target.closest('[data-gre]')) { GRT.st = ''; GRT.n = 0; showQuota(); }
 });
 
@@ -662,8 +658,8 @@ $('more').addEventListener('click', () => { const box = $('fmore'), open = box.h
     if (nv !== stuck) { stuck = nv; document.body.classList.toggle('stuck', stuck); } };
   addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(check); }, { passive: true }); addEventListener('resize', check); check(); }
 const FILT = [selPr, selS, selGf, selP, selA, selV, selGe, selN, selC, selDu, selCi, selO, selOs];
-function showClr() { $('clr').hidden = !(q.value.trim() || FILT.some((x) => x.value) || gratSel().length); moreCount(); }
-function clearFilters() { KEEP.clear(); if (gratOn()) LS.set(GRS_K(), []); q.value = ''; FILT.forEach((x) => { x.value = ''; if (x._mv) mvSync(x); }); paisOpts(); render(); }
+function showClr() { $('clr').hidden = !(q.value.trim() || FILT.some((x) => x.value)); moreCount(); }
+function clearFilters() { KEEP.clear(); q.value = ''; FILT.forEach((x) => { x.value = ''; if (x._mv) mvSync(x); }); paisOpts(); render(); }
 // Busca e filtros (Fase 2 do painel): a busca conta quando a pessoa para de digitar; o filtro, quando escolhe um valor.
 let QT = 0;
 q.addEventListener('input', () => { KEEP.clear(); render(); clearTimeout(QT); QT = setTimeout(() => { const v = q.value.trim(); if (v.length >= 2) track('busca', 0, v); }, 1500); });

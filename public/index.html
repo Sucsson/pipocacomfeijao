@@ -2980,11 +2980,11 @@ body.chatoff #chatFab,body.chatoff #chatShow,body.chatoff #chatHide{display:none
 .grprem svg{width:38px;height:38px}
 .grprem svg .ln{fill:none;stroke:color-mix(in oklab,var(--c1) 75%,light-dark(#2b1611,#fff6e6));stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}.grprem svg .fl{fill:color-mix(in srgb,var(--c1) 28%,transparent)}.grprem svg .ac{fill:color-mix(in oklab,var(--c1) 75%,light-dark(#2b1611,#fff6e6))}
 .grprem span{font:800 15px/1.12 var(--cond);letter-spacing:.4px;overflow-wrap:anywhere}.grprem small{margin-top:auto;font:500 12px Inter,sans-serif;opacity:.78}
-.grprem button[aria-pressed=true]{border-color:#ffd76a;box-shadow:0 0 0 2.5px #ffd76a;background:color-mix(in oklab,var(--c1) 34%,light-dark(#fffaf2,#221e1b))}
+.grprem button[aria-expanded=true]{border-color:#ffd76a;box-shadow:0 0 0 2.5px #ffd76a;background:color-mix(in oklab,var(--c1) 34%,light-dark(#fffaf2,#221e1b))}
 .grprem button:focus-visible{outline:3px solid #ffd76a;outline-offset:4px}@media(hover:hover){.grprem button:hover{transform:translateY(-2px)}}
 @media(max-width:374px){.grprem{gap:7px}.grprem button{padding:10px 3px 8px}.grprem span{font-size:13.5px;letter-spacing:0}}
 @media(min-width:900px){.grprem{grid-template-columns:repeat(9,minmax(0,1fr))}}
-/* 28/12/2026 (André): a premissa explicada, no desenho do ingresso, com o filme ao lado */
+/* 28/12/2026 (André): a premissa explicada, no desenho do ingresso (só o texto; o filme vem pelos filtros) */
 .grpx{scroll-margin-top:16px;display:grid;gap:18px;margin:4px 0 22px}
 .grpt{--fd:light-dark(#fffaf2,#221e1b);--tc:color-mix(in oklab,var(--c1) 72%,light-dark(#2b1611,#fff6e6));position:relative;overflow:hidden;padding:26px 22px 22px;border-radius:18px;color:light-dark(#2b1611,#f6efe6);background:radial-gradient(120% 90% at 100% 0,color-mix(in oklab,var(--c1) 46%,var(--fd)),transparent 62%),color-mix(in oklab,var(--c1) 11%,var(--fd));box-shadow:0 18px 40px -22px rgba(0,0,0,.7)}
 .grpi{position:absolute;right:-12px;top:-8px;width:128px;height:128px;opacity:.42;transform:rotate(8deg);pointer-events:none}
@@ -2995,19 +2995,19 @@ body.chatoff #chatFab,body.chatoff #chatShow,body.chatoff #chatHide{display:none
 .grpq{position:relative;margin:26px 0 0;font:italic 600 clamp(22px,5.8vw,28px)/1.22 var(--serif);text-wrap:balance}
 .grpd{margin:14px 0 0;max-width:58ch;font:400 16px/1.6 Inter,sans-serif}
 .grps{margin:20px 0 0;padding-top:16px;border-top:2px dotted color-mix(in oklab,var(--c1) 55%,var(--fd));font:400 15px/1.5 Inter,sans-serif}.grps b{color:var(--tc)}
-.grpk2{margin:0 0 10px;font:600 14.5px Inter,sans-serif}
+.mara .grfk{margin:30px 0 0;font:800 21px/1.15 var(--cond);letter-spacing:.3px;color:#ffdf8a;text-align:left}
 .grpf:focus-visible{outline:3px solid #ffd76a;outline-offset:-3px}
-.qind .grpfm ul.qcards{display:block;padding:0;margin:0;overflow:visible}.qind .grpfm ul.qcards>li{width:100%;max-width:none}
-@media(min-width:900px){.grpx{grid-template-columns:minmax(0,1fr) 370px;align-items:stretch;gap:22px}.grpt{padding:36px 38px 32px;display:flex;flex-direction:column;justify-content:center}.grpi{width:270px;height:270px;opacity:.5;right:-24px;top:-22px}.grpk2{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}.grpfm{position:relative}.grpq{font-size:32px;max-width:18ch}.mara .grpt h4{padding-right:240px;font-size:42px}}
-.grpx.novo .grpt{animation:grpin .45s cubic-bezier(.2,.8,.2,1) both}.grpx.novo .grpfm{animation:grpin .45s .12s cubic-bezier(.2,.8,.2,1) both}.grpx.novo .grpi{animation:grpic .7s cubic-bezier(.2,.8,.2,1) both}
+@media(min-width:900px){.grpt{padding:36px 38px 32px;display:flex;flex-direction:column;justify-content:center}.grpi{width:270px;height:270px;opacity:.5;right:-24px;top:-22px}.grpq{font-size:32px}.mara .grpt h4{padding-right:240px;font-size:42px}}
+.grpx.novo .grpt{animation:grpin .45s cubic-bezier(.2,.8,.2,1) both}.grpx.novo .grpi{animation:grpic .7s cubic-bezier(.2,.8,.2,1) both}
 @keyframes grpin{from{opacity:0;transform:translateY(14px)}}@keyframes grpic{from{opacity:0;transform:rotate(-14deg) scale(.8)}}
-@media(prefers-reduced-motion:reduce){.grpx.novo .grpt,.grpx.novo .grpfm,.grpx.novo .grpi{animation:none}}
+@media(prefers-reduced-motion:reduce){.grpx.novo .grpt,.grpx.novo .grpi{animation:none}}
 .grsel{margin:16px 0 10px;font:600 14.5px Inter,sans-serif}
 .grvazio{margin:0;padding:26px 16px;border:1.5px dashed rgba(255,215,106,.45);border-radius:14px;text-align:center;font:500 15px Inter,sans-serif}.grvazio p{margin:0 auto 14px;max-width:46ch}.grvazio .grilim{max-width:380px;margin:0 auto}
 /* a barra de filtros original dentro da página da conta grátis (28/12/2026) */
 body.gfilt #grbar .bar{display:flex!important;position:static;padding:0;margin:0 0 16px;background:none;border:0;box-shadow:none;z-index:auto}
-body.gfilt #grbar :is(.sstats,.avf,#prem,#grp){display:none!important}
-@media(max-width:899px){body.gfilt #grbar .fkey{display:grid!important;grid-template-columns:1fr 1fr}body.gfilt #grbar .fkl{display:none}body.gfilt #grbar .fkey>select{width:100%;min-width:0;min-height:44px}}
+body.gfilt #grbar :is(.sstats,.avf,#grp){display:none!important}
+@media(max-width:899px){body.gfilt #grbar .fkey{display:grid!important;grid-template-columns:1fr 1fr}body.gfilt #grbar .fkl{display:none}body.gfilt #grbar #prem{grid-column:1/-1}body.gfilt #grbar .fkey>select{width:100%;min-width:0;min-height:44px}}
+.mara .grfk+.grprog{margin:12px 0 18px}@media(max-width:699px){.qind #grres ul.grdoze>li:only-child{flex:0 0 100%;width:100%;max-width:none}}
 body.gfilt #grbar .fmore{color:var(--ink);background:light-dark(#fffaf2,#221e1b)}
 body.gfilt #grbar .clr{background:light-dark(#fffaf2,#221e1b);color:light-dark(#9c0f27,#ff9a85)}
 .qind #grres ul.grdoze>li{animation:mpop .35s cubic-bezier(.2,.8,.2,1) both}@media(prefers-reduced-motion:reduce){.qind #grres ul.grdoze>li{animation:none}.grprem button{transition:none}}
@@ -3214,5 +3214,5 @@ body.gfilt #grbar .clr{background:light-dark(#fffaf2,#221e1b);color:light-dark(#
 <p class="legal">Ao entrar, você concorda com os <a href="/termos.html" target="_blank">Termos de Uso e a Política de Privacidade</a>.</p>
 <p class="msg" id="lgMsg" role="status"></p>
 <div class="mdsp" aria-hidden="true"></div></dialog>
-<script type="module" src="/app.js?v=20261228e"></script>
+<script type="module" src="/app.js?v=20261228f"></script>
 </body></html>
