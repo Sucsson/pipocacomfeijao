@@ -44,7 +44,7 @@ const css = html.slice(0, html.indexOf('</style>'));
 }
 // 2. Conta grátis logada: só a Maratona (sem Como funciona, exemplo, Comunidade e planos); filtros só no 3º ingresso
 ok(/body\.guest:not\(\.visitor\):not\(\.salespage\) \.vsec\.como:not\(:target\)/.test(css) && /body\.guest:not\(\.visitor\):not\(\.salespage\) \.vsec\.hdemo/.test(css) && /body\.guest:not\(\.visitor\):not\(\.salespage\) #comu/.test(css) && /body\.guest:not\(\.visitor\):not\(\.salespage\) \.vsec\.assin/.test(css), 'conta grátis logada: sem Como funciona (só pelo menu), exemplo, Comunidade e planos na página');
-ok(/body\.guest:not\(\.mfilt\) \.bar\{display:none!important\}/.test(css) && /body\.guest\.mfilt \.bar\{display:flex!important/.test(css), 'conta grátis: barra de filtros só durante o 3º ingresso');
+ok(/body\.guest:not\(\.mfilt\):not\(\.gfilt\) \.bar\{display:none!important\}/.test(css) && /body\.guest\.mfilt \.bar\{display:flex!important/.test(css), 'conta grátis: a barra de filtros aparece com os 12 títulos (28/12/2026)');
 
 // 3. Conta grátis (28/12/2026): o chat fica fechado e leva à assinatura
 for (const pend of [2, 0]) {

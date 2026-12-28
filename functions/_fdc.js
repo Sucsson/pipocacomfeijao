@@ -20,10 +20,10 @@ export const FDC_TEXT = `O QUE É
 
 CONTA GRÁTIS
 - Entrar é só com o e-mail: o site manda um link de acesso, sem senha.
-- Cada conta resgata 1 ingresso: um filme escolhido pelas respostas da trilha de 7 perguntas da página inicial, com o motivo da escolha, revelado depois de informar o e-mail. Se a pessoa já viu ou não combina, marca 👎 e pede uma nova descoberta (até 3 vezes).
-- Com o ingresso, a conta grátis abre 12 títulos do acervo, escolhidos pela curadoria uma única vez para a pessoa conhecer a plataforma. Marcar 👍 ou 👎 neles não abre outros títulos.
+- Cada conta resgata 1 ingresso: um filme escolhido pelas respostas da trilha de 7 perguntas da página inicial, com o motivo da escolha, revelado depois de informar o e-mail. Se a pessoa já viu ou não combina, marca 👎 e pede uma nova descoberta (uma única vez).
+- Com o ingresso, a conta grátis abre 12 títulos do acervo, escolhidos pela curadoria uma única vez. Eles aparecem usando os filtros do site (premissa, emoção, Grau de Feijão, busca e avançados), que na conta grátis valem só sobre esses 12. As 9 premissas têm filme, e 3 delas têm dois. Marcar 👍 ou 👎 neles não abre outros títulos.
 - O Meu Perfil Cinematográfico também fica aberto na conta grátis, montado com o quiz, o ingresso e os 12 títulos.
-- O chat, os filtros, os sorteios e o catálogo completo são exclusivos da assinatura (na conta grátis, o botão "Descobertas ilimitadas" leva aos planos).
+- O chat, os sorteios e o catálogo completo são exclusivos da assinatura (na conta grátis, o botão "Descobertas ilimitadas" leva aos planos).
 - A conta grátis não ganha créditos.
 - A comunidade aparece como vitrine bloqueada.
 - Para continuar descobrindo além do ingresso e dos 12 títulos, é preciso assinar.

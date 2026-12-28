@@ -5,7 +5,7 @@ import { linhaCatalogo } from './catalog.js';
 import { card, savedAnswers, trilhaRows, OPTS } from './trilha.js';
 import CATALOG from '../_catalog.js';
 // Conta grátis (28/12/2026, docs/porta-de-entrada.md). Regras em _degusta.js.
-// GET -> { films: [12 linhas do catálogo], trocas: rodadas que restam }
+// GET -> { films: [12 linhas do catálogo], trocas: rodadas que restam, filtros: { g, p, a } }
 // POST { trocar: título do ingresso atual } -> { film, trocas }: 👎 no ingresso, nova descoberta.
 async function conta(request, env) {
   const user = await getUser(request, env);
@@ -15,6 +15,9 @@ async function conta(request, env) {
   if (!picks.trilha_done) return { erro: json({ error: picks.ready ? 'sem trilha' : 'indisponivel' }, picks.ready ? 409 : 503) };
   return { user, rows: await trilhaRows(env, user.email) };
 }
+// Opções dos filtros avançados (gêneros, países e anos do acervo): só os nomes, sem títulos nem quantidades.
+const uniq = (L) => [...new Set(L)].filter((x) => x && x !== 'Não identificado' && x !== 'Indefinido').sort();
+const FILTROS = { g: uniq(CATALOG.flatMap((d) => String(d[8]).split(', '))), p: uniq(CATALOG.flatMap((d) => String(d[5]).split(', '))), a: uniq(CATALOG.map((d) => d[4])) };
 const restam = (t) => Math.max(0, DEGUSTA.TROCAS - t.length);
 
 export const onRequestGet = async ({ request, env }) => {
@@ -22,7 +25,7 @@ export const onRequestGet = async ({ request, env }) => {
   try {
     const [ans, mk, tr] = await Promise.all([savedAnswers(env, c.user.email), marcados(env, c.user), trocasFeitas(env, c.user.email)]);
     const doze = await dozeDaConta(env, c.user, ans, new Set([...c.rows.map((r) => r.title), ...mk, ...tr]));
-    return json({ films: doze.map((t) => linhaCatalogo(CATALOG.find((d) => d[0] === t))), trocas: restam(tr) });
+    return json({ films: doze.map((t) => linhaCatalogo(CATALOG.find((d) => d[0] === t))), trocas: restam(tr), filtros: FILTROS });
   } catch (e) { console.log('degusta', String(e).slice(0, 200)); return json({ error: 'indisponivel' }, 503); }
 };
 
