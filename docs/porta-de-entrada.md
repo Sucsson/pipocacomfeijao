@@ -12,7 +12,7 @@ Vale para a conta grátis. Substitui a Maratona dos 3 ingressos. A /historias (`
 
 ## Filme já marcado (👍 ou 👎), em todo o site
 - Nunca é a primeira indicação: fica fora do quiz, das novas rodadas, das "3 primeiras descobertas", do chat e dos dois sorteios.
-- Nos filtros e na busca aparece **em cinza, com "Você já viu", no fim da lista**. O que a pessoa acabou de marcar fica no lugar até a próxima busca ou filtro. Em "avaliados", "minha lista" e "descobertas", aparece normal.
+- Nos filtros e na busca o 👎 aparece **em cinza, com "Você já viu"**, e o 👍 **em verde, com "Você gostou"**, os dois no fim da lista. O que a pessoa acabou de marcar fica no lugar até a próxima busca ou filtro. Em "avaliados", "minha lista" e "descobertas", aparece normal.
 
 ## Técnico
 - `functions/_degusta.js` (regras), `functions/api/degusta.js` (GET os 9 · POST troca), `gratDraw` em `public/app.js`, `tests/porta-de-entrada.test.mjs`.

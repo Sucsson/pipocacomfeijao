@@ -2982,8 +2982,6 @@ body.chatoff #chatFab,body.chatoff #chatShow,body.chatoff #chatHide{display:none
 .grbts button:focus-visible,.grnb:focus-visible,.grilim:focus-visible{outline:3px solid #ffd76a;outline-offset:2px}
 .mara.grat .mk.grsep{margin-top:22px}
 .grcab{margin:34px 0 12px}.mara.grat .grcab h3{margin:0 0 4px}.grcab p{margin:0;font:400 15px/1.45 Inter,sans-serif;max-width:60ch}
-.grprog{display:flex;align-items:center;gap:10px;margin-top:12px;max-width:340px;font:600 13px Inter,sans-serif}
-.grprog i{flex:1;height:7px;border-radius:9px;background:rgba(255,215,106,.25);overflow:hidden}.grprog i b{display:block;height:100%;border-radius:9px;background:#ffd76a;transition:width .3s}
 .grprem{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:16px 0}
 .grprem button{display:grid;justify-items:center;align-content:start;gap:5px;min-height:112px;padding:12px 6px 10px;border:1.5px solid color-mix(in oklab,var(--c1) 45%,light-dark(#ecd9b4,#4a4036));border-radius:14px;background:color-mix(in oklab,var(--c1) 16%,light-dark(#fffaf2,#221e1b));color:light-dark(#2b1611,#f3e7cf);cursor:pointer;text-align:center;touch-action:manipulation;transition:transform .15s,box-shadow .15s}
 .grprem svg{width:38px;height:38px}
@@ -3004,25 +3002,61 @@ body.chatoff #chatFab,body.chatoff #chatShow,body.chatoff #chatHide{display:none
 .grpq{position:relative;margin:26px 0 0;font:italic 600 clamp(22px,5.8vw,28px)/1.22 var(--serif);text-wrap:balance}
 .grpd{margin:14px 0 0;max-width:58ch;font:400 16px/1.6 Inter,sans-serif}
 .grps{margin:20px 0 0;padding-top:16px;border-top:2px dotted color-mix(in oklab,var(--c1) 55%,var(--fd));font:400 15px/1.5 Inter,sans-serif}.grps b{color:var(--tc)}
-.mara .grfk{margin:30px 0 0;font:800 21px/1.15 var(--cond);letter-spacing:.3px;color:#ffdf8a;text-align:left}
+.mara .grfk{margin:30px 0 12px;font:800 21px/1.15 var(--cond);letter-spacing:.3px;color:#ffdf8a;text-align:left}
 .grpf:focus-visible{outline:3px solid #ffd76a;outline-offset:-3px}
 @media(min-width:900px){.grpt{padding:36px 38px 32px;display:flex;flex-direction:column;justify-content:center}.grpi{width:270px;height:270px;opacity:.5;right:-24px;top:-22px}.grpq{font-size:32px}.mara .grpt h4{padding-right:240px;font-size:42px}}
 .grpx.novo .grpt{animation:grpin .45s cubic-bezier(.2,.8,.2,1) both}.grpx.novo .grpi{animation:grpic .7s cubic-bezier(.2,.8,.2,1) both}
 @keyframes grpin{from{opacity:0;transform:translateY(14px)}}@keyframes grpic{from{opacity:0;transform:rotate(-14deg) scale(.8)}}
 @media(prefers-reduced-motion:reduce){.grpx.novo .grpt,.grpx.novo .grpi{animation:none}}
+/* 28/12/2026 (André): 👍 = card verde, "Você gostou" (o cinza fica só para o 👎) */
+#list li.bom,.qcards li.bom{--c1:#2f9d63!important;--c2:#2f9d63!important;--card:light-dark(#e4f5ea,#153222);background-color:var(--card)!important;border-color:#2f9d63!important}
+li.bom .jv{background:light-dark(#1f7a4d,#8fe0b6);color:light-dark(#fff,#0d2a1b)}
+.acts button[data-v=bom][aria-pressed=true]{background:#1f7a4d!important;border-color:#1f7a4d!important;color:#fff!important}
+/* 28/12/2026 (André): de filme em filme. Fita de cinema com os 9, "Próximo filme" e o final aceso */
+.grprog{scroll-margin-top:12px;margin:18px 0 14px;outline:0}.grprog p{margin:10px 0 0;font:500 14px Inter,sans-serif}
+.grbts button[data-gv=bom][aria-pressed=true]{background:#1f7a4d;border-color:#1f7a4d}
+@media(min-width:900px){.grprog{max-width:640px;margin-inline:auto;text-align:center}.qind .grsel{text-align:center}}
+.grfita{--furo:radial-gradient(circle at 50% 50%,rgba(255,240,210,.55) 0 2px,transparent 2.6px) 0 0/14px 9px repeat-x;display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:4px;padding:13px 6px;border-radius:8px;background:var(--furo),radial-gradient(circle at 50% 50%,rgba(255,240,210,.55) 0 2px,transparent 2.6px) 0 100%/14px 9px repeat-x,#140f0d;max-width:640px}
+.grfita button{position:relative;display:grid;place-items:center;min-width:0;height:48px;padding:0;border:0;border-radius:5px;background:#2b2320;color:#cdb99b;cursor:pointer;touch-action:manipulation;transition:background .25s}
+.grfita svg{width:min(26px,82%);height:26px}.grfita text{font:800 38px var(--cond);fill:#a8947a}
+.grfita .foi{background:color-mix(in oklab,var(--c1) 62%,#1c1512)}.grfita .gostou{background:#1f7a4d}
+.grfita .ln,.grpx2 .ln{fill:none;stroke:#fff6e6;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}.grfita .fl,.grpx2 .fl{fill:rgba(255,246,230,.18)}.grfita .ac,.grpx2 .ac{fill:#fff6e6}
+.grfita .cur{box-shadow:0 0 0 2.5px #ffd76a}.grfita .prox{background:#ffd76a;animation:grpisca 1.5s ease-in-out infinite}.grfita .prox text{fill:#5a0a18}
+.grfita button:focus-visible,.grpx2:focus-visible,.grgo:focus-visible,.grgo2:focus-visible{outline:3px solid #fff;outline-offset:2px}
+@keyframes grpisca{50%{box-shadow:0 0 0 4px rgba(255,215,106,.35),0 0 18px 2px rgba(255,215,106,.55)}}
+.grgo,.grgo2{display:block;width:100%;max-width:420px;min-height:54px;margin:14px 0 0;padding:0 22px;border:0;border-radius:999px;background:#fff3d9;color:#7a0d1e;font:800 19px var(--cond);letter-spacing:.6px;cursor:pointer;touch-action:manipulation;animation:grpisca 2s ease-in-out infinite}
+.grgo.calmo{animation:none;background:none;color:inherit;box-shadow:inset 0 0 0 1.5px rgba(255,215,106,.6)}.grvazio .grgo2{margin:0 auto}
+.grcab .grou{margin-top:22px}
+.grpx2{position:relative;overflow:hidden;display:flex;align-items:center;gap:12px;width:100%;max-width:420px;min-height:62px;margin:14px auto 0;padding:8px 20px 8px 14px;border:0;border-radius:16px;background:color-mix(in oklab,var(--c1) 58%,#1c1512);box-shadow:0 0 0 2px #ffd76a;color:#fff6e6;text-align:left;font:800 20px/1.1 var(--cond);letter-spacing:.4px;cursor:pointer;touch-action:manipulation}
+.grpx2>*{position:relative}.grpx2 svg{flex:none;width:40px;height:40px}.grpx2 span{flex:0 1 auto}.grpx2 small{display:block;margin-bottom:3px;font:500 13px Inter,sans-serif;letter-spacing:0}
+.grpx2>i{font:700 26px/1 Inter,sans-serif;font-style:normal;animation:grseta 1.1s ease-in-out infinite}.grpx2.ult{background:linear-gradient(180deg,#ffd76a,#e0a526);color:#2a1216;padding-left:22px}
+.grpx2::before{content:"";position:absolute;inset:0;background:rgba(255,255,255,.24);transform:scaleX(0);transform-origin:0 50%}.grpx2.vai::before{animation:grenche 1.9s linear both}
+@keyframes grseta{50%{transform:translateX(6px)}}@keyframes grenche{to{transform:scaleX(1)}}
+/* o final: letreiro de cinema aceso */
+.grluz{display:none}
+.grfecho.fim{position:relative;padding:30px 20px;border-radius:20px;background:radial-gradient(90% 70% at 50% 78%,rgba(255,215,106,.32),transparent 70%),#2a0a12;color:#fff3d9;box-shadow:0 0 0 2px #e0a526,0 0 44px -6px rgba(255,200,80,.55)}
+.grfecho.fim h3{font-size:26px!important;line-height:1.12!important;color:#ffd76a!important;text-wrap:balance}
+.fim .grluz{display:block;position:absolute;left:12px;right:12px;height:10px;background:radial-gradient(circle at 5px 5px,#ffe9a8 0 3px,rgba(255,215,106,.35) 3.6px,transparent 5px) 0 0/22px 10px repeat-x;animation:grluz 1.4s steps(2,jump-none) infinite}.fim .grluz:first-child{top:8px}.fim .grluz:last-child{bottom:8px;animation-delay:-.7s}
+@keyframes grluz{from{background-position:0 0}to{background-position:11px 0}}
+.fim .grilim{position:relative;overflow:hidden;min-height:64px;font-size:23px;animation:grbrilho 1.8s ease-in-out infinite}
+.fim .grilim::after{content:"";position:absolute;inset:-20% auto -20% 0;width:34%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.85),transparent);transform:translateX(-140%);animation:grvarre 2.6s ease-in-out infinite}
+@keyframes grbrilho{0%,100%{box-shadow:0 0 0 0 rgba(255,215,106,.65),0 0 20px rgba(255,215,106,.45)}50%{box-shadow:0 0 0 9px rgba(255,215,106,.16),0 0 46px rgba(255,215,106,.9)}}
+@keyframes grvarre{55%,100%{transform:translateX(420%)}}
+.grfecho.chegou{animation:grcheg .7s cubic-bezier(.2,1.3,.4,1) both}@keyframes grcheg{from{transform:scale(.92);opacity:.3}}
+@media(prefers-reduced-motion:reduce){.grfita .prox,.grgo,.grgo2,.grpx2>i,.fim .grluz,.fim .grilim,.fim .grilim::after,.grfecho.chegou{animation:none}}
 .grsel{margin:16px 0 10px;font:600 14.5px Inter,sans-serif}
 .grvazio{margin:0;padding:26px 16px;border:1.5px dashed rgba(255,215,106,.45);border-radius:14px;text-align:center;font:500 15px Inter,sans-serif}.grvazio p{margin:0 auto 14px;max-width:46ch}.grvazio .grilim{max-width:380px;margin:0 auto}
 /* a barra de filtros original dentro da página da conta grátis (28/12/2026) */
 body.gfilt #grbar .bar{display:flex!important;position:static;padding:0;margin:0 0 16px;background:none;border:0;box-shadow:none;z-index:auto}
 body.gfilt #grbar :is(.sstats,.avf,#grp){display:none!important}
 @media(max-width:899px){body.gfilt #grbar .fkey{display:grid!important;grid-template-columns:1fr 1fr}body.gfilt #grbar .fkl{display:none}body.gfilt #grbar #prem{grid-column:1/-1}body.gfilt #grbar .fkey>select{width:100%;min-width:0;min-height:44px}}
-.mara .grfk+.grprog{margin:12px 0 18px}@media(max-width:699px){.qind #grres ul.grdoze>li:only-child{flex:0 0 100%;width:100%;max-width:none}}
+@media(max-width:699px){.qind #grres ul.grdoze>li:only-child{flex:0 0 100%;width:100%;max-width:none}}
 body.gfilt #grbar .fmore{color:var(--ink);background:light-dark(#fffaf2,#221e1b)}
 body.gfilt #grbar .clr{background:light-dark(#fffaf2,#221e1b);color:light-dark(#9c0f27,#ff9a85)}
 .qind #grres ul.grdoze>li{animation:mpop .35s cubic-bezier(.2,.8,.2,1) both}@media(prefers-reduced-motion:reduce){.qind #grres ul.grdoze>li{animation:none}.grprem button{transition:none}}
 @media(min-width:900px){.qind ul.grdoze.poucos{grid-template-columns:repeat(auto-fit,minmax(0,380px));justify-content:center}}
 .grfecho{max-width:560px;margin:26px auto 6px;text-align:center}.grfecho p{margin:0 0 14px;font:400 15px/1.5 Inter,sans-serif}
-@media(prefers-reduced-motion:reduce){#list li.visto,.qcards li.visto,.grprog i b{transition:none}}
+@media(prefers-reduced-motion:reduce){#list li.visto,.qcards li.visto{transition:none}}
 </style>
 </head>
 <body class="guest visitor"><svg width="0" height="0" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true" focusable="false"><defs><radialGradient id="bnG" cx="32%" cy="26%" r="80%"><stop offset="0" stop-color="#c7484a"/><stop offset=".5" stop-color="#932328"/><stop offset="1" stop-color="#561015"/></radialGradient><radialGradient id="bnH" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#fff3df"/><stop offset="1" stop-color="#e7c9a8"/></radialGradient></defs></svg><script>/* 10/12/2026: /assinatura mostra só a página de vendas */if(/^\/assinatura\/?$/.test(location.pathname)){document.body.classList.add("salespage");document.title="Assinatura e planos · Pipoca com Feijão";}</script><script>/* 08/12/2026: aplica o último login salvo antes do primeiro desenho da tela (sem piscar "Entrar" ao atualizar) */try{var t=0;for(var i=0;i<localStorage.length;i++)if(/^sb-.*-auth-token$/.test(localStorage.key(i)))t=1;var m=t&&JSON.parse(localStorage.getItem("fdc:me")||"null");if(m&&m.loggedIn){var b=document.body;b.classList.remove("visitor");if(m.admin||m.active)b.classList.remove("guest");b.classList.add("pre");}}catch(e){}</script><script>/* 11/12/2026 (André): 1ª página de quem nunca resgatou um ingresso (e de quem vem do Instagram): só a marca, o título, o botão e o microtexto. Depois do 1º ingresso, a página completa. */try{var ua=navigator.userAgent||"",B=document.body,ig=/Instagram|FBAN|FBAV|FB_IAB|FBIOS|Threads|TikTok|musical_ly|Bytedance/i.test(ua)||/[?&]utm_source=instagram\b/i.test(location.search),ja=!!localStorage.getItem("pcf:resgatou")||/"pv"/.test(localStorage.getItem("fdc:trilha")||"");if(B.classList.contains("visitor")&&!B.classList.contains("salespage")&&!/[?&](trilha|ref|creditos|renovar|v)=|^\/f\//.test(location.search+location.pathname)&&(ig||!ja)){B.classList.add("entrada");if(ig)B.classList.add("igmode");}}catch(e){}</script>
@@ -3221,5 +3255,5 @@ body.gfilt #grbar .clr{background:light-dark(#fffaf2,#221e1b);color:light-dark(#
 <p class="legal">Ao entrar, você concorda com os <a href="/termos.html" target="_blank">Termos de Uso e a Política de Privacidade</a>.</p>
 <p class="msg" id="lgMsg" role="status"></p>
 <div class="mdsp" aria-hidden="true"></div></dialog>
-<script type="module" src="/app.js?v=20261228i"></script>
+<script type="module" src="/app.js?v=20261228j"></script>
 </body></html>
