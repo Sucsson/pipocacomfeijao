@@ -16,15 +16,17 @@ const enc = encodeURIComponent;
 const IDX = new Map(CATALOG.map((d) => [d[0], d]));
 
 export const PREMISSAS = 'ETRAIXSDM';
+const faixa = (g) => (g <= 3 ? 1 : g <= 6 ? 4 : g <= 8 ? 7 : 9);
 export const premPrincipal = (t) => (CUR[t] || ['', 'E'])[1][0] || 'E';
 // 28/12/2026 (André): os 12 cobrem as 9 premissas (1 filme cada) e as 3 mais próximas do quiz levam um 2º. A pessoa chega a
-// cada filme filtrando a premissa. Só entram filmes com Grau de Feijão; até 3 por país, quando dá.
+// cada filme filtrando a premissa. Só entram filmes com Grau de Feijão; até 3 por país e 4 por faixa de Grau de Feijão, quando dá, para
+// os filtros fazerem diferença.
 export function escolherDoze(ans, fora = new Set(), rnd = Math.random, n = DEGUSTA.FILMES) {
   const A = validAnswers(ans), evita = !!A && (A[3].includes('v') || A[3].includes('t'));
   const todos = CATALOG.filter((d) => !fora.has(d[0]) && !(evita && PESADO[d[0]]) && grauPublico(d[0]))
-    .map((d) => ({ d, p: premPrincipal(d[0]), c: String(d[5]).split(', ')[0], s: (A ? score(d, A).s : 0) + rnd() * 3 })).sort((a, b) => b.s - a.s);
-  const out = [], pais = {};
-  const pega = (p) => { const L = todos.filter((x) => x.p === p && !out.includes(x)); const x = L.find((y) => y.s > -50 && (pais[y.c] || 0) < 3) || L[0]; if (x) { out.push(x); pais[x.c] = (pais[x.c] || 0) + 1; } };
+    .map((d) => ({ d, p: premPrincipal(d[0]), c: String(d[5]).split(', ')[0], f: faixa(grauPublico(d[0])), s: (A ? score(d, A).s : 0) + rnd() * 3 })).sort((a, b) => b.s - a.s);
+  const out = [], pais = {}, gr = {};
+  const pega = (p) => { const L = todos.filter((x) => x.p === p && !out.includes(x)); const x = L.find((y) => y.s > -50 && (pais[y.c] || 0) < 3 && (gr[y.f] || 0) < 4) || L.find((y) => y.s > -50 && (gr[y.f] || 0) < 5) || L.find((y) => y.s > -50) || L[0]; if (x) { out.push(x); gr[x.f] = (gr[x.f] || 0) + 1; pais[x.c] = (pais[x.c] || 0) + 1; } };
   const melhor = (p) => { const x = todos.find((y) => y.p === p); return x ? x.s : -999; };
   // as premissas marcadas no quiz primeiro; depois, as que têm o filme mais bem pontuado para a pessoa
   const ordem = [...PREMISSAS].sort((x, y) => (A && A[1] !== '*' ? A[1].includes(y) - A[1].includes(x) : 0) || melhor(y) - melhor(x));

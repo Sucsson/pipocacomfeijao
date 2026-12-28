@@ -1936,7 +1936,7 @@ li:has(>.fa.dupla)::before,li:has(>.fa.dupla)::after{top:86px}
    conta grátis logada vê a Maratona, sem o conteúdo de visitante (Como funciona só pelo menu, em #como); filtros só no 3º ingresso (body.mfilt) */
 body.visitor .bar,body.visitor #list,body.visitor #stats,body.visitor #sstats,body.visitor .comub,body.visitor #cview{display:none!important}
 body.guest:not(.visitor):not(.salespage) .vsec.como:not(:target),body.guest:not(.visitor):not(.salespage) .vsec.hdemo,body.guest:not(.visitor):not(.salespage) #comu,body.guest:not(.visitor):not(.salespage) .vsec.assin{display:none!important}
-body.guest:not(.mfilt) .bar{display:none!important}
+body.guest:not(.mfilt):not(.gfilt) .bar{display:none!important}
 @media(max-width:899px){.mtks{align-items:flex-start}}
 /* 12/12/2026 (André): a faixa da premissa tem papel próprio, sempre claro e mais vivo, nos dois temas: a cor do card (clara ou escura)
    não apaga mais o desenho. O picote (linha tracejada embaixo e os recortes laterais do card) continua e fica mais marcado. */
@@ -2984,8 +2984,14 @@ body.chatoff #chatFab,body.chatoff #chatShow,body.chatoff #chatHide{display:none
 .grprem button:focus-visible{outline:3px solid #ffd76a;outline-offset:4px}@media(hover:hover){.grprem button:hover{transform:translateY(-2px)}}
 @media(max-width:374px){.grprem{gap:7px}.grprem button{padding:10px 3px 8px}.grprem span{font-size:13.5px;letter-spacing:0}}
 @media(min-width:900px){.grprem{grid-template-columns:repeat(9,minmax(0,1fr))}}
-.grsel{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 10px}.grsel p{margin:0;font:600 14.5px Inter,sans-serif}.grsel .lnk{min-height:44px;color:#ffd76a}
-.grvazio{margin:0;padding:26px 16px;border:1.5px dashed rgba(255,215,106,.45);border-radius:14px;text-align:center;font:500 15px Inter,sans-serif}
+.grsel{margin:16px 0 10px;font:600 14.5px Inter,sans-serif}
+.grvazio{margin:0;padding:26px 16px;border:1.5px dashed rgba(255,215,106,.45);border-radius:14px;text-align:center;font:500 15px Inter,sans-serif}.grvazio p{margin:0 auto 14px;max-width:46ch}.grvazio .grilim{max-width:380px;margin:0 auto}
+/* a barra de filtros original dentro da página da conta grátis (28/12/2026) */
+body.gfilt #grbar .bar{display:flex!important;position:static;padding:0;margin:0 0 16px;background:none;border:0;box-shadow:none;z-index:auto}
+body.gfilt #grbar :is(.sstats,.avf,#prem,#grp){display:none!important}
+@media(max-width:899px){body.gfilt #grbar .fkey{display:grid!important;grid-template-columns:1fr 1fr}body.gfilt #grbar .fkl{display:none}body.gfilt #grbar .fkey>select{width:100%;min-width:0;min-height:44px}}
+body.gfilt #grbar .fmore{color:var(--ink);background:light-dark(#fffaf2,#221e1b)}
+body.gfilt #grbar .clr{background:light-dark(#fffaf2,#221e1b);color:light-dark(#9c0f27,#ff9a85)}
 .qind ul.grdoze>li{animation:mpop .35s cubic-bezier(.2,.8,.2,1) both}@media(prefers-reduced-motion:reduce){.qind ul.grdoze>li{animation:none}.grprem button{transition:none}}
 @media(min-width:900px){.qind ul.grdoze.poucos{grid-template-columns:repeat(auto-fit,minmax(0,380px));justify-content:center}}
 .grperf{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin:22px 0;padding:16px 0;border-block:1px solid rgba(255,215,106,.3)}
@@ -3017,7 +3023,7 @@ body.chatoff #chatFab,body.chatoff #chatShow,body.chatoff #chatHide{display:none
 <section class="vsec como" id="como" aria-labelledby="comoT"><p class="vkick">Como funciona</p><h2 id="comoT">Do seu humor atual ao filme certo em 1 minuto.</h2>
 <ol class="passos">
 <li><span class="pn" aria-hidden="true">1</span><b>Conte o que você quer sentir</b><p>Responda a 7 perguntas rápidas sobre seu momento, seus gostos e o tipo de experiência que procura. Você também escolhe seu Grau de Feijão: de 1 a 10, o quanto está disposto a sair do convencional.</p></li>
-<li><span class="pn" aria-hidden="true">2</span><b>Resgate seu ingresso e abra 12 títulos</b><p>Deixe seu e-mail e descubra um filme escolhido entre mais de 500 títulos de mais de 40 países, com o motivo da escolha. Já viu? A gente busca outro. Junto com ele, você descobre 12 títulos do acervo filtrando as premissas que te chamam.</p></li>
+<li><span class="pn" aria-hidden="true">2</span><b>Resgate seu ingresso e abra 12 títulos</b><p>Deixe seu e-mail e descubra um filme escolhido entre mais de 500 títulos de mais de 40 países, com o motivo da escolha. Já viu? A gente busca outro. Junto com ele, você descobre 12 títulos do acervo usando os nossos filtros: premissa, emoção, Grau de Feijão e muito mais.</p></li>
 <li><span class="pn" aria-hidden="true">3</span><b>Descubra muito além das indicações</b><p>O ingresso e o que você marca nos 12 títulos formam o seu Perfil Cinematográfico, um retrato do seu gosto. Com a assinatura, você desbloqueia o catálogo completo e o curador no chat, sempre que quiser.</p></li>
 </ol>
 </section>
@@ -3190,5 +3196,5 @@ body.chatoff #chatFab,body.chatoff #chatShow,body.chatoff #chatHide{display:none
 <p class="legal">Ao entrar, você concorda com os <a href="/termos.html" target="_blank">Termos de Uso e a Política de Privacidade</a>.</p>
 <p class="msg" id="lgMsg" role="status"></p>
 <div class="mdsp" aria-hidden="true"></div></dialog>
-<script type="module" src="/app.js?v=20261228c"></script>
+<script type="module" src="/app.js?v=20261228d"></script>
 </body></html>

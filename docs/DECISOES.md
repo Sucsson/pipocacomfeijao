@@ -27,7 +27,7 @@ Registro do que **vale hoje**. Criado em 20/12/2026 a partir do PLANO.md, dos do
 ## 2. Produto e site
 - **APROVADO** (16/12) **Nova porta de entrada: /historias.** O link da bio abre direto nela e o site tem a aba "Histórias". Página única: 5 histórias (vídeo + "Revelar a história"). A 1ª revelação é livre e a 2ª pede e-mail. Abaixo do card: "Mais N histórias como esta te esperam" (exceção à regra de esconder quantidades). A página entra no ar só com O Lagosta. Especificação em `historias.md`.
 - **APROVADO** (16/12) A Maratona vira **"Suas 3 primeiras descobertas"**, iniciação opcional do assinante (quiz → curador → filtros). Já no ar para o assinante; saiu da conta grátis em 28/12.
-- **APROVADO** (28/12) **Conta grátis: 1 ingresso + 12 títulos do acervo, encontrados pelo filtro de premissas (9 premissas, 3 com 2 filmes)** (`porta-de-entrada.md`). No 👎 do ingresso, nova descoberta (uma única vez). Botão "Descobertas ilimitadas" → assinatura. Chat fechado, Meu Perfil aberto. No ar.
+- **APROVADO** (28/12) **Conta grátis: 1 ingresso + 12 títulos do acervo, encontrados por todos os filtros do site (cobrem as 9 premissas; 3 com 2 filmes)** (`porta-de-entrada.md`). No 👎 do ingresso, nova descoberta (uma única vez). Botão "Descobertas ilimitadas" → assinatura. Chat fechado, Meu Perfil aberto. No ar.
 - **APROVADO** (28/12) **Filme marcado com 👍 ou 👎 nunca é a primeira indicação** de nenhuma ferramenta; nos filtros aparece em cinza, no fim.
 - **APROVADO** Sem vitrine pública do catálogo. O total do acervo fica escondido (o texto de venda usa "mais de 500 filmes" e "mais de 40 países").
 - **APROVADO** Comunidade só com **resenhas e HYPAR** (sem fórum, sem comentários). Aviso fixo de spoiler.
