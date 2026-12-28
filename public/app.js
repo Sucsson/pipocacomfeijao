@@ -492,10 +492,10 @@ function render() {
 // ---------- 28/12/2026 (André): conta grátis = 1 ingresso + 12 títulos (docs/porta-de-entrada.md) ----------
 // O ingresso vem com 👍/👎: no 👎 (já viu ou não combina), a pessoa pode pedir uma nova descoberta (o servidor limita as rodadas).
 // Os 12 títulos são escolhidos e gravados pelo servidor (/api/degusta), no card original, com tudo funcionando.
-var GRT = { k: '', films: null, trocas: 3, st: '', n: 0 };
+var GRT = { k: '', films: null, trocas: 1, st: '', n: 0 };
 const GRT_K = () => 'pcf:doze:' + (SESSION && SESSION.user ? SESSION.user.id : '');
 function gratLoad() {
-  const k = GRT_K(); if (GRT.k !== k) { const c = LS.get(k, null); GRT = { k, films: c && c.films || null, trocas: c ? c.trocas : 3, st: '', n: 0 }; }
+  const k = GRT_K(); if (GRT.k !== k) { const c = LS.get(k, null); GRT = { k, films: c && c.films || null, trocas: c ? c.trocas : 1, st: '', n: 0 }; }
   if (GRT.films) GRT.films.forEach((d) => { d.qsh = true; QSH.set(d[0], d); });
   if (GRT.st) return;
   if (!SESSION || !SESSION.access_token) { READY.then(() => { if (!GRT.st && SESSION && SESSION.access_token) showQuota(); }); return; }
@@ -504,9 +504,9 @@ function gratLoad() {
     .catch(() => { if (GRT.k !== k) return; if (GRT.n++ < 2) { setTimeout(() => { if (GRT.k === k) { GRT.st = ''; gratLoad(); } }, 900 * GRT.n); return; } GRT.st = 'erro'; if (!FULL()) showQuota(); });
 }
 const gratVoto = (f) => { const v = MK[f.t], n = GRT.trocas;
-  return `<div class="grvoto" data-t="${esc(f.t)}"><p>${v === 'bom' ? 'Anotado: esse combina com você.' : v === 'ruim' ? 'Anotado: esse não entra mais nas suas indicações.' : 'Já viu ou não combina com você? Toque no 👎 e a gente busca outro.'}</p>`
+  return `<div class="grvoto" data-t="${esc(f.t)}"><p>${v === 'bom' ? 'Anotado: esse combina com você.' : v === 'ruim' ? 'Anotado: esse não entra mais nas suas indicações.' : n > 0 ? 'Já viu ou não combina com você? Toque no 👎 e a gente busca outro.' : 'Esta é a sua nova descoberta. O que achou?'}</p>`
     + `<div class="grbts"><button type="button" data-gv="bom" aria-pressed="${v === 'bom'}" aria-label="Gostei">👍</button><button type="button" data-gv="ruim" aria-pressed="${v === 'ruim'}" aria-label="Já vi ou não combina">👎</button><button type="button" class="shb" data-share="${esc(f.t)}">📤 Compartilhar</button></div>`
-    + (v !== 'ruim' ? '' : n > 0 ? `<div class="grnova"><button type="button" class="grnb" data-gnova>🎟️ Quero uma nova descoberta</button><small>${n === 1 ? 'Resta 1 nova rodada' : `Restam ${n} novas rodadas`}</small></div>` : '<p class="grfim">Suas novas rodadas acabaram, mas seus 12 títulos continuam abertos.</p>') + '</div>'; };
+    + (v !== 'ruim' ? '' : n > 0 ? `<div class="grnova"><button type="button" class="grnb" data-gnova>🎟️ Quero uma nova descoberta</button><small>${n === 1 ? 'Você pode trocar uma única vez' : `Restam ${n} novas rodadas`}</small></div>` : '<p class="grfim">Você já usou a sua nova descoberta, mas os 12 títulos continuam abertos.</p>') + '</div>'; };
 function gratDraw(pend) {
   const lk = QIND_K() + '|' + pend, fs = (LS.get(QIND_K(), null) || []).slice(0, 3 - pend);
   if (fs.length < 3 - pend && SESSION && SESSION.user && QIND_LOAD !== lk) qLoad(lk);

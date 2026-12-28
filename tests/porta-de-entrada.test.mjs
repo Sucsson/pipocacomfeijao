@@ -40,7 +40,7 @@ let r = await call(deg, null, 'tA'); ok(r.s === 409, 'sem o ingresso, os 12 não
 r = await call(trl, { answers: 're-T-e-n-x-x-m' }, 'tA'); const t1 = r.j.film.t;
 ok(r.s === 200 && r.j.films.length === 1 && T.promo_credits.length === 1, 'quiz: 1 ingresso; começam as 24 h do bônus do Anual');
 r = await call(deg, null, 'tA'); const doze = r.j.films.map((x) => x[0]);
-ok(r.s === 200 && doze.length === 12 && r.j.films.every((x) => x.length === 27) && !doze.includes(t1) && r.j.trocas === 3, '12 títulos no formato do catálogo, sem repetir o ingresso');
+ok(r.s === 200 && doze.length === 12 && r.j.films.every((x) => x.length === 27) && !doze.includes(t1) && r.j.trocas === 1, '12 títulos no formato do catálogo, sem repetir o ingresso');
 await call(trl, { answers: 'g-EX-c-v-c-u-l' }, 'tA');
 T.user_state.push({ user_id: 'id-ana@ex.com', marks: { [doze[0]]: 'bom', [doze[1]]: 'ruim' } });
 r = await call(deg, null, 'tA'); ok(JSON.stringify(r.j.films.map((x) => x[0])) === JSON.stringify(doze), 'refazer o quiz ou marcar filmes nunca abre um 13º título');
@@ -48,9 +48,9 @@ ok(!JSON.stringify(T.events.filter((e) => /^gratis_/.test(e.kind))).includes('an
 
 // 2. Nova rodada
 const vistos = [t1]; let atual = t1, lim = true;
-for (const n of [2, 1, 0]) { r = await call(deg, { trocar: atual }, 'tA'); if (r.s !== 200 || r.j.trocas !== n || vistos.includes(r.j.film.t) || doze.includes(r.j.film.t)) lim = false; atual = r.j.film.t; vistos.push(atual); }
-ok(lim, '3 novas rodadas, sempre com um filme novo');
-r = await call(deg, { trocar: atual }, 'tA'); ok(r.s === 429, 'depois da 3ª, acabou');
+for (const n of [0]) { r = await call(deg, { trocar: atual }, 'tA'); if (r.s !== 200 || r.j.trocas !== n || vistos.includes(r.j.film.t) || doze.includes(r.j.film.t)) lim = false; atual = r.j.film.t; vistos.push(atual); }
+ok(lim, '1 nova descoberta, com um filme novo');
+r = await call(deg, { trocar: atual }, 'tA'); ok(r.s === 429, 'depois dela, acabou');
 r = await call(deg, { trocar: t1 }, 'tA'); ok(r.s === 200 && r.j.again && r.j.film.t === atual, 'pedido atrasado de outra aba não troca de novo');
 r = await call(trl, null, 'tA'); ok(r.j.film.t === atual, 'o ingresso trocado vale em qualquer aparelho');
 r = await call(trl, { resgate: 2, ajuste: { k: 'manter' } }, 'tA'); ok(r.s === 403, 'o 2º e o 3º ingresso são só do assinante');
@@ -68,7 +68,7 @@ const app = fs.readFileSync(ROOT + '/public/app.js', 'utf8').replace(/^const SB_
 const sleep = (ms) => new Promise((x) => setTimeout(x, ms)), cat = await import(R + '/api/catalog.js');
 const RR = (b, s = 200) => ({ ok: s < 300, status: s, json: async () => b, text: async () => '' });
 async function abre(sub, marks = {}) {
-  const dom = new JSDOM(html, { url: 'https://pipocacomfeijao.com.br/', runScripts: 'outside-only', pretendToBeVisual: true }), w = dom.window; let ing = trl.card(CAT[20], null), n = 3;
+  const dom = new JSDOM(html, { url: 'https://pipocacomfeijao.com.br/', runScripts: 'outside-only', pretendToBeVisual: true }), w = dom.window; let ing = trl.card(CAT[20], null), n = 1;
   w.__sb = { auth: { getSession: async () => ({ data: { session: { access_token: 't', user: { id: 'u1', email: 'z@ex.com' } } } }), onAuthStateChange() {} }, from: () => ({ select: () => ({ eq: () => ({ maybeSingle: async () => ({ data: { marks, lista: [] } }) }) }), upsert: async () => ({}) }) };
   Object.assign(w, { matchMedia: () => ({ matches: false, addEventListener() {} }), IntersectionObserver: class { observe() {} disconnect() {} }, scrollTo() {}, requestAnimationFrame: (fn) => setTimeout(fn, 0) });
   w.HTMLDialogElement.prototype.showModal = function () { this.open = true; }; w.HTMLDialogElement.prototype.close = function () { this.open = false; }; w.HTMLElement.prototype.scrollIntoView = () => {};
@@ -91,6 +91,9 @@ q().querySelector('[data-gv=ruim]').click(); await sleep(20); const antes = q().
 ok(q().querySelector('[data-gnova]'), '👎 oferece uma nova descoberta');
 q().querySelector('[data-gnova]').click(); await sleep(80);
 ok(q().querySelector('.gring h4').textContent !== antes && !q().querySelector('[data-gnova]'), 'o ingresso é trocado no lugar');
+q().querySelector('[data-gv=ruim]').click(); await sleep(20);
+ok(!q().querySelector('[data-gnova]') && /já usou a sua nova descoberta/.test(q().textContent), 'no segundo 👎 não oferece outra troca');
+q().querySelector('[data-gv=ruim]').click(); await sleep(20);
 q().querySelector('.grdoze>li [data-v=bom]').click(); await sleep(20);
 ok(q().querySelector('.grdoze>li').classList.contains('visto') && /1 de 12/.test(q().querySelector('.grprog').textContent), 'marcado nos 12: fica cinza e conta no progresso');
 const alfa = CAT.slice(0, 40).map((x) => x[0]).sort((a, b) => a.localeCompare(b, 'pt', { sensitivity: 'base', numeric: true }));

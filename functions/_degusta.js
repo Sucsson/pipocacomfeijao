@@ -1,5 +1,5 @@
 // 28/12/2026 (André): nova porta de entrada. A conta grátis recebe 1 ingresso (o quiz) e conhece 12 títulos do acervo.
-//   - 👎 no ingresso (já viu ou não combina) dá direito a uma nova rodada, até TROCAS vezes por conta;
+//   - 👎 no ingresso (já viu ou não combina) dá direito a uma nova rodada, até TROCAS vezes por conta (1 só, André, 28/12/2026);
 //   - os 12 títulos são escolhidos UMA vez, pelas respostas do quiz e variando as premissas, e ficam gravados: refazer o quiz,
 //     marcar filmes ou trocar de aparelho nunca abre um 13º título (o acervo continua só para assinantes).
 // Sem SQL novo: tudo fica em events, com o e-mail só como resumo (hash).
@@ -11,7 +11,7 @@ import { score, validAnswers } from './_trilha.js';
 import { hashEmail } from './_recupera.js';
 import { db } from './_lib.js';
 
-export const DEGUSTA = { FILMES: 12, TROCAS: 3 };
+export const DEGUSTA = { FILMES: 12, TROCAS: 1 };
 const enc = encodeURIComponent;
 const IDX = new Map(CATALOG.map((d) => [d[0], d]));
 const prem = (d) => (CUR[d[0]] || ['', 'E'])[1][0] || 'E';

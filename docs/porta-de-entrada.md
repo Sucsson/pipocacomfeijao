@@ -4,7 +4,7 @@ Vale para a conta grátis. Substitui a Maratona dos 3 ingressos. A /historias (`
 
 ## O caminho
 1. **Quiz de 7 perguntas → e-mail → 1 ingresso** com o filme escolhido.
-2. No ingresso, **👍 / 👎**. Com 👍 ou sem tocar em nada, fica como está. Com **👎** (já viu ou não combina), aparece "Quero uma nova descoberta". Limite: **3 novas rodadas** por conta (`DEGUSTA.TROCAS`).
+2. No ingresso, **👍 / 👎**. Com 👍 ou sem tocar em nada, fica como está. Com **👎** (já viu ou não combina), aparece "Quero uma nova descoberta". Limite: **1 nova descoberta** por conta, uma única vez (`DEGUSTA.TROCAS`).
 3. Junto do ingresso, o botão **"Descobertas ilimitadas"** leva à assinatura.
 4. **12 títulos do acervo** abertos, no card original (sinopse, Grau de Feijão, bastidores, salvar, compartilhar). São escolhidos pelas respostas do quiz, variando premissa e país, **uma vez só**: refazer o quiz ou marcar filmes nunca abre um 13º.
 5. **Meu Perfil Cinematográfico aberto**, com o quiz, o ingresso, os 12 e as marcas 👍/👎 (até 3 atualizações por dia, dentro do teto diário de IA).
