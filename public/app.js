@@ -576,25 +576,37 @@ function gratProx() {
   if (GRT.ult && (GRT.ult === selPr.value || GRT.ult === '*')) return ''; // acabou de abrir o 9º
   return O[i + 1] || '';
 }
-const gratProxHTML = (px) => `<button type="button" class="grpx2${px ? '' : ' ult'}${GRT.vai ? ' vai' : ''}" data-gprox style="--c1:${px ? PREM[px][0] : '#ffd76a'}">${px ? `<svg viewBox="0 0 64 64" aria-hidden="true">${ICON[px]}</svg><span><small>Próximo filme</small>${esc(PREM[px][1])}</span>` : '<span><small>Você chegou ao último</small>E agora?</span>'}<i aria-hidden="true">→</i></button>`;
+const gratProxHTML = (px) => `<button type="button" class="grpx2${px ? '' : ' ult'}${GRT.vai ? ' vai' : ''}" data-gprox style="--c1:${px ? PREM[px][0] : '#ffd76a'};--tv:${GRT.tv || 1900}ms">${px ? `<svg viewBox="0 0 64 64" aria-hidden="true">${ICON[px]}</svg><span><small>Próximo filme</small>${esc(PREM[px][1])}</span>` : '<span><small>Você chegou ao último</small>Suas descobertas continuam</span>'}<i aria-hidden="true">${px ? '→' : '↓'}</i></button>`;
 function gratPara() { if (!GRT.vai) return; clearTimeout(GRT.vai); GRT.vai = 0; quotaEl.querySelectorAll('.grpx2.vai').forEach((x) => x.classList.remove('vai')); }
 function gratAbre(p) {
-  gratPara(); KEEP.clear(); q.value = ''; FILT.forEach((x) => { x.value = ''; if (x._mv) mvSync(x); }); paisOpts(); selPr.value = p; render(); track('filtro', 0, 'prem=' + p);
+  gratPara(); GRT.fimP = ''; KEEP.clear(); q.value = ''; FILT.forEach((x) => { x.value = ''; if (x._mv) mvSync(x); }); paisOpts(); selPr.value = p; render(); track('filtro', 0, 'prem=' + p);
   const x = $('grprog'); try { x.focus({ preventScroll: true }); x.scrollIntoView({ behavior: gratCalmo() ? 'auto' : 'smooth', block: 'start' }); } catch (e) {}
 }
 function gratSegue() {
   const p = gratProx(); if (p) { gratAbre(p); return; }
   gratPara(); GRT.ult = ''; const x = quotaEl.querySelector('.grfecho'); if (!x) return;
   x.classList.remove('chegou'); void x.offsetWidth; x.classList.add('chegou'); track('degusta', 3);
-  try { x.querySelector('.grilim').focus({ preventScroll: true }); x.scrollIntoView({ behavior: gratCalmo() ? 'auto' : 'smooth', block: 'center' }); } catch (e) {}
+  try { x.querySelector('.grilim').focus({ preventScroll: true }); x.scrollIntoView({ behavior: gratCalmo() ? 'auto' : 'smooth', block: x.offsetHeight > innerHeight - 40 ? 'end' : 'center' }); } catch (e) {}
+}
+// 28/12/2026 (André): no último filme a página SEMPRE desce até o "Descobertas ilimitadas", sem precisar tocar. Um toque só recomeça a
+// contagem (dá tempo de ler); com uma janela aberta, espera fechar.
+function gratDesce(ms = 4500) {
+  clearTimeout(GRT.vai); GRT.tv = ms;
+  GRT.vai = setTimeout(() => { if (!gratOn() || !quotaEl.querySelector('.grpx2.ult')) { gratPara(); return; } if (document.querySelector('dialog[open]')) { gratDesce(1500); return; } gratSegue(); }, ms);
+  const b = quotaEl.querySelector('.grpx2.ult'); if (b) { b.style.setProperty('--tv', ms + 'ms'); b.classList.remove('vai'); void b.offsetWidth; b.classList.add('vai'); }
 }
 // Depois do voto, um instante para ver o card mudar de cor e segue. Qualquer toque ou rolagem para longe cancela.
 function gratVotou(t) {
-  if (!gratOn() || !selPr.value || !GRT.films.some((d) => d[0] === t) || gratCalmo()) return;
-  gratPara(); GRT.vai = setTimeout(() => { const b = quotaEl.querySelector('.grpx2'), r = b && b.getBoundingClientRect(), ve = r && r.bottom >= 0 && r.top < innerHeight * 1.5; if (!ve || document.querySelector('dialog[open]')) { gratPara(); return; } gratSegue(); }, 1900);
+  if (!gratOn() || !GRT.films.some((d) => d[0] === t)) return;
+  if (quotaEl.querySelector('.grpx2.ult')) { gratDesce(1900); return; }
+  if (!selPr.value || gratCalmo()) return;
+  gratPara(); GRT.tv = 1900; GRT.vai = setTimeout(() => { const b = quotaEl.querySelector('.grpx2'), r = b && b.getBoundingClientRect(), ve = r && r.bottom >= 0 && r.top < innerHeight * 1.5; if (!ve || document.querySelector('dialog[open]')) { gratPara(); return; } gratSegue(); }, 1900);
   const b = quotaEl.querySelector('.grpx2'); if (b) b.classList.add('vai');
 }
-document.addEventListener('pointerdown', gratPara, true);
+document.addEventListener('pointerdown', (e) => { if (GRT.vai && quotaEl.querySelector('.grpx2.ult')) { if (!e.target.closest || !e.target.closest('.grpx2')) gratDesce(); } else gratPara(); }, true);
+// Mascote e seta somem enquanto o botão "Descobertas ilimitadas" do convite está na tela (cobriam o botão no celular).
+var GR_IO = null;
+function gratLivre() { if (GR_IO) GR_IO.disconnect(); document.body.classList.remove('grlivre'); const b = quotaEl.querySelector('.grfecho .grilim'); if (!b) return; GR_IO = new IntersectionObserver((E) => document.body.classList.toggle('grlivre', E[E.length - 1].isIntersecting)); GR_IO.observe(b); }
 // Só o resultado e o contador: a busca não perde o cursor enquanto a pessoa digita. No filtro de premissa vale a principal (1 filme para cada).
 function gratRes() {
   const F = GRT.films, t0 = norm(q.value.trim()), t = t0.length > 1 ? t0 : '', ativo = !!(t || FILT.some((x) => x.value));
@@ -611,6 +623,7 @@ function gratRes() {
   $('grres').innerHTML = L.length ? `<p class="grsel">${L.length === 1 ? 'Este é o filme' : `Estes são os ${L.length} filmes`} da sua escolha</p><ul class="qcards grdoze${L.length < 3 ? ' poucos' : ''}">${L.map((d) => item(d, true)).join('')}</ul>${gratProxHTML(px)}`
     : ativo ? '<div class="grvazio"><p>Nenhum dos seus 9 títulos tem essa combinação. Tente tirar um filtro, ou explore o acervo completo.</p><button type="button" class="grilim" data-paywall>✨ Descobertas ilimitadas</button></div>'
       : `<div class="grvazio"><p>${fim ? 'Use os filtros para rever qualquer um dos seus 9 filmes.' : 'Use os filtros acima ou vá direto ao próximo filme.'}</p><button type="button" class="grgo2" data-gprox>${fim ? '↻ Rever os 9 filmes' : `▶ ${n ? 'Próximo' : 'Primeiro'}: ${esc(PREM[px][1])}`}</button></div>`;
+  const chave = L.length && !px ? selPr.value || '*' : ''; if (!chave) GRT.fimP = ''; else if (GRT.fimP !== chave) { GRT.fimP = chave; gratDesce(); }
 }
 const gratFiltroHTML = () => `<div class="grprem" role="group" aria-label="O que significa cada premissa">${Object.keys(PREM).map((p) => `<button type="button" data-gp="${p}" aria-expanded="false" aria-controls="grpx" style="--c1:${PREM[p][0]}"><svg viewBox="0 0 64 64" aria-hidden="true" style="--c:var(--c1)">${ICON[p]}</svg><span>${esc(PREM[p][1])}</span><small></small></button>`).join('')}</div>`
   + '<div id="grpx" aria-live="polite"></div>' + gratGrauHTML() + '<p class="grfk">Agora, encontre os seus filmes</p><div id="grbar"></div><div class="grprog" id="grprog" tabindex="-1"></div><div id="grres" aria-live="polite"></div>';
@@ -634,6 +647,7 @@ function gratDraw(pend) {
     + (doze ? gratFiltroHTML() : GRT.st === 'erro' ? '<p class="mtkm">Os títulos não carregaram agora.</p><button type="button" class="y" data-gre>Tentar de novo</button>' : '<p class="mtkm">Escolhendo os seus 9 títulos…</p>')
     + `<div class="grfecho"><i class="grluz" aria-hidden="true"></i><h3></h3>${GRMIX}${LIM}<i class="grluz" aria-hidden="true"></i></div></section>`;
   if (doze) { gratBarraEntra(); gratPremissa(false); gratGrau(GRT.gg); render(); }
+  gratLivre();
   const ul = quotaEl.querySelector('.grdoze'); if (ul && sx) ul.scrollLeft = sx;
 }
 const trRedraw = () => { if (dTrilha.open && TR && TR.ph === 'ticket' && !FULL()) trDraw(); };
