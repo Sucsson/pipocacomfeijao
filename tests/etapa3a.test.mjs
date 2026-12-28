@@ -61,7 +61,7 @@ const idx = (t) => CATALOG.findIndex((d) => d[0] === t);
 const Q = (content) => ({ messages: [{ role: 'user', content }], conv: 'convteste0001' });
 
 // 1. Base de conhecimento montada das constantes reais
-ok(FDC_TEXT.includes('R$ ' + PRICE.toFixed(2).replace('.', ',')) && FDC_TEXT.includes(`exatamente ${FREE_PICKS} indicações grátis`) && CHAT_GIFT === 0 && /Não há presente de créditos ao assinar/.test(FDC_TEXT), 'base do FDC usa preço e indicações reais; sem presente ao assinar');
+ok(FDC_TEXT.includes('R$ ' + PRICE.toFixed(2).replace('.', ',')) && FDC_TEXT.includes(`Cada conta resgata 1 ingresso`) && CHAT_GIFT === 0 && /Não há presente de créditos ao assinar/.test(FDC_TEXT), 'base do FDC usa preço e indicações reais; sem presente ao assinar');
 ok(/NÃO é streaming/.test(FDC_TEXT) && /não invente outras/.test(FDC_TEXT), 'base: não é streaming e não promete recompensas que ainda não existem');
 ok(!/denúncias de pessoas diferentes|REPORT_LIMIT|3 denúncias/i.test(FDC_TEXT), 'base não revela o mecanismo de moderação/antifraude');
 ok(SUGGESTIONS.length === 5 && SUGGESTIONS.every(([t, q]) => t && q.length >= 3), 'botões sugeridos: 5 assuntos');
@@ -122,6 +122,7 @@ const d8 = LAST.system.map((b) => b.text).find((t) => t.startsWith('DADOS DA CON
 ok(!sys().includes('bia@ex.com') && !d8.includes('77') && !d8.includes('@bia') && !d8.includes('9 HYPAR'), 'nunca manda dados de outro usuário');
 
 // 9. Conta grátis: dúvida sobre o FDC não gasta indicação
+T.credits.push({ email: 'ana@ex.com', balance: 1 }); // só quem comprou indicações antes ainda usa o chat
 AI.push('Na conta grátis você tem 3 indicações.\nTIPO: fdc\nSUGESTÕES: Como funciona a assinatura?\nFILMES: nenhum');
 r = await call({ messages: [{ role: 'user', content: 'como funcionam minhas indicações grátis?' }], conv: 'convana00001' }, 'tA');
 ok(r.s === 200 && r.j.picks.used === 0 && r.j.fdc && r.j.next.length === 1, 'conta grátis: dúvida sobre o FDC não gasta indicação');

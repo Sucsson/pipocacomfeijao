@@ -6,7 +6,7 @@ let pass = 0, fail = 0; const ok = (c, n) => { c ? pass++ : fail++; console.log(
 const T = await import(F + '/_teto_ia.js');
 const n0 = Date.parse('2026-12-08T02:30:00Z'); // 23:30 do dia 07 em Brasília
 ok(new Date(T.inicioDiaBR(n0)).toISOString() === '2026-12-07T03:00:00.000Z' && new Date(T.inicioDiaBR(Date.parse('2026-12-08T03:10:00Z'))).toISOString() === '2026-12-08T03:00:00.000Z', 'dia contado em Brasília (vira à meia-noite)');
-ok(T.TETO.PADRAO_USD === 1 && T.TETO.GRATIS_TOTAL === 20 && T.TETO.PERFIL_GRATIS_DIA === 1, 'valores combinados: US$ 1/dia, 20 mensagens grátis, 1 perfil grátis por dia');
+ok(T.TETO.PADRAO_USD === 1 && T.TETO.GRATIS_TOTAL === 20 && T.TETO.PERFIL_GRATIS_DIA === 3, 'valores combinados: US$ 1/dia, 20 mensagens grátis, 3 atualizações do perfil grátis por dia');
 // banco simulado
 let USAGE = [], EVENTS = [], CFG = null;
 globalThis.fetch = async (url, init = {}) => {

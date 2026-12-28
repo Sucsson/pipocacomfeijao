@@ -67,6 +67,8 @@ export function evidencia(ev, notas = {}) {
   const L = [];
   // 11/12/2026 (briefing, seção 12): o que ela respondeu na trilha de 7 perguntas. Ponto de partida, declarado por ela; conversas e avaliações valem mais.
   if (ev.trilha) L.push('RESPOSTAS DA TRILHA DE 7 PERGUNTAS (declarado por ela; ponto de partida, vale menos que conversas e avaliações): ' + ev.trilha);
+  if ((ev.ingresso || []).length) L.push('INGRESSO RESGATADO (a curadoria escolheu pelas respostas dela): ' + ev.ingresso.join('; '));
+  if ((ev.doze || []).length) L.push('TÍTULOS QUE ELA CONHECEU NA CONTA GRÁTIS (escolhidos pela curadoria a partir das respostas; só dizem algo do gosto quando ela avaliou): ' + ev.doze.join('; '));
   const rows = [...(ev.rows || [])].reverse().slice(-160); // mais antigas primeiro
   const conv = rows.map((r) => r.role === 'user' ? 'PESSOA: ' + cut(r.content, 300) : 'CURADOR: ' + cut(r.content, 180) + (r.films && r.films.length ? ` [indicou: ${r.films.join('; ')}]` : '')).join('\n');
   if (conv) L.push('CONVERSAS COM O CURADOR (mais antigas primeiro):\n' + conv);
@@ -90,7 +92,7 @@ export function limpar(raw, ev, notas = {}) {
   if (typeof raw === 'string') { const m = raw.match(/\{[\s\S]*\}/); try { j = JSON.parse(m ? m[0] : raw); } catch (e) { return null; } }
   if (!j || typeof j !== 'object') return null;
   const corpus = ' ' + norm([
-    ...(ev.rows || []).map((r) => r.content + ' ' + (r.films || []).join(' ')), ...Object.keys(ev.feedback || {}), ...Object.keys(ev.marks || {}), ...(ev.lista || []), ...(ev.reviews || []).map((p) => p.film + ' ' + p.body),
+    ...(ev.rows || []).map((r) => r.content + ' ' + (r.films || []).join(' ')), ...Object.keys(ev.feedback || {}), ...Object.keys(ev.marks || {}), ...(ev.lista || []), ...(ev.ingresso || []), ...(ev.doze || []), ...(ev.reviews || []).map((p) => p.film + ' ' + p.body),
   ].join(' ')) + ' ';
   const real = (t) => { const k = norm(baseTitle(t)); return k.length >= 2 && corpus.includes(' ' + k + ' '); };
   const notI = notas.itens || {}, rej = new Set(Object.values(notI).filter((n) => n.s === 'no').map((n) => norm(n.t)));

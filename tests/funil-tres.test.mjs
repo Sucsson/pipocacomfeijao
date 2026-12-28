@@ -74,6 +74,8 @@ ok(choose3('eTldxoc', () => 0)[0].d === choose('eTldxoc', () => 0).d, 'a 1ª ind
 // 2. Servidor: conta nova reserva as 3 (Plano V5: resgate progressivo; o 1º na hora, o 2º e o 3º ficam guardados)
 let r = await call({ answers: 'eTldxoc' }, 'tA');
 ok(r.s === 200 && r.j.films && r.j.films.length === 1 && r.j.pend === 2 && T.free_picks.filter((x) => x.email === 'ana@ex.com').length === 3, 'conta nova: 1º ingresso na hora e os outros 2 reservados (contagem igual)');
+ok((await call({ resgate: 2, ajuste: { k: 'manter' } }, 'tA')).s === 403, 'conta grátis não resgata o 2º nem o 3º (28/12/2026)');
+T.subscriptions.push({ email: 'ana@ex.com', until: new Date(Date.now() + 864e5).toISOString() }); // Suas 3 primeiras descobertas
 r = await call({ resgate: 3 }, 'tA');
 ok(r.s === 409, 'não resgata o 3º antes do 2º');
 r = await call({ resgate: 2, ajuste: { k: 'feijao', d: '+' } }, 'tA');
@@ -88,12 +90,13 @@ ok(r.j.films.every((x) => x.pm && x.ex !== undefined), 'cada ingresso traz Premi
 ok(r.j.films.every((x) => typeof x.cu === 'string' && x.cu.length > 20), 'cada ingresso traz a justificativa editorial da curadoria');
 ok(r.j.films.filter((x) => x.di).length >= 2 && r.j.films.every((x) => !x.di || x.di === ((await_tec()[x.t] || {}).di || '').trim()), 'direção vem da ficha técnica (sem ficha, fica vazia)');
 ok(r.j.picks.left === 0 && r.j.picks.chat_left === 0 && r.j.picks.used === 3, 'depois da trilha: 3 de 3 usadas, nada sobra no chat');
-const t3 = r.j.films.map((x) => x.t);
+const t3 = r.j.films.map((x) => x.t); T.subscriptions.length = 0; // a assinatura acabou: os 3 continuam na conta
 r = await call({ answers: 'pXfsnol' }, 'tA');
 ok(r.s === 200 && r.j.again && JSON.stringify(r.j.films.map((x) => x.t)) === JSON.stringify(t3) && T.free_picks.filter((x) => x.email === 'ana@ex.com').length === 3, 'refazer a trilha devolve os mesmos 3, sem gastar de novo');
 r = await call(null, 'tA');
 ok(r.s === 200 && JSON.stringify(r.j.films.map((x) => x.t)) === JSON.stringify(t3), 'GET mostra os 3 ingressos de novo (outro aparelho)');
 
+T.subscriptions.length = 0;
 // 3. Contas antigas
 T.free_picks.push({ email: 'bia@ex.com', source: 'trilha', title: CATALOG[5][0] });
 r = await call(null, 'tB');
@@ -149,13 +152,7 @@ ok(/Dar boas risadas/.test(passos), 'a preparação mostra as respostas da próp
 await sleep(1600);
 ok(posted && posted.answers.split('-').length === 7, 'as 7 respostas vão ao servidor');
 if (process.env.SNAP) fs.writeFileSync(process.env.SNAP + '-ingressos.html', dom.serialize());
-// 12/12/2026 (diretrizes da Maratona): conta que recebe as 3 juntas (modelo antigo) vai direto para a página da Maratona.
-ok(/Seus 3 ingressos estão na sua Maratona/.test(body.textContent) && body.querySelector('[data-mara]'), 'as 3 juntas: o modal leva à Maratona');
-body.querySelector('[data-mara]').click(); await sleep(900);
-const q3 = d.getElementById('quota'), tk = [...q3.querySelectorAll('.mtks>.mtk')];
-ok(tk.length === 3 && tk.every((x) => x.classList.contains('st-resg') && x.querySelector('.mtkc li')), 'aparecem os 3 ingressos, cada um no card original');
-const pay = q3.querySelector('.mfim2 .fbp');
-ok(pay && /Você desbloqueou seu fim de semana sem perder horas caçando o que assistir!/.test(q3.textContent) && pay.querySelector('[data-paywall]'), 'conclusão com o convite comercial logo depois');
+ok(body.querySelectorAll('.tkv').length === 1 && body.querySelector('[data-mara]'), 'o quiz revela o ingresso');
 const A = fs.readFileSync(ROOT + '/public/app.js', 'utf8');
 ok(!/1 pela trilha de 7 perguntas e 2 pelo chat/.test(A + fs.readFileSync(ROOT + '/public/termos.html', 'utf8') + fs.readFileSync(R + '/_fdc.js', 'utf8')), 'textos do site, Termos e base do chat sem a regra antiga "1 + 2 pelo chat"');
 function await_tec() { return TEC; }

@@ -46,51 +46,23 @@ const css = html.slice(0, html.indexOf('</style>'));
 ok(/body\.guest:not\(\.visitor\):not\(\.salespage\) \.vsec\.como:not\(:target\)/.test(css) && /body\.guest:not\(\.visitor\):not\(\.salespage\) \.vsec\.hdemo/.test(css) && /body\.guest:not\(\.visitor\):not\(\.salespage\) #comu/.test(css) && /body\.guest:not\(\.visitor\):not\(\.salespage\) \.vsec\.assin/.test(css), 'conta grátis logada: sem Como funciona (só pelo menu), exemplo, Comunidade e planos na página');
 ok(/body\.guest:not\(\.mfilt\) \.bar\{display:none!important\}/.test(css) && /body\.guest\.mfilt \.bar\{display:flex!important/.test(css), 'conta grátis: barra de filtros só durante o 3º ingresso');
 
-// 3. Chat pelo botão flutuante, com o 2º ingresso pendente: abre o modo Maratona
-{
-  const { d } = await abre({ pend: 2 });
+// 3. Conta grátis (28/12/2026): o chat fica fechado e leva à assinatura
+for (const pend of [2, 0]) {
+  const { d } = await abre({ pend });
   ok(d.getElementById('walBtn').hidden, 'conta grátis sem saldo antigo: sem botão Carteira');
-  const q = d.getElementById('quota');
-  const vaga = q.querySelector('.mtk[data-i="1"]');
-  ok(vaga && vaga.querySelector('[data-mbox]') && !q.querySelector('.mbox'), 'vaga do 2º abre a caixa de condução (fechada até a pessoa pedir)');
-  vaga.querySelector('[data-mbox]').click(); await sleep(60);
-  ok(d.getElementById('mboxd') && d.getElementById('mboxd').open && d.querySelector('#mboxd [data-ticket]'), 'o botão da moldura abre a explicação no centro da tela');
-  d.getElementById('mboxd').close();
-  d.getElementById('chatFab').click(); await sleep(100);
-  ok(d.getElementById('dChat').open && d.getElementById('dChat').classList.contains('mchat') && /Que bom ter você por aqui!/.test(d.getElementById('chLog').textContent), '2º pendente: o botão do chat abre o Chat da Maratona (ingresso 02)');
-}
-// 4. 2º resgatado, 3º pendente: o chat explica que o 3º sai pelos Filtros; a janela da assinatura não diz "três filmes"
-{
-  const { d } = await abre({ pend: 1 });
   d.getElementById('chatFab').click(); await sleep(150);
   const cp = d.getElementById('chPay');
-  ok(!cp.hidden && /Seu 2º ingresso já saiu pelo Chat/.test(cp.textContent) && cp.querySelector('[data-mfgo]') && !/3 indicações grátis já foram usadas/.test(cp.textContent), '3º pendente: aviso certo no chat, com "Resgatar terceiro ingresso"');
-  d.getElementById('dChat').close();
-  const b = d.createElement('button'); b.setAttribute('data-paywall', ''); d.body.append(b); b.click(); await sleep(50);
-  ok(d.getElementById('dApoio').open && d.getElementById('payHead').hidden, 'com 2 de 3: a janela da assinatura não diz "Você já descobriu três filmes"');
-}
-// 5. Maratona completa: conclusão sem a frase repetida; a janela aberta pela conclusão também não repete
-{
-  const { d } = await abre({ pend: 0 });
-  const fim = d.querySelector('#quota .mfim2');
-  ok(fim && !/Você já descobriu três filmes/.test(fim.textContent) && /Você desbloqueou seu fim de semana/.test(fim.textContent) && fim.querySelector('[data-paywall]'), 'conclusão: um título só (sem "Você já descobriu três filmes" logo abaixo)');
-  fim.querySelector('[data-paywall]').click(); await sleep(50);
-  ok(d.getElementById('dApoio').open && d.getElementById('payHead').hidden, 'janela aberta pela conclusão não repete o texto');
-  d.getElementById('dApoio').close();
-  const b = d.createElement('button'); b.setAttribute('data-paywall', ''); d.body.append(b); b.click(); await sleep(50);
-  ok(!d.getElementById('payHead').hidden, 'aberta de outro lugar, com a Maratona completa: o cabeçalho aparece');
-  d.getElementById('chatFab').click(); await sleep(150);
-  ok(/Sua Maratona está completa/.test(d.getElementById('chPay').textContent), 'Maratona completa: o chat explica que conversar com o curador é do Acervo Completo');
+  ok(d.getElementById('dChat').open && !cp.hidden && /exclusivo da assinatura/.test(cp.textContent) && d.getElementById('chForm').hidden && cp.querySelector('[data-paywall]'), 'chat fechado, com "Descobertas ilimitadas"');
 }
 // 6. Trilha: sem promessas do assinante (chat, comunidade, HYPAR, créditos) e sem "n/7" nos avisos
 {
   const i = app.indexOf('const TQ = ['), tq = app.slice(i, app.indexOf('];', i));
   ok(!/HYPAR|créditos|Comunidade e resenhas|Converse com nosso assistente/.test(tq), 'avisos da trilha sem comunidade, HYPAR, créditos nem chat do assinante');
-  ok(/k: 'Converse com o curador'/.test(tq) && /Ingresso 03 · Filtros/.test(tq) && !/k: 'Onde assistir'/.test(tq) && !/3 indicações agora/.test(tq), 'avisos falam dos 3 ingressos e nada de onde assistir');
+  ok(/12 títulos abertos para você explorar/.test(tq) && /O seu gosto vira um retrato/.test(tq) && !/2º ingresso|3º ingresso/.test(tq) && !/k: 'Onde assistir'/.test(tq) && !/3 indicações agora/.test(tq), 'avisos falam dos 12 títulos e do perfil e nada de onde assistir');
   ok(!/\$\{TR\.i \+ 1\}\/7 · /.test(app), 'aviso da trilha sem a numeração "3/7" (confundia com a contagem das perguntas)');
 }
 // 7. Textos da página e das janelas
-ok(/Resgate 3 ingressos feitos para você/.test(html) && !/Receba 3 indicações feitas para você/.test(html) && /resgate 3 ingressos grátis/.test(html), 'Como funciona e descrição falam em ingressos');
+ok(/Resgate seu ingresso e abra 12 títulos/.test(html) && !/Receba 3 indicações feitas para você/.test(html) && /resgate seu ingresso e conheça 12 títulos/.test(html), 'Como funciona e descrição falam em ingressos');
 ok(/você tem acesso ao acervo completo, a um curador que conhece o seu gosto/.test(html) && !/receber 3 indicações personalizadas de uma vez|recebe 3 indicações personalizadas de uma vez/.test(html), 'assinatura e perguntas frequentes atualizadas');
 ok(/pcf:nomeDepois:' \+ String\(ME\.email\)/.test(app), '"Escolher depois" do nome vale por conta (outra conta no mesmo aparelho é perguntada)');
 // 8. Filtros: card borrado com a mesma faixa de premissas do revelado

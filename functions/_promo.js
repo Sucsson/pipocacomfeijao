@@ -12,7 +12,8 @@ import { db, lower, isAdminEmail, getSub, subActive, hmacHex } from './_lib.js';
 import { contas, enviar, layoutEmail, hashEmail, linkSair, chaveSair } from './_recupera.js';
 
 export const PROMO = {
-  ativo: true,        // false = para de conceder (quem já ganhou continua podendo usar até vencer)
+  ativo: false, // 28/12/2026: sai junto com a Maratona da conta grátis (decisão de 20/12)
+                     //       // false = para de conceder (quem já ganhou continua podendo usar até vencer)
   dias: 5,            // dias completos depois da Maratona, sem assinar
   validade: 7,        // dias para usar o crédito depois de concedido
   controle: 0,        // fração dos elegíveis que fica sem o bônus, para comparar (0 = desligado; ex.: 0.2 = 20%)

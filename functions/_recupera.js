@@ -48,16 +48,16 @@ export function textoRecup(n, f) {
   const t = (f.titulos || []).map(base);
   const utm = (c) => `?utm_source=email&utm_medium=recuperacao&utm_campaign=e${n}${c || ''}`;
   if (n === 1) return {
-    subject: 'Seus 3 filmes do Pipoca com Feijão (e uma dica para escolher o próximo)',
-    titulo: '🎟️ Suas indicações estão guardadas',
+    subject: 'Seu filme do Pipoca com Feijão (e uma dica para escolher o próximo)',
+    titulo: '🎟️ Seu ingresso está guardado',
     paras: [
-      t.length ? `A curadoria escolheu, pelas suas respostas: ${t.join(' · ')}.` : 'A curadoria escolheu 3 filmes pelas suas respostas.',
-      f.pend ? `E você ainda tem ${f.pend === 1 ? '1 ingresso grátis' : f.pend + ' ingressos grátis'} para resgatar: ${f.pend === 2 ? 'o 2º sai numa conversa rápida no Chat e o 3º pelos Filtros, cruzando Premissa, Emoção e Grau de Feijão' : 'o último sai pelos Filtros, cruzando Premissa, Emoção e Grau de Feijão, e completa a sua Maratona'}.` : '',
+      t.length ? `A curadoria escolheu, pelas suas respostas: ${t.join(' · ')}.` : 'A curadoria escolheu um filme pelas suas respostas.',
+      'E 12 títulos do acervo estão abertos na sua conta grátis, para você conhecer a curadoria de perto.', // 28/12/2026 (André)
       t[0] && f.grau ? `${t[0]} tem Grau de Feijão ${f.grau}/10: ${f.grau >= 8 ? 'bem fora do convencional, do jeito que a gente gosta' : f.grau >= 5 ? 'fora do comum na medida certa' : 'uma porta de entrada suave para o cinema fora do óbvio'}.` : '',
       'A dica: o Grau de Feijão não é nota de qualidade. Ele mostra o quanto o filme foge do convencional. Quer algo leve hoje? Vá de Grau de Feijão baixo. Quer sair da sessão pensando? Suba o Grau de Feijão.',
-      'Seus ingressos ficam na sua conta: é só entrar com este e-mail, sem senha.',
+      'Seu ingresso fica na sua conta: é só entrar com este e-mail, sem senha.',
     ].filter(Boolean),
-    cta: [f.pend ? 'Resgatar meus ingressos' : 'Ver minhas indicações', `${f.site}/${utm()}`],
+    cta: ['Ver meus títulos', `${f.site}/${utm()}`],
   };
   // Plano V5 (11/12/2026): o e-mail 2 aprofunda a convergência de Premissa, Emoção e Grau de Feijão.
   if (n === 2) return {
@@ -174,12 +174,12 @@ export async function rodarRecuperacao(env, opts = {}) {
     if (!n) continue;
     candidatos++;
     // Plano V5: só os ingressos já resgatados entram no e-mail; os guardados (conv_id 'trilha:N:p') viram convite para resgatar.
-    const meus = outras[e] || [], pend = meus.filter((x) => /:p$/.test(String(x.conv_id))).length;
+    const meus = outras[e] || [];
     const titulos = [t.title, ...meus.filter((x) => !/:p$/.test(String(x.conv_id))).sort((a, b) => String(a.conv_id).localeCompare(String(b.conv_id))).map((x) => x.title)].slice(0, 3);
     const sair = await linkSair(env, site, e);
     // registra antes de enviar: se duas rodadas se cruzarem, no pior caso o e-mail deixa de sair (nunca sai em dobro na mesma rodada)
     try { await db(env, 'events', { method: 'POST', prefer: 'return=minimal', body: [{ kind: 'recup_email', level: 'info', detail: `n:${n}|e:${h}` }] }); } catch (er) { continue; }
-    try { if (await enviar(env, e, emailRecup(n, { titulos, pend, grau: grauDe(t.title), site, sair }), sair)) enviados++; } catch (er) {}
+    try { if (await enviar(env, e, emailRecup(n, { titulos, grau: grauDe(t.title), site, sair }), sair)) enviados++; } catch (er) {}
   }
   return { enviados, candidatos };
 }

@@ -65,13 +65,15 @@ const DIA = 864e5, t0 = Date.parse('2026-12-13T15:00:00Z');
 const rodar = (dias) => P.rodarPromo(env, { agora: t0 + dias * DIA, forcar: true });
 const row = (e) => T.promo_credits.find((r) => r.email === e);
 
+ok(P.PROMO.ativo === false, 'crédito de recuperação desligado para novas contas (28/12/2026)');
+P.PROMO.ativo = true; // a régua continua testada, para poder religar
 // 1. Maratona marcada uma vez só
 await P.marcarMaratona(env, 'Ana@ex.com', t0);
 await P.marcarMaratona(env, 'ana@ex.com', t0 + 2 * DIA);
 ok(T.promo_credits.filter((r) => r.email === 'ana@ex.com').length === 1 && row('ana@ex.com').maratona_at === new Date(t0).toISOString(), 'conclusão da Maratona registrada uma vez (refazer não reinicia os 5 dias)');
 for (const e of ['bia@ex.com', 'cai@ex.com', 'dono@site.test', 'dan@ex.com']) await P.marcarMaratona(env, e, t0);
 const src = fs.readFileSync(R + '/api/trilha.js', 'utf8');
-ok((src.match(/marcarMaratona\(env, user\.email\)/g) || []).length === 2, 'o resgate do 3º ingresso (pelos Filtros e pelo caminho antigo) marca a Maratona completa');
+ok((src.match(/marcarMaratona\(env, user\.email\)/g) || []).length === 1, 'o resgate do ingresso inicia as 24 h do bônus do Anual');
 
 // 2. Régua: nada antes de 5 dias completos
 let r = await rodar(4.9);
@@ -161,16 +163,16 @@ ok(/email\s+text primary key/.test(sql) && /enable row level security/.test(sql)
 const av = fs.readFileSync(R + '/_avisos.js', 'utf8');
 ok(/'etapa19', 'supabase\/etapa19\.sql'/.test(av), 'etapa19 na aba 🗄️ Supabase do Painel');
 const app = fs.readFileSync(ROOT + '/public/app.js', 'utf8');
-ok(/promoHTML\(\) \+ mfimHTML\(\)/.test(app) && /data-promo/.test(app) && /askLogin\('promo'\)/.test(app), 'site: presente acima da conclusão da Maratona, botão de sorteio e login ao chegar pelo e-mail');
+ok(/\+ promoHTML\(\)/.test(app) && /data-promo/.test(app) && /askLogin\('promo'\)/.test(app), 'site: presente acima da conclusão da Maratona, botão de sorteio e login ao chegar pelo e-mail');
 ok(!/fora da caixa/i.test(app.slice(app.indexOf('function promoHTML'), app.indexOf('function promoChegada'))), 'texto do site sem "fora da caixa"');
 const ter = fs.readFileSync(ROOT + '/public/termos.html', 'utf8');
-ok(/não recebe créditos mensais nem pode comprar créditos/.test(ter) && /uma única vez/.test(ter), 'Termos: conta grátis sem créditos mensais/compra e o crédito promocional único');
+ok(/não recebe créditos do chat nem pode comprar créditos/.test(ter) && /valem até o fim do prazo/.test(ter), 'Termos: conta grátis sem créditos; os promocionais já dados continuam valendo');
 const gi = fs.readFileSync(R + '/api/giros.js', 'utf8');
 ok(/canSeeCatalog\(user, env\)\)\) return json\(\{ error: 'assinante'/.test(gi), 'compra de créditos continua só para assinantes');
 const adm = fs.readFileSync(ROOT + '/public/admin.html', 'utf8');
 ok(/id="recuperacao"/.test(adm) && /drawPromo\(\)/.test(adm), 'Painel: seção 🎁 Recuperação');
 
-// 10. Tela (jsdom): o presente aparece acima da conclusão da Maratona, sorteia e mostra o filme
+// 10. Tela (jsdom): o presente já concedido aparece acima dos 12 títulos, sorteia e mostra o filme
 {
   const { JSDOM } = await import('jsdom');
   const html = fs.readFileSync(ROOT + '/public/index.html', 'utf8').replace(/<script type="module"[^>]*><\/script>/, '');
@@ -200,7 +202,7 @@ ok(/id="recuperacao"/.test(adm) && /drawPromo\(\)/.test(adm), 'Painel: seção �
   const ate = new Date(Date.now() + 5 * DIA).toISOString();
   let { w, d, posts } = await abre({ promo: { ate } });
   let q = d.getElementById('quota'), pb = q.querySelector('.mpromo');
-  ok(pb && q.querySelector('.mfim2') && pb.compareDocumentPosition(q.querySelector('.mfim2')) & w.Node.DOCUMENT_POSITION_FOLLOWING, 'conta grátis com crédito: o presente aparece acima da conclusão da Maratona');
+  ok(pb && q.querySelector('.grcab') && pb.compareDocumentPosition(q.querySelector('.grcab')) & w.Node.DOCUMENT_POSITION_FOLLOWING, 'conta grátis com crédito: o presente já concedido aparece acima dos 12 títulos');
   ok(/Você ganhou 1 crédito para sortear um filme que combina com você!/.test(pb.textContent) && /a partir dos três filmes da sua Maratona/.test(pb.textContent) && /Válido até \d\d\/\d\d/.test(pb.textContent), 'texto do presente com a validade');
   ok(!q.querySelector('table'), 'sem tabela de planos no site');
   pb.querySelector('[data-promo]').click(); await sleep(300);

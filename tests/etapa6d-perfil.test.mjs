@@ -150,10 +150,9 @@ T.chat_messages.push({ email: 'ana@ex.com', role: 'user', content: 'gostei de Vi
 ok(!T.subscriptions.some((x) => x.email === 'ana@ex.com'), 'ana é conta grátis (sem assinatura)');
 AI.push(raw); calls = aiCalls;
 r = await pcall('GET', 'tA');
-ok(r.s === 403 && r.j.error === 'assinatura' && aiCalls === calls, 'conta grátis: sem Meu Perfil (403, sem chamar a IA) (13/12/2026)');
-AI.pop();
+ok(r.s === 200 && r.j.perfil && aiCalls === calls + 1, 'conta grátis: Meu Perfil aberto (28/12/2026)');
 r = await pcall('POST', 'tA', { action: 'nuance', txt: 'curto absurdo sem sangue' });
-ok(r.s === 403, 'conta grátis: não responde ao perfil');
+ok(r.s === 200, 'conta grátis: responde ao perfil');
 const APP = fs.readFileSync(new URL('../public/app.js', import.meta.url), 'utf8');
-ok(/\$\('pfBtn'\)\.hidden = !SESSION \|\| !full;/.test(APP) && /if \(!FULL\(\)\) \{ openApoio\(true\); return; \}/.test(APP) && /exclusivo de assinantes/.test(FDC_TEXT), 'botão só para assinantes; conta grátis vai para a assinatura; o chat sabe que é exclusivo');
+ok(/\$\('pfBtn'\)\.hidden = !SESSION;/.test(APP) && /disponível para assinantes e na conta grátis/.test(FDC_TEXT), 'botão para toda conta logada; o chat sabe que é aberto');
 console.log(`\n${pass} ok, ${fail} falharam`); if (fail) process.exit(1);

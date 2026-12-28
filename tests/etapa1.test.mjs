@@ -86,28 +86,7 @@ r = await call(trl, null, 'tA', 'GET'); ok(r.j.film && r.j.film.t === t1, 'ingre
 const conv1 = 'conv00000001', conv2 = 'conv00000002', conv3 = 'conv00000003';
 const U = (t) => ({ messages: [{ role: 'user', content: t }], conv: conv1 });
 r = await call(chat, { messages: [{ role: 'user', content: 'oi' }] }, 'tA'); ok(r.s === 400, 'conta grátis precisa do id da conversa');
-AI = ['Prefere algo leve ou tenso?\nESCLARECER: sim\nFILMES: nenhum'];
-r = await call(chat, U('quero um filme'), 'tA');
-ok(r.s === 200 && r.j.clarify && r.j.picks.used === 1, 'pergunta para afinar o pedido: não gasta indicação');
-AI = [`Indico este e aquele.\nFILMES: ${idx(FILM)}, ${idx(FILM2)}`];
-r = await call(chat, { messages: [{ role: 'user', content: 'quero um filme' }, { role: 'assistant', content: 'Prefere?' }, { role: 'user', content: 'leve' }], conv: conv1 }, 'tA');
-ok(r.s === 200 && r.j.films.length === 1 && r.j.films[0].t === FILM && r.j.picked && r.j.picks.used === 2, 'filme entregue: exatamente 1 filme e 2ª indicação contada');
-AI = [`Tem sustos leves.\nFILMES: ${idx(FILM2)}`];
-r = await call(chat, U('tem susto?'), 'tA');
-ok(r.s === 200 && r.j.films.length === 0 && !r.j.picked && r.j.picks.used === 2, 'dúvida na mesma conversa: não gasta e não traz filme novo');
-AI = ['fail'];
-r = await call(chat, { ...U('outro'), conv: conv2 }, 'tA');
-ok(r.s === 502 && r.j.picks.used === 2, 'falha da IA: nenhuma indicação gasta');
-AI = [`Este.\nFILMES: ${idx(FILM2)}`];
-r = await call(chat, { ...U('outro'), conv: conv2 }, 'tA');
-ok(r.s === 200 && r.j.picks.used === 3 && r.j.picks.left === 0, '3ª indicação pelo chat');
-const before = aiCalls;
-r = await call(chat, { ...U('mais um'), conv: conv3 }, 'tA');
-ok(r.s === 402 && r.j.error === 'paywall' && aiCalls === before, 'depois da 3ª: paywall, sem chamar a IA');
-AI = ['Sim, é leve.\nFILMES: nenhum'];
-r = await call(chat, { ...U('é longo?'), conv: conv2 }, 'tA');
-ok(r.s === 200, 'mesmo sem indicações, dá para tirar dúvida sobre o filme já indicado');
-{ const mine = T.free_picks.filter((x) => x.email === 'ana@ex.com'); ok(mine.length === 3 && mine.every((x) => x.title) && mine.filter((x) => x.source === 'chat').every((x) => x.conv_id), 'registro: 3 indicações, cada uma com o filme (e a conversa, no chat)'); }
+{ const n = aiCalls; r = await call(chat, U('quero um filme'), 'tA'); ok(r.s === 402 && r.j.error === 'paywall' && aiCalls === n, 'conta grátis: chat fechado, sem chamar a IA (28/12/2026)'); }
 
 // 4. Cotas e saldos antigos
 T.free_spins.push({ email: 'bia@ex.com', welcome_left: 0 }); T.credits.push({ email: 'bia@ex.com', balance: 1 });
