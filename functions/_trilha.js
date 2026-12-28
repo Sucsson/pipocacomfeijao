@@ -6,7 +6,7 @@ import CUR from './_curadoria.js';
 import FICHAS from './_fichas.js';
 import { PESADO } from './_pesado.js';
 import { grauPublico } from './_grau.js';
-import { vodPublic } from './_vod.js';
+import { vodStatus } from './_vod.js';
 
 export const Q = [
   'rebpag',     // 1. sensação (até 4): r rir · e se emocionar · b boca aberta · p pensar na vida · a se apaixonar · g roer as unhas
@@ -82,8 +82,8 @@ export function score(d, ans) {
     if (feijao === 'x') { if (gr >= 8) { s += 4; why.push('Grau de Feijão alto'); } else if (gr <= 4) s -= 4; }
   }
   void tenso;
-  // Primeira experiência: prefere filmes com plataforma confirmada no Brasil (briefing, seção 6). Não é promessa de disponibilidade.
-  if ((vodPublic(d[0]).p || []).length) s += 3;
+  // Primeira experiência: prefere filmes já achados no Brasil em alguma conferência, mesmo antiga (28/12/2026: uso só interno, nada aparece no site).
+  { const v = vodStatus(d[0]); if (v.st !== 'divergente' && v.p.length) s += 3; }
   if (era !== 'x' && y) {
     const okEra = era === 'c' ? y < 2000 : era === 'm' ? y >= 2000 && y <= 2015 : y > 2015;
     s += okEra ? 2 : -1; if (okEra) why.push(era === 'c' ? 'um clássico' : era === 'n' ? 'um filme recente' : 'dos anos 2000 para cá');

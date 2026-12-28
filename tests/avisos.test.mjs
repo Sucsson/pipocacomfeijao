@@ -22,8 +22,8 @@ ok(montarAvisos({ env: ENV_OK, grauPendentes: 3, grauPublicados: 505 })[0].nivel
 
 // atenção
 L = montarAvisos({ env: ENV_OK, vod: { counts: { divergente: 0, vencido: 12 }, coverage: 61.3 }, vencendo: 2, bloqueios: 1, prefixoChars: AVISOS.TOKENS_ATENCAO * AVISOS.CHARS_POR_TOKEN });
-ok(['vod:venc', 'vod:meta', 'venc', 'bloqueio', 'prefixo'].every((k) => ids(L).includes(k)) && L.every((a) => a.nivel === 'atencao'), 'vencidos, meta de cobertura, acessos vencendo, chat pausado e tamanho do chat');
-ok(/61,3%/.test(L.find((a) => a.id === 'vod:meta').titulo), 'cobertura com vírgula');
+ok(['venc', 'bloqueio', 'prefixo'].every((k) => ids(L).includes(k)) && L.every((a) => a.nivel === 'atencao'), 'acessos vencendo, chat pausado e tamanho do chat');
+ok(!ids(L).some((k) => /^vod:/.test(k)), 'sem avisos de "onde assistir" (28/12/2026: a conferência deixou de ser obrigação)');
 ok(montarAvisos({ env: ENV_OK, prefixoChars: 166791 }).length === 0, 'tamanho atual do chat (~55 mil tokens) não gera aviso');
 ok(montarAvisos({ env: ENV_OK, prefixoChars: AVISOS.TOKENS_ACAO * AVISOS.CHARS_POR_TOKEN })[0].nivel === 'acao', 'chat perto dos 100 mil tokens: ação');
 ok(montarAvisos({ env: ENV_OK, vod: { counts: {}, coverage: 85 } }).length === 0, 'cobertura acima da meta: sem aviso');
