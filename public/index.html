@@ -2947,9 +2947,9 @@ body.chatoff #chatFab,body.chatoff #chatShow,body.chatoff #chatHide{display:none
  body:not(.guest):not(.visitor) header>.sgrtop .sgr{width:100%;justify-content:center;min-height:46px;padding:0 16px;font-size:14px;letter-spacing:.06em;border-width:2px}
  body:not(.guest):not(.visitor) header>.sgrtop .sgr span{font-size:16px}
 }
-/* 28/12/2026 (André): sem "Onde assistir". Card: Bastidores na linha inteira; Resenhas e Compartilhar lado a lado */
-.acts>.bsb{flex:1 1 100%!important;max-width:100%!important}
-
+/* 28/12/2026 (André): sem "Onde assistir". Card: Resenhas é o botão maior, na linha inteira; Bastidores e Compartilhar lado a lado embaixo */
+.acts>.cmb{order:5!important;flex:1 1 100%!important;max-width:100%!important}.acts>.brk2{order:7!important}.acts>.bsb{order:8!important}.acts>.shb{order:9!important}
+.acts:not(:has(>.bsb))>.shb{flex:1 1 100%!important;max-width:100%!important}
 @media(max-width:899px){.acctbar.on:has(#pfBtn:not([hidden])) .plw{display:none}}
 /* 28/12/2026 (André): conta grátis = 1 ingresso + 12 títulos (docs/porta-de-entrada.md); filme já marcado em cinza */
 #list li.visto,.qcards li.visto{filter:grayscale(1);opacity:.62;transition:opacity .2s,filter .2s}
