@@ -98,26 +98,33 @@ ok(!q().querySelector('[data-gnova]') && /já usou a sua nova descoberta/.test(q
 q().querySelector('[data-gv=ruim]').click(); await sleep(20);
 const gp = (p) => q().querySelector(`[data-gp="${p}"]`), cards = () => q().querySelectorAll('.grdoze>li').length;
 const muda = async (id, v) => { const el = d.getElementById(id); el.value = v; el.dispatchEvent(new d.defaultView.Event('change', { bubbles: true })); await sleep(20); };
-gp('T').click(); await sleep(20); ok(!cards() && /A premissa/.test(q().querySelector('.grpx').textContent) && q().querySelector('.grpq').textContent.length > 20 && gp('T').getAttribute('aria-expanded') === 'true' && /^0 de 9|^1 de 9/.test(q().querySelector('.grprog').textContent) && !DZ.some((t) => q().querySelector('#grpx').textContent.includes(t.replace(/ \(\d{4}\)$/, ''))), 'tocar na premissa abre só a explicação, sem card');
+gp('T').click(); await sleep(20); ok(!cards() && /A premissa/.test(q().querySelector('.grpx').textContent) && q().querySelector('.grpq').textContent.length > 20 && gp('T').getAttribute('aria-expanded') === 'true' && /^0 de 9|^1 de 9/.test(q().querySelector('.grprog p').textContent) && !DZ.some((t) => q().querySelector('#grpx').textContent.includes(t.replace(/ \(\d{4}\)$/, ''))), 'tocar na premissa abre só a explicação, sem card');
 gp('M').click(); await sleep(20); ok(!cards() && q().querySelectorAll('.grpx').length === 1 && /Mundos imaginários/.test(q().querySelector('.grpx').textContent), 'uma explicação por vez');
 { const tx = {}; for (const p of 'ETRAIXSDM') { if (gp(p).getAttribute('aria-expanded') !== 'true') gp(p).click(); await sleep(2); tx[p] = ['.grpq', '.grpd', '.grps'].map((c) => q().querySelector(c).textContent).join(' ').toLowerCase(); }
   const n = {}; for (const p in tx) for (const w of new Set(tx[p].match(/[a-zà-ú]{6,}/g))) (n[w] = n[w] || []).push(p); const rep = Object.entries(n).filter(([w, v]) => v.length > 2 && !['alguém', 'ninguém', 'própri', 'quando'].includes(w)).map(([w]) => w);
   ok(!rep.length && Object.entries(tx).every(([p, x]) => p === 'E' || !x.startsWith('e se')), 'cada premissa tem explicação própria (sem vocabulário repetido) ' + rep.join(', ')); gp('M').getAttribute('aria-expanded') === 'true' || gp('M').click(); await sleep(5); }
 await muda('prem', 'T'); ok(cards() === 1 && /Mundos imaginários/.test(q().querySelector('.grpx').textContent), 'o filtro Premissa abre o filme dela, e a explicação aberta não muda');
 gp('M').click(); await sleep(20); ok(!q().querySelector('.grpx') && cards() === 1, 'fechar a explicação não mexe no filtro');
-d.getElementById('clr').click(); await sleep(20); ok(!cards() && /^[12] de 9/.test(q().querySelector('.grprog').textContent), 'limpar esconde os filmes e mantém o progresso');
+d.getElementById('clr').click(); await sleep(20); ok(!cards() && /^[12] de 9/.test(q().querySelector('.grprog p').textContent), 'limpar esconde os filmes e mantém o progresso');
 ok(q().contains(d.getElementById('bar')) && d.body.classList.contains('gfilt') && ['prem', 'sent', 'feij', 'gen', 'ano', 'dur', 'nota', 'orig', 'osc', 'q'].every((x) => q().contains(d.getElementById(x))) && [...d.getElementById('gen').options].some((o) => o.value === 'Drama') && /Brasil|América do Sul/.test(d.getElementById('mcPop').textContent), 'todos os filtros do site na conta grátis, com as opções do acervo');
 for (const v of ['1', '4', '7', '9']) { await muda('feij', v); const [a, b] = { 1: [1, 3], 4: [4, 6], 7: [7, 8], 9: [9, 10] }[v]; const { grauPublico } = await import(R + '/_grau.js'); if (cards() !== DZ.filter((t) => grauPublico(t) >= a && grauPublico(t) <= b).length) ok(false, 'Grau de Feijão ' + v); }
 await muda('feij', '9'); await muda('nota', '-6'); await muda('dur', 'c'); ok(!cards() && /Nenhum dos seus 9 títulos/.test(q().textContent) && q().querySelector('.grvazio [data-paywall]'), 'combinação sem filme: convite para as descobertas ilimitadas');
 d.getElementById('clr').click(); await sleep(20);
-let umCada = true; for (const p of 'ETRAIXSDM') { await muda('prem', p); if (cards() !== 1) umCada = false; } ok(umCada && /9 de 9/.test(q().querySelector('.grprog').textContent), 'as 9 premissas somam os 9 títulos');
+let umCada = true; for (const p of 'ETRAIXSDM') { await muda('prem', p); if (cards() !== 1) umCada = false; } ok(umCada && /9 de 9/.test(q().querySelector('.grprog p').textContent), 'as 9 premissas somam os 9 títulos');
 q().querySelector('.grdoze>li [data-v=bom]').click(); await sleep(20);
-ok(q().querySelector('.grdoze>li').classList.contains('visto') , 'marcado nos 9: fica cinza');
+{ const li = q().querySelector('.grdoze>li'); ok(li.classList.contains('bom') && !li.classList.contains('visto') && /Você gostou/.test(li.textContent), '👍 nos 9: verde, "Você gostou"'); }
+q().querySelector('.grdoze>li [data-v=ruim]').click(); await sleep(20); ok(q().querySelector('.grdoze>li').classList.contains('visto') && /Você já viu/.test(q().querySelector('.grdoze>li').textContent), '👎 nos 9: cinza, "Você já viu"');
+ok(q().querySelector('.grfecho').classList.contains('fim') && /Você descobriu os 9/.test(q().querySelector('.grfecho').textContent) && q().querySelector('.grpx2.ult'), 'completou: o convite acende');
+q().querySelector('.grpx2').click(); await sleep(10); ok(q().querySelector('.grfecho').classList.contains('chegou'), 'do último filme, cai no "Descobertas ilimitadas"');
+// de filme em filme, só pelo botão
+d = await abre(false); { const vistos = new Set(); q().querySelector('.grgo').click(); await sleep(20); for (let i = 0; i < 9; i++) { vistos.add(q().querySelector('.grdoze>li .acts').dataset.t); if (i === 3) { q().querySelector('.grdoze>li [data-v=bom]').click(); await sleep(2100); } else { q().querySelector('.grpx2').click(); await sleep(10); } }
+  ok(vistos.size === 9 && q().querySelectorAll('.grfita .foi').length === 9 && q().querySelector('.grfecho.fim.chegou'), 'passa pelos 9 sem repetir (e sozinho depois do 👍) e termina no convite: ' + vistos.size);
+  d.getElementById('clr').click(); await sleep(10); q().querySelector('.grgo').click(); await sleep(10); let r = 1; while (!q().querySelector('.grpx2.ult') && r < 12) { q().querySelector('.grpx2').click(); await sleep(5); r++; } ok(r === 9, 'rever: passa pelos 9 de novo'); }
 const alfa = CAT.slice(0, 40).map((x) => x[0]).sort((a, b) => a.localeCompare(b, 'pt', { sensitivity: 'base', numeric: true }));
 d = await abre(true, { [alfa[0]]: 'bom', [alfa[1]]: 'ruim' });
 ok(!d.getElementById('quota').contains(d.getElementById('bar')), 'assinante: a barra fica no lugar dela');
 const lis = () => [...d.querySelectorAll('#list>ul>li')];
-ok(lis().length === 40 && !lis()[0].classList.contains('visto') && lis().slice(-2).every((x) => x.classList.contains('visto') && /Você já viu/.test(x.textContent)), 'assinante: marcados em cinza, no fim da lista');
+ok(lis().length === 40 && !lis()[0].classList.contains('visto') && lis().slice(-2).map((x) => x.className).sort().join() === 'bom,ruim visto' && /Você gostou/.test(lis().slice(-2).find((x) => x.className === 'bom').textContent) && /Você já viu/.test(lis().slice(-2).find((x) => x.className !== 'bom').textContent), 'assinante: marcados no fim da lista, 👍 em verde e 👎 em cinza');
 d.querySelector('[data-tab=aval]').click(); await sleep(20);
 ok(lis().length === 2 && !lis().some((x) => x.classList.contains('visto')), 'em "avaliados", aparecem normais');
 console.log(f ? `${f} falharam` : 'todos ok'); process.exit(f ? 1 : 0);

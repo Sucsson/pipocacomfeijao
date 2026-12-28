@@ -438,10 +438,10 @@ function item(d, muralArg) { const mural = muralArg === true; // mural: o 💬 l
   const SAVEB = `<button type="button" class="save" data-v="salvar" aria-pressed="${SV.has(d[0])}" aria-label="${SV.has(d[0]) ? 'Salvo na lista. Tocar para remover' : 'Salvar na lista'}">${SV.has(d[0]) ? TICK : 'Salvar'}</button>`;
   const rvo = !mural && RV && RV.t === d[0];
   // 12/12/2026 (André): a cor da premissa invade o card inteiro (faixa e corpo são uma peça só); as cores vão no li
-  // 28/12/2026 (André): filme já marcado com 👍 ou 👎 aparece em cinza (nas listas de avaliados, salvos e descobertas, normal)
+  // 28/12/2026 (André): filme com 👎 aparece em cinza ("Você já viu"); com 👍, em verde ("Você gostou") (nas listas de avaliados, salvos e descobertas, normal)
   const jv = jaVisto(d);
   const ps0 = premOf(d), lc1 = PREM[ps0[0] || 'E'][0], lc2 = PREM[ps0[1] || ps0[0] || 'E'][0];
-  return `<li class="${x}${rvo ? ' rvopen' : ''}${jv ? ' visto' : ''}" style="--c1:${lc1};--c2:${lc2}">${filmArt(d[0], d[13], d[4], d[14], false, fav)}<div class="t">${dispH(d).replace(/<span class="tor">.*?<\/span>/, '')}${oscHTML(d)}${x ? `<span class="st ${x}">${LBL[x]}</span>` : ''}${jv ? '<span class="jv">Você já viu</span>' : ''}</div>${tab === 'desc' && DESC.has(d[0]) && !mural ? `<p class="dorig">${DESC_LBL[DESC.get(d[0]).o] || ''}${DESC.get(d[0]).at ? ' · ' + new Date(DESC.get(d[0]).at).toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' }) : ''}</p>` : ''}${(() => { const o = (dispH(d).match(/<span class="tor">.*?<\/span>/) || [''])[0], g = grauHTML(d); return o || g ? `<div class="gfr">${o}${g}</div>` : ''; })()}${synOrPrem(d, 'div')}${avisoHTML(d)}<div class="m">${ciHTML(d)}${esc(meta(d))}</div>${nvdHTML(d)}${litHTML(d[18])}${premBtn(d)}${premHTML(d)}${hasB(d) ? bastHTML(d[0], d[19], d[20]) : ''}<div class="acts" data-t="${k}"><button type="button" class="ico" data-v="bom" aria-pressed="${x === 'bom'}" aria-label="Gostei">${THUMB}</button><button type="button" class="ico" data-v="ruim" aria-pressed="${x === 'ruim'}" aria-label="Não gostei">${THUMB.replace('aria-hidden="true"', 'aria-hidden="true" style="transform:scaleY(-1)"')}</button>${SAVEB}<i class="brk"></i><i class="brk brk2"></i>${hasB(d) ? '<button type="button" class="bsb" data-v="bast" aria-expanded="false" aria-label="Bastidores" title="Bastidores">🎬</button>' : ''}${rvBtn(d[0], mural)}${FULL() || d.qsh ? `<button type="button" class="shb" data-share="${k}" aria-label="Compartilhar este filme" title="Compartilhar este filme">📤</button>` : ''}<button type="button" class="corr" data-corrigir="${k}" aria-label="Sugerir correção" title="Viu algo errado? Sugerir correção">✏️</button></div>${rvo ? `<div class="rvx">${rvInner()}</div>` : ''}<p class="pcfsig" aria-hidden="true"><b>Pipoca com Feijão</b> · pipocacomfeijao.com.br</p></li>`; // 13/12/2026 (André): assinatura do site (vai junto em qualquer print)
+  return `<li class="${x}${rvo ? ' rvopen' : ''}${jv && x !== 'bom' ? ' visto' : ''}" style="--c1:${lc1};--c2:${lc2}">${filmArt(d[0], d[13], d[4], d[14], false, fav)}<div class="t">${dispH(d).replace(/<span class="tor">.*?<\/span>/, '')}${oscHTML(d)}${x ? `<span class="st ${x}">${LBL[x]}</span>` : ''}${jv ? `<span class="jv">${x === 'bom' ? 'Você gostou' : 'Você já viu'}</span>` : ''}</div>${tab === 'desc' && DESC.has(d[0]) && !mural ? `<p class="dorig">${DESC_LBL[DESC.get(d[0]).o] || ''}${DESC.get(d[0]).at ? ' · ' + new Date(DESC.get(d[0]).at).toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' }) : ''}</p>` : ''}${(() => { const o = (dispH(d).match(/<span class="tor">.*?<\/span>/) || [''])[0], g = grauHTML(d); return o || g ? `<div class="gfr">${o}${g}</div>` : ''; })()}${synOrPrem(d, 'div')}${avisoHTML(d)}<div class="m">${ciHTML(d)}${esc(meta(d))}</div>${nvdHTML(d)}${litHTML(d[18])}${premBtn(d)}${premHTML(d)}${hasB(d) ? bastHTML(d[0], d[19], d[20]) : ''}<div class="acts" data-t="${k}"><button type="button" class="ico" data-v="bom" aria-pressed="${x === 'bom'}" aria-label="Gostei">${THUMB}</button><button type="button" class="ico" data-v="ruim" aria-pressed="${x === 'ruim'}" aria-label="Não gostei">${THUMB.replace('aria-hidden="true"', 'aria-hidden="true" style="transform:scaleY(-1)"')}</button>${SAVEB}<i class="brk"></i><i class="brk brk2"></i>${hasB(d) ? '<button type="button" class="bsb" data-v="bast" aria-expanded="false" aria-label="Bastidores" title="Bastidores">🎬</button>' : ''}${rvBtn(d[0], mural)}${FULL() || d.qsh ? `<button type="button" class="shb" data-share="${k}" aria-label="Compartilhar este filme" title="Compartilhar este filme">📤</button>` : ''}<button type="button" class="corr" data-corrigir="${k}" aria-label="Sugerir correção" title="Viu algo errado? Sugerir correção">✏️</button></div>${rvo ? `<div class="rvx">${rvInner()}</div>` : ''}<p class="pcfsig" aria-hidden="true"><b>Pipoca com Feijão</b> · pipocacomfeijao.com.br</p></li>`; // 13/12/2026 (André): assinatura do site (vai junto em qualquer print)
 }
 
 // 13/12/2026 (André): nos cards, segurar o dedo (ou botão direito) não abre o menu de copiar/salvar. Campos de texto seguem normais.
@@ -549,20 +549,55 @@ function gratPremissa(novo) {
   $('grpx').innerHTML = !tx ? '' : `<article class="grpx${novo ? ' novo' : ''}" style="--c1:${PREM[p][0]}"><div class="grpt"><svg class="grpi" viewBox="0 0 64 64" aria-hidden="true" style="--c:var(--c1)">${ICON[p]}</svg><button type="button" class="grpf" data-gp="${p}" aria-label="Fechar">×</button>`
     + `<p class="grpk">A premissa</p><h4>${esc(PREM[p][1])}</h4><p class="grpq">${esc(tx[0])}</p><p class="grpd">${esc(tx[1])}</p><p class="grps"><b>É para você que</b> ${esc(tx[2])}.</p></div></article>`;
 }
+// 28/12/2026 (André): de filme em filme. A fita mostra os 9 (o próximo pisca), "Próximo filme" escolhe a premissa seguinte no filtro
+// (o card continua vindo só dos filtros) e, depois do 👍/👎, passa sozinho. No 9º, cai no "Descobertas ilimitadas", que acende.
+const gratCalmo = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+const gratOrdem = () => Object.keys(PREM).filter((p) => (GRT.films || []).some((d) => gratPrem(d) === p));
+// Próxima premissa: a seguinte ainda não descoberta; com as 9 abertas, segue a ordem até a última e devolve '' (hora do final).
+function gratProx() {
+  const O = gratOrdem(), ab = new Set(gratAbertos().map(gratPrem)), i = O.indexOf(selPr.value), giro = [...O.slice(i + 1), ...O.slice(0, i + 1)];
+  if (ab.size < O.length) return giro.find((p) => !ab.has(p)) || '';
+  if (GRT.ult && (GRT.ult === selPr.value || GRT.ult === '*')) return ''; // acabou de abrir o 9º
+  return O[i + 1] || '';
+}
+const gratProxHTML = (px) => `<button type="button" class="grpx2${px ? '' : ' ult'}${GRT.vai ? ' vai' : ''}" data-gprox style="--c1:${px ? PREM[px][0] : '#ffd76a'}">${px ? `<svg viewBox="0 0 64 64" aria-hidden="true">${ICON[px]}</svg><span><small>Próximo filme</small>${esc(PREM[px][1])}</span>` : '<span><small>Você chegou ao último</small>E agora?</span>'}<i aria-hidden="true">→</i></button>`;
+function gratPara() { if (!GRT.vai) return; clearTimeout(GRT.vai); GRT.vai = 0; quotaEl.querySelectorAll('.grpx2.vai').forEach((x) => x.classList.remove('vai')); }
+function gratAbre(p) {
+  gratPara(); KEEP.clear(); q.value = ''; FILT.forEach((x) => { x.value = ''; if (x._mv) mvSync(x); }); paisOpts(); selPr.value = p; render(); track('filtro', 0, 'prem=' + p);
+  const x = $('grprog'); try { x.focus({ preventScroll: true }); x.scrollIntoView({ behavior: gratCalmo() ? 'auto' : 'smooth', block: 'start' }); } catch (e) {}
+}
+function gratSegue() {
+  const p = gratProx(); if (p) { gratAbre(p); return; }
+  gratPara(); GRT.ult = ''; const x = quotaEl.querySelector('.grfecho'); if (!x) return;
+  x.classList.remove('chegou'); void x.offsetWidth; x.classList.add('chegou'); track('degusta', 3);
+  try { x.querySelector('.grilim').focus({ preventScroll: true }); x.scrollIntoView({ behavior: gratCalmo() ? 'auto' : 'smooth', block: 'center' }); } catch (e) {}
+}
+// Depois do voto, um instante para ver o card mudar de cor e segue. Qualquer toque ou rolagem para longe cancela.
+function gratVotou(t) {
+  if (!gratOn() || !selPr.value || !GRT.films.some((d) => d[0] === t) || gratCalmo()) return;
+  gratPara(); GRT.vai = setTimeout(() => { const b = quotaEl.querySelector('.grpx2'), r = b && b.getBoundingClientRect(), ve = r && r.bottom >= 0 && r.top < innerHeight * 1.5; if (!ve || document.querySelector('dialog[open]')) { gratPara(); return; } gratSegue(); }, 1900);
+  const b = quotaEl.querySelector('.grpx2'); if (b) b.classList.add('vai');
+}
+document.addEventListener('pointerdown', gratPara, true);
 // Só o resultado e o contador: a busca não perde o cursor enquanto a pessoa digita. No filtro de premissa vale a principal (1 filme para cada).
 function gratRes() {
   const F = GRT.films, t0 = norm(q.value.trim()), t = t0.length > 1 ? t0 : '', ativo = !!(t || FILT.some((x) => x.value));
   const L = !ativo ? [] : F.filter((d) => (!selPr.value || selPr.value === gratPrem(d)) && ok(d, t)).sort((a, b) => noFim(a) - noFim(b));
   const v = new Set(LS.get(GRV_K(), []) || []), novos = L.filter((d) => !v.has(d[0]));
   if (novos.length) { novos.forEach((d) => { v.add(d[0]); descAdd(d[0], 'premissa'); }); LS.set(GRV_K(), [...v]); track('degusta', 1); }
-  const n = gratAbertos().length;
-  $('grprog').innerHTML = `<i><b style="width:${Math.round(n / F.length * 100)}%"></b></i><span>${n} de ${F.length} descobertos</span>`;
-  $('grres').innerHTML = L.length ? `<p class="grsel">${L.length === 1 ? 'Este é o filme' : `Estes são os ${L.length} filmes`} da sua escolha</p><ul class="qcards grdoze${L.length < 3 ? ' poucos' : ''}">${L.map((d) => item(d, true)).join('')}</ul>`
+  const n = gratAbertos().length; if (novos.length && n >= F.length) GRT.ult = selPr.value || '*';
+  const px = gratProx(), fim = n >= F.length, ab = new Set(gratAbertos().map(gratPrem)), cur = L.length === 1 ? gratPrem(L[0]) : '';
+  $('grprog').innerHTML = `<div class="grfita" role="group" aria-label="Seus ${F.length} filmes">${gratOrdem().map((p, i) => { const foi = ab.has(p), gostou = F.some((d) => gratPrem(d) === p && st(d) === 'bom');
+    return `<button type="button" data-gf="${p}" class="${foi ? 'foi' : ''}${gostou ? ' gostou' : ''}${p === cur ? ' cur' : ''}${!fim && p === px ? ' prox' : ''}" style="--c1:${PREM[p][0]}" aria-label="Filme ${i + 1}, ${esc(PREM[p][1])}: ${foi ? 'descoberto' : 'descobrir'}"${p === cur ? ' aria-current="true"' : ''}><svg viewBox="0 0 64 64" aria-hidden="true">${foi ? ICON[p] : '<text x="32" y="45" text-anchor="middle">?</text>'}</svg></button>`; }).join('')}</div>`
+    + `<p><b>${n} de ${F.length} descobertos</b>${fim ? ' · você abriu todos!' : n ? ` · ${F.length - n === 1 ? 'falta 1' : `faltam ${F.length - n}`}` : ''}</p>`;
+  quotaEl.querySelectorAll('.grgo').forEach((b) => { b.textContent = fim ? '↻ Rever os 9 filmes' : n ? `▶ Continuar: ${F.length - n === 1 ? 'falta 1 filme' : `faltam ${F.length - n} filmes`}` : '▶ Descobrir o 1º filme'; b.classList.toggle('calmo', fim); });
+  const fe = quotaEl.querySelector('.grfecho'); if (fe) { fe.classList.toggle('fim', fim); fe.querySelector('h3').textContent = fim ? 'Você descobriu os 9. Faltam mais de 500.' : 'Isto é só uma amostra'; }
+  $('grres').innerHTML = L.length ? `<p class="grsel">${L.length === 1 ? 'Este é o filme' : `Estes são os ${L.length} filmes`} da sua escolha</p><ul class="qcards grdoze${L.length < 3 ? ' poucos' : ''}">${L.map((d) => item(d, true)).join('')}</ul>${gratProxHTML(px)}`
     : ativo ? '<div class="grvazio"><p>Nenhum dos seus 9 títulos tem essa combinação. Tente tirar um filtro, ou explore o acervo completo.</p><button type="button" class="grilim" data-paywall>✨ Descobertas ilimitadas</button></div>'
-      : '<p class="grvazio">👆 Use os filtros para descobrir os filmes.</p>';
+      : `<div class="grvazio"><p>${fim ? 'Use os filtros para rever qualquer um dos seus 9 filmes.' : 'Use os filtros acima ou vá direto ao próximo filme.'}</p><button type="button" class="grgo2" data-gprox>${fim ? '↻ Rever os 9 filmes' : `▶ ${n ? 'Próximo' : 'Primeiro'}: ${esc(PREM[px][1])}`}</button></div>`;
 }
 const gratFiltroHTML = () => `<div class="grprem" role="group" aria-label="O que significa cada premissa">${Object.keys(PREM).map((p) => `<button type="button" data-gp="${p}" aria-expanded="false" aria-controls="grpx" style="--c1:${PREM[p][0]}"><svg viewBox="0 0 64 64" aria-hidden="true" style="--c:var(--c1)">${ICON[p]}</svg><span>${esc(PREM[p][1])}</span><small></small></button>`).join('')}</div>`
-  + '<div id="grpx" aria-live="polite"></div><p class="grfk">Agora, encontre os seus filmes</p><div class="grprog" id="grprog" role="status"></div><div id="grbar"></div><div id="grres" aria-live="polite"></div>';
+  + '<div id="grpx" aria-live="polite"></div><p class="grfk">Agora, encontre os seus filmes</p><div id="grbar"></div><div class="grprog" id="grprog" tabindex="-1"></div><div id="grres" aria-live="polite"></div>';
 const gratVoto = (f) => { const v = MK[f.t], n = GRT.trocas;
   return `<div class="grvoto" data-t="${esc(f.t)}"><p>${v === 'bom' ? 'Anotado: esse combina com você.' : v === 'ruim' ? 'Anotado: esse não entra mais nas suas indicações.' : n > 0 ? 'Já viu ou não combina com você? Toque no 👎 e a gente busca outro.' : 'Esta é a sua nova descoberta. O que achou?'}</p>`
     + `<div class="grbts"><button type="button" data-gv="bom" aria-pressed="${v === 'bom'}" aria-label="Gostei">👍</button><button type="button" data-gv="ruim" aria-pressed="${v === 'ruim'}" aria-label="Já vi ou não combina">👎</button><button type="button" class="shb" data-share="${esc(f.t)}">📤 Compartilhar</button></div>`
@@ -577,9 +612,9 @@ function gratDraw(pend) {
   quotaEl.innerHTML = `<section class="mara qind grat" aria-label="Sua conta grátis">${fol.replace('class="follow"', 'class="follow mfol"')}<p class="mk">🎟️ Seu ingresso</p>`
     + `<div class="gring">${f ? tkvTicket(f, 'Meu ingresso') + gratVoto(f) : QIND_DONE === lk ? '<p class="mtkm">Não consegui mostrar seu ingresso agora.</p><button type="button" class="y" data-mrel>Tentar de novo</button>' : '<p class="mtkm">Carregando seu ingresso…</p>'}${LIM}</div>`
     + (fs.length > 1 ? `<p class="mk grsep">Seus outros ingressos</p><div class="groutros">${fs.slice(1).map((x) => tkvTicket(x, 'Meu ingresso')).join('')}</div>` : '') + promoHTML()
-    + `<div class="grcab"><h3>9 títulos para descobrir</h3><p>Que tipo de história te chama agora? Toque em uma premissa para entender o que ela significa. Depois, use os filtros para encontrar os filmes: há 1 de cada premissa. Marque 👍 ou 👎 nos que já viu.</p></div>`
+    + `<div class="grcab"><h3>9 títulos para descobrir</h3><p>Escolhidos para você, 1 de cada premissa. Passe de filme em filme e marque 👍 ou 👎 nos que já viu.</p>${doze ? '<button type="button" class="grgo" data-gprox></button><p class="grou">Quer entender uma premissa antes? Toque nela.</p>' : ''}</div>`
     + (doze ? gratFiltroHTML() : GRT.st === 'erro' ? '<p class="mtkm">Os títulos não carregaram agora.</p><button type="button" class="y" data-gre>Tentar de novo</button>' : '<p class="mtkm">Escolhendo os seus 9 títulos…</p>')
-    + `<div class="grfecho"><h3>Isto é só uma amostra</h3><p>O acervo completo tem mais de 500 filmes que fogem do óbvio, de mais de 40 países. Lá você combina premissa, emoção e Grau de Feijão, sorteia e conversa com o curador.</p>${LIM}</div></section>`;
+    + `<div class="grfecho"><i class="grluz" aria-hidden="true"></i><h3>Isto é só uma amostra</h3><p>O acervo completo tem mais de 500 filmes que fogem do óbvio, de mais de 40 países. Lá você combina premissa, emoção e Grau de Feijão, sorteia e conversa com o curador.</p>${LIM}<i class="grluz" aria-hidden="true"></i></div></section>`;
   if (doze) { gratBarraEntra(); gratPremissa(false); render(); }
   const ul = quotaEl.querySelector('.grdoze'); if (ul && sx) ul.scrollLeft = sx;
 }
@@ -599,6 +634,8 @@ document.addEventListener('click', (e) => {
   const v = e.target.closest('[data-gv]'); if (v) { const t = v.closest('.grvoto').dataset.t; rate(t, v.dataset.gv); if (MK[t]) track('trilha_aval', MK[t] === 'bom' ? 1 : 2, t); clearTimeout(TR_CHAMA); showQuota(); trRedraw(); return; }
   const n = e.target.closest('[data-gnova]'); if (n) { gratTrocar(n); return; }
   const gp = e.target.closest('[data-gp]'); if (gp) { gratExplica(gp.dataset.gp); return; }
+  if (e.target.closest('[data-gprox]')) { gratSegue(); return; }
+  const gf = e.target.closest('[data-gf]'); if (gf) { gratAbre(gf.dataset.gf); return; }
   if (e.target.closest('[data-gre]')) { GRT.st = ''; GRT.n = 0; showQuota(); }
 });
 
@@ -609,6 +646,7 @@ function rate(t, v) {
   if (nx) track('avaliar', nx === 'bom' ? 1 : 2, t);
   pushState(); render();
   if (nx === 'bom') refNudge(t);
+  if (nx) gratVotou(t);
 }
 // 11/12/2026 (Plano de execução do funil, etapa 5): depois de um 👍, convite discreto para indicar o filme a um amigo.
 // Só assinante (é quem tem link de indicação), no máximo 1 vez a cada 3 dias neste aparelho, com o valor real da recompensa.
@@ -1197,7 +1235,7 @@ quotaEl.addEventListener('click', (e) => {
     const t = b.parentElement.dataset.t, v = b.dataset.v, f = (LS.get(QIND_K(), null) || []).find((x) => x.t === t), g = (GRT.films || []).find((x) => x[0] === t);
     if (v === 'bast') { const box = b.closest('li').querySelector('.bst'); const open = box.hidden; box.hidden = !open; b.setAttribute('aria-expanded', open); if (open) track('bastidores', 0, t); return; }
     if (v === 'salvar') { toggleSave(t, f ? qRow(f).slice(0, 13) : g ? g.slice(0, 13) : undefined); showSaved(); showQuota(); return; }
-    if (v === 'bom' || v === 'ruim') { rate(t, v); showQuota(); }
+    if (v === 'bom' || v === 'ruim') { rate(t, v); if (f || !gratOn()) showQuota(); } // nos 9 da conta grátis, rate() já redesenha só o resultado (a página não pula)
     return;
   }
   if (e.target.closest('[data-chat]')) openChat();
