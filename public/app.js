@@ -663,7 +663,7 @@ const MBTN_INI = ['Fazer minha 1ª descoberta', 'Fazer minha 2ª descoberta', 'F
 // 13/12/2026 (André): o ingresso resgatado no design horizontal (canhoto "Maratona PCF"); abaixo, só as ações do card
 function mtkHTML(i, f, st, extra = '') {
   const ic = st === 'resg' ? '✓ ' : st === 'bloq' ? '🔒 ' : st === 'desc' ? '<i class="mdot" aria-hidden="true"></i>' : '';
-  const body = f ? `${tkvTicket(f, 'Maratona Pipoca com Feijão', ' mtkt2')}${(() => { const d = qRow(f); return `<div class="mtka"><button type="button" class="shb" data-share="${esc(f.t)}">📤 Compartilhar</button></div>`; })()}` : // 13/12/2026 (André): embaixo do ingresso, só Onde assistir e Compartilhar, lado a lado
+  const body = f ? `${tkvTicket(f, 'Maratona Pipoca com Feijão', ' mtkt2')}${(() => { qRow(f); return `<div class="mtka"><button type="button" class="shb" data-share="${esc(f.t)}">📤 Compartilhar</button></div>`; })()}` : // 13/12/2026 (André): embaixo do ingresso, só Compartilhar
  `<div class="mtkv"><span aria-hidden="true">🎟️</span><small>${MVAZ[i]}</small>${extra}</div>`;
   return `<div class="mtk st-${st}" data-i="${i}"><div class="mtkh"><b class="mtkn">${n2(i)}</b><span class="mtki" aria-hidden="true">${MTOOL_I[i]}</span><span class="mtko">${MTOOL[i].toUpperCase()}</span><span class="mtkst">${ic}${MSTAT[st]}</span></div><div class="mtkb">${body}</div></div>`;
 }
@@ -1568,7 +1568,7 @@ $('sgForm').addEventListener('submit', async (e) => {
   const m = $('sgMsg'), btn = $('sgBtn'), title = $('sgT').value.trim(), year = $('sgY').value.trim();
   if (title.length < 2) { m.textContent = 'Escreva o nome do filme.'; $('sgT').focus(); return; }
   if (year && !/^\d{4}$/.test(year)) { m.textContent = 'Confira o ano de lançamento (ex.: 2013) ou deixe em branco.'; $('sgY').focus(); return; }
-  if ($('sgO').value.trim().length < 2) { m.textContent = 'Conte onde você encontrou o filme (ex.: MUBI, Netflix).'; $('sgO').focus(); return; }
+  if ($('sgO').value.trim().length < 2) { m.textContent = 'Conte onde você encontrou o filme.'; $('sgO').focus(); return; }
   if ($('sgW').value.trim().length < 3) { m.textContent = 'Conte por que você está sugerindo esse filme.'; $('sgW').focus(); return; }
   btn.disabled = true; m.textContent = 'Enviando…';
   try {
