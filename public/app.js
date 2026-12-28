@@ -619,7 +619,7 @@ const gratVoto = (f) => { const v = MK[f.t], n = GRT.trocas;
     + `<div class="grbts"><button type="button" data-gv="bom" aria-pressed="${v === 'bom'}" aria-label="Gostei">👍</button><button type="button" data-gv="ruim" aria-pressed="${v === 'ruim'}" aria-label="Já vi ou não combina">👎</button><button type="button" class="shb" data-share="${esc(f.t)}">📤 Compartilhar</button></div>`
     + (v !== 'ruim' ? '' : n > 0 ? `<div class="grnova"><button type="button" class="grnb" data-gnova>🎟️ Quero uma nova descoberta</button><small>${n === 1 ? 'Você pode trocar uma única vez' : `Restam ${n} novas rodadas`}</small></div>` : '<p class="grfim">Você já usou a sua nova descoberta, mas os 9 títulos continuam abertos.</p>') + '</div>'; };
 // 28/12/2026 (André): o diferencial: combinar premissa, emoção e Grau de Feijão, em vez de rótulos frios como "drama" e "comédia".
-const GRMIX = '<ul class="grmix"><li><i aria-hidden="true">💡</i><b>A ideia que te fisga</b><small>Premissa</small></li><li><i aria-hidden="true">🎭</i><b>O que você quer sentir</b><small>Emoção</small></li><li><i aria-hidden="true">🫘</i><b>O quanto topa sair do comum</b><small>Grau de Feijão</small></li></ul>';
+const GRMIX = '<ul class="grmix">' + [['❄️', 'Chega de rótulos frios', '“Drama” e “comédia” não dizem o que você procura'], ['💡', 'A ideia que te fisga', 'Escolha pela premissa da história'], ['🎭', 'O que você quer sentir', 'De boas risadas a roer as unhas'], ['🫘', 'O quanto topa sair do comum', 'Grau de Feijão, de 1 a 10'], ['🎬', 'Combine tudo e ache o filme certo', 'Entre mais de 500, de mais de 40 países']].map(([i, t, x]) => `<li><i aria-hidden="true">${i}</i><div><b>${t}</b><span>${x}</span></div></li>`).join('') + '</ul>';
 function gratDraw(pend) {
   const lk = QIND_K() + '|' + pend, fs = (LS.get(QIND_K(), null) || []).slice(0, 3 - pend);
   if (fs.length < 3 - pend && SESSION && SESSION.user && QIND_LOAD !== lk) qLoad(lk);
@@ -632,7 +632,7 @@ function gratDraw(pend) {
     + (fs.length > 1 ? `<p class="mk grsep">Seus outros ingressos</p><div class="groutros">${fs.slice(1).map((x) => tkvTicket(x, 'Meu ingresso')).join('')}</div>` : '') + promoHTML()
     + `<div class="grcab"><h3>9 títulos para descobrir</h3><p>Escolhidos para você, 1 de cada premissa. Passe de filme em filme e marque 👍 ou 👎 nos que já viu.</p>${doze ? '<button type="button" class="grgo" data-gprox></button><p class="grou">Quer entender uma premissa antes? Toque nela.</p>' : ''}</div>`
     + (doze ? gratFiltroHTML() : GRT.st === 'erro' ? '<p class="mtkm">Os títulos não carregaram agora.</p><button type="button" class="y" data-gre>Tentar de novo</button>' : '<p class="mtkm">Escolhendo os seus 9 títulos…</p>')
-    + `<div class="grfecho"><i class="grluz" aria-hidden="true"></i><h3></h3><p>“Drama” e “comédia” são rótulos frios: dizem a prateleira, não o que você procura. Aqui você combina o que importa para a sua noite:</p>${GRMIX}<p>É assim que você chega ao filme certo para você, entre mais de 500, de mais de 40 países.</p>${LIM}<i class="grluz" aria-hidden="true"></i></div></section>`;
+    + `<div class="grfecho"><i class="grluz" aria-hidden="true"></i><h3></h3>${GRMIX}${LIM}<i class="grluz" aria-hidden="true"></i></div></section>`;
   if (doze) { gratBarraEntra(); gratPremissa(false); gratGrau(GRT.gg); render(); }
   const ul = quotaEl.querySelector('.grdoze'); if (ul && sx) ul.scrollLeft = sx;
 }
