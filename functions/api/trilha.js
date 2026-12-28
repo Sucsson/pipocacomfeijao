@@ -7,6 +7,7 @@ import TEC from '../_tecnica.js';
 import { PESADO } from '../_pesado.js';
 import FICHAS from '../_fichas.js';
 import { marcarMaratona } from '../_promo.js';
+import { marcados, dozeGravados } from '../_degusta.js';
 
 // Trilha de 7 perguntas -> 1ª indicação grátis (ingresso).
 // POST { answers: '7 letras' }: guarda as respostas, escolhe o filme e registra a indicação (uma única vez por pessoa).
@@ -14,7 +15,7 @@ import { marcarMaratona } from '../_promo.js';
 const cur = (t) => CUR[t] || ['', 'E', '', '', ''];
 const byTitle = (t) => CATALOG.find((d) => d[0] === t);
 
-async function savedAnswers(env, email) {
+export async function savedAnswers(env, email) {
   const rows = await db(env, `trail_answers?email=eq.${encodeURIComponent(email)}&select=answers`).catch(() => null);
   return rows && rows[0] ? validAnswers(rows[0].answers) : null;
 }
@@ -30,15 +31,15 @@ export function porQue(t) {
   return [cl && cap(cl) + '.', pq && `Indicado para ${pq.replace(/^(quem|fãs)/i, (m) => m.toLowerCase())}.`].filter(Boolean).join(' ') || c[3] || '';
 }
 // Plano V5 (11/12/2026): ex = emoção e pm = premissa que o ingresso mostra no bloco de convergência (com o Grau de Feijão).
-const card = (d, ans) => { const c = cur(d[0]); return { ...filmCard(d, c), fe: grauPublico(d[0]), di: direcao(d[0]), cu: porQue(d[0]), ...eixos(d[0], ans) }; };
+export const card = (d, ans) => { const c = cur(d[0]); return { ...filmCard(d, c), fe: grauPublico(d[0]), di: direcao(d[0]), cu: porQue(d[0]), ...eixos(d[0], ans) }; };
 const ticket = (d, why, picks, extra = {}, ans) => json({ film: card(d, ans), why, picks, ...extra });
 // Vários ingressos (as 3 indicações da trilha). film/why continuam com o 1º, para telas antigas abertas.
 const tickets = (list, picks, extra = {}, ans) => json({ film: card(list[0].d, ans), why: list[0].why, films: list.map((x) => ({ ...card(x.d, x.A || ans), why: x.why, ...(x.aj ? { aj: x.aj } : {}), ...(x.pm ? { pm: x.pm } : {}) })), picks, ...extra });
-const OPTS = { pesado: PESADO, direcao };
+export const OPTS = { pesado: PESADO, direcao };
 // Títulos da trilha já gravados (o 1º é 'trilha'; os outros, conv_id 'trilha:2' e 'trilha:3').
 // Plano V5 (11/12/2026): o 2º e o 3º ficam reservados (conv_id 'trilha:2:p' e 'trilha:3:p') até a pessoa resgatar cada um.
 // Reservar no cadastro mantém a contagem igual (sem SQL novo); o título reservado é só um lugar guardado e é trocado no resgate.
-async function trilhaRows(env, email) {
+export async function trilhaRows(env, email) {
   return await db(env, `free_picks?email=eq.${encodeURIComponent(email)}&select=title,source,conv_id`).catch(() => null) || [];
 }
 export function estadoTrilha(rows) {
@@ -118,7 +119,8 @@ export const onRequestPost = async ({ request, env }) => {
   if (!user) return PREVIA.ativa && body.previa && ans ? previa(request, env, body, ans) : json({ error: 'login' }, 401);
   if (body.resgate) return resgatar(env, user, body);
   if (!ans) return json({ error: 'respostas' }, 400);
-  const OPT = { ...OPTS, first: await lePrevia(env, body.previa) };
+  // 28/12/2026 (André): a primeira indicação nunca é um filme que a pessoa já marcou com 👍 ou 👎
+  const OPT = { ...OPTS, first: await lePrevia(env, body.previa), fora: await marcados(env, user) };
 
   // As respostas ficam guardadas (perfil de gostos), mesmo que a pessoa refaça a trilha depois.
   await db(env, 'trail_answers?on_conflict=email', {
@@ -159,6 +161,7 @@ export const onRequestPost = async ({ request, env }) => {
       } catch (e) { console.log('trilha_pend', String(e).slice(0, 200)); pend = estadoTrilha(await trilhaRows(env, user.email)).pend.length; }
     }
     picks = await pickStatus(env, user.email);
+    if (!assin) await marcarMaratona(env, user.email).catch(() => {}); // 28/12/2026: início das 24 h do bônus do Anual (antes, no fim da Maratona)
     await db(env, 'events', { method: 'POST', body: [{ kind: 'trilha_indicacao', level: 'info', detail: user.email }] }).catch(() => {});
     return tickets(tres.slice(0, pend ? n - pend : n), picks, { pend }, ans);
   }
@@ -189,33 +192,36 @@ async function resgatar(env, user, body) {
   const n = Number(body.resgate);
   if (n !== 2 && n !== 3) return json({ error: 'resgate' }, 400);
   if (n === 2 && typeof body.ler === 'string') { const r = lerTexto(body.ler); return json({ entendi: r.entendi, feijao: !!r.aj.f, tempo: !!r.aj.tm }); }
+  // 28/12/2026 (André): o 2º (chat) e o 3º (filtros) são só do assinante, em "Suas 3 primeiras descobertas"
+  if (!(await canSeeCatalog(user, env))) return json({ error: 'assinatura' }, 403);
   const ans = await savedAnswers(env, user.email);
   if (!ans) return json({ error: 'respostas' }, 400);
+  const vistos = [...await marcados(env, user), ...await dozeGravados(env, user.email).catch(() => [])];
   const rows = await trilhaRows(env, user.email), st = estadoTrilha(rows);
   const devolve = async (extra = {}) => { const s2 = estadoTrilha(await trilhaRows(env, user.email)); return tickets(withWhy(s2.titles, ans), await pickStatus(env, user.email), { pend: s2.pend.length, ...extra }, ans); };
   if (!st.titles.length) return json({ error: 'sem trilha' }, 409);
   if (!st.pend.includes(n)) return devolve({ again: true }); // já resgatado
   if (st.pend[0] !== n) return json({ error: 'ordem' }, 409); // resgata um de cada vez, na ordem
-  if (n === 3 && body.filtros) return resgateFiltros(env, user, body, ans, st, devolve);
+  if (n === 3 && body.filtros) return resgateFiltros(env, user, body, ans, st, devolve, vistos);
   const a0 = body.ajuste && typeof body.ajuste === 'object' ? body.ajuste : {};
   const aj = n === 3 ? { k: 'contraste' } : { k: AJ_K.includes(a0.k) ? a0.k : 'manter', d: a0.d === '-' ? '-' : a0.d === '=' ? '=' : '+', s: String(a0.s || '').slice(0, 1), txt: String(a0.txt || '').slice(0, 300), tm: /^[cml]$/.test(a0.tm || '') ? a0.tm : '' };
-  const nx = chooseNext(ans, st.titles, aj, Math.random, OPTS);
+  const nx = chooseNext(ans, st.titles, aj, Math.random, { ...OPTS, fora: new Set(vistos) });
   if (!nx) return json({ error: 'indisponivel' }, 503);
   let up;
   try { up = await db(env, `free_picks?email=eq.${E(user.email)}&conv_id=eq.trilha:${n}:p`, { method: 'PATCH', body: { title: nx.d[0], conv_id: `trilha:${n}` }, prefer: 'return=representation' }); }
   catch (e) { console.log('trilha_resgate', String(e).slice(0, 200)); return json({ error: 'indisponivel' }, 503); }
   if (!up || !up.length) return devolve({ again: true });
-  if (n === 3) await marcarMaratona(env, user.email).catch(() => {}); // 12/12/2026: Maratona completa (início dos 5 dias do crédito de recuperação)
   await db(env, 'events', { method: 'POST', body: [{ kind: 'trilha_resgate', level: 'info', detail: `n:${n}|a:${aj.k}${aj.k === 'feijao' ? aj.d : aj.k === 'emocao' ? aj.s : ''}` }] }).catch(() => {});
   const s2 = estadoTrilha(await trilhaRows(env, user.email));
   const list = withWhy(s2.titles, ans).map((x) => (x.d[0] === nx.d[0] ? { ...x, A: nx.A, why: score(x.d, nx.A).why, aj: { k: aj.k, entendi: nx.entendi || [] } } : x));
   return tickets(list, await pickStatus(env, user.email), { pend: s2.pend.length, novo: nx.d[0] }, ans);
 }
 
-async function resgateFiltros(env, user, body, ans, st, devolve) {
+async function resgateFiltros(env, user, body, ans, st, devolve, vistos = []) {
   const f = filtrosOk(body.filtros);
   if (!f) return json({ error: 'filtros' }, 400);
-  const cand = candidatosFiltro(f, st.titles, ans, OPTS);
+  let cand = candidatosFiltro(f, [...st.titles, ...vistos], ans, OPTS);
+  if (!cand.length) cand = candidatosFiltro(f, st.titles, ans, OPTS);
   if (!cand.length) return json({ error: 'indisponivel' }, 503);
   const exato = cand.filter((x) => x.n === 3).length;
   // só a quantidade e a faixa de premissas de cada card (a mesma que o card mostra depois de revelado): nenhum título antes da escolha
@@ -227,7 +233,6 @@ async function resgateFiltros(env, user, body, ans, st, devolve) {
   try { up = await db(env, `free_picks?email=eq.${E(user.email)}&conv_id=eq.trilha:3:p`, { method: 'PATCH', body: { title: x.d[0], conv_id: 'trilha:3' }, prefer: 'return=representation' }); }
   catch (e) { console.log('trilha_filtros', String(e).slice(0, 200)); return json({ error: 'indisponivel' }, 503); }
   if (!up || !up.length) return devolve({ again: true });
-  await marcarMaratona(env, user.email).catch(() => {}); // 12/12/2026: Maratona completa
   await db(env, 'events', { method: 'POST', body: [{ kind: 'trilha_resgate', level: 'info', detail: `n:3|a:filtros|f:${f.p}${f.e}${f.g}|x:${x.n === 3 ? 1 : 0}` }] }).catch(() => {});
   const s2 = estadoTrilha(await trilhaRows(env, user.email));
   const A = [...ans]; A[0] = f.e;

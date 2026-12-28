@@ -2,7 +2,7 @@ import { json, getUser, db, canSeeCatalog, isAdmin } from '../_lib.js';
 import { TETO, tetoDoDia } from '../_teto_ia.js';
 import { PERFIL, INSTR, evidencia, limpar, paraTela, anotar, nuance, notaResumo, baseOf, temBase, deveGerar, falta } from '../_perfil.js';
 // Etapa 6D: Meu Perfil Cinematográfico (área privada; nunca gasta créditos).
-// 13/12/2026 (André): só para assinantes (antes, desde 08/12/2026, também na conta grátis). Conta grátis recebe 403 (assinatura); apagar continua liberado.
+// 28/12/2026 (André): aberto de novo na conta grátis, com o que ela tem: o quiz, o ingresso e os 12 títulos (e as marcas 👍 👎).
 // GET  (?force=1): devolve o perfil; gera/atualiza com a IA quando há histórico novo (processamento interno, sem cobrança).
 // POST { action: 'item', id, s: 'ok'|'fix'|'no'|'', txt } ou { action: 'nuance', txt }: respostas da pessoa ao perfil.
 // DELETE: apaga o perfil e as respostas (direito do titular, LGPD).
@@ -12,19 +12,23 @@ const getRow = async (env, email) => { const r = await db(env, `cine_profiles?em
 const save = (env, row) => db(env, 'cine_profiles?on_conflict=email', { method: 'POST', body: [row], prefer: 'resolution=merge-duplicates' });
 const notasNovas = (row) => !!row && Object.values((row.notas && row.notas.itens) || {}).concat((row.notas && row.notas.nuances) || [], row.notas && row.notas.resumo ? [row.notas.resumo] : []).some((n) => n.at && n.at > (row.updated_at || ''));
 import { trilhaTexto } from '../_trilha.js';
+import { dozeGravados } from '../_degusta.js';
 
 async function loadEv(env, user) {
   const e = enc(user.email);
-  const [rows, fb, st, rv, ta] = await Promise.all([
+  const [rows, fb, st, rv, ta, fp, dz] = await Promise.all([
     db(env, `chat_messages?email=eq.${e}&select=role,content,films&order=created_at.desc&limit=300`).catch(() => []),
     db(env, `chat_feedback?email=eq.${e}&select=title,vote`).catch(() => []),
     user.id ? db(env, `user_state?user_id=eq.${enc(user.id)}&select=marks,lista`).catch(() => []) : [],
     db(env, `posts?email=eq.${e}&kind=eq.review&status=eq.ok&select=film,body&order=created_at.desc&limit=30`).catch(() => []),
     db(env, `trail_answers?email=eq.${e}&select=answers`).catch(() => []),
+    db(env, `free_picks?email=eq.${e}&select=title,conv_id`).catch(() => []),
+    dozeGravados(env, user.email).catch(() => []),
   ]);
   const me = (st && st[0]) || {};
   const trilha = ta && ta[0] ? trilhaTexto(ta[0].answers) : '';
-  return { trilha, rows: rows || [], feedback: Object.fromEntries((fb || []).map((f) => [f.title, f.vote])), marks: Object.fromEntries(Object.entries(me.marks || {}).filter(([, v]) => v === 'bom' || v === 'ruim')), lista: (me.lista || []).filter((t) => typeof t === 'string'), reviews: rv || [] };
+  const ingresso = (fp || []).filter((r) => r.title && !/:p$/.test(String(r.conv_id || ''))).map((r) => r.title);
+  return { trilha, ingresso, doze: dz || [], rows: rows || [], feedback: Object.fromEntries((fb || []).map((f) => [f.title, f.vote])), marks: Object.fromEntries(Object.entries(me.marks || {}).filter(([, v]) => v === 'bom' || v === 'ruim')), lista: (me.lista || []).filter((t) => typeof t === 'string'), reviews: rv || [] };
 }
 
 async function gerar(env, ev, notas) {
@@ -49,7 +53,6 @@ export const onRequestGet = async ({ request, env }) => {
   if (!user) return json({ error: 'login' }, 401);
   let row; try { row = await getRow(env, user.email); } catch (e) { return json({ ready: false }); }
   const gratis = !isAdmin(user, env) && !(await canSeeCatalog(user, env).catch(() => false));
-  if (gratis) return json({ error: 'assinatura' }, 403);
   const ev = await loadEv(env, user), base = baseOf(ev);
   if (!temBase(base)) return out(row, { pouco: true, falta: falta(base) });
   const force = new URL(request.url).searchParams.get('force') === '1';
@@ -69,7 +72,6 @@ export const onRequestGet = async ({ request, env }) => {
 export const onRequestPost = async ({ request, env }) => {
   const user = await getUser(request, env);
   if (!user) return json({ error: 'login' }, 401);
-  if (!isAdmin(user, env) && !(await canSeeCatalog(user, env).catch(() => false))) return json({ error: 'assinatura' }, 403);
   const b = await request.json().catch(() => ({}));
   let row; try { row = await getRow(env, user.email); } catch (e) { return json({ ready: false }, 503); }
   const notas = (row && row.notas) || {};

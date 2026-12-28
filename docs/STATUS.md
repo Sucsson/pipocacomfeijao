@@ -1,17 +1,17 @@
 # Status do Pipoca com Feijão
 
-Atualizado em **27/12/2026**. Uma ou duas linhas por frente: o diário fica no `PLANO.md`. Ao terminar um trabalho, atualizar a linha da frente.
+Atualizado em **28/12/2026**. Uma ou duas linhas por frente: o diário fica no `PLANO.md`. Ao terminar um trabalho, atualizar a linha da frente.
 
 ## Visão geral
 - **Fase:** pré-lançamento. Site no ar (pipocacomfeijao.com.br) com assinatura funcionando, 4 assinantes fundadores, Instagram @pipocacomfeijao1 começando.
 - **Aposta atual:** ganhar audiência com vídeos em escala no Instagram e trocar a porta de entrada do site pela /historias (entra pelo desejo, assina pela descoberta).
-- **Gargalo principal:** a porta de entrada do site ainda é a Maratona dos 3 ingressos, que o André já decidiu substituir. Os vídeos vão levar público para um funil que ele considera errado.
+- **Gargalo principal:** a /historias, entrada de quem vem do Instagram, ainda não foi construída. A conta grátis já é a nova (1 ingresso + 12 títulos, 28/12).
 
 ## Frentes
 
 | Frente | Como está | Próximo passo |
 |---|---|---|
-| **Site · porta de entrada** | /historias especificada e aprovada (`historias.md`, protótipo no Design "nova porta de entrada"), **ainda não construída**. Conta grátis continua com a Maratona. | Construir a /historias com O Lagosta, tirar a Maratona da conta grátis, boas-vindas pós-pagamento |
+| **Site · porta de entrada** | /historias especificada e aprovada (`historias.md`, protótipo no Design "nova porta de entrada"), **ainda não construída**. Conta grátis nova no ar em 28/12: 1 ingresso + 12 títulos, Perfil aberto, chat fechado (`porta-de-entrada.md`). | Medir quantos resgatam, marcam e assinam; construir a /historias com O Lagosta; boas-vindas pós-pagamento |
 | **Site · área do assinante** | Acervo com filtros especiais (Premissa, Emoção, Grau de Feijão) e avançados de múltipla escolha, sorteios, "Consulte o PCF", Meu Perfil, Comunidade (só resenhas e HYPAR), carteira no chat, filtro "Premiados" (Oscar + Cannes, 18/12), faixa de aviso para filmes pesados. "Suas 3 primeiras descobertas" já está no ar para o assinante. | Sem pendência aberta: o foco é a porta de entrada |
 | **Site · Painel de Controle** | Avisos, métricas, custos da IA, aba Supabase, importador, Instagram/pautas. | Sem pendência aberta |
 | **Acervo e curadoria** | ~510 filmes com Grau de Feijão revisado. "Onde assistir" saiu do site em 28/12 (dados só no Painel). Toni Erdmann incluído em 16/12 (Grau de Feijão 6, revisado). | Sem pendência aberta |

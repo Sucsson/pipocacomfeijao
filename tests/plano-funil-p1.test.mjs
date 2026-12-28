@@ -10,19 +10,19 @@ const txt = (s) => s.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
 
 // Cabeçalho do visitante: marca, Como funciona, Planos e Entrar (some para quem está logado, como "Planos")
 const bar = H.slice(H.indexOf('<div class="acctbar">'), H.indexOf('</div>', H.indexOf('<div class="acctbar">')));
-ok(!/>Como funciona<\/a>/.test(bar) && /<a class="ent plb" href="\/assinatura">Conheça os Planos<\/a>/.test(bar), 'painel da conta: só Planos (sem Como funciona, 13/12/2026)');
+ok(!/>Como funciona<\/a>/.test(bar) && /<a class="ent plb" href="\/assinatura"><span class="plw">Conheça os <\/span>Planos<\/a>/.test(bar), 'painel da conta: só Planos (sem Como funciona, 13/12/2026)');
 ok(/body:not\(\.guest\) \.acctbar \.plb\{display:none\}/.test(H), 'Como funciona e Planos somem para quem está logado');
 ok(!/class="[^"]*\bcfl\b[^"]*" href="\/#como"/.test(H), 'link do cabeçalho não reaproveita a classe .cfl da comunidade');
 
 // Topo: decisão D2 mantida; só acrescenta "sem cartão"
 const hero = H.slice(H.indexOf('<div class="hero" id="hero">'), H.indexOf('</div>', H.indexOf('<div class="hero" id="hero">')));
-ok(txt(hero).includes('Resgatar meu primeiro ingresso') && txt(hero).includes('Descubra sua próxima maratona'), 'topo com o título e o botão "Resgatar meu primeiro ingresso" (André, 11/12/2026)');
+ok(txt(hero).includes('Resgatar meu ingresso') && txt(hero).includes('Descubra sua próxima maratona'), 'topo com o título e o botão "Resgatar meu ingresso" (André, 11/12/2026)');
 ok(txt(hero).includes('Grátis · Sem cartão · Resultado na hora'), 'microtexto do botão: Grátis · Sem cartão · Resultado na hora');
 
 // Como funciona: 3 passos do documento, ajustados ao fluxo real (1ª na hora; e-mail libera as outras 2)
 const como = H.slice(H.indexOf('<section class="vsec como"'), H.indexOf('</section>', H.indexOf('<section class="vsec como"')));
-ok(/Conte o que você quer sentir/.test(como) && /Resgate 3 ingressos feitos para você/.test(como) && /Descubra muito além das indicações/.test(como), 'Como funciona com os 3 passos (texto do André, 11/12/2026)');
-ok(/O primeiro sai na hora, pelo quiz; o segundo, numa conversa no Chat; o terceiro, cruzando os Filtros/.test(como), 'passo 2 descreve o fluxo atual (2º pelo Chat e 3º pelos Filtros, funil da Maratona)');
+ok(/Conte o que você quer sentir/.test(como) && /Resgate seu ingresso e abra 12 títulos/.test(como) && /Descubra muito além das indicações/.test(como), 'Como funciona com os 3 passos (texto do André, 11/12/2026)');
+ok(/Já viu\? A gente busca outro/.test(como), 'passo 2 descreve o fluxo atual (nova rodada e 12 títulos, 28/12/2026)');
 ok(/Somos uma curadoria, não um streaming\./.test(H) && /Não exibimos os filmes aqui/.test(H), 'bloco de transparência "Somos uma curadoria, não um streaming."');
 ok(/class="democ tilt" data-demo/.test(H) && (H.match(/data-demo/g) || []).length === 1 && !/class="peek"/.test(H) && /\.democ\.tilt \.tkc\{transform:rotate\(-2deg\)/.test(H) && /prefers-reduced-motion:reduce\)\{\.democ\.tilt \.tkc,\.peek/.test(H), 'inclinação de -2deg, que some com movimento reduzido');
 

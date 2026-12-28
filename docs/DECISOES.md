@@ -26,20 +26,22 @@ Registro do que **vale hoje**. Criado em 20/12/2026 a partir do PLANO.md, dos do
 
 ## 2. Produto e site
 - **APROVADO** (16/12) **Nova porta de entrada: /historias.** O link da bio abre direto nela e o site tem a aba "Histórias". Página única: 5 histórias (vídeo + "Revelar a história"). A 1ª revelação é livre e a 2ª pede e-mail. Abaixo do card: "Mais N histórias como esta te esperam" (exceção à regra de esconder quantidades). A página entra no ar só com O Lagosta. Especificação em `historias.md`.
-- **APROVADO** (16/12) A Maratona vira **"Suas 3 primeiras descobertas"**, iniciação opcional do assinante (quiz → curador → filtros). Já no ar para o assinante. **Falta** tirá-la da conta grátis.
+- **APROVADO** (16/12) A Maratona vira **"Suas 3 primeiras descobertas"**, iniciação opcional do assinante (quiz → curador → filtros). Já no ar para o assinante; saiu da conta grátis em 28/12.
+- **APROVADO** (28/12) **Conta grátis: 1 ingresso + 12 títulos do acervo** (`porta-de-entrada.md`). No 👎 do ingresso, nova descoberta (até 3). Botão "Descobertas ilimitadas" → assinatura. Chat fechado, Meu Perfil aberto. No ar.
+- **APROVADO** (28/12) **Filme marcado com 👍 ou 👎 nunca é a primeira indicação** de nenhuma ferramenta; nos filtros aparece em cinza, no fim.
 - **APROVADO** Sem vitrine pública do catálogo. O total do acervo fica escondido (o texto de venda usa "mais de 500 filmes" e "mais de 40 países").
 - **APROVADO** Comunidade só com **resenhas e HYPAR** (sem fórum, sem comentários). Aviso fixo de spoiler.
 - **APROVADO** (28/12) **O site não informa onde assistir**: sem plataforma, botão, link ou filtro, para não gerar objeção no assinante (os catálogos mudam e não dá para garantir). A pessoa busca por conta própria. Nenhum texto promete disponibilidade. Vale também para os cards dentro dos vídeos.
 - **APROVADO** Sem classificação indicativa. Só uma faixa de aviso nos filmes claramente pesados.
 - **APROVADO** Chat **"Consulte o PCF"**: 1 crédito por mensagem e respostas curtas. Modo "só conversar" a 1 crédito por mensagem.
-- **APROVADO** Meu Perfil Cinematográfico só para assinantes. Card compartilhado igual ao do site, no tema da pessoa. Sem marca d'água com o nome do usuário.
+- **APROVADO** Meu Perfil Cinematográfico para assinantes e conta grátis (28/12). Card compartilhado igual ao do site, no tema da pessoa. Sem marca d'água com o nome do usuário.
 - **APROVADO** Regra visual dos cards: faixa da premissa com a cor que começa a cair no picote, picote real com chanfros, cor bem fraquinha nos botões.
 
 ## 3. Preços e monetização
 - **APROVADO** (13/12) **Mensal R$ 14,90 · Anual R$ 119,90**, exibido como R$ 9,99/mês. Fundadores ficam no Mensal de R$ 9,99 até cancelar e podem migrar para o Anual. O plano de fundador nunca aparece em público.
 - **APROVADO** Só cartão, sem Pix, enquanto for MEI. Sem parcelamento por enquanto (reavaliar com dados).
 - **APROVADO** Créditos do chat: 10 de presente para o assinante, +10 no Anual. Amigo indicado que assina rende **5** (13/12). Primeira resenha +3. Resenha com 10 HYPAR +3 (oculto). Pacotes à venda só na carteira (5 por R$ 9,90; 10 por R$ 12,90).
-- **APROVADO** (20/12) **Bônus de +5 créditos do Anual**: passa a valer para quem assina o Anual até 24 h depois de deixar o e-mail na /historias (2ª revelação). Entra junto com a /historias; até lá segue a regra da Maratona.
+- **APROVADO** (20/12) **Bônus de +5 créditos do Anual**: vale para quem assina o Anual até 24 h depois de resgatar o ingresso (28/12); quando a /historias entrar, também para quem deixar o e-mail nela.
 - **APROVADO** (20/12) **Recuperação de quem não assina**: sai o crédito único de sorteio. Quem deixou o e-mail na /historias e não assinou recebe, depois de 3 dias (ajustável), um e-mail com mais uma história revelada e o convite para a assinatura. Entra junto com a /historias.
 - **APROVADO** Custos de IA: teto diário, avisos de saldo em US$ 20 e US$ 5, recarga automática desligada.
 
@@ -102,6 +104,8 @@ Registro do que **vale hoje**. Criado em 20/12/2026 a partir do PLANO.md, dos do
 ## Superadas (histórico)
 | Era | Virou | Quando |
 |---|---|---|
+| Conta grátis com a Maratona dos 3 ingressos (quiz, chat, filtros) | 1 ingresso com nova rodada + 12 títulos | 28/12 |
+| Meu Perfil só para assinantes | Aberto também na conta grátis | 28/12 |
 | Mensal R$ 9,99 → R$ 12,90 · Anual R$ 99,90 | Mensal R$ 14,90 · Anual R$ 119,90 | 08/12 → 13/12 |
 | Indicação de amigo = 15, depois 10 créditos | 5 créditos | 13/12 |
 | Pacotes 5 por R$ 1,99 / 50 por R$ 12,90; depois 40 por R$ 19,90 | 5 por R$ 9,90 / 10 por R$ 12,90, só na carteira | dez/2026 |

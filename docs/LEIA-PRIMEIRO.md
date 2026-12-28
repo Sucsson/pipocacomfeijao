@@ -37,6 +37,7 @@ Quando dois documentos discordam, vale o de cima:
 | `docs/DECISOES.md` | Decisões vigentes, substituídas e pendentes | **Vigente** |
 | `docs/ROADMAP.md` | Próximos 30 dias e marcos | **Vigente** |
 | `docs/posicionamento.md` | Posicionamento e comunicação | **Vigente** (topo da hierarquia de marca) |
+| `docs/porta-de-entrada.md` | Conta grátis: 1 ingresso + 12 títulos; filmes já marcados | **Vigente** (28/12) |
 | `docs/historias.md` | Página /historias e "Suas 3 primeiras descobertas" | **Vigente**: próximo trabalho do site |
 | `docs/videos-instagram.md` | Regras e status dos vídeos em escala | **Vigente**: ler antes de qualquer vídeo |
 | `docs/audiovisual/` | Padrão de qualidade, método, checklist do crítico, briefing, modelo de imagem, **direção de áudio (Agente 09, `AUDIO_DIRECTION_GUIDELINES.md`)** | **Vigente**: ler `padrao-de-qualidade.md` antes de qualquer vídeo |
@@ -46,7 +47,7 @@ Quando dois documentos discordam, vale o de cima:
 | `curadoria/LEIA-ME.md` | Como conferir "onde assistir" e montar lotes | **Vigente** |
 | `docs/identidade-oficial.md` | Identidade, experiência e diretrizes | Vigente, **com exceções** (frases, chat e paleta mudaram depois) |
 | `docs/monetizacao-recuperacao.md` | Crédito de recuperação da conta grátis | **Superado** (20/12): vira e-mail com mais uma história |
-| `docs/funil-maratona.md`, `maratona-diretrizes-visuais.md` | Maratona dos 3 ingressos | **Em transição**: vira iniciação do assinante; a parte visual continua |
+| `docs/funil-maratona.md`, `maratona-diretrizes-visuais.md` | Maratona dos 3 ingressos | **Só do assinante** (28/12): "Suas 3 primeiras descobertas" |
 | `docs/plano-funil-vendas.md`, `plano-funil-v5.md` | Planos de funil de 11/12 | **Superados em grande parte** (porta de entrada agora é /historias) |
 | `docs/documento-mestre.md` | Planejamento original (ainda como FDC) | **Histórico**: várias regras substituídas |
 | `docs/atualizacoes-dez2026.md` | Grau de Feijão, chat, Meu Perfil, comunidade | Executado; detalhes no PLANO.md |

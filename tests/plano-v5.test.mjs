@@ -42,9 +42,9 @@ ok(KINDS.trilha_resgate === 3 && KINDS.trilha_passo >= 3, 'métricas trilha_resg
 // 2. E-mails
 const site = 'https://s.test';
 const e1 = textoRecup(1, { titulos: ['Filme A (2001)'], pend: 2, grau: 7, site, sair: '#' });
-ok(/2 ingressos grátis para resgatar/.test(e1.paras.join(' ')) && e1.cta[0] === 'Resgatar meus ingressos', 'e-mail 1 lembra dos ingressos ainda guardados');
-const e1b = textoRecup(1, { titulos: ['A', 'B', 'C'], pend: 0, grau: 7, site, sair: '#' });
-ok(!/para resgatar/.test(e1b.paras.join(' ')) && e1b.cta[0] === 'Ver minhas indicações', 'sem ingressos guardados, o e-mail 1 continua como antes');
+ok(/12 títulos do acervo estão abertos/.test(e1.paras.join(' ')) && !/ingressos grátis|Chat/.test(e1.paras.join(' ')) && e1.cta[0] === 'Ver meus títulos', 'e-mail 1 convida para os 12 títulos (28/12/2026)');
+
+
 const e3 = textoRecup(3, { titulos: [], site, sair: '#' });
 ok(/tempo livre da semana é curto, errar a escolha de um filme pode custar seu único momento de lazer/.test(e3.paras[0]) && /atendimento personalizado com o curador/.test(e3.paras.join(' ')), 'e-mail 3 abre com o gancho do tempo livre');
 const RC = fs.readFileSync(R + '/_recupera.js', 'utf8'), VOD = fs.readFileSync(R + '/api/admin/vod.js', 'utf8');

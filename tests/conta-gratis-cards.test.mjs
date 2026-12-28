@@ -29,13 +29,10 @@ w.scrollTo = () => {}; w.HTMLElement.prototype.scrollIntoView = () => {}; w.requ
 w.navigator.sendBeacon = () => true;
 try { w.eval(app); } catch (e) { console.log('erro ao carregar:', e.message); }
 await sleep(700);
-// 13/12/2026 (André): os 3 ingressos da Maratona são só o ingresso horizontal (canhoto "Maratona PCF"), sem a área de ações
-const q = [...d.querySelectorAll('.fb')].find((x) => x.querySelector('.tkv.mtkt2'));
-if (process.env.SNAP) fs.writeFileSync(process.env.SNAP + '-qind.html', dom.serialize());
-ok(q && q.querySelectorAll('.tkv.mtkt2').length === 3, 'os 3 filmes aparecem nos ingressos');
-ok(q && [...q.querySelectorAll('.tkv.mtkt2')].every((t) => t.querySelector('.sy') && /Maratona Pipoca com Feijão/.test(t.querySelector('.tkvs2').textContent)) && !q.querySelector('.mtks .acts'), 'ingresso com sinopse e canhoto Maratona Pipoca com Feijão, sem a área de ações');
-ok(q && !q.querySelector('[data-ticket]') && !q.querySelector('.fbt'), 'sem "Ver minhas indicações" e sem os canhotos antigos');
-ok(q && q.querySelector('[data-paywall]'), 'oferta continua logo abaixo');
+// 28/12/2026 (André): conta antiga com os 3 ingressos da Maratona já resgatados continua vendo os três
+const q = d.querySelector('.grat');
+ok(q && q.querySelectorAll('.tkv').length === 3 && /Seus outros ingressos/.test(q.textContent), 'os 3 ingressos já resgatados continuam na conta');
+ok(q && q.querySelector('[data-paywall]') && /Descobertas ilimitadas/.test(q.textContent), 'botão "Descobertas ilimitadas"');
 ok(gets === 1, 'busca os filmes uma vez só');
 const css = fs.readFileSync(ROOT + '/public/index.html', 'utf8');
 ok(/\.qind ul\.qcards\{display:flex;gap:12px;overflow-x:auto/.test(css) && /grid-template-columns:repeat\(3,minmax\(0,1fr\)\)/.test(css), 'lado a lado: rolagem horizontal no celular, 3 colunas no computador');

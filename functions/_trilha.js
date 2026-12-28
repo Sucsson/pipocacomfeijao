@@ -99,8 +99,9 @@ export function score(d, ans) {
 }
 
 // Escolhe o filme: sorteia entre os 6 mais bem pontuados, para duas pessoas com as mesmas respostas não receberem sempre o mesmo.
-export function choose(ans, rnd = Math.random) {
-  const ranked = CATALOG.map((d, i) => ({ i, ...score(d, ans) })).filter((x) => x.s > -50).sort((a, b) => b.s - a.s).slice(0, 6);
+export function choose(ans, rnd = Math.random, fora = null) {
+  const todos = CATALOG.map((d, i) => ({ i, ...score(d, ans) })).filter((x) => x.s > -50), novos = fora && fora.size ? todos.filter((x) => !fora.has(CATALOG[x.i][0])) : todos;
+  const ranked = (novos.length ? novos : todos).sort((a, b) => b.s - a.s).slice(0, 6);
   const top = ranked[Math.floor(rnd() * ranked.length)];
   return { d: CATALOG[top.i], why: top.why };
 }
@@ -114,10 +115,10 @@ export function choose3(ans, rnd = Math.random, opts = {}) {
   const A = norm(ans), evita = A[3].includes('v') || A[3].includes('t');
   const ok = (d) => !(evita && pes[d[0]]);
   // opts.first: o filme que o visitante já viu antes de criar a conta (vira a indicação 1 de 3).
-  const first = opts.first ? { d: opts.first, why: score(opts.first, ans).why } : choose(ans, rnd);
+  const first = opts.first ? { d: opts.first, why: score(opts.first, ans).why } : choose(ans, rnd, opts.fora);
   const out = [first];
   if (!opts.first && !ok(first.d)) out.length = 0;
-  const ranked = CATALOG.map((d, i) => ({ i, ...score(d, ans) })).filter((x) => x.s > -50 && ok(CATALOG[x.i])).sort((a, b) => b.s - a.s).slice(0, 15);
+  const ranked = CATALOG.map((d, i) => ({ i, ...score(d, ans) })).filter((x) => x.s > -50 && ok(CATALOG[x.i]) && !(opts.fora && opts.fora.has(CATALOG[x.i][0]))).sort((a, b) => b.s - a.s).slice(0, 15);
   const prem = (d) => (CUR[d[0]] || ['', 'E'])[1][0];
   for (const pass of [0, 1]) {
     for (const x of ranked) {
@@ -213,7 +214,7 @@ export function chooseNext(ans, used = [], aj = {}, rnd = Math.random, opts = {}
   const usedEx = new Set(prev.map((d) => eixos(d[0], ans).ex)), usedPm = new Set(prev.map((d) => eixos(d[0], ans).pm));
   const usedFx = new Set(prev.map((d) => FAIXA(grauPublico(d[0]) || 0)));
   const ranked = CATALOG.map((d, i) => {
-    if (used.includes(d[0]) || (evitaPes && pes[d[0]])) return { i, s: -99 };
+    if (used.includes(d[0]) || (opts.fora && opts.fora.has(d[0])) || (evitaPes && pes[d[0]])) return { i, s: -99 };
     const r = score(d, A); let s = r.s; if (s <= -50) return { i, s };
     const g = grauPublico(d[0]) || 0, e = eixos(d[0], A);
     if (fe && gLast && g) s += fe === '+' ? (g > gLast ? 4 : -6) : (g < gLast ? 4 : -6);

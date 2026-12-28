@@ -69,7 +69,7 @@ let r = await R.rodarRecuperacao(env, { agora: AGORA });
 const para = W.sent.map((s) => s.to[0]).sort();
 ok(JSON.stringify(para) === JSON.stringify(['ana@ex.com', 'edu@ex.com']), `só quem aceitou novidades, não assina, não é o dono e não saiu da lista (${para.join(', ')})`);
 const ana = W.sent.find((s) => s.to[0] === 'ana@ex.com'), edu = W.sent.find((s) => s.to[0] === 'edu@ex.com');
-ok(ana && /Suas indicações estão guardadas/.test(ana.html) && /O Anjo Exterminador · Coherence · Lunar/.test(ana.text), 'Ana (trilha há 3 h) recebe o e-mail 1 com os 3 filmes dela');
+ok(ana && /Seu ingresso está guardado/.test(ana.html) && /O Anjo Exterminador · Coherence · Lunar/.test(ana.text), 'Ana (trilha há 3 h) recebe o e-mail 1 com os 3 filmes dela');
 ok(edu && /Por R\$ 9,99 por mês/.test(edu.subject), 'Edu (trilha há 5 dias) recebe o e-mail 3');
 ok(ana && ana.headers['List-Unsubscribe'].includes('/api/sair?e=ana%40ex.com&s=') && ana.headers['List-Unsubscribe-Post'] === 'List-Unsubscribe=One-Click', 'cabeçalho de "cancelar inscrição" de um clique');
 ok(W.events.filter((e) => e.kind === 'recup_email').length === 2 && W.events.every((e) => !String(e.detail).includes('@')), 'cada envio fica registrado sem o e-mail (só um código)');

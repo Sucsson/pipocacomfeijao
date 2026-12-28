@@ -341,7 +341,8 @@ export async function usePick(env, email, source, title, conv = null) {
   return rpc(env, 'use_free_pick', { p_email: email, p_source: source, p_title: title, p_conv: conv });
 }
 // Quantas indicações a pessoa ainda pode receber pelo chat (grátis + compradas antes).
-export const chatPicksLeft = (st) => (st.chat_left || 0) + (st.paid || 0) + (st.chat_credits || 0);
+// 28/12/2026 (André): o chat fica fechado na conta grátis; só valem as que a pessoa comprou antes.
+export const chatPicksLeft = (st) => (st.paid || 0) + (st.chat_credits || 0);
 
 // Formato curto de um filme que vai para o navegador (ingresso da trilha e cards do chat).
 export function filmCard(d, cur) {

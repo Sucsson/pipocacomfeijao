@@ -2,11 +2,11 @@
 //   1. teto diário de gasto com IA (soma de todo mundo, dia de Brasília). Passou: o chat da conta grátis e o
 //      Meu Perfil da conta grátis pausam até a meia-noite (assinantes e o dono continuam). Valor no Painel (Chat com IA).
 //   2. conta grátis: no máximo GRATIS_TOTAL mensagens no chat em toda a vida da conta.
-//   3. Meu Perfil na conta grátis: no máximo PERFIL_GRATIS_DIA geração por dia.
+//   3. Meu Perfil na conta grátis: no máximo PERFIL_GRATIS_DIA gerações por dia (3 desde 28/12/2026: monta com o quiz e atualiza com os 12 títulos).
 import { db, notify } from './_lib.js';
 import { usdChat, usdEvento } from './_saldo_ia.js';
 
-export const TETO = { PADRAO_USD: 1, MIN_USD: 0.1, MAX_USD: 1000, GRATIS_TOTAL: 20, PERFIL_GRATIS_DIA: 1, CACHE_MS: 60e3 };
+export const TETO = { PADRAO_USD: 1, MIN_USD: 0.1, MAX_USD: 1000, GRATIS_TOTAL: 20, PERFIL_GRATIS_DIA: 3, CACHE_MS: 60e3 };
 // Meia-noite de Brasília (UTC-3) do dia de `now`
 export const inicioDiaBR = (now = Date.now()) => { const d = new Date(now - 3 * 3600e3); return Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate()) + 3 * 3600e3; };
 

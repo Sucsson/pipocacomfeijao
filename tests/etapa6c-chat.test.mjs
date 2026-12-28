@@ -119,6 +119,7 @@ r = await call({ messages: [{ role: 'user', content: 'oi' }], conv: 'convsub0000
 ok(r.s === 502 && bal('sub@ex.com') === 6, 'falha da IA: crédito devolvido');
 
 // 6. Conta grátis: segue sem gastar com perguntas e indica 1 filme no fim
+T.credits.push({ email: 'ana@ex.com', balance: 1 }); // só quem comprou indicações antes ainda usa o chat
 AI.push('O que te atrai mais?\nESCLARECER: sim\nFILMES: nenhum');
 r = await call({ messages: [{ role: 'user', content: 'quero uma indicação' }], conv: 'convana00009' }, 'tA');
 ok(r.s === 200 && r.j.clarify && r.j.picks.used === 0 && /MODO CONTA GRÁTIS/.test(sys()), 'conta grátis: pergunta não gasta indicação');
