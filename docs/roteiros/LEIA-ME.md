@@ -9,7 +9,7 @@ Cópia de leitura para o André, só com os textos: Claude Doc "Roteiros dos ví
 | 1 | O Truman de verdade | `video1-truman.txt` |
 | 2 | Por que o Brasil trocou a novela pelo dorama | `video2-dorama.txt` |
 | 3 | Essa frase nunca foi dita | `video3-frase-nunca-dita.txt` |
-| 4 | O medo está no ouvido | `video4-trilha-terror.txt` |
+| 4 | O segredo do Medo | `video4-trilha-terror.txt` |
 | 5 | A mesa do all in | `video5-rocky-all-in.txt` |
 | 6 | O pai que segura a casa | `video6-pai-que-esconde.txt` |
 | 7 | O futuro tem 188 anos | `video7-188-anos.txt` |
