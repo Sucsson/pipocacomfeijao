@@ -579,7 +579,6 @@ function gratDraw(pend) {
     + (fs.length > 1 ? `<p class="mk grsep">Seus outros ingressos</p><div class="groutros">${fs.slice(1).map((x) => tkvTicket(x, 'Meu ingresso')).join('')}</div>` : '') + promoHTML()
     + `<div class="grcab"><h3>9 títulos para descobrir</h3><p>Que tipo de história te chama agora? Toque em uma premissa para entender o que ela significa. Depois, use os filtros para encontrar os filmes: há 1 de cada premissa. Marque 👍 ou 👎 nos que já viu.</p></div>`
     + (doze ? gratFiltroHTML() : GRT.st === 'erro' ? '<p class="mtkm">Os títulos não carregaram agora.</p><button type="button" class="y" data-gre>Tentar de novo</button>' : '<p class="mtkm">Escolhendo os seus 9 títulos…</p>')
-    + '<div class="grperf"><div><b>🎞️ Meu Perfil Cinematográfico</b><p>Seu ingresso e o que você marca aqui formam o retrato do seu gosto.</p></div><button type="button" class="y" data-perfil>Ver meu perfil</button></div>'
     + `<div class="grfecho"><h3>Isto é só uma amostra</h3><p>O acervo completo tem mais de 500 filmes que fogem do óbvio, de mais de 40 países. Lá você combina premissa, emoção e Grau de Feijão, sorteia e conversa com o curador.</p>${LIM}</div></section>`;
   if (doze) { gratBarraEntra(); gratPremissa(false); render(); }
   const ul = quotaEl.querySelector('.grdoze'); if (ul && sx) ul.scrollLeft = sx;
@@ -2541,17 +2540,24 @@ function pfDetOpen() {
   const P = PF && PF.perfil; if (!P) return;
   let d = $('dPfDet'); if (!d) { d = document.createElement('dialog'); d.id = 'dPfDet'; d.className = 'md pfdetd'; document.body.append(d);
     d.addEventListener('click', (e) => { if (e.target === d || e.target.closest('[data-x]')) d.close(); }); }
+  // 28/12/2026 (André): leitura leve e do tamanho do que a pessoa já contou (o servidor manda o nível e corta o texto).
+  const V = P.nivel || { n: 4, de: 4, nome: 'Retrato completo', sinais: 18, pct: 100 };
   const par = String(P.detalhe || '').split(/\n\s*\n/).filter(Boolean);
-  const txt = par.length ? par.map((x) => `<p>${esc(x)}</p>`).join('')
-    : `${P.resumo ? `<p>${esc(P.resumo)}</p>` : ''}<p class="pfdpend">O texto completo da análise fica pronto na próxima atualização do seu perfil.</p>`;
-  const forca = (n) => `<span class="pfdf" aria-label="sinal ${n === 3 ? 'forte' : n === 2 ? 'médio' : 'fraco'}">${'●'.repeat(n)}${'○'.repeat(3 - n)}</span>`;
-  const cats = PF_CATS.map(([c, lb]) => { const it = (P.itens || []).filter((i) => i.cat === c); if (!it.length) return '';
-    return `<h4>${esc(lb)}</h4><ul>${it.map((i) => `<li><b>${esc(i.t)}</b> ${forca(i.forca || 1)}${i.d ? `<span>${esc(i.d)}</span>` : ''}${i.filmes && i.filmes.length ? `<small>🎬 ${i.filmes.map(esc).join(' · ')}</small>` : ''}</li>`).join('')}</ul>`; }).join('');
-  const refs = (P.referencias || []).length ? `<h4>🎞️ Filmes que revelam o seu gosto</h4><ul>${P.referencias.map((r) => `<li><b>${esc(r.t)}</b>${r.por ? `<span>${esc(r.por)}</span>` : ''}</li>`).join('')}</ul>` : '';
+  const txt = par.length ? par.map((x) => { const m = x.match(/^\[([^\]]{2,60})\]\s*/); return (m ? `<h4>${esc(m[1])}</h4>` : '') + `<p>${esc(m ? x.slice(m[0].length) : x)}</p>`; }).join('')
+    : `${P.resumo ? `<p>${esc(P.resumo)}</p>` : ''}<p class="pfdpend">O texto da análise fica pronto na próxima atualização do seu perfil.</p>`;
+  const forca = (n) => `<span class="pfdf" role="img" aria-label="sinal ${n === 3 ? 'forte' : n === 2 ? 'médio' : 'fraco'}">${'●'.repeat(n)}${'○'.repeat(3 - n)}</span>`;
+  const IT = [...(P.itens || [])].sort((a, b) => ((b.s === 'ok') - (a.s === 'ok')) || (b.forca || 1) - (a.forca || 1)).slice(0, V.sinais);
+  const cats = PF_CATS.map(([c, lb]) => { const it = IT.filter((i) => i.cat === c); if (!it.length) return '';
+    return `<h5>${esc(lb)}</h5><ul>${it.map((i) => `<li><b>${esc(i.t)}</b> ${forca(i.forca || 1)}${i.d ? `<span>${esc(i.d)}</span>` : ''}${i.filmes && i.filmes.length ? `<small>🎬 ${i.filmes.map(esc).join(' · ')}</small>` : ''}</li>`).join('')}</ul>`; }).join('');
+  const RF = V.n > 1 ? (P.referencias || []).slice(0, V.n + 2) : [];
+  const refs = RF.length ? `<ul>${RF.map((r) => `<li><b>${esc(r.t)}</b>${r.por ? `<span>${esc(r.por)}</span>` : ''}</li>`).join('')}</ul>` : '';
+  const abre = (t, n, h) => (h ? `<details class="pfdsin"><summary>${t} <em>${n}</em></summary>${h}</details>` : '');
+  const cresce = FULL() ? 'Avalie filmes, escreva resenhas ou converse com o curador: cada novidade faz esta análise crescer.' : 'Marque 👍 ou 👎 nos filmes que já viu ou acrescente uma nuance ao seu perfil: cada novidade faz esta análise crescer.';
   d.innerHTML = '<button type="button" class="mdx" data-x aria-label="Fechar">×</button><p class="pfk">🎬 Análise do curador</p><h3>Análise detalhada do seu perfil</h3>'
+    + `<div class="pfdniv"><div aria-hidden="true">${Array.from({ length: V.de }, (_, k) => `<i><b style="width:${k + 1 < V.n ? 100 : k + 1 === V.n ? Math.max(V.pct, 12) : 0}%"></b></i>`).join('')}</div><p><b>${esc(V.nome)}</b> · etapa ${V.n} de ${V.de}</p></div>`
     + `<div class="pfdtxt">${txt}</div>`
-    + (cats || refs ? `<div class="pfdsin"><p class="pfsk">Os sinais que o curador leu</p>${cats}${refs}</div>` : '')
-    + '<p class="pfdav">💡 Quanto mais você usa a plataforma, avalia os filmes e conversa com o curador, mais assertiva fica esta análise e melhores serão as próximas sugestões.</p>';
+    + abre('Os sinais que o curador leu', IT.length, cats) + abre('Filmes que revelam o seu gosto', RF.length, refs)
+    + `<p class="pfdav">${V.n < V.de ? `<b>${V.n === 1 ? 'Ainda é um começo.' : 'Sua análise está crescendo.'}</b> ${cresce}` : '<b>Este é o seu retrato completo.</b> Ele continua mudando com o que você avalia e conta ao curador.'}</p>`;
   openD(d); track('perfil_detalhe', 1);
 }
 function pfShareOpen() {

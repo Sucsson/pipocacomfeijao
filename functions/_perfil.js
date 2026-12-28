@@ -33,8 +33,38 @@ export const novidade = (a = {}, b = {}) => ['t', 'm', 'f', 'k', 'l', 'r'].reduc
 export const falta = (b) => ({ m: b.m || 0, msgs: PERFIL.MIN_FALAS, av: (b.k || 0) + (b.r || 0) + (b.f || 0), avs: 3 });
 export const temBase = (b) => !!b.t || (b.m || 0) >= PERFIL.MIN_FALAS || (b.k || 0) + (b.r || 0) + (b.f || 0) >= 3; // 11/12: as respostas da trilha já bastam para um primeiro perfil
 
+// 28/12/2026 (André): a análise detalhada tem o tamanho do que a pessoa já contou. Quiz e ingresso são só o ponto de partida (0 ponto);
+// cada mensagem, reação ou avaliação vale 1, resenha e resposta ao perfil (nuance, correção) valem 2, salvar na lista vale meio (até 5).
+// de = pontos em que o nível começa; par/chars = tamanho do texto; sinais = quantos sinais aparecem.
+export const NIVEIS = [
+  { n: 1, nome: 'Primeiras pistas', de: 0, par: 1, chars: 320, sinais: 3 },
+  { n: 2, nome: 'Ganhando forma', de: 5, par: 2, chars: 700, sinais: 6 },
+  { n: 3, nome: 'Traços nítidos', de: 15, par: 3, chars: 1300, sinais: 10 },
+  { n: 4, nome: 'Retrato completo', de: 35, par: 5, chars: 2200, sinais: 18 },
+];
+export const pontos = (b = {}, notas = {}) => Math.floor((b.m || 0) + (b.f || 0) + (b.k || 0) + 2 * (b.r || 0) + Math.min(b.l || 0, 10) / 2
+  + 2 * ((notas.nuances || []).length + Object.values(notas.itens || {}).filter((x) => x.s === 'fix').length + (notas.resumo && notas.resumo.s === 'fix' ? 1 : 0)));
+export const nivelDe = (b, notas) => { const p = pontos(b, notas); return [...NIVEIS].reverse().find((x) => p >= x.de); };
+export const nivelTela = (b, notas) => { const p = pontos(b, notas), v = nivelDe(b, notas), prox = NIVEIS[v.n]; return { n: v.n, de: NIVEIS.length, nome: v.nome, sinais: v.sinais, pct: prox ? Math.round((p - v.de) / (prox.de - v.de) * 100) : 100 }; };
+// Corta o texto no tamanho do nível, sempre no fim de uma frase (perfis gerados antes desta regra também ficam no tamanho certo).
+export function noTamanho(detalhe, v) {
+  const out = []; let sobra = v.chars;
+  for (const p of String(detalhe || '').split(/\n\s*\n/).map((x) => x.trim()).filter(Boolean).slice(0, v.par)) {
+    if (p.length <= sobra) { out.push(p); sobra -= p.length; continue; }
+    const fr = p.match(/[^.!?…]+(?:[.!?…]+["”’)]*\s*|$)/g) || [p]; let t = '';
+    for (const f of fr) { if ((t + f).trim().length > sobra) break; t += f; }
+    if (t.trim()) out.push(t.trim()); else if (!out.length) out.push(cut(p, v.chars));
+    break;
+  }
+  return out.join('\n\n');
+}
+export const pedidoTamanho = (v) => `TAMANHO DA ANÁLISE (siga à risca; quanto menos a pessoa contou, menor o texto): nível ${v.n} de ${NIVEIS.length}, "${v.nome}".
+- "detalhe": ${v.par === 1 ? '1 parágrafo só' : `no máximo ${v.par} parágrafos`}, até ${v.chars} caracteres no total.
+- "itens": no máximo ${v.sinais}.${v.n === 1 ? `
+- Ela ainda contou muito pouco: diga em poucas palavras o que o ponto de partida sugere e pare aí. "resumo" com 1 ou 2 frases. Nada de encher linguiça.` : ''}`;
+
 // Deve gerar agora? auto: ao abrir o perfil; force: botão "Atualizar agora" ou depois de uma resposta da pessoa.
-export function deveGerar(row, base, { force = false, now = Date.now(), notasMudaram = false, maxDia = PERFIL.MAX_DIA } = {}) {
+export function deveGerar(row, base, { force = false, now = Date.now(), notasMudaram = false, maxDia = PERFIL.MAX_DIA, nivel = 0 } = {}) {
   if (!temBase(base)) return { gerar: false, motivo: 'pouco' };
   const hoje = new Date(now - 3 * 3600e3).toISOString().slice(0, 10); // dia de Brasília
   const usados = row && row.gen_day === hoje ? row.gen_n || 0 : 0;
@@ -44,6 +74,7 @@ export function deveGerar(row, base, { force = false, now = Date.now(), notasMud
   const nov = novidade(row.base, base);
   if (force) return nov > 0 || notasMudaram ? { gerar: true } : { gerar: false, motivo: 'igual' };
   const dt = (now - Date.parse(row.updated_at || 0)) / 60000;
+  if (nivel && row.perfil.nivel && nivel > row.perfil.nivel && dt >= PERFIL.INTERVALO_MIN) return { gerar: true }; // subiu de nível: a análise cresce
   return nov >= PERFIL.NOVAS_PARA_ATUALIZAR && dt >= PERFIL.INTERVALO_MIN ? { gerar: true } : { gerar: false, motivo: 'recente' };
 }
 
@@ -56,7 +87,7 @@ Regras:
 - "filmes" e "referencias": use SÓ títulos que aparecem no histórico (mencionados, indicados, avaliados, salvos ou resenhados), escritos como lá. Nunca invente filmes.
 - Respeite o que a pessoa disse sobre o perfil anterior: mantenha o que ela CONFIRMOU; nunca repita (nem com outras palavras) o que ela REJEITOU; aplique as CORREÇÕES e as NUANCES que ela acrescentou.
 - "resumo": 2 ou 3 frases em português do Brasil, em segunda pessoa, tom de hipótese ("Estamos percebendo que você…", "Você parece…"), específicas desta pessoa, sem spoilers.
-- "detalhe": a ANÁLISE DETALHADA DO CURADOR, para quem quer entender a fundo como o sistema lê o gosto dela. 4 a 6 parágrafos curtos, separados por uma linha em branco, em português do Brasil, segunda pessoa, tom de hipótese. Conecte os sinais entre si (premissas que a fisgam, experiências emocionais, narrativa e estética, o que evita, Grau de Feijão/tolerância ao estranho) e mostre de onde vem cada leitura (o que ela disse, avaliou, salvou ou resenhou, citando os filmes do histórico). Aponte também tensões e nuances (ex.: gosta do absurdo, mas não da sátira rasa) e o que ainda está incerto por falta de evidência. Sem spoilers, sem listas, sem títulos. Até 2200 caracteres.
+- "detalhe": a ANÁLISE DETALHADA DO CURADOR, para quem quer entender a fundo como o sistema lê o gosto dela. O tamanho vem no fim do histórico, em TAMANHO DA ANÁLISE, e é obrigatório. Parágrafos de 2 a 4 frases curtas, separados por uma linha em branco, em português do Brasil, segunda pessoa, tom de hipótese. Uma ideia por parágrafo, em linguagem simples, sem repetir o "resumo". Quando houver 2 ou mais parágrafos, comece cada um com um título de 2 a 5 palavras entre colchetes, específico desta pessoa (ex.: "[O estranho dentro de casa] Você parece…"). Conecte os sinais entre si (premissas que a fisgam, experiências emocionais, narrativa e estética, o que evita, Grau de Feijão/tolerância ao estranho) e mostre de onde vem cada leitura (o que ela disse, avaliou, salvou ou resenhou, citando os filmes do histórico). Aponte também tensões e nuances (ex.: gosta do absurdo, mas não da sátira rasa) e o que ainda está incerto por falta de evidência. Com pouco histórico, escolha só o mais importante. Sem spoilers, sem listas.
 - Cada "d": uma frase curta com a evidência (ex.: "Você contou que o que te pegou em Borgman foi o intruso que ninguém questiona.").
 Responda SÓ com JSON válido, sem texto antes ou depois, neste formato:
 {"resumo":"…","detalhe":"…","itens":[{"cat":"emocao","t":"rótulo curto (até 5 palavras)","d":"…","tipo":"busca","filmes":["…"],"forca":2}],"referencias":[{"t":"título","por":"meia frase: o que esse filme mostra do seu gosto"}]}
@@ -115,12 +146,12 @@ export function limpar(raw, ev, notas = {}) {
 }
 
 // Junta o perfil com as respostas da pessoa para mostrar na tela (sem gastar IA).
-export function paraTela(perfil, notas = {}) {
+export function paraTela(perfil, notas = {}, base = null) {
   if (!perfil) return null;
   const N = notas.itens || {};
   const itens = (perfil.itens || []).filter((i) => !(N[i.id] && N[i.id].s === 'no')).map((i) => ({ ...i, ...(N[i.id] ? { s: N[i.id].s, ...(N[i.id].txt ? { txt: N[i.id].txt } : {}) } : {}) }));
   const rejeitados = Object.entries(N).filter(([, n]) => n.s === 'no').map(([id, n]) => ({ id, t: n.t }));
-  return { resumo: perfil.resumo, detalhe: perfil.detalhe || '', itens, referencias: perfil.referencias || [], rejeitados, nuances: notas.nuances || [], resumoNota: notas.resumo && notas.resumo.de === perfil.resumo ? { s: notas.resumo.s, txt: notas.resumo.txt || '' } : null };
+  return { resumo: perfil.resumo, detalhe: base ? noTamanho(perfil.detalhe, nivelDe(base, notas)) : perfil.detalhe || '', ...(base ? { nivel: nivelTela(base, notas) } : {}), itens, referencias: perfil.referencias || [], rejeitados, nuances: notas.nuances || [], resumoNota: notas.resumo && notas.resumo.de === perfil.resumo ? { s: notas.resumo.s, txt: notas.resumo.txt || '' } : null };
 }
 
 // Resposta da pessoa a um item: ok (confirmar), fix (corrigir, com texto), no (rejeitar), '' (desfazer).
