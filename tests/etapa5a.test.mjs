@@ -54,11 +54,7 @@ const bad = Object.values(ONDE).flatMap((o) => o.br).filter((x) => !PLATAFORMAS.
 ok(!bad.length, 'nomes de plataforma e tipos padronizados' + (bad.length ? ': ' + JSON.stringify(bad.slice(0, 3)) : ''));
 
 // ---------- API pública ----------
-const onde = await import(F + '/api/onde.js');
-const withLink = Object.keys(ONDE).find((t) => ONDE[t].br.some((x) => x.u));
-const rj = await (await onde.onRequestGet({ request: new Request('https://site.test/api/onde?t=' + encodeURIComponent(withLink)) })).text();
-ok(!/http|assinatura|aluguel|"at"|"ex"|nota|src/.test(rj) && Object.keys(JSON.parse(rj)).every((k) => k === 'p' || k === 'fora'), '/api/onde: só os nomes, e outros países só com país e plataforma (sem link, tipo, data ou nota)');
-ok(JSON.stringify(await (await onde.onRequestGet({ request: new Request('https://site.test/api/onde?t=nada') })).json()) === '{"p":[]}', '/api/onde: título desconhecido não quebra');
+ok(!fs.existsSync(F + '/api/onde.js'), 'a rota pública /api/onde não existe mais (28/12/2026)');
 
 // ---------- Painel ----------
 const adm = await import(F + '/api/admin/vod.js');
@@ -84,16 +80,14 @@ ok(/não é indisponibilidade comprovada/.test(admin) && /ANCINE/.test(admin), '
 const app = fs.readFileSync(P + '/app.js', 'utf8'), html = fs.readFileSync(P + '/index.html', 'utf8');
 ok(!/google\.com\/search/.test(app) && !/data-onde="[^"]*"[^>]*target=/.test(app) && !/data-onde="\$\{[^}]*\}"[^>]*target=/.test(app), 'botões "Onde assistir" não levam a links externos');
 ok(!/oGoogle/.test(html + app) && !/primevideo\.com|netflix\.com\/search/.test(app), 'sem busca no Google nem links das plataformas');
-ok(/não quer dizer que ele esteja indisponível/.test(fs.readFileSync(F + '/_fdc.js', 'utf8')), 'chat sabe que sem confirmação não é indisponível e não dá links');
+ok(/não informa em que plataforma ele está/.test(fs.readFileSync(F + '/_fdc.js', 'utf8')) && /Nunca cite plataforma, link ou preço/.test(fs.readFileSync(F + '/_fdc.js', 'utf8')), 'chat não informa plataforma, link ou preço');
 
 // ---------- filtro "Onde assistir" ----------
 globalThis.fetch = ((f) => async (url, init = {}) => { const u = new URL(url); if (u.pathname === '/rest/v1/subscriptions') return J([{ email: 'sub@ex.com', until: new Date(Date.now() + 9 * 864e5).toISOString() }]); return f(url, init); })(globalThis.fetch);
 const catRes = await (await (await import(F + '/api/catalog.js')).onRequestGet({ request: new Request('https://s.test/api/catalog', { headers: { authorization: 'Bearer tSub' } }), env })).json();
-const confT = Object.keys(ONDE).filter((t) => vodStatus(t).st === 'confirmado');
-ok(catRes.every((r) => Array.isArray(r[21])) && catRes.filter((r) => r[21].length).length === confT.length, 'catálogo do assinante traz as plataformas confirmadas (campo 21), só as em dia');
-ok(!JSON.stringify(catRes.map((r) => r[21])).includes('http'), 'campo 21 só com nomes, sem links');
+ok(catRes.every((r) => Array.isArray(r[21]) && !r[21].length), 'catálogo não manda mais plataformas (campo 21 vazio)');
 const page2 = html.replace(/<script type="module"[^>]*><\/script>/, '');
-ok(/<div class="fkey"[\s\S]*?<\/div>\s*<select id="onde"/.test(page2) && /<div class="fmore" id="fmore"[^>]*>\s*<div class="mcont" id="mcont">[\s\S]*?<select id="cont"/.test(page2), 'filtro "Onde assistir" fica nos filtros principais; continentes dentro de "Filtros avançados"');
+ok(!/id="onde"/.test(page2) && /<div class="fmore" id="fmore"[^>]*>\s*<div class="mcont" id="mcont">[\s\S]*?<select id="cont"/.test(page2), 'sem filtro "Onde assistir"; continentes dentro de "Filtros avançados"');
 
 const page = html.replace(/<script type="module"[^>]*><\/script>/, '');
 const appJs = app.replace(/^const SB_LIB = .*$/m, 'const SB_LIB = async () => () => window.__sb;');
@@ -118,27 +112,8 @@ w.scrollTo = () => {}; w.HTMLElement.prototype.scrollIntoView = () => {};
 w.eval(appJs);
 await new Promise((r) => setTimeout(r, 500));
 const d = w.document;
-const btns = [...d.querySelectorAll('#list [data-onde]')];
-ok(btns.length > 0 && btns.every((a) => !a.target && !/^https?:/.test(a.getAttribute('href') || '')), 'cards do catálogo: "Onde assistir" abre o quadro do site, sem link externo');
-const mal = btns.find((a) => /Malkovich/.test(a.dataset.onde));
-mal.click(); await new Promise((r) => setTimeout(r, 30));
-const body = d.getElementById('oBody');
-ok(d.getElementById('dOnde').open && body.querySelector('.osv svg.ock') && /Claro tv\+/.test(body.textContent) && !/✅/.test(body.textContent), 'quadro mostra a plataforma com o selo de confirmação do site');
-ok(!body.querySelector('a') && !/Aluguel|Assinatura|Incluído|R\$|Abrir/.test(body.textContent) && !d.querySelector('#dOnde a'), 'quadro sem links, preço ou tipo de acesso');
-const other = btns.find((a) => !/Malkovich/.test(a.dataset.onde));
-other.click(); await new Promise((r) => setTimeout(r, 30));
-ok(/Ainda não encontramos este filme em plataformas oficiais/.test(body.textContent) && !body.querySelector('svg.ock'), 'sem confirmação: frase de plataformas oficiais (11/12/2026)');
-
-const selW = d.getElementById('onde');
-ok(selW.options[0].textContent.includes('Onde assistir') && [...selW.options].some((o) => o.value === 'Claro tv+'), 'filtro lista as plataformas confirmadas');
-ok(![...selW.options].some((o) => /sem confirma|indispon/i.test(o.textContent)), 'filtro não tem opção "sem confirmação" (não é indisponibilidade)');
-selW.value = 'Claro tv+'; selW.dispatchEvent(new w.Event('change')); await new Promise((r) => setTimeout(r, 30));
-const vis = [...d.querySelectorAll('#list .acts')].map((a) => a.dataset.t);
-const want = catRows40.filter((r) => r[21].includes('Claro tv+')).map((r) => r[0]);
-ok(vis.length === want.length && want.every((t) => vis.includes(t)), `filtrar por Claro tv+ mostra só os filmes confirmados lá (${want.length})`);
-ok(!d.getElementById('clr').hidden, 'filtro conta para "Limpar filtros"');
-d.getElementById('clr').click(); await new Promise((r) => setTimeout(r, 30));
-ok(selW.value === '' && d.querySelectorAll('#list .acts').length === 40, 'limpar filtros volta a mostrar todos');
+ok(d.querySelectorAll('#list .acts').length === 40, 'catálogo desenha os cards');
+ok(!d.querySelector('[data-onde]') && !d.getElementById('dOnde') && !d.getElementById('onde') && !/onde assistir/i.test(d.body.textContent), 'nada de "onde assistir" na página do assinante');
 
 console.log(`\n${pass} ok, ${fail} falharam`);
 process.exit(fail ? 1 : 0);

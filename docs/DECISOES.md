@@ -29,7 +29,7 @@ Registro do que **vale hoje**. Criado em 20/12/2026 a partir do PLANO.md, dos do
 - **APROVADO** (16/12) A Maratona vira **"Suas 3 primeiras descobertas"**, iniciação opcional do assinante (quiz → curador → filtros). Já no ar para o assinante. **Falta** tirá-la da conta grátis.
 - **APROVADO** Sem vitrine pública do catálogo. O total do acervo fica escondido (o texto de venda usa "mais de 500 filmes" e "mais de 40 países").
 - **APROVADO** Comunidade só com **resenhas e HYPAR** (sem fórum, sem comentários). Aviso fixo de spoiler.
-- **APROVADO** "Onde assistir": só o nome da plataforma com ✅, sem link, preço ou tipo de acesso. Fora do Brasil aparece "Disponível em outros países" com a plataforma e o país. Sem recomendar VPN.
+- **APROVADO** (28/12) **O site não informa onde assistir**: sem plataforma, botão, link ou filtro, para não gerar objeção no assinante (os catálogos mudam e não dá para garantir). A pessoa busca por conta própria. Nenhum texto promete disponibilidade. Vale também para os cards dentro dos vídeos.
 - **APROVADO** Sem classificação indicativa. Só uma faixa de aviso nos filmes claramente pesados.
 - **APROVADO** Chat **"Consulte o PCF"**: 1 crédito por mensagem e respostas curtas. Modo "só conversar" a 1 crédito por mensagem.
 - **APROVADO** Meu Perfil Cinematográfico só para assinantes. Card compartilhado igual ao do site, no tema da pessoa. Sem marca d'água com o nome do usuário.
@@ -45,9 +45,8 @@ Registro do que **vale hoje**. Criado em 20/12/2026 a partir do PLANO.md, dos do
 
 ## 4. Acervo e curadoria
 - **APROVADO** Critérios, nesta ordem: (1) foge do óbvio; (2) disponível no Brasil ou fácil de achar fora. Plataformas de nicho valem tanto quanto as grandes.
-- **APROVADO** Divisão do trabalho: títulos novos e "onde assistir" com ChatGPT, Gemini e Grok, mais a planilha da amiga (que vale como confirmado). O Claude completa fichas, bastidores e o registro no site. O André desempata os casos divergentes. O que só uma IA achou conta como confirmado.
+- **APROVADO** Divisão do trabalho: títulos novos com ChatGPT, Gemini e Grok. O Claude completa fichas, bastidores e o registro no site. O que já foi pesquisado de "onde assistir" fica guardado só no Painel, sem obrigação de atualizar (28/12).
 - **APROVADO** Grau de Feijão: a IA propõe e o André revisa no Painel antes de aparecer.
-- **APROVADO** Meta de lançamento: pelo menos 80% do acervo com "onde assistir".
 
 ## 5. Instagram
 - **APROVADO** (17/12) Estratégia em 3 frentes:
@@ -127,4 +126,5 @@ Registro do que **vale hoje**. Criado em 20/12/2026 a partir do PLANO.md, dos do
 | Página pública antiga "Filmes Fora da Caixa" com o catálogo | Aviso de mudança com botão para o site (mesmo link, título "Pipoca com Feijão") | 20/12 |
 | Agentes 02 a 08 "só se demonstrarem ganho real sobre a conversa principal" | Os oito serão implementados; o teste de ganho define o formato, não a existência | 21/12 → 22/12 |
 | Estrear quando o vídeo 4 fechar / ter 2 semanas prontas | Estrear com ≥ 15 vídeos prontos | 17/12 → 20/12 |
+| "Onde assistir" com o nome das plataformas conferidas e meta de 80% de cobertura no lançamento | O site não informa onde assistir | 28/12 |
 | Conferência agendada de "onde assistir" pelo Claude | Pausada; as outras IAs fazem e o Claude registra | 08/12 |

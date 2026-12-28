@@ -95,12 +95,7 @@ export function montarAvisos(d) {
   }
   if (d.recusadas > 0) add('recusada', 'acao', '💳', `${pl(d.recusadas, 'cobrança recusada', 'cobranças recusadas')} no cartão (7 dias)`, 'O Mercado Pago tenta de novo sozinho; se continuar, vale avisar a pessoa para trocar o cartão.', '#assinaturas', d.recusadas);
   // ---------- atenção ----------
-  if (d.vod) {
-    const { divergente = 0, vencido = 0 } = d.vod.counts || {};
-    if (divergente) add('vod:div', 'acao', '⚠️', `${pl(divergente, 'filme', 'filmes')} com "onde assistir" divergente`, 'Fontes diferentes dizem coisas diferentes: confira e corrija.', '#vod', divergente);
-    if (vencido) add('vod:venc', 'atencao', '🎞️', `${pl(vencido, 'filme', 'filmes')} com "onde assistir" vencido`, 'A conferência passou de 30 dias e o filme saiu do filtro. Mande a lista para a nova conferência.', '#vod', vencido);
-    if (d.vod.coverage < AVISOS.COBERTURA_META) add('vod:meta', 'atencao', '🎯', `Cobertura de "onde assistir": ${String(d.vod.coverage).replace('.', ',')}%`, `A meta para o lançamento é ${AVISOS.COBERTURA_META}% do catálogo com plataforma confirmada.`, '#vod');
-  }
+  // 28/12/2026 (André): o site não mostra mais onde assistir; a conferência deixou de ser obrigação, então não há mais avisos de vencido, divergente nem meta.
   if (d.bloqueios > 0) add('bloqueio', 'atencao', '🚫', `${pl(d.bloqueios, 'pessoa teve', 'pessoas tiveram')} o chat pausado por abuso (7 dias)`, 'O chat volta sozinho em 24 h. Veja se é caso de suspender a conta.', '#chat', d.bloqueios);
   if (d.vencendo > 0) add('venc', 'atencao', '⏳', `${pl(d.vencendo, 'acesso vence', 'acessos vencem')} em até 5 dias`, 'Cortesias e assinaturas sem renovação confirmada. Veja se precisa estender alguma cortesia.', '#assinaturas', d.vencendo);
   if (d.prefixoChars) {

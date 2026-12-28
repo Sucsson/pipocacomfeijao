@@ -172,7 +172,7 @@ ok(AV.SQLS.some(([k, f]) => k === 'etapa8' && f === 'supabase/etapa8.sql'), 'eta
 
 // ---------- site: eventos no app ----------
 const app = fs.readFileSync(P + '/app.js', 'utf8');
-for (const k of ['limite', 'paywall', 'bastidores', 'onde', 'busca', 'filtro', 'sorteado', 'avaliar', 'salvar']) ok(new RegExp(`track\\('${k}'`).test(app), `site registra "${k}"`);
+for (const k of ['limite', 'paywall', 'bastidores', 'busca', 'filtro', 'sorteado', 'avaliar', 'salvar']) ok(new RegExp(`track\\('${k}'`).test(app), `site registra "${k}"`);
 ok(/body\.sid = MSID; body\.src = MSRC; body\.a = MATTR/.test(app), 'assinatura leva o id do navegador e a origem (checkout e origem da conta)');
 ok(/utm_medium/.test(app) && /utm_campaign/.test(app) && /utm_content/.test(app) && /utm_term/.test(app), 'site lê os 5 parâmetros UTM');
 const html = fs.readFileSync(P + '/index.html', 'utf8');
