@@ -172,7 +172,7 @@ ok(/canSeeCatalog\(user, env\)\)\) return json\(\{ error: 'assinante'/.test(gi),
 const adm = fs.readFileSync(ROOT + '/public/admin.html', 'utf8');
 ok(/id="recuperacao"/.test(adm) && /drawPromo\(\)/.test(adm), 'Painel: seção 🎁 Recuperação');
 
-// 10. Tela (jsdom): o presente já concedido aparece acima dos 12 títulos, sorteia e mostra o filme
+// 10. Tela (jsdom): o presente já concedido aparece acima dos 9 títulos, sorteia e mostra o filme
 {
   const { JSDOM } = await import('jsdom');
   const html = fs.readFileSync(ROOT + '/public/index.html', 'utf8').replace(/<script type="module"[^>]*><\/script>/, '');
@@ -202,7 +202,7 @@ ok(/id="recuperacao"/.test(adm) && /drawPromo\(\)/.test(adm), 'Painel: seção �
   const ate = new Date(Date.now() + 5 * DIA).toISOString();
   let { w, d, posts } = await abre({ promo: { ate } });
   let q = d.getElementById('quota'), pb = q.querySelector('.mpromo');
-  ok(pb && q.querySelector('.grcab') && pb.compareDocumentPosition(q.querySelector('.grcab')) & w.Node.DOCUMENT_POSITION_FOLLOWING, 'conta grátis com crédito: o presente já concedido aparece acima dos 12 títulos');
+  ok(pb && q.querySelector('.grcab') && pb.compareDocumentPosition(q.querySelector('.grcab')) & w.Node.DOCUMENT_POSITION_FOLLOWING, 'conta grátis com crédito: o presente já concedido aparece acima dos 9 títulos');
   ok(/Você ganhou 1 crédito para sortear um filme que combina com você!/.test(pb.textContent) && /a partir dos três filmes da sua Maratona/.test(pb.textContent) && /Válido até \d\d\/\d\d/.test(pb.textContent), 'texto do presente com a validade');
   ok(!q.querySelector('table'), 'sem tabela de planos no site');
   pb.querySelector('[data-promo]').click(); await sleep(300);

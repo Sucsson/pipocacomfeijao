@@ -44,7 +44,7 @@ const css = html.slice(0, html.indexOf('</style>'));
 }
 // 2. Conta grátis logada: só a Maratona (sem Como funciona, exemplo, Comunidade e planos); filtros só no 3º ingresso
 ok(/body\.guest:not\(\.visitor\):not\(\.salespage\) \.vsec\.como:not\(:target\)/.test(css) && /body\.guest:not\(\.visitor\):not\(\.salespage\) \.vsec\.hdemo/.test(css) && /body\.guest:not\(\.visitor\):not\(\.salespage\) #comu/.test(css) && /body\.guest:not\(\.visitor\):not\(\.salespage\) \.vsec\.assin/.test(css), 'conta grátis logada: sem Como funciona (só pelo menu), exemplo, Comunidade e planos na página');
-ok(/body\.guest:not\(\.mfilt\):not\(\.gfilt\) \.bar\{display:none!important\}/.test(css) && /body\.guest\.mfilt \.bar\{display:flex!important/.test(css), 'conta grátis: a barra de filtros aparece com os 12 títulos (28/12/2026)');
+ok(/body\.guest:not\(\.mfilt\):not\(\.gfilt\) \.bar\{display:none!important\}/.test(css) && /body\.guest\.mfilt \.bar\{display:flex!important/.test(css), 'conta grátis: a barra de filtros aparece com os 9 títulos (28/12/2026)');
 
 // 3. Conta grátis (28/12/2026): o chat fica fechado e leva à assinatura
 for (const pend of [2, 0]) {
@@ -58,11 +58,11 @@ for (const pend of [2, 0]) {
 {
   const i = app.indexOf('const TQ = ['), tq = app.slice(i, app.indexOf('];', i));
   ok(!/HYPAR|créditos|Comunidade e resenhas|Converse com nosso assistente/.test(tq), 'avisos da trilha sem comunidade, HYPAR, créditos nem chat do assinante');
-  ok(/12 títulos abertos para você explorar/.test(tq) && /O seu gosto vira um retrato/.test(tq) && !/2º ingresso|3º ingresso/.test(tq) && !/k: 'Onde assistir'/.test(tq) && !/3 indicações agora/.test(tq), 'avisos falam dos 12 títulos e do perfil e nada de onde assistir');
+  ok(/9 títulos abertos para você explorar/.test(tq) && /O seu gosto vira um retrato/.test(tq) && !/2º ingresso|3º ingresso/.test(tq) && !/k: 'Onde assistir'/.test(tq) && !/3 indicações agora/.test(tq), 'avisos falam dos 9 títulos e do perfil e nada de onde assistir');
   ok(!/\$\{TR\.i \+ 1\}\/7 · /.test(app), 'aviso da trilha sem a numeração "3/7" (confundia com a contagem das perguntas)');
 }
 // 7. Textos da página e das janelas
-ok(/Resgate seu ingresso e abra 12 títulos/.test(html) && !/Receba 3 indicações feitas para você/.test(html) && /resgate seu ingresso e conheça 12 títulos/.test(html), 'Como funciona e descrição falam em ingressos');
+ok(/Resgate seu ingresso e abra 9 títulos/.test(html) && !/Receba 3 indicações feitas para você/.test(html) && /resgate seu ingresso e conheça 9 títulos/.test(html), 'Como funciona e descrição falam em ingressos');
 ok(/você tem acesso ao acervo completo, a um curador que conhece o seu gosto/.test(html) && !/receber 3 indicações personalizadas de uma vez|recebe 3 indicações personalizadas de uma vez/.test(html), 'assinatura e perguntas frequentes atualizadas');
 ok(/pcf:nomeDepois:' \+ String\(ME\.email\)/.test(app), '"Escolher depois" do nome vale por conta (outra conta no mesmo aparelho é perguntada)');
 // 8. Filtros: card borrado com a mesma faixa de premissas do revelado

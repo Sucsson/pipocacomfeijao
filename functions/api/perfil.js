@@ -2,7 +2,7 @@ import { json, getUser, db, canSeeCatalog, isAdmin } from '../_lib.js';
 import { TETO, tetoDoDia } from '../_teto_ia.js';
 import { PERFIL, INSTR, evidencia, limpar, paraTela, anotar, nuance, notaResumo, baseOf, temBase, deveGerar, falta } from '../_perfil.js';
 // Etapa 6D: Meu Perfil Cinematográfico (área privada; nunca gasta créditos).
-// 28/12/2026 (André): aberto de novo na conta grátis, com o que ela tem: o quiz, o ingresso e os 12 títulos (e as marcas 👍 👎).
+// 28/12/2026 (André): aberto de novo na conta grátis, com o que ela tem: o quiz, o ingresso e os 9 títulos (e as marcas 👍 👎).
 // GET  (?force=1): devolve o perfil; gera/atualiza com a IA quando há histórico novo (processamento interno, sem cobrança).
 // POST { action: 'item', id, s: 'ok'|'fix'|'no'|'', txt } ou { action: 'nuance', txt }: respostas da pessoa ao perfil.
 // DELETE: apaga o perfil e as respostas (direito do titular, LGPD).

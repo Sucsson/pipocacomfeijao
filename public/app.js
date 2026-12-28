@@ -489,9 +489,9 @@ function render() {
   list.innerHTML = rows.length ? html : tab === 'lista' && !SV.size ? '<p class="empty">Sua lista está vazia. Toque em Salvar num filme para guardá-lo aqui.</p>' : tab === 'aval' && !nv ? '<p class="empty">Você ainda não avaliou nenhum filme.</p>' : tab === 'desc' && !DESC.size ? '<p class="empty">Suas descobertas aparecem aqui: os filmes que o curador te indicar, os do sorteio e o do seu ingresso da trilha.</p>' : '<p class="empty">Nenhum título com esses filtros. <button type="button" class="clr2" data-clear>Limpar filtros</button>' + (q.value.trim() ? ` <button type="button" class="sgb2" data-sugerir="${esc(q.value.trim())}">Não está no acervo? Sugira</button>` : '') + '</p>';
 }
 
-// ---------- 28/12/2026 (André): conta grátis = 1 ingresso + 12 títulos (docs/porta-de-entrada.md) ----------
+// ---------- 28/12/2026 (André): conta grátis = 1 ingresso + 9 títulos (docs/porta-de-entrada.md) ----------
 // O ingresso vem com 👍/👎: no 👎 (já viu ou não combina), a pessoa pode pedir uma nova descoberta (o servidor limita as rodadas).
-// Os 12 títulos são escolhidos e gravados pelo servidor (/api/degusta), no card original, com tudo funcionando.
+// Os 9 títulos são escolhidos e gravados pelo servidor (/api/degusta), no card original, com tudo funcionando.
 var GRT = { k: '', films: null, trocas: 1, st: '', n: 0 };
 const GRT_K = () => 'pcf:doze:' + (SESSION && SESSION.user ? SESSION.user.id : '');
 function gratLoad() {
@@ -503,9 +503,9 @@ function gratLoad() {
   api('/api/degusta').then(async (r) => { if (!r.ok) throw r.status; const j = await r.json(); if (GRT.k !== k) return; GRT.films = j.films; GRT.filtros = j.filtros; GRT.trocas = j.trocas; GRT.st = 'ok'; LS.set(k, { films: j.films, filtros: j.filtros, trocas: j.trocas }); if (!FULL()) showQuota(); })
     .catch(() => { if (GRT.k !== k) return; if (GRT.n++ < 2) { setTimeout(() => { if (GRT.k === k) { GRT.st = ''; gratLoad(); } }, 900 * GRT.n); return; } GRT.st = 'erro'; if (!FULL()) showQuota(); });
 }
-// 28/12/2026 (André): os 12 títulos só aparecem filtrando, com TODOS os filtros do site: as 9 premissas em botões (dá para
-// marcar várias) e a barra ORIGINAL do acervo (#bar: busca, Emoção, Grau de Feijão e avançados), que entra na página da conta
-// grátis e vale sobre os 12. O que já foi descoberto fica anotado neste aparelho.
+// 28/12/2026 (André): os 9 títulos só aparecem filtrando, com TODOS os filtros do site: as 9 premissas em botões (cada
+// uma explica o seu sentido e mostra o seu filme) e a barra ORIGINAL do acervo (#bar: busca, Emoção, Grau de Feijão e avançados), que entra na página da conta
+// grátis e vale sobre os 9. O que já foi descoberto fica anotado neste aparelho.
 const GRS_K = () => GRT_K() + ':sel', GRV_K = () => GRT_K() + ':abertos';
 var GR_CASA = null, GR_OPC = '';
 const gratOn = () => !FULL() && !!SESSION && !!(GRT.films && $('grres'));
@@ -525,32 +525,50 @@ function gratStubs() {
   const F = GRT.filtros || { g: [], p: [], a: [] }, L = (o) => Object.assign(Array(27).fill(''), { 5: 'Não identificado', 8: 'Indefinido', 9: null, 11: 90 }, o);
   return [...F.g.map((g) => L({ 8: g })), ...F.p.map((c) => L({ 5: c })), ...F.a.map((y) => L({ 4: y }))];
 }
+// 28/12/2026 (André): ao tocar na premissa, abre a explicação dela e, junto, o filme. Uma por vez.
+const PREMTX = {
+  E: ['E se uma única coisa estivesse fora do lugar?', 'O filme muda uma regra do mundo e leva essa mudança a sério até o fim. Todo o resto continua parecido com a nossa vida, e é por isso que mexe tanto: dá para se imaginar ali dentro.', 'começa conversas com “tá, mas imagina se…”'],
+  T: ['E se o tempo resolvesse não andar em linha reta?', 'Dias que se repetem, visitas ao passado, histórias contadas de trás para a frente. Aqui, a ordem dos acontecimentos faz parte do enigma, e cada peça muda o que você achava que tinha entendido.', 'gosta de montar o quebra-cabeça enquanto assiste'],
+  R: ['Como saber se você já acordou?', 'Sonhos, simulações, memórias e outras versões da mesma vida. São histórias em que o chão some aos poucos, e nem o personagem nem você têm certeza de qual realidade é a verdadeira.', 'termina um filme e fica olhando para o teto'],
+  A: ['Até onde vai o que a gente chama de amor?', 'Afetos que nascem onde ninguém procuraria: com quem não deveria, do jeito que ninguém ensinou, às vezes com o que nem é humano. O encontro é estranho, mas o sentimento você reconhece.', 'já não se surpreende com as histórias de amor de sempre'],
+  I: ['Quem é você quando ninguém está olhando?', 'Gente que troca de corpo, de rosto, de nome ou de vida, e gente que descobre um desconhecido no espelho. O mistério destes filmes tem a ver com quem a pessoa é, ou finge ser.', 'desconfia de todo personagem simpático demais'],
+  X: ['O que você faria se o absurdo batesse à porta?', 'Num dia comum, acontece algo que não poderia acontecer, e ninguém tem uma boa explicação. O filme não perde tempo se justificando: ele quer ver o que as pessoas fazem com aquilo.', 'aceita a regra maluca e só quer ver onde vai dar'],
+  S: ['Quanto falta para uma pessoa comum passar do limite?', 'Regras cruéis, jogos, seitas e grupos fechados. Coloca-se gente comum sob pressão e observa-se. Aos poucos, a pergunta sai da tela e vira outra: e eu, o que faria no lugar dela?', 'sai do filme querendo discutir com alguém'],
+  D: ['E se tudo mudasse por causa de um acaso?', 'Um engano, um encontro, uma decisão pequena, e a vida toma um rumo que ninguém escreveria num plano. Nada precisa ser mágico: basta a sucessão de coisas improváveis que a vida apronta.', 'adora quando a história vai parar onde ninguém esperava'],
+  M: ['Que lugar existiria se ninguém dissesse “isso não dá”?', 'Mundos inventados do zero, com criaturas, leis e paisagens próprias. Você entra sem mapa, aprende as regras junto com o personagem e, quando percebe, já não quer voltar.', 'sente falta da época em que tudo parecia possível'],
+};
 function gratFiltra(p) {
-  const sel = gratSel(); LS.set(GRS_K(), sel.includes(p) ? sel.filter((x) => x !== p) : [p, ...sel]); KEEP.clear();
-  if (!sel.includes(p)) track('filtro', 0, 'prem=' + p); render();
-  const ul = quotaEl.querySelector('.grdoze'); if (ul) ul.scrollLeft = 0; // o filme recém-descoberto vem primeiro
+  const abre = !gratSel().includes(p); LS.set(GRS_K(), abre ? [p] : []); KEEP.clear(); GRT.novo = abre ? p : '';
+  if (abre) track('filtro', 0, 'prem=' + p); render(); GRT.novo = '';
+  const x = abre && quotaEl.querySelector('.grpx'); if (!x) return;
+  const topo = x.getBoundingClientRect().top; if (topo > innerHeight * 0.55 || topo < 0) try { x.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }); } catch (e) {}
 }
+const gratPremHTML = (p, d) => { const [perg, tx, se] = PREMTX[p];
+  return `<article class="grpx${GRT.novo === p ? ' novo' : ''}" style="--c1:${PREM[p][0]}"><div class="grpt"><svg class="grpi" viewBox="0 0 64 64" aria-hidden="true" style="--c:var(--c1)">${ICON[p]}</svg><button type="button" class="grpf" data-gp="${p}" aria-label="Fechar">×</button>`
+    + `<p class="grpk">A premissa</p><h4>${esc(PREM[p][1])}</h4><p class="grpq">${esc(perg)}</p><p class="grpd">${esc(tx)}</p><p class="grps"><b>É para você que</b> ${esc(se)}.</p></div>`
+    + (d ? `<div class="grpfm"><p class="grpk2">O filme que escolhemos para você</p><ul class="qcards grdoze poucos">${item(d, true)}</ul></div>` : '<div class="grpfm"><p class="grvazio">O filme desta premissa não passa pelos outros filtros que você marcou.</p></div>') + '</article>'; };
 // Só o resultado, o contador e os botões: a busca não perde o cursor enquanto a pessoa digita.
 function gratRes() {
-  const F = GRT.films, sel = gratSel(), t0 = norm(q.value.trim()), t = t0.length > 1 ? t0 : '', ativo = !!(sel.length || t || FILT.some((x) => x.value));
-  const L = !ativo ? [] : F.filter((d) => (!sel.length || sel.includes(gratPrem(d))) && ok(d, t)).sort((a, b) => noFim(a) - noFim(b) || sel.indexOf(gratPrem(a)) - sel.indexOf(gratPrem(b)));
+  const F = GRT.films, sel = gratSel().slice(0, 1), t0 = norm(q.value.trim()), t = t0.length > 1 ? t0 : '', filt = !!(t || FILT.some((x) => x.value)), ativo = !!sel.length || filt;
+  const L = !ativo ? [] : F.filter((d) => (!sel.length || sel[0] === gratPrem(d)) && ok(d, t)).sort((a, b) => noFim(a) - noFim(b));
   const v = new Set(LS.get(GRV_K(), []) || []), novos = L.filter((d) => !v.has(d[0]));
   if (novos.length) { novos.forEach((d) => { v.add(d[0]); descAdd(d[0], 'premissa'); }); LS.set(GRV_K(), [...v]); track('degusta', 1); }
   const ab = gratAbertos(), n = ab.length;
   $('grprog').innerHTML = `<i><b style="width:${Math.round(n / F.length * 100)}%"></b></i><span>${n} de ${F.length} descobertos</span>`;
-  quotaEl.querySelectorAll('[data-gp]').forEach((b) => { const fs = F.filter((d) => gratPrem(d) === b.dataset.gp), tudo = fs.every((d) => ab.includes(d));
-    b.setAttribute('aria-pressed', String(sel.includes(b.dataset.gp))); b.classList.toggle('ab', tudo); b.querySelector('small').textContent = (tudo ? '✓ ' : '') + (fs.length === 1 ? '1 filme' : fs.length + ' filmes'); });
-  $('grres').innerHTML = L.length ? `<p class="grsel">${L.length === 1 ? 'Este é o filme' : `Estes são os ${L.length} filmes`} da sua escolha</p><ul class="qcards grdoze${L.length < 3 ? ' poucos' : ''}">${L.map((d) => item(d, true)).join('')}</ul>`
-    : ativo ? '<div class="grvazio"><p>Nenhum dos seus 12 títulos tem essa combinação. Tente tirar um filtro, ou explore o acervo completo.</p><button type="button" class="grilim" data-paywall>✨ Descobertas ilimitadas</button></div>'
+  quotaEl.querySelectorAll('.grprem [data-gp]').forEach((b) => { const foi = ab.some((d) => gratPrem(d) === b.dataset.gp);
+    b.setAttribute('aria-pressed', String(sel[0] === b.dataset.gp)); b.classList.toggle('ab', foi); b.querySelector('small').textContent = foi ? '✓ Descoberto' : 'Descobrir'; });
+  $('grpx').innerHTML = sel.length ? gratPremHTML(sel[0], L[0]) : '';
+  $('grres').innerHTML = sel.length ? '' : L.length ? `<p class="grsel">${L.length === 1 ? 'Este é o filme' : `Estes são os ${L.length} filmes`} da sua escolha</p><ul class="qcards grdoze${L.length < 3 ? ' poucos' : ''}">${L.map((d) => item(d, true)).join('')}</ul>`
+    : ativo ? '<div class="grvazio"><p>Nenhum dos seus 9 títulos tem essa combinação. Tente tirar um filtro, ou explore o acervo completo.</p><button type="button" class="grilim" data-paywall>✨ Descobertas ilimitadas</button></div>'
       : '<p class="grvazio">👆 Escolha uma premissa ou use os filtros para descobrir os filmes.</p>';
 }
 const gratFiltroHTML = () => '<div class="grprog" id="grprog" role="status"></div>'
   + `<div class="grprem" role="group" aria-label="Filtrar por premissa">${Object.keys(PREM).filter((p) => GRT.films.some((d) => gratPrem(d) === p)).map((p) => `<button type="button" data-gp="${p}" aria-pressed="false" style="--c1:${PREM[p][0]}"><svg viewBox="0 0 64 64" aria-hidden="true" style="--c:var(--c1)">${ICON[p]}</svg><span>${esc(PREM[p][1])}</span><small></small></button>`).join('')}</div>`
-  + '<div id="grbar"></div><div id="grres" aria-live="polite"></div>';
+  + '<div id="grpx" aria-live="polite"></div><div id="grbar"></div><div id="grres" aria-live="polite"></div>';
 const gratVoto = (f) => { const v = MK[f.t], n = GRT.trocas;
   return `<div class="grvoto" data-t="${esc(f.t)}"><p>${v === 'bom' ? 'Anotado: esse combina com você.' : v === 'ruim' ? 'Anotado: esse não entra mais nas suas indicações.' : n > 0 ? 'Já viu ou não combina com você? Toque no 👎 e a gente busca outro.' : 'Esta é a sua nova descoberta. O que achou?'}</p>`
     + `<div class="grbts"><button type="button" data-gv="bom" aria-pressed="${v === 'bom'}" aria-label="Gostei">👍</button><button type="button" data-gv="ruim" aria-pressed="${v === 'ruim'}" aria-label="Já vi ou não combina">👎</button><button type="button" class="shb" data-share="${esc(f.t)}">📤 Compartilhar</button></div>`
-    + (v !== 'ruim' ? '' : n > 0 ? `<div class="grnova"><button type="button" class="grnb" data-gnova>🎟️ Quero uma nova descoberta</button><small>${n === 1 ? 'Você pode trocar uma única vez' : `Restam ${n} novas rodadas`}</small></div>` : '<p class="grfim">Você já usou a sua nova descoberta, mas os 12 títulos continuam abertos.</p>') + '</div>'; };
+    + (v !== 'ruim' ? '' : n > 0 ? `<div class="grnova"><button type="button" class="grnb" data-gnova>🎟️ Quero uma nova descoberta</button><small>${n === 1 ? 'Você pode trocar uma única vez' : `Restam ${n} novas rodadas`}</small></div>` : '<p class="grfim">Você já usou a sua nova descoberta, mas os 9 títulos continuam abertos.</p>') + '</div>'; };
 function gratDraw(pend) {
   const lk = QIND_K() + '|' + pend, fs = (LS.get(QIND_K(), null) || []).slice(0, 3 - pend);
   if (fs.length < 3 - pend && SESSION && SESSION.user && QIND_LOAD !== lk) qLoad(lk);
@@ -561,8 +579,8 @@ function gratDraw(pend) {
   quotaEl.innerHTML = `<section class="mara qind grat" aria-label="Sua conta grátis">${fol.replace('class="follow"', 'class="follow mfol"')}<p class="mk">🎟️ Seu ingresso</p>`
     + `<div class="gring">${f ? tkvTicket(f, 'Meu ingresso') + gratVoto(f) : QIND_DONE === lk ? '<p class="mtkm">Não consegui mostrar seu ingresso agora.</p><button type="button" class="y" data-mrel>Tentar de novo</button>' : '<p class="mtkm">Carregando seu ingresso…</p>'}${LIM}</div>`
     + (fs.length > 1 ? `<p class="mk grsep">Seus outros ingressos</p><div class="groutros">${fs.slice(1).map((x) => tkvTicket(x, 'Meu ingresso')).join('')}</div>` : '') + promoHTML()
-    + `<div class="grcab"><h3>12 títulos para descobrir</h3><p>Que tipo de história te chama agora? Use os filtros e veja quais dos filmes que escolhemos para você aparecem. Marque 👍 ou 👎 nos que já viu.</p></div>`
-    + (doze ? gratFiltroHTML() : GRT.st === 'erro' ? '<p class="mtkm">Os títulos não carregaram agora.</p><button type="button" class="y" data-gre>Tentar de novo</button>' : '<p class="mtkm">Escolhendo os seus 12 títulos…</p>')
+    + `<div class="grcab"><h3>9 títulos para descobrir</h3><p>Que tipo de história te chama agora? Toque em uma premissa para entender o que ela significa e descobrir o filme que escolhemos para você, ou use os outros filtros. Marque 👍 ou 👎 nos que já viu.</p></div>`
+    + (doze ? gratFiltroHTML() : GRT.st === 'erro' ? '<p class="mtkm">Os títulos não carregaram agora.</p><button type="button" class="y" data-gre>Tentar de novo</button>' : '<p class="mtkm">Escolhendo os seus 9 títulos…</p>')
     + '<div class="grperf"><div><b>🎞️ Meu Perfil Cinematográfico</b><p>Seu ingresso e o que você marca aqui formam o retrato do seu gosto.</p></div><button type="button" class="y" data-perfil>Ver meu perfil</button></div>'
     + `<div class="grfecho"><h3>Isto é só uma amostra</h3><p>O acervo completo tem mais de 500 filmes que fogem do óbvio, de mais de 40 países. Lá você combina premissa, emoção e Grau de Feijão, sorteia e conversa com o curador.</p>${LIM}</div></section>`;
   if (doze) { gratBarraEntra(); render(); }
@@ -702,9 +720,9 @@ function showQuota() {
   if (P.trilha_left) acts.push('<button type="button" class="y" data-trilha>🎟️ Resgatar meu ingresso</button>');
   if (extra) acts.push(`<button type="button" class="${P.trilha_left ? 'w' : 'y'}" data-chat>💬 Pedir indicação ao chat</button>`);
   // 12/12/2026 (André, funil da Maratona): a conta grátis da trilha vira a página da Maratona (3 vagas, condução e ferramentas)
-  if (P.trilha_done) { gratDraw(pend); return; } // 28/12/2026 (André): 1 ingresso + 12 títulos (docs/porta-de-entrada.md)
+  if (P.trilha_done) { gratDraw(pend); return; } // 28/12/2026 (André): 1 ingresso + 9 títulos (docs/porta-de-entrada.md)
   let head;
-  if (P.trilha_left) head = '<b>Seu ingresso está esperando.</b> Responda 7 perguntas, descubra o seu filme e abra 12 títulos do acervo para conhecer a curadoria.';
+  if (P.trilha_left) head = '<b>Seu ingresso está esperando.</b> Responda 7 perguntas, descubra o seu filme e abra 9 títulos do acervo para conhecer a curadoria.';
   else head = '';
   const note = (extra ? `<p class="fbn">Você também tem <b>${extra}</b> ${pl(extra, 'indicação comprada', 'indicações compradas')} antes, que ${pl(extra, 'vale', 'valem')} no chat.</p>` : '')
     + (SORTEIO_GRATIS ? '<p class="fbn">🎲 Sortear prévias é ilimitado e não gasta suas indicações.</p>' : '');
@@ -1645,7 +1663,7 @@ function askLogin(then) { afterLogin = then || null; $('lgMsg').textContent = ''
   $('lgTx').innerHTML = then === 'chat' ? 'O chat com o curador faz parte da assinatura. Já assina? Entre com o seu e-mail: enviamos um link de acesso, sem senha.'
     : then === 'promo' ? 'Entre com o e-mail em que você recebeu o presente para usar seu crédito de sorteio. Enviamos um link de acesso, sem senha.'
     : then === 'sugerir' ? 'Entre com seu e-mail para sugerir um filme ao acervo. Enviamos um link de acesso, sem senha. Depois do login, toque de novo em Sugerir um filme.'
-    : then === 'criar' ? 'Crie sua conta grátis com seu e-mail, sem senha: enviamos um link de acesso. Você resgata <b>1 ingresso</b> e conhece <b>12 títulos</b> do acervo. <button type="button" class="lnk" data-trilha>Dica: comece pelas 7 perguntas</button>.'
+    : then === 'criar' ? 'Crie sua conta grátis com seu e-mail, sem senha: enviamos um link de acesso. Você resgata <b>1 ingresso</b> e conhece <b>9 títulos</b> do acervo. <button type="button" class="lnk" data-trilha>Dica: comece pelas 7 perguntas</button>.'
     : GOOGLE ? 'Entre com a sua conta Google, num toque, ou com o seu e-mail (enviamos um link de acesso, sem senha).' : 'Digite seu e-mail. Enviamos um link de acesso, sem senha.'; openD(dLogin); setTimeout(() => $('lgEmail').focus(), 50); }
 // ---------- sugerir um filme ----------
 // Quem está logado manda nome, ano (opcional), onde encontrou o filme (obrigatório desde 10/12/2026) e por quê. O dono vê no Painel, gera o card com a IA e inclui no acervo.
@@ -3048,7 +3066,7 @@ const TQ = [
     br: (l) => (l === 'Me surpreenda' ? 'Surpresa é com a gente.' : `${l}: ótima escolha.`), b: { k: 'Curadoria fora do óbvio', h: 'Buscamos filmes que não chegariam até você', p: 'Nossa curadoria vai além dos filmes populares para encontrar histórias que talvez nunca aparecessem na sua busca convencional.', v: '<span>📦 mais de 500 filmes</span> · <span>🌍 mais de 40 países</span> · <span>🧭 9 tipos de premissa</span>' } },
   // 11/12/2026 (briefing, seção 3): convencional × experimental, pelo Grau de Feijão (antes: "Quanta tensão você topa hoje?")
   { k: 'Grau de Feijão', q: 'Qual Grau de Feijão você quer hoje?', dica: 'Quanto maior o Grau de Feijão, mais fora do comum', o: [['c', '🥄', 'Grau de Feijão baixo', 'algo mais perto do que você conhece'], ['e', '🫘', 'Na medida', 'um pouco fora do comum'], ['x', '🌶️', 'Grau de Feijão alto', 'o mais estranho possível']],
-    br: () => 'Cada um tem seu limite, e a gente respeita.', b: { k: 'Conheça o acervo', h: '12 títulos abertos para você explorar', p: 'Junto com o seu ingresso, a conta grátis abre 12 filmes do acervo. Você usa os nossos filtros, da premissa ao Grau de Feijão, e descobre quais são.', v: '🎟️ <b>1 ingresso</b> · 🎬 <b>12 títulos</b>' } },
+    br: () => 'Cada um tem seu limite, e a gente respeita.', b: { k: 'Conheça o acervo', h: '9 títulos abertos para você explorar', p: 'Junto com o seu ingresso, a conta grátis abre 9 filmes do acervo. Você usa os nossos filtros, da premissa ao Grau de Feijão, e descobre quais são.', v: '🎟️ <b>1 ingresso</b> · 🎬 <b>9 títulos</b>' } },
   // 11/12/2026 (briefing do funil): no lugar de "Com quem você vai assistir?", as restrições (várias respostas; letras de functions/_trilha.js)
   { k: 'Evitar', q: 'Tem algo que você prefere evitar?', multi: 5, so: 'n', dica: 'Marque quantas quiser', o: [['t', '😱', 'Sustos e terror'], ['v', '🩸', 'Violência pesada'], ['l', '🐢', 'Ritmo lento'], ['h', '🎨', 'Animação'], ['o', '📼', 'Filmes antigos', 'antes de 1970'], ['n', '✅', 'Topo tudo']],
     br: () => 'Anotado. A curadoria respeita.', b: { k: 'Meu Perfil Cinematográfico', h: 'O seu gosto vira um retrato', p: 'Suas respostas, o seu ingresso e o que você marca com 👍 ou 👎 formam o seu perfil: premissas, emoções e o quanto de estranheza você topa.', v: '<span>📦 Premissas</span> · <span>🎭 Emoções</span> · <span>🫘 Grau de Feijão</span>' } },
@@ -3112,7 +3130,7 @@ function trDraw() {
       + `<button type="button" class="trgo gold" data-next>${TR.i === 6 ? '🎟️ Revelar meu filme' : 'Próxima pergunta ›'}</button></div>`;
   } else if (TR.ph === 'mail') {
     // 12/12/2026 (André, funil da Maratona): texto do documento. Sem senha: o link do e-mail cria a conta grátis e revela o filme.
-    h = `<p class="trk">Seu ingresso 🎟️</p><h3 class="trq">Seu filme está quase pronto!</h3><p class="trbr">Deixe seu e-mail para resgatar o ingresso. Com ele, você também abre 12 títulos do acervo para conhecer a curadoria.</p>${trResumo()}`
+    h = `<p class="trk">Seu ingresso 🎟️</p><h3 class="trq">Seu filme está quase pronto!</h3><p class="trbr">Deixe seu e-mail para resgatar o ingresso. Com ele, você também abre 9 títulos do acervo para conhecer a curadoria.</p>${trResumo()}`
       + trMailForm('Resgatar meu ingresso');
   } else if (TR.ph === 'amigo') {
     h = amigoHTML(TR.film);
@@ -3319,9 +3337,9 @@ function trProgHTML() {
     if (n >= 3) return `<p class="trk">Descobertas concluídas 🎟️🎟️🎟️</p><h3 class="trq">Suas 3 primeiras descobertas estão prontas</h3><button type="button" class="trgo gold" data-mara>Ver minhas descobertas</button>`;
     return `<p class="trk">Descoberta 01 · Quiz 🎟️</p><h3 class="trq">Sua primeira descoberta</h3><div class="qind mtkwrap mrev">${mtkHTML(n - 1 < 0 ? 0 : n - 1, f, 'desc')}</div>${TRNOTE}<p class="trbr">Ela fica guardada nas suas 3 primeiras descobertas. As próximas vêm pela conversa com o curador e pelos filtros.</p><button type="button" class="trgo gold mgold" data-mara><span class="mgsh" aria-hidden="true"></span>🎟️ Guardar e continuar</button>`;
   }
-  // 28/12/2026 (André): 1 ingresso só, com 👍/👎 (e nova rodada), o caminho para os 12 títulos e o botão da assinatura
+  // 28/12/2026 (André): 1 ingresso só, com 👍/👎 (e nova rodada), o caminho para os 9 títulos e o botão da assinatura
   const g = fs[0] || TR.film;
-  return `<p class="trk">Seu ingresso 🎟️</p><h3 class="trq">Sua primeira descoberta</h3><div class="gring">${tkvTicket(g, 'Meu ingresso')}${gratVoto(g)}</div>${TRNOTE}<button type="button" class="trgo gold mgold" data-mara><span class="mgsh" aria-hidden="true"></span>🎬 Guardar e abrir meus 12 títulos</button><button type="button" class="grilim" data-paywall>✨ Descobertas ilimitadas</button>`;
+  return `<p class="trk">Seu ingresso 🎟️</p><h3 class="trq">Sua primeira descoberta</h3><div class="gring">${tkvTicket(g, 'Meu ingresso')}${gratVoto(g)}</div>${TRNOTE}<button type="button" class="trgo gold mgold" data-mara><span class="mgsh" aria-hidden="true"></span>🎬 Guardar e abrir meus 9 títulos</button><button type="button" class="grilim" data-paywall>✨ Descobertas ilimitadas</button>`;
 }
 function trFimHTML() { return trProgHTML(); }
 // 14/12/2026 (André, vídeo de teste): a pessoa via o 1º ingresso e esquecia de tocar em "Resgatar meu ingresso". Depois de um

@@ -27,7 +27,7 @@ Registro do que **vale hoje**. Criado em 20/12/2026 a partir do PLANO.md, dos do
 ## 2. Produto e site
 - **APROVADO** (16/12) **Nova porta de entrada: /historias.** O link da bio abre direto nela e o site tem a aba "Histórias". Página única: 5 histórias (vídeo + "Revelar a história"). A 1ª revelação é livre e a 2ª pede e-mail. Abaixo do card: "Mais N histórias como esta te esperam" (exceção à regra de esconder quantidades). A página entra no ar só com O Lagosta. Especificação em `historias.md`.
 - **APROVADO** (16/12) A Maratona vira **"Suas 3 primeiras descobertas"**, iniciação opcional do assinante (quiz → curador → filtros). Já no ar para o assinante; saiu da conta grátis em 28/12.
-- **APROVADO** (28/12) **Conta grátis: 1 ingresso + 12 títulos do acervo, encontrados por todos os filtros do site (cobrem as 9 premissas; 3 com 2 filmes)** (`porta-de-entrada.md`). No 👎 do ingresso, nova descoberta (uma única vez). Botão "Descobertas ilimitadas" → assinatura. Chat fechado, Meu Perfil aberto. No ar.
+- **APROVADO** (28/12) **Conta grátis: 1 ingresso + 9 títulos do acervo, encontrados por todos os filtros do site (1 por premissa, com a explicação de cada premissa)** (`porta-de-entrada.md`). No 👎 do ingresso, nova descoberta (uma única vez). Botão "Descobertas ilimitadas" → assinatura. Chat fechado, Meu Perfil aberto. No ar.
 - **APROVADO** (28/12) **Filme marcado com 👍 ou 👎 nunca é a primeira indicação** de nenhuma ferramenta; nos filtros aparece em cinza, no fim.
 - **APROVADO** Sem vitrine pública do catálogo. O total do acervo fica escondido (o texto de venda usa "mais de 500 filmes" e "mais de 40 países").
 - **APROVADO** Comunidade só com **resenhas e HYPAR** (sem fórum, sem comentários). Aviso fixo de spoiler.
@@ -104,7 +104,7 @@ Registro do que **vale hoje**. Criado em 20/12/2026 a partir do PLANO.md, dos do
 ## Superadas (histórico)
 | Era | Virou | Quando |
 |---|---|---|
-| Conta grátis com a Maratona dos 3 ingressos (quiz, chat, filtros) | 1 ingresso com nova rodada + 12 títulos | 28/12 |
+| Conta grátis com a Maratona dos 3 ingressos (quiz, chat, filtros) | 1 ingresso com nova rodada + 9 títulos | 28/12 |
 | Meu Perfil só para assinantes | Aberto também na conta grátis | 28/12 |
 | Mensal R$ 9,99 → R$ 12,90 · Anual R$ 99,90 | Mensal R$ 14,90 · Anual R$ 119,90 | 08/12 → 13/12 |
 | Indicação de amigo = 15, depois 10 créditos | 5 créditos | 13/12 |

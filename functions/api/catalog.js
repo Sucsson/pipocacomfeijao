@@ -21,7 +21,7 @@ import CANNES from '../_cannes.js';
 // 22: Grau de Feijão publicado (1 a 10; 0 = ainda não revisado pelo dono, não aparece). Veja _grau.js.
 // 24: aviso de conteúdo pesado ('' na maioria; ex.: 'violência extrema, tortura'). Veja _pesado.js.
 // 23: selo de classificação: '18' quando confirmado 18 anos no Brasil; '' nos demais (decisão do André: só o selo 18). Veja _ci.js.
-export const linhaCatalogo = (d) => { const w = WITH_MOODS.find((x) => x[0] === d[0]); return [...w, [], grauPublico(w[0]), CI_ATIVA ? ciSelo(w[0]) : '', avisoDe(w[0]), OSCAR[w[0]] || '', CANNES[w[0]] || '']; }; // também nos 12 títulos da conta grátis
+export const linhaCatalogo = (d) => { const w = WITH_MOODS.find((x) => x[0] === d[0]); return [...w, [], grauPublico(w[0]), CI_ATIVA ? ciSelo(w[0]) : '', avisoDe(w[0]), OSCAR[w[0]] || '', CANNES[w[0]] || '']; }; // também nos 9 títulos da conta grátis
 // Acervo completo: só para assinantes ativos e para o dono.
 export const onRequestGet = async ({ request, env }) => {
   const user = await getUser(request, env);

@@ -21,8 +21,8 @@ ok(txt(hero).includes('Grátis · Sem cartão · Resultado na hora'), 'microtext
 
 // Como funciona: 3 passos do documento, ajustados ao fluxo real (1ª na hora; e-mail libera as outras 2)
 const como = H.slice(H.indexOf('<section class="vsec como"'), H.indexOf('</section>', H.indexOf('<section class="vsec como"')));
-ok(/Conte o que você quer sentir/.test(como) && /Resgate seu ingresso e abra 12 títulos/.test(como) && /Descubra muito além das indicações/.test(como), 'Como funciona com os 3 passos (texto do André, 11/12/2026)');
-ok(/Já viu\? A gente busca outro/.test(como), 'passo 2 descreve o fluxo atual (nova rodada e 12 títulos, 28/12/2026)');
+ok(/Conte o que você quer sentir/.test(como) && /Resgate seu ingresso e abra 9 títulos/.test(como) && /Descubra muito além das indicações/.test(como), 'Como funciona com os 3 passos (texto do André, 11/12/2026)');
+ok(/Já viu\? A gente busca outro/.test(como), 'passo 2 descreve o fluxo atual (nova rodada e 9 títulos, 28/12/2026)');
 ok(/Somos uma curadoria, não um streaming\./.test(H) && /Não exibimos os filmes aqui/.test(H), 'bloco de transparência "Somos uma curadoria, não um streaming."');
 ok(/class="democ tilt" data-demo/.test(H) && (H.match(/data-demo/g) || []).length === 1 && !/class="peek"/.test(H) && /\.democ\.tilt \.tkc\{transform:rotate\(-2deg\)/.test(H) && /prefers-reduced-motion:reduce\)\{\.democ\.tilt \.tkc,\.peek/.test(H), 'inclinação de -2deg, que some com movimento reduzido');
 

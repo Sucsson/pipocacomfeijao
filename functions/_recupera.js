@@ -52,7 +52,7 @@ export function textoRecup(n, f) {
     titulo: '🎟️ Seu ingresso está guardado',
     paras: [
       t.length ? `A curadoria escolheu, pelas suas respostas: ${t.join(' · ')}.` : 'A curadoria escolheu um filme pelas suas respostas.',
-      'E 12 títulos do acervo estão abertos na sua conta grátis, para você conhecer a curadoria de perto.', // 28/12/2026 (André)
+      'E 9 títulos do acervo estão abertos na sua conta grátis, para você conhecer a curadoria de perto.', // 28/12/2026 (André)
       t[0] && f.grau ? `${t[0]} tem Grau de Feijão ${f.grau}/10: ${f.grau >= 8 ? 'bem fora do convencional, do jeito que a gente gosta' : f.grau >= 5 ? 'fora do comum na medida certa' : 'uma porta de entrada suave para o cinema fora do óbvio'}.` : '',
       'A dica: o Grau de Feijão não é nota de qualidade. Ele mostra o quanto o filme foge do convencional. Quer algo leve hoje? Vá de Grau de Feijão baixo. Quer sair da sessão pensando? Suba o Grau de Feijão.',
       'Seu ingresso fica na sua conta: é só entrar com este e-mail, sem senha.',

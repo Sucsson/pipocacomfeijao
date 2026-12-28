@@ -42,7 +42,7 @@ ok(KINDS.trilha_resgate === 3 && KINDS.trilha_passo >= 3, 'métricas trilha_resg
 // 2. E-mails
 const site = 'https://s.test';
 const e1 = textoRecup(1, { titulos: ['Filme A (2001)'], pend: 2, grau: 7, site, sair: '#' });
-ok(/12 títulos do acervo estão abertos/.test(e1.paras.join(' ')) && !/ingressos grátis|Chat/.test(e1.paras.join(' ')) && e1.cta[0] === 'Ver meus títulos', 'e-mail 1 convida para os 12 títulos (28/12/2026)');
+ok(/9 títulos do acervo estão abertos/.test(e1.paras.join(' ')) && !/ingressos grátis|Chat/.test(e1.paras.join(' ')) && e1.cta[0] === 'Ver meus títulos', 'e-mail 1 convida para os 9 títulos (28/12/2026)');
 
 
 const e3 = textoRecup(3, { titulos: [], site, sair: '#' });
