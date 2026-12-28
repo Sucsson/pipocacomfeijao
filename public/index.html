@@ -3008,8 +3008,8 @@ body.chatoff #chatFab,body.chatoff #chatShow,body.chatoff #chatHide{display:none
 .grpx.novo .grpt{animation:grpin .45s cubic-bezier(.2,.8,.2,1) both}.grpx.novo .grpi{animation:grpic .7s cubic-bezier(.2,.8,.2,1) both}
 @keyframes grpin{from{opacity:0;transform:translateY(14px)}}@keyframes grpic{from{opacity:0;transform:rotate(-14deg) scale(.8)}}
 @media(prefers-reduced-motion:reduce){.grpx.novo .grpt,.grpx.novo .grpi{animation:none}}
-/* 28/12/2026 (André): 👍 = card verde, "Você gostou" (o cinza fica só para o 👎) */
-#list li.bom,.qcards li.bom{--c1:#2f9d63!important;--c2:#2f9d63!important;--card:light-dark(#e4f5ea,#153222);background-color:var(--card)!important;border-color:#2f9d63!important}
+/* 28/12/2026 (André): 👍 = moldura verde (o card mantém a cor da premissa), "Você gostou" (o cinza fica só para o 👎) */
+#list li.bom,.qcards li.bom{border-color:#3fae74!important;box-shadow:0 0 0 2px #3fae74,0 0 22px -4px rgba(63,174,116,.6)!important}
 li.bom .jv{background:light-dark(#1f7a4d,#8fe0b6);color:light-dark(#fff,#0d2a1b)}
 .acts button[data-v=bom][aria-pressed=true]{background:#1f7a4d!important;border-color:#1f7a4d!important;color:#fff!important}
 /* 28/12/2026 (André): de filme em filme. Fita de cinema com os 9, "Próximo filme" e o final aceso */
