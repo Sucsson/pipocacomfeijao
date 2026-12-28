@@ -538,6 +538,22 @@ const PREMTX = {
   D: ['Como é que eu vim parar aqui?', 'É uma história de percurso. Uma coisa puxa a outra, que puxa mais uma, até o personagem se ver a quilômetros da vida que levava no começo. Dispensa magia: bastam o acaso, a teimosia e as companhias erradas.', 'adora casos que começam com “você não vai acreditar no meu dia”'],
   M: ['Que mapa serve para um lugar que não existe?', 'O cenário foi inventado do zero, com bichos, cidades, comidas e costumes próprios. Nada precisa parecer com a sua rua. O prazer é explorar, porque cada canto da tela guarda um detalhe que você nunca viu.', 'pausa a cena só para olhar o fundo'],
 };
+// 28/12/2026 (André): o Grau de Feijão explicado abaixo das premissas (só explica; o filtro continua na barra). Mesmas faixas do filtro.
+const GRAUTX = {
+  1: ['Baixo', '1 a 3', 1, 3, 'Fogo baixo', 'Tem um tempero diferente, mas você reconhece a receita: começo, meio e fim no lugar. Bom para ver com quem não topa maluquice.'],
+  4: ['Médio', '4 a 6', 4, 6, 'Começou a borbulhar', 'A história parece normal até uma ideia sair do trilho. Você acompanha sem se perder e termina com assunto para a mesa.'],
+  7: ['Alto', '7 a 8', 7, 8, 'A tampa tremeu', 'O filme quebra regras que você nem sabia que esperava. Pede curiosidade e costuma deixar uma pergunta: “o que foi que eu acabei de ver?”'],
+  9: ['Extremo', '9 a 10', 9, 10, 'Voou feijão no teto', 'Quase nada ali se comporta como um filme comum. É para a noite em que você quer ser pego de surpresa e não faz questão de entender tudo.'],
+};
+const GRAO = '<svg viewBox="0 0 40 48" aria-hidden="true"><path d="M19.5 2.5C29.5 2.5 36 9 35.2 16.8c-.4 3.8-3.6 5.6-4.2 8.2-.6 2.7 3.4 5 3.4 10.3C34.4 42.2 28 46 19.6 46 9.8 46 4.2 38.6 4.2 25 4.2 11.2 9.6 2.5 19.5 2.5z"/><path class="br" d="M10.2 14c1.8-4.6 5-7 8.8-7.4"/></svg>';
+const gratGrauHTML = () => '<section class="grgrau" aria-labelledby="grgT"><h4 id="grgT">E o Grau de Feijão?</h4><p class="grgi">De 1 a 10, o quanto o filme foge do convencional. Não é nota: um 3 pode ser ótimo, e um 9 pode não ser para hoje.</p>'
+  + `<div class="grgm" aria-hidden="true">${GRAO.repeat(10)}</div><div class="grgb" role="group" aria-label="Faixas do Grau de Feijão">${Object.keys(GRAUTX).map((k) => `<button type="button" data-gg="${k}" aria-pressed="false"><b>${GRAUTX[k][0]}</b><small>${GRAUTX[k][1]}</small></button>`).join('')}</div><div class="grgt" id="grgt" aria-live="polite"></div></section>`;
+function gratGrau(k) {
+  GRT.gg = k = GRAUTX[k] ? k : 1; const g = GRAUTX[k];
+  quotaEl.querySelectorAll('[data-gg]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.gg === String(k))));
+  quotaEl.querySelectorAll('.grgm svg').forEach((s, i) => { s.classList.toggle('on', i < g[3]); s.classList.toggle('fx', i + 1 >= g[2] && i < g[3]); s.style.transitionDelay = i * 28 + 'ms'; });
+  const t = $('grgt'); if (t) t.innerHTML = `<b>${esc(g[4])}</b><p>${esc(g[5])}</p>`;
+}
 function gratExplica(p) {
   const abre = GRT.px !== p; GRT.px = abre ? p : ''; if (abre) track('filtro', 0, 'explica=' + p); gratPremissa(abre);
   const x = abre && $('grpx').firstElementChild; if (!x) return;
@@ -591,17 +607,19 @@ function gratRes() {
     return `<button type="button" data-gf="${p}" class="${foi ? 'foi' : ''}${gostou ? ' gostou' : ''}${p === cur ? ' cur' : ''}${!fim && p === px ? ' prox' : ''}" style="--c1:${PREM[p][0]}" aria-label="Filme ${i + 1}, ${esc(PREM[p][1])}: ${foi ? 'descoberto' : 'descobrir'}"${p === cur ? ' aria-current="true"' : ''}><svg viewBox="0 0 64 64" aria-hidden="true">${foi ? ICON[p] : '<text x="32" y="45" text-anchor="middle">?</text>'}</svg></button>`; }).join('')}</div>`
     + `<p><b>${n} de ${F.length} descobertos</b>${fim ? ' · você abriu todos!' : n ? ` · ${F.length - n === 1 ? 'falta 1' : `faltam ${F.length - n}`}` : ''}</p>`;
   quotaEl.querySelectorAll('.grgo').forEach((b) => { b.textContent = fim ? '↻ Rever os 9 filmes' : n ? `▶ Continuar: ${F.length - n === 1 ? 'falta 1 filme' : `faltam ${F.length - n} filmes`}` : '▶ Descobrir o 1º filme'; b.classList.toggle('calmo', fim); });
-  const fe = quotaEl.querySelector('.grfecho'); if (fe) { fe.classList.toggle('fim', fim); fe.querySelector('h3').textContent = fim ? 'Você descobriu os 9. Faltam mais de 500.' : 'Isto é só uma amostra'; }
+  const fe = quotaEl.querySelector('.grfecho'); if (fe) { fe.classList.toggle('fim', fim); fe.querySelector('h3').textContent = fim ? 'Você descobriu os 9. Agora combine tudo.' : 'O filme certo vai além do gênero'; }
   $('grres').innerHTML = L.length ? `<p class="grsel">${L.length === 1 ? 'Este é o filme' : `Estes são os ${L.length} filmes`} da sua escolha</p><ul class="qcards grdoze${L.length < 3 ? ' poucos' : ''}">${L.map((d) => item(d, true)).join('')}</ul>${gratProxHTML(px)}`
     : ativo ? '<div class="grvazio"><p>Nenhum dos seus 9 títulos tem essa combinação. Tente tirar um filtro, ou explore o acervo completo.</p><button type="button" class="grilim" data-paywall>✨ Descobertas ilimitadas</button></div>'
       : `<div class="grvazio"><p>${fim ? 'Use os filtros para rever qualquer um dos seus 9 filmes.' : 'Use os filtros acima ou vá direto ao próximo filme.'}</p><button type="button" class="grgo2" data-gprox>${fim ? '↻ Rever os 9 filmes' : `▶ ${n ? 'Próximo' : 'Primeiro'}: ${esc(PREM[px][1])}`}</button></div>`;
 }
 const gratFiltroHTML = () => `<div class="grprem" role="group" aria-label="O que significa cada premissa">${Object.keys(PREM).map((p) => `<button type="button" data-gp="${p}" aria-expanded="false" aria-controls="grpx" style="--c1:${PREM[p][0]}"><svg viewBox="0 0 64 64" aria-hidden="true" style="--c:var(--c1)">${ICON[p]}</svg><span>${esc(PREM[p][1])}</span><small></small></button>`).join('')}</div>`
-  + '<div id="grpx" aria-live="polite"></div><p class="grfk">Agora, encontre os seus filmes</p><div id="grbar"></div><div class="grprog" id="grprog" tabindex="-1"></div><div id="grres" aria-live="polite"></div>';
+  + '<div id="grpx" aria-live="polite"></div>' + gratGrauHTML() + '<p class="grfk">Agora, encontre os seus filmes</p><div id="grbar"></div><div class="grprog" id="grprog" tabindex="-1"></div><div id="grres" aria-live="polite"></div>';
 const gratVoto = (f) => { const v = MK[f.t], n = GRT.trocas;
   return `<div class="grvoto" data-t="${esc(f.t)}"><p>${v === 'bom' ? 'Anotado: esse combina com você.' : v === 'ruim' ? 'Anotado: esse não entra mais nas suas indicações.' : n > 0 ? 'Já viu ou não combina com você? Toque no 👎 e a gente busca outro.' : 'Esta é a sua nova descoberta. O que achou?'}</p>`
     + `<div class="grbts"><button type="button" data-gv="bom" aria-pressed="${v === 'bom'}" aria-label="Gostei">👍</button><button type="button" data-gv="ruim" aria-pressed="${v === 'ruim'}" aria-label="Já vi ou não combina">👎</button><button type="button" class="shb" data-share="${esc(f.t)}">📤 Compartilhar</button></div>`
     + (v !== 'ruim' ? '' : n > 0 ? `<div class="grnova"><button type="button" class="grnb" data-gnova>🎟️ Quero uma nova descoberta</button><small>${n === 1 ? 'Você pode trocar uma única vez' : `Restam ${n} novas rodadas`}</small></div>` : '<p class="grfim">Você já usou a sua nova descoberta, mas os 9 títulos continuam abertos.</p>') + '</div>'; };
+// 28/12/2026 (André): o diferencial: combinar premissa, emoção e Grau de Feijão, em vez de rótulos frios como "drama" e "comédia".
+const GRMIX = '<ul class="grmix"><li><i aria-hidden="true">💡</i><b>A ideia que te fisga</b><small>Premissa</small></li><li><i aria-hidden="true">🎭</i><b>O que você quer sentir</b><small>Emoção</small></li><li><i aria-hidden="true">🫘</i><b>O quanto topa sair do comum</b><small>Grau de Feijão</small></li></ul>';
 function gratDraw(pend) {
   const lk = QIND_K() + '|' + pend, fs = (LS.get(QIND_K(), null) || []).slice(0, 3 - pend);
   if (fs.length < 3 - pend && SESSION && SESSION.user && QIND_LOAD !== lk) qLoad(lk);
@@ -614,8 +632,8 @@ function gratDraw(pend) {
     + (fs.length > 1 ? `<p class="mk grsep">Seus outros ingressos</p><div class="groutros">${fs.slice(1).map((x) => tkvTicket(x, 'Meu ingresso')).join('')}</div>` : '') + promoHTML()
     + `<div class="grcab"><h3>9 títulos para descobrir</h3><p>Escolhidos para você, 1 de cada premissa. Passe de filme em filme e marque 👍 ou 👎 nos que já viu.</p>${doze ? '<button type="button" class="grgo" data-gprox></button><p class="grou">Quer entender uma premissa antes? Toque nela.</p>' : ''}</div>`
     + (doze ? gratFiltroHTML() : GRT.st === 'erro' ? '<p class="mtkm">Os títulos não carregaram agora.</p><button type="button" class="y" data-gre>Tentar de novo</button>' : '<p class="mtkm">Escolhendo os seus 9 títulos…</p>')
-    + `<div class="grfecho"><i class="grluz" aria-hidden="true"></i><h3>Isto é só uma amostra</h3><p>O acervo completo tem mais de 500 filmes que fogem do óbvio, de mais de 40 países. Lá você combina premissa, emoção e Grau de Feijão, sorteia e conversa com o curador.</p>${LIM}<i class="grluz" aria-hidden="true"></i></div></section>`;
-  if (doze) { gratBarraEntra(); gratPremissa(false); render(); }
+    + `<div class="grfecho"><i class="grluz" aria-hidden="true"></i><h3></h3><p>“Drama” e “comédia” são rótulos frios: dizem a prateleira, não o que você procura. Aqui você combina o que importa para a sua noite:</p>${GRMIX}<p>É assim que você chega ao filme certo para você, entre mais de 500, de mais de 40 países.</p>${LIM}<i class="grluz" aria-hidden="true"></i></div></section>`;
+  if (doze) { gratBarraEntra(); gratPremissa(false); gratGrau(GRT.gg); render(); }
   const ul = quotaEl.querySelector('.grdoze'); if (ul && sx) ul.scrollLeft = sx;
 }
 const trRedraw = () => { if (dTrilha.open && TR && TR.ph === 'ticket' && !FULL()) trDraw(); };
@@ -634,6 +652,7 @@ document.addEventListener('click', (e) => {
   const v = e.target.closest('[data-gv]'); if (v) { const t = v.closest('.grvoto').dataset.t; rate(t, v.dataset.gv); if (MK[t]) track('trilha_aval', MK[t] === 'bom' ? 1 : 2, t); clearTimeout(TR_CHAMA); showQuota(); trRedraw(); return; }
   const n = e.target.closest('[data-gnova]'); if (n) { gratTrocar(n); return; }
   const gp = e.target.closest('[data-gp]'); if (gp) { gratExplica(gp.dataset.gp); return; }
+  const gg = e.target.closest('[data-gg]'); if (gg) { gratGrau(gg.dataset.gg); return; }
   if (e.target.closest('[data-gprox]')) { gratSegue(); return; }
   const gf = e.target.closest('[data-gf]'); if (gf) { gratAbre(gf.dataset.gf); return; }
   if (e.target.closest('[data-gre]')) { GRT.st = ''; GRT.n = 0; showQuota(); }
