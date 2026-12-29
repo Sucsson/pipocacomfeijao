@@ -437,7 +437,7 @@ const noFim = (d) => jaVisto(d) && !KEEP.has(d[0]);
 // (bastidores ou ficha técnica com confiança alta); não entra nos cards com adaptação literária nem quando o texto não cabe na altura padrão.
 const mesmoDir = (d) => { const n = d[20] && d[20].di, o = n && D.find((x) => x !== d && x[20] && x[20].di === n); return o ? `É de ${n}, o mesmo diretor de “${base(o[0])}”, também no acervo.` : ''; };
 const sabiaDe = (d) => { if (!FULL() || (d[18] && d[18][1])) return ''; const f = d[20] && typeof d[20] === 'object' ? d[20] : {}, c = [d[19], f.cf ? '' : f.cu].filter((x) => typeof x === 'string' && x.length > 24);
-  const cabe = (innerWidth < 365 ? 240 : 285) - String(d[7] || '').length - (base(d[0]).length > 24 ? 40 : 0) - (d[24] ? 60 : 0) - (String(d[10] || '').length > 22 ? 25 : 0); if (d[27] && d[27].length <= cabe + 30) return d[27]; return c.find((x) => x.length <= 115 && x.length <= cabe) || c.sort((x, y) => x.length - y.length).find((x) => x.length <= Math.min(cabe, 170)) || (c.length ? '' : mesmoDir(d)); };
+  const cabe = 285 - String(d[7] || '').length - (base(d[0]).length > 24 ? 40 : 0) - (d[24] ? 60 : 0) - (String(d[10] || '').length > 22 ? 25 : 0); if (d[27]) return d[27]; return c.find((x) => x.length <= 115 && x.length <= cabe) || c.sort((x, y) => x.length - y.length).find((x) => x.length <= Math.min(cabe, 170)) || (c.length ? '' : mesmoDir(d)); };
 function item(d, muralArg) { const mural = muralArg === true; // mural: o 💬 leva à página do filme (o painel abre só na lista principal)
   const x = st(d), k = esc(d[0]), fav = FAV.has(d[0]);
   const SAVEB = `<button type="button" class="save" data-v="salvar" aria-pressed="${SV.has(d[0])}" aria-label="${SV.has(d[0]) ? 'Salvo na lista. Tocar para remover' : 'Salvar na lista'}">${SV.has(d[0]) ? TICK : 'Salvar'}</button>`;
@@ -651,12 +651,12 @@ function gratRes() {
 // 29/12/2026 (André): os cards do acervo inteiro também têm o mesmo tamanho. Mede uma vez por largura (só os que podem ser os maiores:
 // os de mais texto) e todos usam a altura do maior; a sobra é dividida entre as partes (CSS "cards do acervo com o mesmo tamanho").
 var ACV = '';
-const acvPeso = (d) => base(d[0]).length * 2.2 + String(d[10] || '').length * .6 + String(d[7] || '').length + String(meta(d)).length + (d[18] ? 60 + String(typeof d[18] === 'string' ? d[18] : JSON.stringify(d[18])).length : sabiaDe(d) ? 40 + sabiaDe(d).length : 0) + (premOf(d).length > 1 ? 45 : 0) + (isNew(d) ? 40 : 0);
+const acvPeso = (d) => base(d[0]).length * 2.2 + String(d[10] || '').length * .6 + String(d[7] || '').length + String(meta(d)).length + (d[18] ? 60 + String(typeof d[18] === 'string' ? d[18] : JSON.stringify(d[18])).length : sabiaDe(d) ? 40 + sabiaDe(d).length : 0) + (premOf(d).length > 1 ? 45 : 0) + (isNew(d) ? 40 : 0) + (d[24] ? 70 : 0) + (d[25] || d[26] ? 20 : 0);
 function acervoAltura(refaz) {
   if (!FULL() || !D.length) return; const u = list.querySelector(':scope>ul'), li = u && u.querySelector('li:not(.rvopen)'); if (!li) return;
   const w = li.getBoundingClientRect().width, ch = w + '|' + D.length + '|' + Object.keys(NB).length; if (!w || ACV === ch) return; ACV = ch;
   const usa = (fa, h) => { list.style.setProperty('--afa', fa + 'px'); list.style.setProperty('--ali', h + 'px'); };
-  const P = D.map((d) => [acvPeso(d), d]).sort((a, b) => b[0] - a[0]).slice(0, 120), k = ch + '|' + Math.round(P.reduce((n, x) => n + x[0], 0)), g = LS.get('pcf:acv', null);
+  const P = D.map((d) => [acvPeso(d), d]).sort((a, b) => b[0] - a[0]).slice(0, 220), k = ch + '|' + Math.round(P.reduce((n, x) => n + x[0], 0)), g = LS.get('pcf:acv', null);
   if (!refaz && g && g.k === k) { usa(g.fa, g.h); return; } // já medido neste aparelho
   const m = document.createElement('ul'); m.className = 'acvm'; m.setAttribute('aria-hidden', 'true'); m.inert = true; m.style.gridTemplateColumns = (w - .5) + 'px'; m.innerHTML = P.map((x) => item(x[1], true)).join('');
   list.append(m); const max = (s) => Math.ceil(Math.max(0, ...[...m.querySelectorAll(s)].map((x) => x.getBoundingClientRect().height)));
