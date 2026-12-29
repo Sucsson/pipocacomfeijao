@@ -491,9 +491,9 @@ function render() {
 
 // ---------- 28/12/2026 (André): conta grátis = 1 ingresso + 9 títulos (docs/porta-de-entrada.md) ----------
 // O ingresso vem com 👍/👎: no 👎 (já viu ou não combina), a pessoa pode pedir uma nova descoberta (o servidor limita as rodadas).
-// Os 9 títulos são escolhidos e gravados pelo servidor (/api/degusta), no card original, com tudo funcionando.
+// Os 9 títulos são fixos, iguais para todos, e vêm do servidor (/api/degusta), no card original, com tudo funcionando.
 var GRT = { k: '', films: null, trocas: 1, st: '', n: 0 };
-const GRT_K = () => 'pcf:doze:' + (SESSION && SESSION.user ? SESSION.user.id : '');
+const GRT_K = () => 'pcf:nove:' + (SESSION && SESSION.user ? SESSION.user.id : '');
 function gratLoad() {
   const k = GRT_K(); if (GRT.k !== k) { const c = LS.get(k, null); GRT = { k, films: c && c.films || null, filtros: c && c.filtros || null, trocas: c ? c.trocas : 1, st: '', n: 0 }; }
   if (GRT.films) GRT.films.forEach((d) => { d.qsh = true; QSH.set(d[0], d); });
@@ -643,8 +643,8 @@ function gratDraw(pend) {
   quotaEl.innerHTML = `<section class="mara qind grat" aria-label="Sua conta grátis">${fol.replace('class="follow"', 'class="follow mfol"')}<p class="mk">🎟️ Seu ingresso</p>`
     + `<div class="gring">${f ? tkvTicket(f, 'Meu ingresso') + gratVoto(f) : QIND_DONE === lk ? '<p class="mtkm">Não consegui mostrar seu ingresso agora.</p><button type="button" class="y" data-mrel>Tentar de novo</button>' : '<p class="mtkm">Carregando seu ingresso…</p>'}${LIM}</div>`
     + (fs.length > 1 ? `<p class="mk grsep">Seus outros ingressos</p><div class="groutros">${fs.slice(1).map((x) => tkvTicket(x, 'Meu ingresso')).join('')}</div>` : '') + promoHTML()
-    + `<div class="grcab"><h3>9 títulos para descobrir</h3><p>Escolhidos para você, 1 de cada premissa. Passe de filme em filme e marque 👍 ou 👎 nos que já viu.</p>${doze ? '<button type="button" class="grgo" data-gprox></button><p class="grou">Quer entender uma premissa antes? Toque nela.</p>' : ''}</div>`
-    + (doze ? gratFiltroHTML() : GRT.st === 'erro' ? '<p class="mtkm">Os títulos não carregaram agora.</p><button type="button" class="y" data-gre>Tentar de novo</button>' : '<p class="mtkm">Escolhendo os seus 9 títulos…</p>')
+    + `<div class="grcab"><h3>9 títulos para descobrir</h3><p>Pouco conhecidos e escolhidos pela curadoria, 1 de cada premissa. Passe de filme em filme e marque 👍 ou 👎 nos que já viu.</p>${doze ? '<button type="button" class="grgo" data-gprox></button><p class="grou">Quer entender uma premissa antes? Toque nela.</p>' : ''}</div>`
+    + (doze ? gratFiltroHTML() : GRT.st === 'erro' ? '<p class="mtkm">Os títulos não carregaram agora.</p><button type="button" class="y" data-gre>Tentar de novo</button>' : '<p class="mtkm">Abrindo os 9 títulos…</p>')
     + `<div class="grfecho"><i class="grluz" aria-hidden="true"></i><h3></h3>${GRMIX}${LIM}<i class="grluz" aria-hidden="true"></i></div></section>`;
   if (doze) { gratBarraEntra(); gratPremissa(false); gratGrau(GRT.gg); render(); }
   gratLivre();

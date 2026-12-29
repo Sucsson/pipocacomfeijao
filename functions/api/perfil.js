@@ -12,23 +12,21 @@ const getRow = async (env, email) => { const r = await db(env, `cine_profiles?em
 const save = (env, row) => db(env, 'cine_profiles?on_conflict=email', { method: 'POST', body: [row], prefer: 'resolution=merge-duplicates' });
 const notasNovas = (row) => !!row && Object.values((row.notas && row.notas.itens) || {}).concat((row.notas && row.notas.nuances) || [], row.notas && row.notas.resumo ? [row.notas.resumo] : []).some((n) => n.at && n.at > (row.updated_at || ''));
 import { trilhaTexto } from '../_trilha.js';
-import { dozeGravados } from '../_degusta.js';
 
 async function loadEv(env, user) {
   const e = enc(user.email);
-  const [rows, fb, st, rv, ta, fp, dz] = await Promise.all([
+  const [rows, fb, st, rv, ta, fp] = await Promise.all([
     db(env, `chat_messages?email=eq.${e}&select=role,content,films&order=created_at.desc&limit=300`).catch(() => []),
     db(env, `chat_feedback?email=eq.${e}&select=title,vote`).catch(() => []),
     user.id ? db(env, `user_state?user_id=eq.${enc(user.id)}&select=marks,lista`).catch(() => []) : [],
     db(env, `posts?email=eq.${e}&kind=eq.review&status=eq.ok&select=film,body&order=created_at.desc&limit=30`).catch(() => []),
     db(env, `trail_answers?email=eq.${e}&select=answers`).catch(() => []),
     db(env, `free_picks?email=eq.${e}&select=title,conv_id`).catch(() => []),
-    dozeGravados(env, user.email).catch(() => []),
   ]);
   const me = (st && st[0]) || {};
   const trilha = ta && ta[0] ? trilhaTexto(ta[0].answers) : '';
   const ingresso = (fp || []).filter((r) => r.title && !/:p$/.test(String(r.conv_id || ''))).map((r) => r.title);
-  return { trilha, ingresso, doze: dz || [], rows: rows || [], feedback: Object.fromEntries((fb || []).map((f) => [f.title, f.vote])), marks: Object.fromEntries(Object.entries(me.marks || {}).filter(([, v]) => v === 'bom' || v === 'ruim')), lista: (me.lista || []).filter((t) => typeof t === 'string'), reviews: rv || [] };
+  return { trilha, ingresso, rows: rows || [], feedback: Object.fromEntries((fb || []).map((f) => [f.title, f.vote])), marks: Object.fromEntries(Object.entries(me.marks || {}).filter(([, v]) => v === 'bom' || v === 'ruim')), lista: (me.lista || []).filter((t) => typeof t === 'string'), reviews: rv || [] };
 }
 
 async function gerar(env, ev, notas, nivel) {
