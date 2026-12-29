@@ -39,7 +39,7 @@ ok(!ADAPT['Primer (2004)'] && !ADAPT['Tekkonkinkreet (2006)'], 'sem adaptação 
 ok(CATALOG.every((d) => INICIAL.includes(d[0]) || /^\d{4}-\d{2}-\d{2}$/.test(INCL[d[0]] || '')), 'todo filme novo (fora do acervo inicial) tem data de inclusão');
 ok(Object.keys(INCL).every((t) => titles.has(t)), 'datas de inclusão só de filmes do catálogo');
 ok(Object.values(INCL).every((v) => /^\d{4}-\d{2}-\d{2}$/.test(v) && Date.parse(v) <= Date.now() + 864e5), 'datas de inclusão válidas e não futuras');
-ok(JANELA_DIAS === 30, 'janela do mural: 30 dias');
+ok(JANELA_DIAS === 21, 'janela do mural: 3 semanas');
 
 // ---------- /api/catalog ----------
 const cat = await import(F + '/api/catalog.js');
@@ -108,13 +108,13 @@ ok(!d.querySelector('#clr').hidden && d.querySelector('#moreN').textContent === 
 
 // Cenário 2: 2 inclusões neste mês e 1 antiga
 const s2 = sample.map((r) => [...r]);
-s2[3][17] = day(1); s2[5][17] = day(25); s2[7][17] = day(45);
+s2[3][17] = day(1); s2[5][17] = day(20); s2[7][17] = day(22);
 w = await page(s2); d = w.document;
 const mural = d.querySelector('.novos');
 ok(!!mural && /Recém Adicionados do Mês/.test(mural.textContent) && !/últimos 30 dias/.test(mural.textContent) && /Novo no catálogo/.test(mural.textContent) && !/Adicionado em/.test(mural.textContent), 'com inclusões reais, o mural aparece (sem subtexto; selo "Novo no catálogo")');
 const inMural = [...mural.querySelectorAll('ul:not(.tec) > li > .t')].map((x) => x.textContent);
 ok(inMural.length === 2 && inMural[0].startsWith(s2[3][0].replace(/\s*\(\d{4}\)$/, '')), 'mural mostra só os do mês, o mais recente primeiro');
-ok(!inMural.some((t) => t.startsWith(s2[7][0].replace(/\s*\(\d{4}\)$/, ''))), 'filme incluído há 45 dias não é novidade');
+ok(!inMural.some((t) => t.startsWith(s2[7][0].replace(/\s*\(\d{4}\)$/, ''))), 'filme incluído há 22 dias (mais de 3 semanas) sai do mural');
 ok(!!mural.querySelector('.cmb[href^="#comunidade/filme/"]'), 'cards do mural levam à página do filme');
 d.querySelector('#q').value = 'a'; d.querySelector('#q').dispatchEvent(new w.Event('input')); await sleep(20);
 ok(!d.querySelector('.novos'), 'com busca ativa, o mural sai da frente');

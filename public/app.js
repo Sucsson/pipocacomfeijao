@@ -279,9 +279,9 @@ const dispH = (d) => { const b = base(d[0]), o = d[10] || ''; return esc(b) + (d
 const meta = (d) => [d[5] === 'Não identificado' ? '' : d[5], d[8] === 'Indefinido' ? '' : d[8], (durTxt(d) === 'Série' && /Série/.test(d[8] || '') ? '' : durTxt(d)).replace(/ /g, '\u00a0'), /* 11/12/2026: não repete "Série" (já está no gênero) */ d[9] != null ? 'IMDb\u00a0' + d[9].toFixed(1).replace('.', ',') : ''].filter(Boolean).join(' · '); // 10/12/2026 (refino C3): "1h 32min" e "IMDb 6,9" não quebram no meio
 // ---------- Etapa 4: novidades e adaptações literárias ----------
 // d[17] = data de inclusão ('' = acervo inicial, que nunca conta como novidade); d[18] = [tipo, obra, autor] da adaptação confirmada.
-const DAY = 864e5, NOVO_DIAS = 30; // mesma janela de functions/_inclusao.js (JANELA_DIAS)
+const DAY = 864e5, NOVO_DIAS = 21; // mesma janela de functions/_inclusao.js (JANELA_DIAS)
 const addedAt = (d) => (d && d[17] ? Date.parse(d[17] + 'T12:00:00-03:00') : NaN);
-const isNew = (d) => { const t = addedAt(d), a = Date.now() - t; return t === t && a <= NOVO_DIAS * DAY && a >= -DAY; };
+const isNew = (d) => { const t = addedAt(d), a = Date.now() - t; return t === t && a < NOVO_DIAS * DAY && a >= -DAY; };
 const LITP = { romance: 'no romance', novela: 'na novela', conto: 'no conto', contos: 'nos contos', livro: 'no livro', 'não ficção': 'no livro de não ficção', 'memórias': 'no livro de memórias' };
 // 14/12/2026 (André): selo dourado nos filmes que venceram o Oscar (troféu genérico, não a estatueta)
 const oscHTML = (d) => (d && d[25] === 'v' ? '<span class="osc" title="Venceu o Oscar" aria-label="Venceu o Oscar"><i aria-hidden="true">🏆</i>Oscar</span>' : '') + cnnHTML(d);
@@ -486,12 +486,12 @@ function render() {
     groups = Object.keys(m).sort((x, y) => (x === '?' ? 1 : y === '?' ? -1 : y - x)).map((k) => [k === '?' ? 'Ano desconhecido' : k == 1900 ? 'Antes de 1950' : k + '–' + (+k + 9), m[k]]); }
   const nv = D.filter((d) => st(d)).length;
   let html = `<p class="keep">${ME.admin ? rows.length + (rows.length === 1 ? ' título · ' : ' títulos · ') : ''}${ME.admin ? 'você' : 'Você'} avaliou ${nv}. Notas IMDb e durações aproximadas: podem diferir um pouco do site.</p>`;
-  // Mural "Recém Adicionados do Mês": só com inclusões reais dos últimos 30 dias, sem filtro nem busca ativos
+  // Mural "Recém Adicionados do Mês": só com inclusões reais; cada filme fica 3 semanas (André, 29/12/2026), sem filtro nem busca ativos
   const novos = D.filter(isNew).sort((a, b) => noFim(a) - noFim(b) || addedAt(b) - addedAt(a) || a[0].localeCompare(b[0], 'pt'));
   let mural = '';
   if (tab === 'all' && !(q.value.trim() || FILT.some((x) => x.value))) {
     if (novos.length) mural = `<section class="novos" aria-labelledby="nvT"><h2 id="nvT">🆕 Recém Adicionados do Mês</h2><ul>${novos.slice(0, 6).map((d) => item(d, true)).join('')}</ul>${novos.length > 6 ? `<button type="button" class="nvall" data-novos>Ver todos os ${novos.length} recém-adicionados</button>` : ''}</section>`;
-    else if (ME.admin) mural = '<p class="keep">🆕 Mural de novidades escondido: nenhum filme entrou no catálogo nos últimos ${NOVO_DIAS} dias (datas em functions/_inclusao.js).</p>';
+    else if (ME.admin) mural = '<p class="keep">🆕 Mural de novidades escondido: nenhum filme entrou no catálogo nas últimas 3 semanas (datas em functions/_inclusao.js).</p>';
   }
   html = mural + html;
   for (const [name, rs] of groups) { if (!rs.length) continue; html += (name ? `<h2>${esc(name)}${ME.admin ? ` <span class="note">· ${rs.length}</span>` : ''}</h2>` : '') + `<ul style="margin-top:${name ? 0 : 14}px">` + rs.map(item).join('') + '</ul>'; }
