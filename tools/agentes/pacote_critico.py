@@ -59,7 +59,7 @@ def conferir(a):
     if ruim: sys.exit('MATERIAL ALTERADO: ' + ', '.join(ruim))
     if open(f'{RAIZ}/{a.id}.repo').read() != estado_repo(): sys.exit('REPOSITÓRIO ALTERADO desde a montagem: parecer anulado (conferir antes de mexer no repositório)')
     if not os.path.isfile(f'{pac}/saida/parecer.md'): sys.exit('sem parecer em saida/parecer.md')
-    n = sum(1 for _ in open(f'{pac}.log')) if os.path.isfile(f'{pac}.log') else 0
+    n = sum(1 for _ in open(f'{pac}.log', errors='replace')) if os.path.isfile(f'{pac}.log') else 0
     print(f'material e repositório intactos; parecer presente; {n} comando(s) na caixa' + ('' if n else ' — ATENÇÃO: nenhum uso da caixa registrado'))
 def registrar(a):
     if a.resultado not in ESCALA: sys.exit('resultado fora da escala: ' + ' · '.join(ESCALA))
