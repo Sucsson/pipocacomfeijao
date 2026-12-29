@@ -132,3 +132,6 @@ Registro do que **vale hoje**. Criado em 20/12/2026 a partir do PLANO.md, dos do
 | Estrear quando o vídeo 4 fechar / ter 2 semanas prontas | Estrear com ≥ 15 vídeos prontos | 17/12 → 20/12 |
 | "Onde assistir" com o nome das plataformas conferidas e meta de 80% de cobertura no lançamento | O site não informa onde assistir | 28/12 |
 | Conferência agendada de "onde assistir" pelo Claude | Pausada; as outras IAs fazem e o Claude registra | 08/12 |
+
+- 29/12/2026 (André): **nomes brasileiros no acervo**: 82 filmes com o nome de lançamento no Brasil em `public/nomes-br.json` (ex.: Coherence → Coerência), conferidos no Filmow filme a filme; o original continua na linha de baixo e a chave do filme não muda. Sem nome brasileiro confirmado, fica o original (nunca traduzir por conta própria). O chat, os e-mails e as imagens de `public/og` ainda usam o nome antigo.
+- 29/12/2026 (André): **todos os cards do acervo com o mesmo tamanho** (`acervoAltura` em `app.js`, bloco "cards do acervo com o mesmo tamanho" no `index.html`): altura do maior card na largura da tela, faixa do topo igual, sinopse curta em letra maior para não sobrar vazio, selo de avaliação na faixa.
