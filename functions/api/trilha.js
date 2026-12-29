@@ -7,7 +7,7 @@ import TEC from '../_tecnica.js';
 import { PESADO } from '../_pesado.js';
 import FICHAS from '../_fichas.js';
 import { marcarMaratona } from '../_promo.js';
-import { marcados, dozeGravados } from '../_degusta.js';
+import { marcados, NOVE } from '../_degusta.js';
 
 // Trilha de 7 perguntas -> 1ª indicação grátis (ingresso).
 // POST { answers: '7 letras' }: guarda as respostas, escolhe o filme e registra a indicação (uma única vez por pessoa).
@@ -120,7 +120,9 @@ export const onRequestPost = async ({ request, env }) => {
   if (body.resgate) return resgatar(env, user, body);
   if (!ans) return json({ error: 'respostas' }, 400);
   // 28/12/2026 (André): a primeira indicação nunca é um filme que a pessoa já marcou com 👍 ou 👎
-  const OPT = { ...OPTS, first: await lePrevia(env, body.previa), fora: await marcados(env, user) };
+  // 29/12/2026: nem um dos 9 títulos fixos da conta grátis (o assinante tem o acervo todo, para ele não muda nada)
+  const assin = await canSeeCatalog(user, env);
+  const OPT = { ...OPTS, first: await lePrevia(env, body.previa), fora: new Set([...await marcados(env, user), ...(assin ? [] : NOVE)]) };
 
   // As respostas ficam guardadas (perfil de gostos), mesmo que a pessoa refaça a trilha depois.
   await db(env, 'trail_answers?on_conflict=email', {
@@ -131,7 +133,6 @@ export const onRequestPost = async ({ request, env }) => {
   // 16/12/2026 (André): exceção = "Suas 3 primeiras descobertas" (body.inicio). Aí o assinante segue o mesmo passo a passo
   // da Maratona (quiz → chat → filtros, progresso guardado em free_picks). Se não der para guardar (conta que já gastou as
   // indicações grátis antes de assinar, ou SQL antigo), devolve os 3 juntos como antes (full), sem erro.
-  const assin = await canSeeCatalog(user, env);
   const cheio = async () => tickets(choose3(ans, Math.random, OPT), await pickStatus(env, user.email), { full: true, ...(assin && body.inicio ? { inicio: 'cheio' } : {}) }, ans);
   if (assin && !body.inicio) return cheio();
 
@@ -196,7 +197,7 @@ async function resgatar(env, user, body) {
   if (!(await canSeeCatalog(user, env))) return json({ error: 'assinatura' }, 403);
   const ans = await savedAnswers(env, user.email);
   if (!ans) return json({ error: 'respostas' }, 400);
-  const vistos = [...await marcados(env, user), ...await dozeGravados(env, user.email).catch(() => [])];
+  const vistos = [...await marcados(env, user), ...NOVE];
   const rows = await trilhaRows(env, user.email), st = estadoTrilha(rows);
   const devolve = async (extra = {}) => { const s2 = estadoTrilha(await trilhaRows(env, user.email)); return tickets(withWhy(s2.titles, ans), await pickStatus(env, user.email), { pend: s2.pend.length, ...extra }, ans); };
   if (!st.titles.length) return json({ error: 'sem trilha' }, 409);

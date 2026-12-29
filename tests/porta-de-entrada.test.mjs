@@ -30,21 +30,20 @@ const trl = await import(R + '/api/trilha.js'), deg = await import(R + '/api/deg
 const call = async (mod, body, tok) => { const req = new Request('https://s.test/x', { method: body ? 'POST' : 'GET', headers: { authorization: 'Bearer ' + tok }, body: body ? JSON.stringify(body) : undefined }); const r = await (body ? mod.onRequestPost : mod.onRequestGet)({ request: req, env }); return { s: r.status, j: await r.json() }; };
 
 // 1. Os 9
-let bom = true, varia = true;
-for (const a of ['re-T-e-n-x-x-m', 'p-*-x-tvlho-n-b-c', 'g-EX-c-v-c-u-l', 'a-*-e-n-x-o-m']) {
-  const L = D.escolherDoze(a); if (L.length !== 9 || new Set(L).size !== 9) bom = false;
-  const { default: CUR } = await import(R + '/_curadoria.js'); const n = {}; L.forEach((t) => { const p = CUR[t][1][0]; n[p] = (n[p] || 0) + 1; }); if (Object.keys(n).length !== 9 || Object.values(n).some((x) => x > 1)) varia = false;
-}
-{ const { grauPublico } = await import(R + '/_grau.js'); let fx = true; for (const a of ['re-T-e-n-x-x-m', 'p-*-x-n-n-b-c', 'g-EX-c-n-c-u-l']) for (let i = 0; i < 10; i++) { const n = {}; D.escolherDoze(a).forEach((t) => { const g = grauPublico(t), k = g <= 3 ? 1 : g <= 6 ? 4 : g <= 8 ? 7 : 9; n[k] = (n[k] || 0) + 1; }); if (Object.keys(n).length < 3 || Math.max(...Object.values(n)) > 5) fx = false; } ok(fx, 'os 9 variam o Grau de Feijão (nenhum filtro de grau abre quase todos)'); }
-ok(bom, 'sempre 9 títulos, sem repetir'); ok(varia, 'os 9 cobrem as 9 premissas (1 de cada)');
+const cat0 = await import(R + '/api/catalog.js');
+{ const { grauPublico } = await import(R + '/_grau.js'), { PESADO } = await import(R + '/_pesado.js');
+  ok(D.NOVE.length === 9 && D.NOVE.map(D.premPrincipal).join('') === D.PREMISSAS, 'os 9 fixos existem no acervo e são 1 de cada premissa');
+  ok(D.NOVE.every((t) => grauPublico(t) && !PESADO[t]) && new Set(D.NOVE.map((t) => CAT.find((d) => d[0] === t)[5])).size === 9, 'com Grau, sem conteúdo pesado, de 9 países');
+  ok(D.NOVE.every((t) => !!cat0.linhaCatalogo(CAT.find((d) => d[0] === t))[18] !== !!D.SABIA[t]) && D.NOVE.every((t) => (D.SABIA[t] || '').length <= 70) && Object.keys(D.SABIA).every((t) => CAT.some((d) => d[0] === t)) && Object.values(D.SABIA).every((x) => x.length <= 82), 'mesma estrutura: cada um tem Adaptação literária ou Você sabia?'); }
 let r = await call(deg, null, 'tA'); ok(r.s === 409, 'sem o ingresso, os 9 não abrem');
 r = await call(trl, { answers: 're-T-e-n-x-x-m' }, 'tA'); const t1 = r.j.film.t;
 ok(r.s === 200 && r.j.films.length === 1 && T.promo_credits.length === 1, 'quiz: 1 ingresso; começam as 24 h do bônus do Anual');
 r = await call(deg, null, 'tA'); const doze = r.j.films.map((x) => x[0]);
-ok(r.s === 200 && doze.length === 9 && r.j.films.every((x) => x.length === 27) && !doze.includes(t1) && r.j.trocas === 1, '9 títulos no formato do catálogo, sem repetir o ingresso');
+ok(r.s === 200 && doze.length === 9 && r.j.films.every((x) => x.length === 29) && Object.keys(r.j.sabia).every((t) => doze.includes(t)) && !doze.includes(t1) && r.j.trocas === 1, '9 títulos no formato do catálogo, sem repetir o ingresso');
 await call(trl, { answers: 'g-EX-c-v-c-u-l' }, 'tA');
 T.user_state.push({ user_id: 'id-ana@ex.com', marks: { [doze[0]]: 'bom', [doze[1]]: 'ruim' } });
-r = await call(deg, null, 'tA'); ok(JSON.stringify(r.j.films.map((x) => x[0])) === JSON.stringify(doze), 'refazer o quiz ou marcar filmes nunca abre um 13º título');
+r = await call(deg, null, 'tA'); ok(JSON.stringify(r.j.films.map((x) => x[0])) === JSON.stringify(D.NOVE), 'refazer o quiz ou marcar filmes não muda os 9');
+{ let livre = true; for (const a of ['re-T-e-n-x-x-m', 'n-R-x-n-x-x-m', 'g-S-x-n-x-x-m', 'r-D-x-n-x-x-m']) for (let i = 0; i < 25; i++) if (TR.choose3(TR.validAnswers(a), Math.random, { ...trl.OPTS, fora: new Set(D.NOVE) }).some((x) => D.NOVE.includes(x.d[0]))) livre = false; ok(livre, 'o ingresso nunca é um dos 9'); }
 ok(!JSON.stringify(T.events.filter((e) => /^gratis_/.test(e.kind))).includes('ana@ex.com'), 'registro sem o e-mail');
 
 // 2. Nova rodada
@@ -67,7 +66,7 @@ ok(!rep, 'quiz: filme com 👍 ou 👎 não volta como indicação');
 const html = fs.readFileSync(ROOT + '/public/index.html', 'utf8').replace(/<script type="module"[^>]*><\/script>/, '');
 const app = fs.readFileSync(ROOT + '/public/app.js', 'utf8').replace(/^const SB_LIB = .*$/m, 'const SB_LIB = async () => () => window.__sb;');
 const sleep = (ms) => new Promise((x) => setTimeout(x, ms)), cat = await import(R + '/api/catalog.js');
-const DZ = D.escolherDoze('re-T-e-n-x-x-m');
+const DZ = D.NOVE;
 const RR = (b, s = 200) => ({ ok: s < 300, status: s, json: async () => b, text: async () => '' });
 async function abre(sub, marks = {}) {
   const dom = new JSDOM(html, { url: 'https://pipocacomfeijao.com.br/', runScripts: 'outside-only', pretendToBeVisual: true }), w = dom.window; let ing = trl.card(CAT[20], null), n = 1;
@@ -78,7 +77,7 @@ async function abre(sub, marks = {}) {
     if (p.startsWith('/api/config')) return RR({ supabaseUrl: 'x', supabaseAnonKey: 'y' });
     if (p.startsWith('/api/me')) return RR({ loggedIn: true, active: sub, until: '2099-01-01', email: 'z@ex.com', nick: 'Zé', picks: { ready: true, trilha_done: true, pend: 2, left: 0, used: 3 } });
     if (p.startsWith('/api/catalog')) return RR(CAT.slice(0, 40).map(cat.linhaCatalogo));
-    if (p.startsWith('/api/degusta')) { if (i.method === 'POST') { ing = trl.card(CAT[30], null); return RR({ film: ing, trocas: --n }); } return RR({ films: DZ.map((t) => cat.linhaCatalogo(CAT.find((x) => x[0] === t))), trocas: n, filtros: { g: ['Comédia', 'Drama'], p: ['Brasil', 'EUA'], a: [1999, 2001] } }); }
+    if (p.startsWith('/api/degusta')) { if (i.method === 'POST') { ing = trl.card(CAT[30], null); return RR({ film: ing, trocas: --n }); } return RR({ films: DZ.map((t) => cat.linhaCatalogo(CAT.find((x) => x[0] === t))), trocas: n, sabia: D.SABIA, filtros: { g: ['Comédia', 'Drama'], p: ['Brasil', 'EUA'], a: [1999, 2001] } }); }
     if (p.startsWith('/api/trilha')) return RR({ film: ing, films: [ing], pend: 2 });
     return RR({}); };
   try { w.eval(app); } catch (e) { console.log('erro ao carregar:', e.message); }
@@ -118,6 +117,7 @@ q().querySelector('.grdoze>li [data-v=bom]').click(); await sleep(20);
 q().querySelector('.grdoze>li [data-v=ruim]').click(); await sleep(20); ok(q().querySelector('.grdoze>li').classList.contains('visto') && /Você já viu/.test(q().querySelector('.grdoze>li').textContent), '👎 nos 9: cinza, "Você já viu"');
 ok(q().querySelector('.grfecho').classList.contains('fim') && /Você descobriu os 9/.test(q().querySelector('.grfecho').textContent) && q().querySelector('.grpx2.ult'), 'completou: o convite acende');
 q().querySelector('.grpx2').click(); await sleep(10); ok(q().querySelector('.grfecho').classList.contains('chegou'), 'do último filme, cai no "Descobertas ilimitadas"');
+ok(/function gratAltura/.test(app) && /min-height:var\(--gli,0\)/.test(html) && !q().querySelector('.grmede'), 'os 9 cards usam a altura do maior, sem sobra na página');
 // de filme em filme, só pelo botão
 d = await abre(false); { const vistos = new Set(); q().querySelector('.grgo').click(); await sleep(20); for (let i = 0; i < 9; i++) { vistos.add(q().querySelector('.grdoze>li .acts').dataset.t); if (i === 3) { q().querySelector('.grdoze>li [data-v=bom]').click(); await sleep(2100); } else { q().querySelector('.grpx2').click(); await sleep(10); } }
   ok(vistos.size === 9 && q().querySelectorAll('.grfita .foi').length === 9 && q().querySelector('.grfecho.fim.chegou'), 'passa pelos 9 sem repetir (e sozinho depois do 👍) e termina no convite: ' + vistos.size);

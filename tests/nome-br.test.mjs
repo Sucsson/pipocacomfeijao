@@ -10,6 +10,11 @@ ok(NB['Iron Sky (2012)'] === 'Deu a Louca nos Nazis', 'Iron Sky (2012) aparece c
 ok(vodPublic('Iron Sky (2012)', Date.parse('2026-12-12T12:00:00-03:00')).p.join() === 'Bandplay', 'Iron Sky: onde assistir = Bandplay');
 const APP = fs.readFileSync(ROOT + '/public/app.js', 'utf8');
 ok(/const base = \(t\) => \(NB\[t\] \|\|/.test(APP) && /fetch\('\/nomes-br\.json'\)/.test(APP) && /\(NB\[d\[0\]\] \|\| ''\)/.test(APP), 'site: mostra o nome no Brasil e acha na busca por ele (a chave do filme não muda)');
+// 29/12/2026 (André): nomes de lançamento no Brasil para o acervo todo
+{ const { default: CAT } = await import(ROOT + '/functions/_catalog.js'); const K = new Set(CAT.map((d) => d[0]));
+  ok(Object.keys(NB).every((k) => K.has(k)), 'todo nome no Brasil aponta para um filme que existe no acervo');
+  ok(NB['Coherence (2013)'] === 'Coerência' && Object.values(NB).every((v) => v && v === v.trim() && !/\(\d{4}\)/.test(v)), 'Coerência; nomes sem ano nem espaço sobrando');
+  ok(/acervoAltura\(\);\n\}/.test(APP) && /--ali/.test(APP) && /min-height:var\(--ali,0\)/.test(fs.readFileSync(ROOT + '/public/index.html', 'utf8')), 'cards do acervo com o mesmo tamanho'); }
 // API do Painel: grava o nome e os países (GitHub simulado)
 const env = { SUPABASE_URL: 'https://sb', SUPABASE_ANON_KEY: 'k', GITHUB_TOKEN: 'g', ADMIN_EMAIL: 'dono@ex.com' };
 let tree = null;
