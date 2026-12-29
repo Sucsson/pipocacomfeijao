@@ -5,3 +5,4 @@ Situação: antes e depois enviado ao André; só entra na página com o OK dele
 `consertos56.py 56`: vídeo 5 (luz passa uma vez, sem piscar) e vídeo 6 (visor acima da legenda, só REC), a partir de p5/p6 para q5/q6. Aguardando OK do André.
 
 Aprovados pelo André e na página em 29/12/2026: 4 v10, 5 v13, 6 v16.
+`monta5.py` (som) e `ajuste5.py vai` (imagem): vídeo 5, vinheta igual à capa, legenda "E VOCÊ," e vazios de som; de q5 para s5. Aguardando OK do André.
