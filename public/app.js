@@ -607,6 +607,21 @@ document.addEventListener('pointerdown', (e) => { if (GRT.vai && quotaEl.querySe
 // Mascote e seta somem enquanto o botão "Descobertas ilimitadas" do convite está na tela (cobriam o botão no celular).
 var GR_IO = null;
 function gratLivre() { if (GR_IO) GR_IO.disconnect(); document.body.classList.remove('grlivre'); const b = quotaEl.querySelector('.grfecho .grilim'); if (!b) return; GR_IO = new IntersectionObserver((E) => document.body.classList.toggle('grlivre', E[E.length - 1].isIntersecting)); GR_IO.observe(b); }
+// 29/12/2026 (André): os 9 cards têm o mesmo tamanho: ao passar de um para o outro, nada sai do lugar. Mede os 9 na largura atual, já
+// contando o selo "Você gostou", e usa a altura do maior (faixa do topo e card).
+function gratAltura() {
+  const R = $('grres'); if (!R || !GRT.films || R.querySelectorAll('.grdoze>li').length !== 1) return;
+  const w = R.clientWidth, ch = w + '|' + GRT.films.map((d) => d[0]).join(); if (!w) return;
+  if (GRT.alt !== ch) {
+    const m = document.createElement('div'); m.className = 'grmede'; m.setAttribute('aria-hidden', 'true'); m.inert = true; m.style.width = w + 'px';
+    m.innerHTML = GRT.films.map((d) => `<ul class="qcards grdoze poucos">${item(d, true)}</ul>`).join('');
+    m.querySelectorAll('li>.t').forEach((t) => { if (!t.querySelector('.st')) t.insertAdjacentHTML('beforeend', `<span class="st bom">${LBL.bom}</span>`); if (!t.querySelector('.jv')) t.insertAdjacentHTML('beforeend', '<span class="jv">Você gostou</span>'); });
+    R.append(m); const max = (s) => Math.ceil(Math.max(0, ...[...m.querySelectorAll(s)].map((x) => x.getBoundingClientRect().height)));
+    const fa = max('li>.fa'); m.style.setProperty('--gfa', fa + 'px'); R.style.setProperty('--gfa', fa + 'px'); R.style.setProperty('--gli', max('li') + 'px'); m.remove(); GRT.alt = ch;
+  }
+}
+addEventListener('resize', () => { if (gratOn()) gratAltura(); });
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { GRT.alt = ''; if (gratOn()) gratAltura(); });
 // Só o resultado e o contador: a busca não perde o cursor enquanto a pessoa digita. No filtro de premissa vale a principal (1 filme para cada).
 function gratRes() {
   const F = GRT.films, t0 = norm(q.value.trim()), t = t0.length > 1 ? t0 : '', ativo = !!(t || FILT.some((x) => x.value));
@@ -623,6 +638,7 @@ function gratRes() {
   $('grres').innerHTML = L.length ? `<p class="grsel">${L.length === 1 ? 'Este é o filme' : `Estes são os ${L.length} filmes`} da sua escolha</p><ul class="qcards grdoze${L.length < 3 ? ' poucos' : ''}">${L.map((d) => item(d, true)).join('')}</ul>${gratProxHTML(px)}`
     : ativo ? '<div class="grvazio"><p>Nenhum dos seus 9 títulos tem essa combinação. Tente tirar um filtro, ou explore o acervo completo.</p><button type="button" class="grilim" data-paywall>✨ Descobertas ilimitadas</button></div>'
       : `<div class="grvazio"><p>${fim ? 'Use os filtros para rever qualquer um dos seus 9 filmes.' : 'Use os filtros acima ou vá direto ao próximo filme.'}</p><button type="button" class="grgo2" data-gprox>${fim ? '↻ Rever os 9 filmes' : `▶ ${n ? 'Próximo' : 'Primeiro'}: ${esc(PREM[px][1])}`}</button></div>`;
+  gratAltura();
   const chave = L.length && !px ? selPr.value || '*' : ''; if (!chave) GRT.fimP = ''; else if (GRT.fimP !== chave) { GRT.fimP = chave; gratDesce(); }
 }
 const gratFiltroHTML = () => `<div class="grprem" role="group" aria-label="O que significa cada premissa">${Object.keys(PREM).map((p) => `<button type="button" data-gp="${p}" aria-expanded="false" aria-controls="grpx" style="--c1:${PREM[p][0]}"><svg viewBox="0 0 64 64" aria-hidden="true" style="--c:var(--c1)">${ICON[p]}</svg><span>${esc(PREM[p][1])}</span><small></small></button>`).join('')}</div>`
