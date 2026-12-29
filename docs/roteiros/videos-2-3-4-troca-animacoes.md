@@ -1,6 +1,8 @@
 # Vídeos 2, 3 e 4 · troca das animações feitas por código (29/12/2026, pedido do André)
 
-Trocar só as cenas desenhadas por código por ilustrações do ChatGPT animadas. Narração, trechos reais e cortes ficam. Tempos das versões v25, v8 e v10, iguais nas v26, v9 e v11 (só o card mudou). Pedidos prontos: `video2-imagens-chatgpt.txt`, `video3-imagens-chatgpt.txt`, `video4-imagens-chatgpt.txt`. As ideias ainda dependem do OK do André.
+Trocar só as cenas desenhadas por código por ilustrações do ChatGPT animadas. Narração, trechos reais e cortes ficam. Tempos das versões v25, v8 e v10, iguais nas v26, v9 e v11 (só o card mudou). Pedidos prontos: `video2-imagens-chatgpt.txt`, `video3-imagens-chatgpt.txt`, `video4-imagens-chatgpt.txt`. Vídeos 3 e 4 ainda dependem das imagens do André.
+
+**Vídeo 2 feito na v27 (29/12/2026).**
 
 ## Vídeo 2 · novela × dorama (9 imagens)
 | # | Tempo | Sai | Entra |
