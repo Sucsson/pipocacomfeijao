@@ -127,7 +127,7 @@ const alfa = CAT.slice(0, 40).map((x) => x[0]).sort((a, b) => a.localeCompare(b,
 d = await abre(true, { [alfa[0]]: 'bom', [alfa[1]]: 'ruim' });
 ok(!d.getElementById('quota').contains(d.getElementById('bar')), 'assinante: a barra fica no lugar dela');
 const lis = () => [...d.querySelectorAll('#list>ul>li')];
-ok(lis().length === 40 && !lis()[0].classList.contains('visto') && lis().slice(-2).map((x) => x.className).sort().join() === 'bom,ruim visto' && /Você gostou/.test(lis().slice(-2).find((x) => x.className === 'bom').textContent) && /Você já viu/.test(lis().slice(-2).find((x) => x.className !== 'bom').textContent), 'assinante: marcados no fim da lista, 👍 em verde e 👎 em cinza');
+ok(lis().length === 40 && !lis()[0].classList.contains('visto') && lis().slice(-2).map((x) => ['bom', 'ruim', 'visto'].filter((c) => x.classList.contains(c)).join(' ')).sort().join() === 'bom,ruim visto' && /Você gostou/.test(lis().slice(-2).find((x) => x.classList.contains('bom')).textContent) && /Você já viu/.test(lis().slice(-2).find((x) => !x.classList.contains('bom')).textContent), 'assinante: marcados no fim da lista, 👍 em verde e 👎 em cinza');
 d.querySelector('[data-tab=aval]').click(); await sleep(20);
 ok(lis().length === 2 && !lis().some((x) => x.classList.contains('visto')), 'em "avaliados", aparecem normais');
 console.log(f ? `${f} falharam` : 'todos ok'); process.exit(f ? 1 : 0);
