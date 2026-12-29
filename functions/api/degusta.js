@@ -24,7 +24,7 @@ export const onRequestGet = async ({ request, env }) => {
   const c = await conta(request, env); if (c.erro) return c.erro;
   try {
     const tr = await trocasFeitas(env, c.user.email);
-    return json({ films: NOVE.map((t) => linhaCatalogo(CATALOG.find((d) => d[0] === t))), trocas: restam(tr), filtros: FILTROS, sabia: SABIA });
+    return json({ films: NOVE.map((t) => linhaCatalogo(CATALOG.find((d) => d[0] === t))), trocas: restam(tr), filtros: FILTROS, sabia: Object.fromEntries(NOVE.filter((t) => SABIA[t]).map((t) => [t, SABIA[t]])) });
   } catch (e) { console.log('degusta', String(e).slice(0, 200)); return json({ error: 'indisponivel' }, 503); }
 };
 

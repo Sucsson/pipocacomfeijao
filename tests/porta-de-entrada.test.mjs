@@ -34,12 +34,12 @@ const cat0 = await import(R + '/api/catalog.js');
 { const { grauPublico } = await import(R + '/_grau.js'), { PESADO } = await import(R + '/_pesado.js');
   ok(D.NOVE.length === 9 && D.NOVE.map(D.premPrincipal).join('') === D.PREMISSAS, 'os 9 fixos existem no acervo e são 1 de cada premissa');
   ok(D.NOVE.every((t) => grauPublico(t) && !PESADO[t]) && new Set(D.NOVE.map((t) => CAT.find((d) => d[0] === t)[5])).size === 9, 'com Grau, sem conteúdo pesado, de 9 países');
-  ok(D.NOVE.every((t) => !!cat0.linhaCatalogo(CAT.find((d) => d[0] === t))[18] !== !!D.SABIA[t]) && Object.values(D.SABIA).every((x) => x.length <= 70), 'mesma estrutura: cada um tem Adaptação literária ou Você sabia?'); }
+  ok(D.NOVE.every((t) => !!cat0.linhaCatalogo(CAT.find((d) => d[0] === t))[18] !== !!D.SABIA[t]) && D.NOVE.every((t) => (D.SABIA[t] || '').length <= 70) && Object.keys(D.SABIA).every((t) => CAT.some((d) => d[0] === t)) && Object.values(D.SABIA).every((x) => x.length <= 82), 'mesma estrutura: cada um tem Adaptação literária ou Você sabia?'); }
 let r = await call(deg, null, 'tA'); ok(r.s === 409, 'sem o ingresso, os 9 não abrem');
 r = await call(trl, { answers: 're-T-e-n-x-x-m' }, 'tA'); const t1 = r.j.film.t;
 ok(r.s === 200 && r.j.films.length === 1 && T.promo_credits.length === 1, 'quiz: 1 ingresso; começam as 24 h do bônus do Anual');
 r = await call(deg, null, 'tA'); const doze = r.j.films.map((x) => x[0]);
-ok(r.s === 200 && doze.length === 9 && r.j.films.every((x) => x.length === 27) && !doze.includes(t1) && r.j.trocas === 1, '9 títulos no formato do catálogo, sem repetir o ingresso');
+ok(r.s === 200 && doze.length === 9 && r.j.films.every((x) => x.length === 28) && Object.keys(r.j.sabia).every((t) => doze.includes(t)) && !doze.includes(t1) && r.j.trocas === 1, '9 títulos no formato do catálogo, sem repetir o ingresso');
 await call(trl, { answers: 'g-EX-c-v-c-u-l' }, 'tA');
 T.user_state.push({ user_id: 'id-ana@ex.com', marks: { [doze[0]]: 'bom', [doze[1]]: 'ruim' } });
 r = await call(deg, null, 'tA'); ok(JSON.stringify(r.j.films.map((x) => x[0])) === JSON.stringify(D.NOVE), 'refazer o quiz ou marcar filmes não muda os 9');

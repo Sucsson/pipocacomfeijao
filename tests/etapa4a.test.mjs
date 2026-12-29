@@ -99,7 +99,7 @@ ok(!d.querySelector('.novos'), 'sem filmes novos de verdade: o mural não aparec
 ok(d.querySelector('#more').textContent.includes('Filtros avançados'), 'botão chama "Filtros avançados"');
 ok(!!d.querySelector('.fkey #prem') && !!d.querySelector('.fkey #sent'), 'Premissa e Sentimento ficam juntos no destaque da curadoria');
 ok(!!d.querySelector('#fmore #orig') && !!d.querySelector('#fmore #pais') && !!d.querySelector('#fmore #gen'), 'demais filtros dentro de "Filtros avançados" (nenhum removido)');
-const lit = [...d.querySelectorAll('#list ul:not(.tec) > li')].filter((li) => li.querySelector('.lit'));
+const lit = [...d.querySelectorAll('#list ul:not(.tec) > li')].filter((li) => li.querySelector('.lit .tag:not(.sab)'));
 ok(lit.length === sample.filter((r) => r[18]).length && lit.length > 0, 'etiqueta "Adaptação literária" só nos filmes confirmados');
 ok(/📚 Adaptação literária/.test(lit[0].textContent) && /Baseado (no|na|nos) /.test(lit[0].textContent), 'etiqueta mostra o livro de origem e o autor');
 d.querySelector('#orig').value = 'lit'; fire(w, d.querySelector('#orig')); await sleep(20);
