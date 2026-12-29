@@ -39,7 +39,7 @@ let r = await call(deg, null, 'tA'); ok(r.s === 409, 'sem o ingresso, os 9 não 
 r = await call(trl, { answers: 're-T-e-n-x-x-m' }, 'tA'); const t1 = r.j.film.t;
 ok(r.s === 200 && r.j.films.length === 1 && T.promo_credits.length === 1, 'quiz: 1 ingresso; começam as 24 h do bônus do Anual');
 r = await call(deg, null, 'tA'); const doze = r.j.films.map((x) => x[0]);
-ok(r.s === 200 && doze.length === 9 && r.j.films.every((x) => x.length === 28) && Object.keys(r.j.sabia).every((t) => doze.includes(t)) && !doze.includes(t1) && r.j.trocas === 1, '9 títulos no formato do catálogo, sem repetir o ingresso');
+ok(r.s === 200 && doze.length === 9 && r.j.films.every((x) => x.length === 29) && Object.keys(r.j.sabia).every((t) => doze.includes(t)) && !doze.includes(t1) && r.j.trocas === 1, '9 títulos no formato do catálogo, sem repetir o ingresso');
 await call(trl, { answers: 'g-EX-c-v-c-u-l' }, 'tA');
 T.user_state.push({ user_id: 'id-ana@ex.com', marks: { [doze[0]]: 'bom', [doze[1]]: 'ruim' } });
 r = await call(deg, null, 'tA'); ok(JSON.stringify(r.j.films.map((x) => x[0])) === JSON.stringify(D.NOVE), 'refazer o quiz ou marcar filmes não muda os 9');
