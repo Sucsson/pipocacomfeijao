@@ -24,4 +24,6 @@ export const SABIA = {
   'Toni Erdmann (2016)': 'A diretora se inspirou no próprio pai, que pregava peças com uma dentadura falsa',
   'Gozu (2003)': 'Foi feito para sair direto em vídeo e acabou no Festival de Cannes',
   'Man Bites Dog (1992)': 'Foi feito por três estudantes de cinema, quase sem dinheiro',
+  // 29/12/2026: pesquisado (globalscreen.de, distribuidora internacional do filme)
+  'A Porta (Die Tür, 2009)': 'Venceu o Festival de Gérardmer de 2010, na França, dedicado ao cinema fantástico',
 };
