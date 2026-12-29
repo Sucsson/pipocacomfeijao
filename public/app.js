@@ -495,12 +495,12 @@ function render() {
 var GRT = { k: '', films: null, trocas: 1, st: '', n: 0 };
 const GRT_K = () => 'pcf:nove:' + (SESSION && SESSION.user ? SESSION.user.id : '');
 function gratLoad() {
-  const k = GRT_K(); if (GRT.k !== k) { const c = LS.get(k, null); GRT = { k, films: c && c.films || null, filtros: c && c.filtros || null, trocas: c ? c.trocas : 1, st: '', n: 0 }; }
+  const k = GRT_K(); if (GRT.k !== k) { const c = LS.get(k, null); GRT = { k, sabia: c && c.sabia || {}, films: c && c.films || null, filtros: c && c.filtros || null, trocas: c ? c.trocas : 1, st: '', n: 0 }; }
   if (GRT.films) GRT.films.forEach((d) => { d.qsh = true; QSH.set(d[0], d); });
   if (GRT.st) return;
   if (!SESSION || !SESSION.access_token) { READY.then(() => { if (!GRT.st && SESSION && SESSION.access_token) showQuota(); }); return; }
   GRT.st = 'load';
-  api('/api/degusta').then(async (r) => { if (!r.ok) throw r.status; const j = await r.json(); if (GRT.k !== k) return; GRT.films = j.films; GRT.filtros = j.filtros; GRT.trocas = j.trocas; GRT.st = 'ok'; LS.set(k, { films: j.films, filtros: j.filtros, trocas: j.trocas }); if (!FULL()) showQuota(); })
+  api('/api/degusta').then(async (r) => { if (!r.ok) throw r.status; const j = await r.json(); if (GRT.k !== k) return; GRT.films = j.films; GRT.filtros = j.filtros; GRT.sabia = j.sabia || {}; GRT.trocas = j.trocas; GRT.st = 'ok'; LS.set(k, { sabia: j.sabia, films: j.films, filtros: j.filtros, trocas: j.trocas }); if (!FULL()) showQuota(); })
     .catch(() => { if (GRT.k !== k) return; if (GRT.n++ < 2) { setTimeout(() => { if (GRT.k === k) { GRT.st = ''; gratLoad(); } }, 900 * GRT.n); return; } GRT.st = 'erro'; if (!FULL()) showQuota(); });
 }
 // 28/12/2026 (André): os 9 títulos só aparecem filtrando, com TODOS os filtros do site: as 9 premissas em botões (cada
@@ -607,15 +607,15 @@ document.addEventListener('pointerdown', (e) => { if (GRT.vai && quotaEl.querySe
 // Mascote e seta somem enquanto o botão "Descobertas ilimitadas" do convite está na tela (cobriam o botão no celular).
 var GR_IO = null;
 function gratLivre() { if (GR_IO) GR_IO.disconnect(); document.body.classList.remove('grlivre'); const b = quotaEl.querySelector('.grfecho .grilim'); if (!b) return; GR_IO = new IntersectionObserver((E) => document.body.classList.toggle('grlivre', E[E.length - 1].isIntersecting)); GR_IO.observe(b); }
-// 29/12/2026 (André): os 9 cards têm o mesmo tamanho: ao passar de um para o outro, nada sai do lugar. Mede os 9 na largura atual, já
-// contando o selo "Você gostou", e usa a altura do maior (faixa do topo e card).
+// 29/12/2026 (André): os 9 cards têm o mesmo tamanho: ao passar de um para o outro, nada sai do lugar. Mede os 9 na largura atual e usa a
+// altura do maior (faixa do topo e card). O selo "Você gostou" fica na faixa, para não empurrar o texto.
+const gratCard = (d) => { const x = !d[18] && (GRT.sabia || {})[d[0]], h = item(d, true); return x ? h.replace(/<div class="m">.*?<\/div>/, (m) => m + `<div class="lit"><span class="tag sab">✨ Você sabia?</span>${esc(x)}</div>`) : h; };
 function gratAltura() {
   const R = $('grres'); if (!R || !GRT.films || R.querySelectorAll('.grdoze>li').length !== 1) return;
   const w = R.clientWidth, ch = w + '|' + GRT.films.map((d) => d[0]).join(); if (!w) return;
   if (GRT.alt !== ch) {
     const m = document.createElement('div'); m.className = 'grmede'; m.setAttribute('aria-hidden', 'true'); m.inert = true; m.style.width = w + 'px';
-    m.innerHTML = GRT.films.map((d) => `<ul class="qcards grdoze poucos">${item(d, true)}</ul>`).join('');
-    m.querySelectorAll('li>.t').forEach((t) => { if (!t.querySelector('.st')) t.insertAdjacentHTML('beforeend', `<span class="st bom">${LBL.bom}</span>`); if (!t.querySelector('.jv')) t.insertAdjacentHTML('beforeend', '<span class="jv">Você gostou</span>'); });
+    m.innerHTML = GRT.films.map((d) => `<ul class="qcards grdoze poucos">${gratCard(d)}</ul>`).join('');
     R.append(m); const max = (s) => Math.ceil(Math.max(0, ...[...m.querySelectorAll(s)].map((x) => x.getBoundingClientRect().height)));
     const fa = max('li>.fa'); m.style.setProperty('--gfa', fa + 'px'); R.style.setProperty('--gfa', fa + 'px'); R.style.setProperty('--gli', max('li') + 'px'); m.remove(); GRT.alt = ch;
   }
@@ -635,7 +635,7 @@ function gratRes() {
     + `<p><b>${n} de ${F.length} descobertos</b>${fim ? ' · você abriu todos!' : n ? ` · ${F.length - n === 1 ? 'falta 1' : `faltam ${F.length - n}`}` : ''}</p>`;
   quotaEl.querySelectorAll('.grgo').forEach((b) => { b.textContent = fim ? '↻ Rever os 9 filmes' : n ? `▶ Continuar: ${F.length - n === 1 ? 'falta 1 filme' : `faltam ${F.length - n} filmes`}` : '▶ Descobrir o 1º filme'; b.classList.toggle('calmo', fim); });
   const fe = quotaEl.querySelector('.grfecho'); if (fe) { fe.classList.toggle('fim', fim); fe.querySelector('h3').textContent = fim ? 'Você descobriu os 9. Agora combine tudo.' : 'O filme certo vai além do gênero'; }
-  $('grres').innerHTML = L.length ? `<p class="grsel">${L.length === 1 ? 'Este é o filme' : `Estes são os ${L.length} filmes`} da sua escolha</p><ul class="qcards grdoze${L.length < 3 ? ' poucos' : ''}">${L.map((d) => item(d, true)).join('')}</ul>${gratProxHTML(px)}`
+  $('grres').innerHTML = L.length ? `<p class="grsel">${L.length === 1 ? 'Este é o filme' : `Estes são os ${L.length} filmes`} da sua escolha</p><ul class="qcards grdoze${L.length < 3 ? ' poucos' : ''}">${L.map(gratCard).join('')}</ul>${gratProxHTML(px)}`
     : ativo ? '<div class="grvazio"><p>Nenhum dos seus 9 títulos tem essa combinação. Tente tirar um filtro, ou explore o acervo completo.</p><button type="button" class="grilim" data-paywall>✨ Descobertas ilimitadas</button></div>'
       : `<div class="grvazio"><p>${fim ? 'Use os filtros para rever qualquer um dos seus 9 filmes.' : 'Use os filtros acima ou vá direto ao próximo filme.'}</p><button type="button" class="grgo2" data-gprox>${fim ? '↻ Rever os 9 filmes' : `▶ ${n ? 'Próximo' : 'Primeiro'}: ${esc(PREM[px][1])}`}</button></div>`;
   gratAltura();
@@ -671,7 +671,7 @@ async function gratTrocar(b) {
   const f = (LS.get(QIND_K(), null) || [])[0]; if (!f || b.disabled) return; b.disabled = true; b.textContent = '🎟️ Procurando outro…';
   let j = null; try { const r = await api('/api/degusta', { method: 'POST', body: JSON.stringify({ trocar: f.t }) }); j = await r.json().catch(() => null); if (r.status === 429) { GRT.trocas = 0; j = null; showQuota(); trRedraw(); return; } if (!r.ok) j = null; } catch (e) {}
   if (!j || !j.film) { b.disabled = false; b.textContent = 'Não deu agora. Tentar de novo'; return; }
-  GRT.trocas = j.trocas; LS.set(GRT_K(), { films: GRT.films, filtros: GRT.filtros, trocas: j.trocas });
+  GRT.trocas = j.trocas; LS.set(GRT_K(), { sabia: GRT.sabia, films: GRT.films, filtros: GRT.filtros, trocas: j.trocas });
   LS.set(QIND_K(), [j.film, ...(LS.get(QIND_K(), []) || []).slice(1)]); descAdd(j.film.t, 'trilha'); track('degusta', 2);
   if (dTrilha.open && TR && TR.ph === 'ticket') { TR.film = j.film; TR.films = [j.film]; }
   showQuota(); trRedraw();

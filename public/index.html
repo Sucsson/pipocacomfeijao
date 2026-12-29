@@ -3076,6 +3076,11 @@ body.gfilt #grbar :is(.sstats,.avf,#grp){display:none!important}
 body.gfilt #grbar .fmore{color:var(--ink);background:light-dark(#fffaf2,#221e1b)}
 body.gfilt #grbar .clr{background:light-dark(#fffaf2,#221e1b);color:light-dark(#9c0f27,#ff9a85)}
 #grres .grmede{position:absolute;left:0;top:0;visibility:hidden;pointer-events:none}.qind #grres .grmede ul.grdoze>li:only-child{min-height:0;animation:none!important}
+/* mesma estrutura nos 9: selo na faixa do topo e o respiro dividido por igual entre as partes */
+.mara #grres .grdoze>li>.t .st{display:none}.mara #grres .grdoze>li>.t .jv{position:absolute;left:12px;top:12px;z-index:2;margin:0}
+.qind #grres ul.grdoze>li:only-child{display:flex;flex-direction:column}
+.qind #grres ul.grdoze>li:only-child:has(>.fa)>:is(.sy,.m,.lit){margin-top:auto!important;padding-top:10px}
+.lit .tag.sab{background:light-dark(#fff0cf,#3a2a12);color:light-dark(#7a4a00,#ffd76a)}
 /* 29/12/2026 (André): os 9 cards com o mesmo tamanho (medidas em gratAltura, app.js) */
 #grres[style*=--gfa] ul.grdoze>li:only-child:is(:has(>.fa))::before,#grres[style*=--gfa] ul.grdoze>li:only-child:is(:has(>.fa))::after{top:calc(var(--gfa) - 10px)}
 #grres{position:relative}.qind #grres ul.grdoze>li:only-child{min-height:var(--gli,0);box-sizing:border-box}#grres[style*=--gfa] ul.grdoze>li:only-child{--fdT:var(--gfa)!important}.qind #grres ul.grdoze>li:only-child>.fa{min-height:var(--gfa,0);box-sizing:border-box}
@@ -3281,5 +3286,5 @@ body.gfilt #grbar .clr{background:light-dark(#fffaf2,#221e1b);color:light-dark(#
 <p class="legal">Ao entrar, você concorda com os <a href="/termos.html" target="_blank">Termos de Uso e a Política de Privacidade</a>.</p>
 <p class="msg" id="lgMsg" role="status"></p>
 <div class="mdsp" aria-hidden="true"></div></dialog>
-<script type="module" src="/app.js?v=20261229b"></script>
+<script type="module" src="/app.js?v=20261229c"></script>
 </body></html>

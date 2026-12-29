@@ -28,6 +28,18 @@ export const NOVE = [
   'November (2017)', // Mundos imaginários
 ].filter((t) => IDX.has(t));
 
+// 29/12/2026 (André): os 9 cards têm a mesma estrutura. Quem não é adaptação literária leva uma linha "Você sabia?" no mesmo lugar
+// (resumo da curiosidade de bastidores que já está no acervo; até 2 linhas no celular).
+export const SABIA = {
+  'Recife Frio (2009)': 'É um curta de Kleber Mendonça Filho, o mesmo diretor de “Bacurau”',
+  'Além dos Dois Minutos Infinitos (2020)': 'Foi gravado com celular, por uma trupe de teatro',
+  'Coherence (2013)': 'O elenco não sabia o que os colegas iam fazer: o susto é real',
+  'Homem Olhando para o Sudeste (1986)': 'Muitos acusaram “K-PAX”, de Hollywood, de copiar esta história',
+  'Eega (2012)': 'É de S.S. Rajamouli, o mesmo diretor do sucesso indiano “RRR”',
+  'Exam (2009)': 'Quase todo o filme se passa dentro de uma única sala',
+  '7 Caixas (2012)': 'É um dos maiores sucessos de bilheteria do cinema paraguaio',
+};
+
 // Títulos que a pessoa já marcou com 👍 ou 👎: nunca são a primeira indicação de nenhuma ferramenta.
 export async function marcados(env, user) {
   if (!user || !user.id) return new Set();

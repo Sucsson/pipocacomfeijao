@@ -30,9 +30,11 @@ const trl = await import(R + '/api/trilha.js'), deg = await import(R + '/api/deg
 const call = async (mod, body, tok) => { const req = new Request('https://s.test/x', { method: body ? 'POST' : 'GET', headers: { authorization: 'Bearer ' + tok }, body: body ? JSON.stringify(body) : undefined }); const r = await (body ? mod.onRequestPost : mod.onRequestGet)({ request: req, env }); return { s: r.status, j: await r.json() }; };
 
 // 1. Os 9
+const cat0 = await import(R + '/api/catalog.js');
 { const { grauPublico } = await import(R + '/_grau.js'), { PESADO } = await import(R + '/_pesado.js');
   ok(D.NOVE.length === 9 && D.NOVE.map(D.premPrincipal).join('') === D.PREMISSAS, 'os 9 fixos existem no acervo e são 1 de cada premissa');
-  ok(D.NOVE.every((t) => grauPublico(t) && !PESADO[t]) && new Set(D.NOVE.map((t) => CAT.find((d) => d[0] === t)[5])).size === 9, 'com Grau, sem conteúdo pesado, de 9 países'); }
+  ok(D.NOVE.every((t) => grauPublico(t) && !PESADO[t]) && new Set(D.NOVE.map((t) => CAT.find((d) => d[0] === t)[5])).size === 9, 'com Grau, sem conteúdo pesado, de 9 países');
+  ok(D.NOVE.every((t) => !!cat0.linhaCatalogo(CAT.find((d) => d[0] === t))[18] !== !!D.SABIA[t]) && Object.values(D.SABIA).every((x) => x.length <= 70), 'mesma estrutura: cada um tem Adaptação literária ou Você sabia?'); }
 let r = await call(deg, null, 'tA'); ok(r.s === 409, 'sem o ingresso, os 9 não abrem');
 r = await call(trl, { answers: 're-T-e-n-x-x-m' }, 'tA'); const t1 = r.j.film.t;
 ok(r.s === 200 && r.j.films.length === 1 && T.promo_credits.length === 1, 'quiz: 1 ingresso; começam as 24 h do bônus do Anual');
@@ -75,7 +77,7 @@ async function abre(sub, marks = {}) {
     if (p.startsWith('/api/config')) return RR({ supabaseUrl: 'x', supabaseAnonKey: 'y' });
     if (p.startsWith('/api/me')) return RR({ loggedIn: true, active: sub, until: '2099-01-01', email: 'z@ex.com', nick: 'Zé', picks: { ready: true, trilha_done: true, pend: 2, left: 0, used: 3 } });
     if (p.startsWith('/api/catalog')) return RR(CAT.slice(0, 40).map(cat.linhaCatalogo));
-    if (p.startsWith('/api/degusta')) { if (i.method === 'POST') { ing = trl.card(CAT[30], null); return RR({ film: ing, trocas: --n }); } return RR({ films: DZ.map((t) => cat.linhaCatalogo(CAT.find((x) => x[0] === t))), trocas: n, filtros: { g: ['Comédia', 'Drama'], p: ['Brasil', 'EUA'], a: [1999, 2001] } }); }
+    if (p.startsWith('/api/degusta')) { if (i.method === 'POST') { ing = trl.card(CAT[30], null); return RR({ film: ing, trocas: --n }); } return RR({ films: DZ.map((t) => cat.linhaCatalogo(CAT.find((x) => x[0] === t))), trocas: n, sabia: D.SABIA, filtros: { g: ['Comédia', 'Drama'], p: ['Brasil', 'EUA'], a: [1999, 2001] } }); }
     if (p.startsWith('/api/trilha')) return RR({ film: ing, films: [ing], pend: 2 });
     return RR({}); };
   try { w.eval(app); } catch (e) { console.log('erro ao carregar:', e.message); }

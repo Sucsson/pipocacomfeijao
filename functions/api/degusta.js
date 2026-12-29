@@ -1,5 +1,5 @@
 import { json, getUser, db, canSeeCatalog, pickStatus } from '../_lib.js';
-import { DEGUSTA, NOVE, marcados, trocasFeitas, gravarTroca } from '../_degusta.js';
+import { DEGUSTA, NOVE, SABIA, marcados, trocasFeitas, gravarTroca } from '../_degusta.js';
 import { chooseNext, score } from '../_trilha.js';
 import { linhaCatalogo } from './catalog.js';
 import { card, savedAnswers, trilhaRows, OPTS } from './trilha.js';
@@ -24,7 +24,7 @@ export const onRequestGet = async ({ request, env }) => {
   const c = await conta(request, env); if (c.erro) return c.erro;
   try {
     const tr = await trocasFeitas(env, c.user.email);
-    return json({ films: NOVE.map((t) => linhaCatalogo(CATALOG.find((d) => d[0] === t))), trocas: restam(tr), filtros: FILTROS });
+    return json({ films: NOVE.map((t) => linhaCatalogo(CATALOG.find((d) => d[0] === t))), trocas: restam(tr), filtros: FILTROS, sabia: SABIA });
   } catch (e) { console.log('degusta', String(e).slice(0, 200)); return json({ error: 'indisponivel' }, 503); }
 };
 
