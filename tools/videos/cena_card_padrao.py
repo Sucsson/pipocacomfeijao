@@ -46,13 +46,15 @@ def quadro(n, i, orig=None):
     if L and L[-1][1]: fr = legenda(fr, L[-1][1], L[-1][2])
     return fr
 TK = (42, 366, 322, 479)      # ingresso ??? no card 3x
-def refaz(n, ent, sai, teto=33_300_000):
-    from remenda_trecho import remenda
+def trecho(n, ent):
     a, b = FAIXA[n]; A, B = a - 4, b + 4; c = cv2.VideoCapture(ent); c.set(1, A - 1); an = c.read()[1]; c.set(1, B); de = c.read()[1]; D = 11      # fusão curta com a cena de antes e a de depois
     def fn(i, f):
         g = quadro(n, min(max(i, a), b - 1), f)
         for k, o in ((P.sm((i - A + 1) / D), an), (P.sm((B - i) / D), de)):
             if k < 1: g = cv2.addWeighted(g, k, o, 1 - k, 0)
         return g
-    remenda(ent, sai, [(A, B, fn)], teto)
+    return A, B, fn
+def refaz(n, ent, sai, teto=33_300_000):
+    from remenda_trecho import remenda
+    remenda(ent, sai, [trecho(n, ent)], teto)
 if __name__ == '__main__': refaz(int(sys.argv[1]), sys.argv[2], sys.argv[3], *map(int, sys.argv[4:5]))
