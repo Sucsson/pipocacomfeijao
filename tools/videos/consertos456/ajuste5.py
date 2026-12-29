@@ -39,7 +39,7 @@ def voce(i,f):
     for w,c in (('E',(255,250,240)),('VOCÊ,',(240,196,60))):
         o.text((x+3,20+4),w,font=FT,fill=(0,0,0,int(255*k)));o.text((x,20),w,font=FT,fill=c+(int(255*k),));x+=d.textlength(w+' ',font=FT)
     im=Image.alpha_composite(im.convert('RGBA'),ov).convert('RGB');g=f.copy();g[1580:1720]=np.array(im)[:,:,::-1];return g
-if __name__=='__main__' and len(sys.argv)<2:
+if 0:
     c=cv2.VideoCapture('q5.mp4')
     def g(i,fn):c.set(1,i);return cv2.resize(fn(i,c.read()[1]),(300,533),interpolation=3)
     a=np.hstack([g(i,vinheta) for i in (421,430,441,446,451,456,480,512,514,517,530)])
@@ -53,6 +53,25 @@ if __name__=='__main__' and len(sys.argv)<2:
     for i in (518,540,560,600,640,700):
         c.set(1,i);vinheta(i,c.read()[1])
     print(L)
+FP=R+'public/fonts/fraunces-latin-opsz-normal.woff2'
+def fraunces():
+    f=ImageFont.truetype(FP,82);f.set_variation_by_axes([82,700]);return f
+CORTE=None
+def amarelo(i,f):          # "você" e "empurraria" passam do creme para o amarelo de "qual ficha"
+    if i>=CORTE:return f
+    F=f.astype(np.float32);a=np.clip((F[...,0]-34)/(207-34),0,1)*AM;g=np.clip(F+a[...,None]*np.float32([60-207,196-231,240-243])+.5,0,255)
+    return g.astype(np.uint8)
+def caixas():
+    f=fraunces();d=ImageDraw.Draw(Image.new('L',(8,8)));m=np.zeros((1920,1080),np.float32);o=[]
+    for ln,w,y in (('qual ficha você','qual ficha ',508),('empurraria pra mesa?','',612)):
+        x=540-d.textlength(ln,font=f)/2;a=x+d.textlength(w,font=f);b=a+d.textlength('você' if w else 'empurraria',font=f);o.append((round(a),round(b)));m[y:y+128 if not w else y+104,int(a-6):int(b+7)]=1
+    return m,o
+AM,_cx=caixas()
+c_=cv2.VideoCapture('q5.mp4');c_.set(1,4400);_p=None
+for i in range(4400,4500):
+    g_=c_.read()[1]
+    if _p is not None and np.abs(g_[280:760].astype(int)-_p[280:760]).mean()>12:CORTE=i;break
+    _p=g_
 if len(sys.argv)>1:
     import subprocess
     def fala(i,f):
@@ -61,5 +80,5 @@ if len(sys.argv)>1:
         for w,c in (('E',(240,196,60)),('VOCÊ,',(150,140,130))):
             d.text((x+3,24),w,font=FT,fill=(0,0,0));d.text((x,20),w,font=FT,fill=c);x+=d.textlength(w+' ',font=FT)
         g=f.copy();g[1580:1720]=np.array(im)[:,:,::-1];return g
-    remenda('q5.mp4','s5v.mp4',[(418,540,vinheta),(4162,4189,fala)],teto=32_900_000)
+    remenda('q5.mp4','s5v.mp4',[(418,540,vinheta),(4162,4189,fala),(4240,CORTE,amarelo)],teto=32_900_000)
     subprocess.run('ffmpeg -v error -y -i s5v.mp4 -i b5.m4a -map 0:v -map 1:a -c copy -movflags +faststart -video_track_timescale 15360 s5.mp4',shell=True,check=True)
