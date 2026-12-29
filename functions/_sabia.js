@@ -1,7 +1,7 @@
 // "✨ Você sabia?" dos cards (título do catálogo -> uma linha, sem spoiler). Os 7 primeiros são os da amostra grátis.
 // Quem não está aqui usa a curiosidade de _bastidores.js (ver sabiaDe em public/app.js).
 export const SABIA = {
-  "Recife Frio (2009)": "Imita um programa de TV estrangeiro que mostra o Recife tomado pelo frio",
+  "Recife Frio (2009)": "Imita um programa de TV estrangeiro sobre um Recife tomado pelo frio",
   'Além dos Dois Minutos Infinitos (2020)': 'Foi gravado com celular, por uma trupe de teatro',
   'Coherence (2013)': 'O elenco não sabia o que os colegas iam fazer: o susto é real',
   'Homem Olhando para o Sudeste (1986)': 'Muitos acusaram “K-PAX”, de Hollywood, de copiar esta história',
@@ -60,7 +60,7 @@ export const SABIA = {
   "O Incidente (2014)": "Longa de estreia de Isaac Ezban, foi bancado por investidores privados.",
   "Os Parecidos (Los Parecidos, 2015)": "É uma homenagem à série clássica “Além da Imaginação”.",
   "I Sell the Dead (2008)": "Nasceu de um curta que o próprio diretor fez em 2005.",
-  "The Curse": "Nasceu de um caso real: uma mulher amaldiçoou Nathan Fielder por negar dinheiro a ela.",
+  "The Curse": "Nasceu de um caso real: uma mulher amaldiçoou Nathan Fielder por negar dinheiro.",
   "Loucos por Justiça (2020)": "Teve a maior estreia de um filme dinamarquês em 2020, à frente de “Druk”.",
   "As Maçãs de Adão (2005)": "Ganhou o Robert, o Oscar dinamarquês, de melhor filme.",
   "Minha Obra-Prima (2018)": "O roteirista, Andrés Duprat, dirige o Museu Nacional de Belas Artes da Argentina.",
@@ -69,8 +69,8 @@ export const SABIA = {
   "Men (2022)": "Rory Kinnear interpreta praticamente todos os homens do vilarejo.",
   "Nothing (2003)": "Traz a mesma dupla de atores de “Cubo”: David Hewlett e Andrew Miller.",
   "Titane (2021)": "Fez de Julia Ducournau a segunda mulher a ganhar a Palma de Ouro em Cannes.",
-  "O Preço do Amanhã (2011)": "O escritor Harlan Ellison processou o estúdio por plágio e desistiu depois de ver o filme.",
-  "Personal Shopper (2016)": "Foi vaiado na primeira sessão em Cannes e, mesmo assim, ganhou o prêmio de direção.",
+  "O Preço do Amanhã (2011)": "O escritor Harlan Ellison acusou o filme de plágio, mas desistiu depois de vê-lo.",
+  "Personal Shopper (2016)": "Foi vaiado em Cannes e, mesmo assim, ganhou o prêmio de direção.",
   "O Homem que Copiava (2003)": "O filme foi rodado em Porto Alegre.",
   "Tucker e Dale Contra o Mal (2010)": "O filme estreou no Festival de Sundance.",
   "Incrível Mas Verdade (2022)": "Estreou no Festival de Berlim.",
