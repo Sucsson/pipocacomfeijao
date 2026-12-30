@@ -115,7 +115,7 @@ let umCada = true; for (const p of 'ETRAIXSDM') { await muda('prem', p); if (car
 q().querySelector('.grdoze>li [data-v=bom]').click(); await sleep(20);
 { const li = q().querySelector('.grdoze>li'); ok(li.classList.contains('bom') && !li.classList.contains('visto') && !li.querySelector('.jv') && li.querySelector('[data-v=bom]').getAttribute('aria-pressed') === 'true', '👍 nos 9: card igual, só o botão marcado'); }
 q().querySelector('.grdoze>li [data-v=ruim]').click(); await sleep(20); ok(q().querySelector('.grdoze>li').classList.contains('visto') && /Você já viu/.test(q().querySelector('.grdoze>li').textContent), '👎 nos 9: cinza, "Você já viu"');
-ok(q().querySelector('.grfecho').classList.contains('fim') && /Você descobriu os 10/.test(q().querySelector('.grfecho').textContent) && q().querySelector('.grpx2.ult'), 'completou: o convite acende');
+ok(q().querySelector('.grfecho').classList.contains('fim') && /Quer descobrir de outros jeitos/.test(q().querySelector('.grfecho h3').textContent) && q().querySelectorAll('.grvias [data-paywall][data-via]').length === 4 && q().querySelector('.grpx2.ult'), 'completou: o convite acende e mostra os outros 4 caminhos');
 q().querySelector('.grpx2').click(); await sleep(10); ok(q().querySelector('.grfecho').classList.contains('chegou'), 'do último filme, cai no "Descobertas ilimitadas"');
 ok(/function gratAltura/.test(app) && /min-height:var\(--gli,0\)/.test(html) && !q().querySelector('.grmede'), 'os 9 cards usam a altura do maior, sem sobra na página');
 // de filme em filme, só pelo botão
