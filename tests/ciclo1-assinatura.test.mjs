@@ -23,7 +23,7 @@ ok(/Cada filme indicado pelo curador usa 1 crédito/.test(as) && !/chat ilimitad
 ok(!/toda semana/i.test(as), 'sem promessa de frequência');
 ok((as.match(/<details/g) || []).length >= 6, 'perguntas frequentes');
 ok(/data-plano="anual"/.test(as) && /data-plano="mensal"/.test(as) && /function abrirPlano/.test(A), 'botões dos planos abrem a assinatura com o plano marcado');
-ok(/href="\/assinatura"><span class="plw">Conheça os <\/span>Planos</.test(H) && /href="\/assinatura">Assinatura e planos</.test(H), 'link para /assinatura no topo e no rodapé');
+ok(/href="\/assinatura"><span class="plw">Conheça os <\/span><span class="plt">planos</.test(H) && /href="\/assinatura">Assinatura e planos</.test(H), 'link para /assinatura no topo e no rodapé');
 ok(/classList\.add\("salespage"\)/.test(H), '/assinatura entra no modo página de vendas antes do primeiro desenho');
 ok(/\/assinatura<\/loc>/.test(fs.readFileSync(ROOT + 'public/sitemap.xml', 'utf8')), '/assinatura no sitemap');
 // rota no servidor
