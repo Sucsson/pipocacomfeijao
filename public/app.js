@@ -2824,7 +2824,7 @@ function cResFiltro(j) {
   (j.top || []).forEach((x) => { if (x.film && x.reviews) cont.set(x.film, Math.max(cont.get(x.film) || 0, x.reviews)); });
   (j.films || []).forEach((x) => { if (x.film && x.n) cont.set(x.film, Math.max(cont.get(x.film) || 0, x.n)); }); // lista completa do servidor
   const filmes = [...cont].sort((a, b) => b[1] - a[1] || ctitle(a[0]).localeCompare(ctitle(b[0])));
-  if (!CFILT) CFILT = j.relevant.length ? 'dest' : 'rec';
+  if (!CFILT) CFILT = 'rec'; // 29/12/2026: abre em Recentes. "Em destaque" só tem resenha com HYPAR, e a recém-publicada ficava escondida
   if (CFILT === 'dest' && !j.relevant.length) CFILT = 'rec';
   const tab = (k, l, n) => `<button type="button" data-cfilt="${k}" aria-pressed="${CFILT === k}"${n === 0 ? ' disabled' : ''}>${l}</button>`;
   let h = `<div class="cfilt" role="group" aria-label="Filtrar resenhas">${tab('dest', '🔥 Em destaque', j.relevant.length)}${tab('rec', '🕒 Recentes', j.recent.length)}${tab('film', '🎬 Por filme', filmes.length)}</div>`;
@@ -3200,6 +3200,18 @@ async function rvLoad(t) {
   }
   rvPaint();
 }
+// 29/12/2026: resenha publicada por outra pessoa aparece no card sem recarregar: a contagem é refeita ao voltar para a aba ou da Comunidade
+// (no máximo 1 vez por minuto) e só os botões que mudaram são trocados, sem redesenhar a lista nem mexer na rolagem.
+let RVC_AT = Date.now();
+async function rvCountsLeve() {
+  if (!FULL() || document.hidden || Date.now() - RVC_AT < 60e3) return; RVC_AT = Date.now();
+  try {
+    const r = await api('/api/comunidade?counts=1'); if (!r.ok) return; const novo = (await r.json()).counts || {}, antes = RVC, n = (o, t) => (o[t] || {}).r || 0; RVC = novo;
+    document.querySelectorAll('.acts[data-t]').forEach((a) => { const t = a.dataset.t; if (n(novo, t) === n(antes, t)) return; const b = a.querySelector('.cmb'); if (b) b.outerHTML = rvBtn(t, b.tagName === 'A'); });
+  } catch (e) {}
+}
+document.addEventListener('visibilitychange', rvCountsLeve);
+addEventListener('hashchange', () => { if (!location.hash.startsWith('#comunidade')) rvCountsLeve(); });
 async function rvCounts() {
   if (!FULL()) return;
   try { const r = await api('/api/comunidade?counts=1'); if (!r.ok) return; RVC = (await r.json()).counts || {}; try { render(); if (PICK) showPick(); } catch (e) {} list.querySelectorAll('.acts[data-t]').forEach((a) => { const b = a.querySelector('.cmb'); if (b) b.outerHTML = rvBtn(a.dataset.t, b.tagName === 'A'); }); } catch (e) {}
