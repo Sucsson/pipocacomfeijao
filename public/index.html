@@ -3088,6 +3088,10 @@ body.gfilt #grbar .clr{background:light-dark(#fffaf2,#221e1b);color:light-dark(#
 #grres{position:relative}.qind #grres ul.grdoze>li:only-child{min-height:var(--gli,0);box-sizing:border-box}#grres[style*=--gfa] ul.grdoze>li:only-child{--fdT:var(--gfa)!important}.qind #grres ul.grdoze>li:only-child>.fa{min-height:var(--gfa,0);box-sizing:border-box}
 /* 29/12/2026 (André): o nome da premissa é sempre maior que o título do filme (17px), em todos os cards */
 li:has(>.t)>.fa .fwhy{font-size:21px;line-height:1.08;letter-spacing:.9px}li:has(>.t)>.fa.dupla .fwhy{font-size:20px;line-height:1.1;letter-spacing:.5px}li:has(>.t)>.fa.dupla .fwhy .w2{font-size:19.5px;line-height:1.05}
+/* 29/12/2026 (André): o nome da premissa fica no meio da faixa (entre o topo e o picote), sem encostar no picote. Com o selo "Você já viu" no canto, desce para caber */
+li:has(>.t)>.fa .fwhy{bottom:auto;top:calc((100% - 9px)/2);transform:translateY(-50%)}
+@media(max-width:430px){li:has(>.t)>.fa.dupla{--s:26px}li:has(>.t)>.fa.dupla .fpair{top:5px}li:has(>.t)>.fa.dupla .fwhy{top:auto;bottom:23px;transform:none}} /* no celular, os desenhos menores abrem espaço para os nomes longos */
+#list>ul>li.visto:not(.rvopen)>.fa .fwhy{top:auto;bottom:14px;transform:none}
 /* 29/12/2026 (André): cards do acervo com o mesmo tamanho (medidas em acervoAltura, app.js); a sobra se divide entre as partes */
 #list>ul.acvm{position:absolute;left:0;top:0;visibility:hidden;pointer-events:none;display:grid;align-items:start;margin:0}#list>ul.acvm>li{content-visibility:visible!important}#list>ul.acvm>li>.acts{height:var(--ach);box-sizing:border-box}
 #list{position:relative}#list>ul>li:not(.rvopen){min-height:var(--ali,0);box-sizing:border-box;contain-intrinsic-size:auto calc(var(--ali,600px) - 40px)}
