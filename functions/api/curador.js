@@ -89,7 +89,7 @@ async function sorteioPromo(env, user, body) {
     if (!t) t = escolhaReserva(ans, shown);
     if (!t) { await devolverPromo(env, user.email); return json({ error: 'acabou', msg: 'Não consegui sortear agora. Seu crédito continua guardado.' }, 409); }
     await gravarSorteioPromo(env, user.email, t, custo);
-    db(env, 'events', { method: 'POST', body: [{ kind: 'sorteio_gosto', level: 'info', detail: user.email + '|' + t }] }).catch(() => {});
+    await registra(env, user.email, t).catch(() => {});
     db(env, 'events', { method: 'POST', body: [{ kind: 'promo_usado', level: 'info', detail: t }] }).catch(() => {});
     const film = promoCard(t);
     return json({ t, film, promo: { usado: t, film } });
@@ -98,6 +98,12 @@ async function sorteioPromo(env, user, body) {
     return json({ error: 'ia', msg: 'Não consegui sortear agora. Seu crédito continua guardado.' }, 502);
   }
 }
+
+// 29/12/2026 (André): o sorteio pelo gosto NUNCA repete um filme. O registro é gravado e confirmado ANTES de mostrar o filme (antes era
+// gravado depois da resposta, sem esperar, e o servidor podia cancelar); se a lista do que já saiu não puder ser lida, não sorteia e devolve o crédito.
+const insiste = async (fn) => { try { return await fn(); } catch (e) { return await fn(); } };
+const anteriores = (env, email) => insiste(() => db(env, `events?kind=eq.sorteio_gosto&detail=like.${encodeURIComponent(email + '|*')}&select=detail&order=created_at.desc&limit=1000`));
+const registra = (env, email, t) => insiste(() => db(env, 'events', { method: 'POST', body: [{ kind: 'sorteio_gosto', level: 'info', detail: email + '|' + t }] }));
 
 const SORTEIO = `TAREFA AGORA: SORTEIO PELO GOSTO. Não há conversa: escolha UM filme do CATÁLOGO para esta pessoa assistir hoje, o que mais combina com o PERFIL DE GOSTO e o histórico dela (o que ela curtiu, o que procura, o que evita). Nunca escolha filme que ela já recebeu, avaliou ou salvou, nem os listados como JÁ MOSTRADOS. Varie: não escolha sempre os mesmos tipos. Responda SOMENTE com a linha "FILMES: <número do filme no catálogo>", sem nenhum outro texto.`;
 
@@ -112,21 +118,25 @@ export const onRequestPost = async ({ request, env }) => {
   if (!owner) await chatStatus(env, user); // garante o presente de assinante antes de cobrar
   const left = owner ? 999 : await rpc(env, 'use_chat_credit', { p_email: user.email }).catch(() => -1);
   if (left < 0) return json({ error: 'sem créditos', msg: 'Seus créditos acabaram.', chat: 0 }, 402);
+  let estornado = false; // o crédito volta uma vez só
   const devolve = async () => { if (!owner) await addChatCredits(env, user.email, 1, 'estorno').catch(() => {}); };
   try {
     const e = encodeURIComponent(user.email);
-    const [past, fb, st, cp, ant] = await Promise.all([
-      db(env, `chat_messages?email=eq.${e}&select=role,content,films,conv&order=created_at.desc&limit=300`).catch(() => []),
+    const [past, fb, st, cp, ant, fp] = await Promise.all([
+      db(env, `chat_messages?email=eq.${e}&select=role,content,films,conv&order=created_at.desc&limit=1000`).catch(() => []),
       db(env, `chat_feedback?email=eq.${e}&select=title,vote`).catch(() => []),
       user.id ? db(env, `user_state?user_id=eq.${encodeURIComponent(user.id)}&select=marks,lista`).catch(() => []) : [],
       db(env, `cine_profiles?email=eq.${e}&select=perfil,notas`).catch(() => []),
-      db(env, `events?kind=eq.sorteio_gosto&detail=like.${encodeURIComponent(user.email + '|*')}&select=detail&order=created_at.desc&limit=200`).catch(() => []),
+      anteriores(env, user.email),
+      db(env, `free_picks?email=eq.${e}&select=title`).catch(() => []), // ingressos da conta grátis
     ]);
     const me = (st && st[0]) || {};
-    const tasteIn = { rows: past || [], feedback: Object.fromEntries((fb || []).map((f) => [f.title, f.vote])), marks: me.marks || {}, lista: me.lista || [] };
-    const shown = alreadyShown(tasteIn);
+    const tasteIn = { rows: (past || []).slice(0, 300), feedback: Object.fromEntries((fb || []).map((f) => [f.title, f.vote])), marks: me.marks || {}, lista: me.lista || [] };
+    const shown = alreadyShown({ ...tasteIn, rows: past || [] });
     for (const x of ant || []) shown.add(String(x.detail).split('|').slice(1).join('|'));
     for (const t of me.lista || []) shown.add(typeof t === 'string' ? t : t && t.t);
+    for (const x of fp || []) shown.add(x.title);
+    for (const t of (Array.isArray(body.vistos) ? body.vistos : []).slice(0, 1200)) if (typeof t === 'string') shown.add(t); // 2ª trava: o que este aparelho já mostrou
     const pft = perfilParaChat(cp && cp[0]);
     const taste = [tasteText(tasteIn) || (pft ? 'PERFIL DE GOSTO (só desta pessoa):' : ''), pft].filter(Boolean).join('\n');
     const idx = (t) => CATALOG.findIndex((d) => d[0] === t);
@@ -155,11 +165,12 @@ export const onRequestPost = async ({ request, env }) => {
       if (i == null) return json({ error: 'acabou', msg: 'Você já viu todo o catálogo!', chat: owner ? 999 : left + 1 }, 409);
     }
     const t = CATALOG[i][0], u = (j && j.usage) || {};
-    db(env, 'chat_usage', { method: 'POST', body: [{ email: user.email, in_tokens: u.input_tokens || 0, cache_read: u.cache_read_input_tokens || 0, cache_write: u.cache_creation_input_tokens || 0, out_tokens: u.output_tokens || 0 }] }).catch(() => {});
-    db(env, 'events', { method: 'POST', body: [{ kind: 'sorteio_gosto', level: 'info', detail: user.email + '|' + t }] }).catch(() => {});
+    if (nums[0] == null) estornado = true;
+    await registra(env, user.email, t); // falhou de verdade: cai no catch, o crédito volta e o filme não aparece
+    await db(env, 'chat_usage', { method: 'POST', body: [{ email: user.email, in_tokens: u.input_tokens || 0, cache_read: u.cache_read_input_tokens || 0, cache_write: u.cache_creation_input_tokens || 0, out_tokens: u.output_tokens || 0 }] }).catch(() => {});
     return json({ t, modo, chat: owner ? 999 : (nums[0] == null ? left + 1 : left) });
   } catch (err) {
-    await devolve();
+    if (!estornado) await devolve();
     return json({ error: 'ia', msg: 'Não consegui sortear agora. Seu crédito foi devolvido.' }, 502);
   }
 };

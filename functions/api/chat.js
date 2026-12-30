@@ -289,7 +289,7 @@ export const onRequestPost = async ({ request, env, waitUntil }) => {
   const asks = rounds(msgs); // rodadas de perguntas de descoberta desde a última indicação
   const e = encodeURIComponent(user.email);
   // Aprendizado: o que a pessoa já recebeu, avaliou, salvou e disse antes (só dela).
-  const [account, past, fb, st, cp, ta] = await Promise.all([
+  const [account, past, fb, st, cp, ta, ant] = await Promise.all([
     ASKS_ACCOUNT.test(lastQ) ? accountText(env, user, { owner, free, picks }).catch(() => '') : '',
     db(env, `chat_messages?email=eq.${e}&select=role,content,films,conv&order=created_at.desc&limit=300`)
       .catch(() => db(env, `chat_messages?email=eq.${e}&select=role,content,films&order=created_at.desc&limit=300`)).catch(() => []),
@@ -297,12 +297,14 @@ export const onRequestPost = async ({ request, env, waitUntil }) => {
     user.id ? db(env, `user_state?user_id=eq.${encodeURIComponent(user.id)}&select=marks,lista`).catch(() => []) : [],
     db(env, `cine_profiles?email=eq.${e}&select=perfil,notas`).catch(() => []), // Meu Perfil Cinematográfico (6D), se já existir
     db(env, `trail_answers?email=eq.${e}&select=answers`).catch(() => []), // respostas da trilha (11/12/2026)
+    db(env, `events?kind=eq.sorteio_gosto&detail=like.${encodeURIComponent(user.email + '|*')}&select=detail&order=created_at.desc&limit=1000`).catch(() => []), // o que já saiu no sorteio pelo gosto também não se repete aqui (29/12/2026)
   ]);
   const me = (st && st[0]) || {};
   const tasteIn = { rows: past || [], feedback: Object.fromEntries((fb || []).map((f) => [f.title, f.vote])), marks: me.marks || {}, lista: me.lista || [], conv, current: msgs, trilha: ta && ta[0] ? trilhaTexto(ta[0].answers) : '' };
   const pft = perfilParaChat(cp && cp[0]);
   const taste = [tasteText(tasteIn) || (pft ? 'PERFIL DE GOSTO (só desta pessoa):' : ''), pft].filter(Boolean).join('\n');
   const shown = alreadyShown(tasteIn);
+  for (const x of ant || []) shown.add(String(x.detail).split('|').slice(1).join('|'));
 
   const system = [
     { type: 'text', text: INSTRUCTIONS + '\n\nBASE DO PIPOCA COM FEIJÃO (regras públicas vigentes):\n' + FDC_TEXT },

@@ -38,7 +38,20 @@ AI = { ok: false }; const b0 = bal(); r = await call('tS', 'poca');
 ok(r.s === 502 && bal() === b0 && /devolvido/.test(r.j.msg), 'IA fora do ar: crédito devolvido');
 AI = { ok: true, text: 'FILMES: 9' }; T.chat_credits[0].balance = 0; r = await call('tS', 'poca');
 ok(r.s === 402 && r.j.chat === 0, 'sem créditos: avisa e não sorteia');
+// 29/12/2026 (André): uma usuária recebeu o mesmo filme 3 vezes. Nunca repetir, nem com a IA insistindo no mesmo nem com o banco falhando.
+{ AI = { ok: true, text: 'FILMES: 9' }; T.chat_credits[0].balance = 999; const saiu = [];
+  for (let k = 0; k < CATALOG.length + 5; k++) { const x = await call('tS'); if (x.s === 200) saiu.push(x.j.t); else { ok(x.s === 409, 'acervo esgotado: avisa em vez de repetir'); break; } }
+  ok(saiu.length > 450 && new Set(saiu).size === saiu.length, `${saiu.length} sorteios seguidos com a IA sempre no mesmo filme: nenhum repetido`);
+  const ev = T.events, f0 = globalThis.fetch; T.events = []; T.chat_credits[0].balance = 10;
+  globalThis.fetch = async (u, n = {}) => (/\/events/.test(u) && (n.method || 'GET') === 'POST' ? J({}, 500) : f0(u, n)); let x = await call('tS');
+  ok(x.s === 502 && !x.j.t && bal() === 10, 'não conseguiu registrar o sorteio: não mostra o filme e devolve o crédito');
+  globalThis.fetch = async (u, n = {}) => (/\/events\?/.test(u) ? J({}, 500) : f0(u, n)); x = await call('tS');
+  ok(x.s === 502 && !x.j.t && bal() === 10, 'não conseguiu ler o que já saiu: não arrisca e devolve o crédito');
+  let n1 = 0; globalThis.fetch = async (u, n = {}) => (/\/events\?/.test(u) && !n1++ ? J({}, 500) : f0(u, n)); x = await call('tS'); ok(x.s === 200, 'falha passageira do banco: tenta de novo e sorteia'); globalThis.fetch = f0;
+  T.events = []; const rq = await cur.onRequestPost({ request: new Request('https://site.test/api/curador', { method: 'POST', headers: { authorization: 'Bearer tS' }, body: JSON.stringify({ vistos: [CATALOG[9][0]] }) }), env });
+  ok((await rq.json()).t !== CATALOG[9][0], 'o que o aparelho já mostrou também não sai'); T.events = ev; }
 const A = fs.readFileSync(P + '/app.js', 'utf8'), H = fs.readFileSync(P + '/index.html', 'utf8');
 ok(/id="rollG" hidden>[^]*Sortear pelo meu gosto<small>1 crédito<\/small>/.test(H) && /rollG\.hidden = !FULL\(\)/.test(A), 'botão "Sortear pelo meu gosto · 1 crédito", só para assinantes');
 ok(/pickEl\.classList\.toggle\('g-jao', g === 'jao'\)/.test(A) && !/g-poca/.test(H + A) && /src="\/cena\/curador-ingresso\.webp(\?v=\d+)?"/.test(A) && !/Escolhido|combina com você/.test(A.slice(A.indexOf('function showPick'), A.indexOf('function showPick') + 3000)), 'card sempre com o feijão (10/12/2026), sem texto de explicação');
+ok(/vistos: jaSaiu\(\)/.test(A) && /ineditos\.length \? ineditos/.test(A), 'o aparelho manda o que já mostrou, e o "Sortear um filme" também não repete');
 console.log(`\n${pass} ok, ${fail} falharam`); if (fail) process.exit(1);
