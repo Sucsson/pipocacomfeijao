@@ -790,7 +790,14 @@ $('avf').addEventListener('click', (e) => { const b = e.target.closest('[data-av
 // Filtros avançados: abre e fecha; mostra quantos estão em uso
 const MORE = [selC, selP, selA, selGe, selDu, selCi, selN, selV, selO, selOs, selG];
 function moreCount() { const n = MORE.filter((x) => x !== selG && x.value).length + (selG.value && selG.value !== 'fonte' ? 1 : 0); $('moreN').textContent = n ? n : ''; $('moreN').hidden = !n; }
-$('more').addEventListener('click', () => { const box = $('fmore'), open = box.hidden; box.hidden = !open; $('more').setAttribute('aria-expanded', open); });
+// 29/12/2026 (André, vídeo): com o painel aberto, rolar para baixo para ver os cards recolhe os filtros para dentro do botão (o número de
+// filtros em uso continua nele). Só depois de 48 px de rolagem com a barra já presa no topo, e nunca com um menu de opções aberto.
+let FMY = null; const fmoreSet = (open) => { $('fmore').hidden = !open; $('more').setAttribute('aria-expanded', open); FMY = open ? scrollY : null; };
+$('more').addEventListener('click', () => fmoreSet($('fmore').hidden));
+$('fmore').addEventListener('pointerdown', () => { FMY = scrollY; }); $('fmore').addEventListener('change', () => { FMY = scrollY; });
+addEventListener('scroll', () => { if (FMY === null || $('fmore').hidden) return; const y = scrollY;
+  if (y < FMY || document.querySelector('.mcpop:not([hidden])') || $('bar').getBoundingClientRect().top > 1) { FMY = y; return; }
+  if (y - FMY > 48) fmoreSet(false); }, { passive: true });
 // Ao rolar e os cards do topo sumirem, a faixa compacta aparece na barra fixa.
 // 09/12/2026: com folga (histerese). Antes, com uma busca que deixava a página quase do tamanho da tela, compactar a barra
 // encurtava a página, o navegador subia a rolagem, a barra voltava ao normal, a página crescia... em ciclo: a tela "travava" piscando.
