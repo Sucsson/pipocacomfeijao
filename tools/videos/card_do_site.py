@@ -1,4 +1,4 @@
-"""Fotografa cards do acervo pelo PRÓPRIO site (modo escuro, tamanho único de 29/12/2026), para usar nos vídeos.
+"""Fotografa cards do acervo pelo PRÓPRIO site (modo escuro, card reorganizado de 29/12/2026, 21:50), para usar nos vídeos.
 uso: python3 card_do_site.py catalogo.json pasta_saida      (catalogo.json: saída de linhaCatalogo, ver /docs/videos-instagram.md)
 Mistério: título coberto pelo ingresso "???" e, quando a curiosidade entrega o filme, card sem ela (sinopse maior, regra do site)."""
 import asyncio, functools, http.server, json, os, socketserver, sys, threading
@@ -13,7 +13,7 @@ CUR = {  # "Você sabia?" dos filmes em mistério: fato conferido que não entre
  '7': 'Mil convidados ganharam ingressos de metal para deixar de herança aos descendentes.',
  '8': 'Quase todas as imagens foram tratadas digitalmente, para a cor surgir aos poucos. Na época, isso era raro em Hollywood.'}
 CSS = '''*,*::before,*::after{animation:none!important;transition:none!important}
-.tkmist{display:inline-block;position:relative;padding:4px 26px;background:#f0c43c;color:#1a120e;font:800 24px/1.25 "Barlow Condensed",Barlow,sans-serif;letter-spacing:3px;border-radius:7px;
+.tkmist{display:inline-block;position:relative;padding:3px 24px;margin:-4px 0 -3px;background:#f0c43c;color:#1a120e;font:800 22px/1.2 "Barlow Condensed",Barlow,sans-serif;letter-spacing:3px;border-radius:7px;
 -webkit-mask:radial-gradient(circle 7px at 0 50%,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 7px at 100% 50%,#0000 98%,#000) right/51% 100% no-repeat}'''
 async def main(cat, out):
     D = json.load(open(cat)); os.makedirs(out, exist_ok=True)
@@ -38,10 +38,10 @@ async def main(cat, out):
         for n, (t, m, x) in F.items():
             await ev('''([t,m,x,q0])=>{ const sete=t==='100', d=D.find(q=>q[0]===(sete?'Coherence (2013)':t)).slice(); if(x){d[19]='.';d[27]=q0;if(d[20])d[20]={...d[20],cu:'',di:''};}
               const u=list.querySelector(':scope>ul'); u.innerHTML=item(d,true); const li=u.firstElementChild; li.style.contentVisibility='visible';
-              if(m){ const T=li.querySelector('.t'); T.innerHTML='<span class="tkmist">???</span>'; const o=li.querySelector('.tor'); if(o)o.remove(); }
+              if(m){ const T=li.querySelector('.t'); T.innerHTML='<span class="tkmist">???</span>'; const o=li.querySelector('.tor'); if(o)o.remove(); const v=li.querySelector('.gfr>.nvd'); if(v){const z=document.createElement('span'); z.className='selos'; v.replaceWith(); z.append(v); li.querySelector('.gfr').append(z);} }
               if(sete){ const S=(q,h)=>{const e=li.querySelector(q); if(e) e.innerHTML=h; return e}; const T=li.querySelector('.t'); T.innerHTML=T.innerHTML.replace(/Coer[^<(]*|Coherence ?/,'100 Anos ').replace('2013','2115'); const o=li.querySelector('.tor'); if(o)o.remove(); S('.fwhy','Trancado até 2115'); S('.fic','<rect class="fl" x="14" y="28" width="36" height="28" rx="5"/><rect class="ln" x="14" y="28" width="36" height="28" rx="5"/><path class="ln" d="M22 28v-8a10 10 0 0 1 20 0v8M32 40v7"/>'); S('.gn b','?'); li.querySelectorAll('.gb i').forEach(i=>i.className=''); S('.sy','Sinopse trancada junto no cofre.'); S('.m','Robert Rodriguez · Título original: 100 Years'); const L=li.querySelector('.lit'); if(L)L.innerHTML=L.querySelector('.tag').outerHTML+q0; }
-              document.querySelectorAll('.chatfab,header,#bar,dialog').forEach(e=>e.style.visibility='hidden'); }''', [t, m, x, CUR.get(n, '')])
+              document.querySelectorAll('body *').forEach(e=>{ if(!li.contains(e)&&!e.contains(li)&&(getComputedStyle(e).position==='fixed'||e.matches('header,#bar,dialog'))) e.style.setProperty('opacity','0','important'); }); }''', [t, m, x, CUR.get(n, '')])
             await pg.wait_for_timeout(250); L = pg.locator('#list>ul>li').first; await L.scroll_into_view_if_needed()
-            await L.screenshot(path=f'{out}/{n}.png'); print(n, await L.bounding_box(), (await L.inner_text()).replace('\n', ' | ')[:260])
+            K = pg.locator('.tkmist'); await L.screenshot(path=f'{out}/{n}.png'); q = await L.bounding_box(); k = await K.bounding_box() if m else None; k and print('ingresso ??? em px 3x:', [round(3 * v) for v in (k['x'] - q['x'], k['y'] - q['y'], k['x'] - q['x'] + k['width'], k['y'] - q['y'] + k['height'])]); print(n, await L.bounding_box(), (await L.inner_text()).replace('\n', ' | ')[:260])
         await b.close()
 asyncio.run(main(*sys.argv[1:3]))
