@@ -92,7 +92,7 @@ r = await call(Q('quero algo estranho'), 'tS');
 ok(r.s === 200 && r.j.films.length === 1 && bal('sub@ex.com') === 4 && !r.j.fdc && r.j.next.length === 2, 'indicação de filme gasta 1 crédito e traz sugestões');
 
 // 5. A IA não pode transformar indicação em resposta grátis marcando TIPO: fdc
-AI.push(`Veja este.\nTIPO: fdc\nFILMES: ${idx('O Lagosta (2015)')}`);
+AI.push(`Veja este.\nTIPO: fdc\nFILMES: ${idx('Dente Canino (2009)')}`);
 r = await call(Q('me indica'), 'tS');
 ok(bal('sub@ex.com') === 3 && r.j.fdc === false, 'TIPO fdc com filme indicado é cobrado');
 

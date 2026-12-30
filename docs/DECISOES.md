@@ -160,3 +160,4 @@ Registro do que **vale hoje**. Criado em 20/12/2026 a partir do PLANO.md, dos do
 - 30/12/2026 (André): **"Comece por aqui" é um guia único de 4 passos** (chat, filtros, sorteio, Perfil); substitui os "Primeiros passos".
 - 30/12/2026 (André): **fundo do modo claro em creme**; os cards não mudam.
 - 30/12/2026 (André): **"Fale conosco" só na área do assinante**, em forma de conversa, com o contexto escolhido por botões; ele lê e responde no Painel de Controle, por assunto. Visitante e conta grátis continuam com o e-mail no rodapé.
+- 30/12/2026 (André): **o chat nunca repete filme já indicado ou avaliado** (mesma regra do sorteio). Sem filme novo, não mostra nem cobra. Se a pessoa pergunta por um filme que já recebeu, o chat responde, sem card e sem crédito.

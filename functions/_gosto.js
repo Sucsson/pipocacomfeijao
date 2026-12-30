@@ -75,9 +75,16 @@ export function tasteText({ rows = [], feedback = {}, marks = {}, lista = [], co
   return L.length ? 'PERFIL DE GOSTO (só desta pessoa):\n' + L.join('\n') : '';
 }
 
+// 30/12/2026 (André): o chat NUNCA repete filme. Cada indicação do chat fica num registro próprio (events, kind 'chat_indicado',
+// detail 'email|título'), gravado ANTES de o filme aparecer; continua valendo mesmo se a pessoa apagar o histórico.
+export const KIND_IND = 'chat_indicado';
+export const insiste = async (fn) => { try { return await fn(); } catch (e) { return await fn(); } };
+export const titulosDe = (rows, email) => (rows || []).map((x) => String(x.detail)).filter((d) => d.startsWith(email + '|')).map((d) => d.slice(email.length + 1));
+export const lerRegistro = (db, env, email, kind = KIND_IND) => insiste(() => db(env, `events?kind=eq.${kind}&detail=like.${encodeURIComponent(email + '|*')}&select=detail&order=created_at.desc&limit=1000`)).then((r) => titulosDe(r, email));
+export const gravarRegistro = (db, env, email, titulos) => insiste(() => db(env, 'events', { method: 'POST', body: titulos.map((t) => ({ kind: KIND_IND, level: 'info', detail: email + '|' + t })) }));
 // Filmes que não podem voltar como indicação (para conferir a resposta).
-export function alreadyShown({ rows = [], marks = {} } = {}) {
-  const s = new Set();
+export function alreadyShown({ rows = [], marks = {}, feedback = {} } = {}) {
+  const s = new Set(Object.entries(feedback || {}).filter(([, v]) => v).map(([t]) => t)); // 30/12/2026: 👍/👎 dado no chat também conta
   for (const r of rows) if (r.role === 'assistant') for (const t of r.films || []) s.add(t);
   for (const [t, v] of Object.entries(marks || {})) if (v === 'bom' || v === 'ruim') s.add(t);
   return s;

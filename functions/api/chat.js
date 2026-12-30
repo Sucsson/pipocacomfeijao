@@ -14,7 +14,7 @@ import { grauPublico } from '../_grau.js';
 import { ciChat, CI_ATIVA } from '../_ci.js';
 import { avisoDe } from '../_pesado.js';
 import { TETO, tetoDoDia } from '../_teto_ia.js';
-import { stageText, tasteText, alreadyShown, rounds, kindOf, ESTILOS, filmesDoEstilo, estiloText } from '../_gosto.js';
+import { stageText, tasteText, alreadyShown, rounds, kindOf, ESTILOS, filmesDoEstilo, estiloText, insiste, lerRegistro, gravarRegistro } from '../_gosto.js';
 import { trilhaTexto } from '../_trilha.js';
 import { checarSaldoIA } from '../_saldo_ia.js';
 import { json, getUser, rpc, db, chatStatus, notify, isAdmin, canSeeCatalog, pickStatus, usePick, chatPicksLeft, filmCard, getSub, addChatCredits } from '../_lib.js';
@@ -290,28 +290,41 @@ export const onRequestPost = async ({ request, env, waitUntil }) => {
   const asks = rounds(msgs); // rodadas de perguntas de descoberta desde a última indicação
   const e = encodeURIComponent(user.email);
   // Aprendizado: o que a pessoa já recebeu, avaliou, salvou e disse antes (só dela).
-  const [account, past, fb, st, cp, ta, ant] = await Promise.all([
+  let lidos;
+  try { lidos = await Promise.all([
     ASKS_ACCOUNT.test(lastQ) ? accountText(env, user, { owner, free, picks }).catch(() => '') : '',
     db(env, `chat_messages?email=eq.${e}&select=role,content,films,conv&order=created_at.desc&limit=300`)
       .catch(() => db(env, `chat_messages?email=eq.${e}&select=role,content,films&order=created_at.desc&limit=300`)).catch(() => []),
-    db(env, `chat_feedback?email=eq.${e}&select=title,vote`).catch(() => []),
-    user.id ? db(env, `user_state?user_id=eq.${encodeURIComponent(user.id)}&select=marks,lista`).catch(() => []) : [],
+    insiste(() => db(env, `chat_feedback?email=eq.${e}&select=title,vote`)),
+    user.id ? insiste(() => db(env, `user_state?user_id=eq.${encodeURIComponent(user.id)}&select=marks,lista`)) : [],
     db(env, `cine_profiles?email=eq.${e}&select=perfil,notas`).catch(() => []), // Meu Perfil Cinematográfico (6D), se já existir
     db(env, `trail_answers?email=eq.${e}&select=answers`).catch(() => []), // respostas da trilha (11/12/2026)
-    db(env, `events?kind=eq.sorteio_gosto&detail=like.${encodeURIComponent(user.email + '|*')}&select=detail&order=created_at.desc&limit=1000`).catch(() => []), // o que já saiu no sorteio pelo gosto também não se repete aqui (29/12/2026)
-  ]);
+    lerRegistro(db, env, user.email, 'sorteio_gosto'), // o que já saiu no sorteio pelo gosto também não se repete aqui (29/12/2026)
+    lerRegistro(db, env, user.email), // tudo o que o chat já indicou (30/12/2026)
+    insiste(() => db(env, `free_picks?email=eq.${e}&select=title`)), // quiz e ingressos
+  ]); } catch (err) {
+    // 30/12/2026: sem conseguir ler o que a pessoa já recebeu e avaliou, não indica (poderia repetir). Nada foi cobrado.
+    console.log('chat memória', String(err).slice(0, 200));
+    return json({ error: 'ia', chat: free ? chatPicksLeft(picks) : left, ...(free ? { picks } : {}) }, 502);
+  }
+  const [account, past, fb, st, cp, ta, ant, ind, fp] = lidos;
   const me = (st && st[0]) || {};
   const tasteIn = { rows: past || [], feedback: Object.fromEntries((fb || []).map((f) => [f.title, f.vote])), marks: me.marks || {}, lista: me.lista || [], conv, current: msgs, trilha: ta && ta[0] ? trilhaTexto(ta[0].answers) : '' };
   const pft = perfilParaChat(cp && cp[0]);
   const taste = [tasteText(tasteIn) || (pft ? 'PERFIL DE GOSTO (só desta pessoa):' : ''), pft].filter(Boolean).join('\n');
   const shown = alreadyShown(tasteIn);
-  for (const x of ant || []) shown.add(String(x.detail).split('|').slice(1).join('|'));
+  for (const t of [...ant, ...ind, ...(fp || []).map((x) => x.title)]) shown.add(t);
+  // O que ela já conhece por outros caminhos (lista e o que este aparelho já mostrou): também fica de fora, enquanto sobrar acervo.
+  const conhece = [...(me.lista || []).map((t) => (typeof t === 'string' ? t : t && t.t)), ...(Array.isArray(body.vistos) ? body.vistos : []).slice(0, 1200)].filter((t) => typeof t === 'string');
+  if (CATALOG.filter((d) => !shown.has(d[0]) && !conhece.includes(d[0])).length >= 40) for (const t of conhece) shown.add(t);
+  const jaNums = CATALOG.map((d, i) => (shown.has(d[0]) ? i : -1)).filter((i) => i >= 0);
 
   const system = [
     { type: 'text', text: INSTRUCTIONS + '\n\nBASE DO PIPOCA COM FEIJÃO (regras públicas vigentes):\n' + FDC_TEXT },
     { type: 'text', text: 'CATÁLOGO:\n' + CATALOG_TEXT, cache_control: { type: 'ephemeral' } },
     ...(account ? [{ type: 'text', text: account }] : []),
     ...(taste ? [{ type: 'text', text: taste }] : []),
+    ...(jaNums.length ? [{ type: 'text', text: 'PROIBIDO INDICAR (ela já recebeu, avaliou ou conhece; se ela perguntar por um deles, comente e escreva FILMES: nenhum): ' + jaNums.join(', ') }] : []),
     ...(cited.length ? [{ type: 'text', text: 'FICHAS DOS FILMES CITADOS:\n\n' + cited.slice(0, 4).map(fichaText).join('\n\n') }] : []),
     { type: 'text', text: free ? (done ? FREE_DONE(done) : FREE_NEW(asks)) : estiloText(estilo, msgs, maxFilmes) },
     { type: 'text', text: MODOS[modoDe(body.modo)] + ' ' + MODO_NEUTRO },
@@ -336,16 +349,32 @@ export const onRequestPost = async ({ request, env, waitUntil }) => {
   };
   const idsOf = (jj) => { const tx = (jj.content || []).filter((c) => c.type === 'text').map((c) => c.text).join('\n').trim(); const mm = tx.match(/FILMES:\s*([^\n]*)\s*$/i); return mm ? [...new Set((mm[1].match(/\d+/g) || []).map(Number))].filter((i) => CATALOG[i]).slice(0, 2) : []; };
   let [r, j] = await callAI(system);
-  // Não repetir: se a IA trouxe um filme que a pessoa já recebeu ou já avaliou (e que ela não citou nesta conversa), pede outra vez, uma só.
+  // 30/12/2026 (André): NUNCA repetir. Confere a resposta até sair um filme novo (no máximo 3 tentativas); se não sair, não mostra nem cobra.
+  // Também recusa quando o texto fala de um filme já conhecido e o card é de outro. Filme que a própria pessoa citou é assunto da conversa:
+  // não vira indicação nem crédito (título de uma palavra só, como "Amor", pode ser só o tema do pedido: aí vale a regra geral).
   const askedNow = new Set(msgs.filter((m) => m.role === 'user').flatMap((m) => mentioned(m.content)));
-  const rep0 = r && r.ok && j ? idsOf(j).filter((i) => shown.has(CATALOG[i][0]) && !askedNow.has(i)) : [];
-  if (rep0.length) {
-    const [r2, j2] = await callAI([...system, { type: 'text', text: `ATENÇÃO: ${rep0.map((i) => '#' + i + ' ' + CATALOG[i][0]).join(' e ')} já foi indicado ou avaliado por esta pessoa. Escolha outro filme do catálogo no lugar.` }]);
-    if (r2 && r2.ok && j2 && (j2.content || []).some((c) => c.type === 'text' && c.text && c.text.trim())) {
-      const u0 = j.usage || {}, u1 = j2.usage || {};
-      j2.usage = Object.fromEntries(['input_tokens', 'cache_read_input_tokens', 'cache_creation_input_tokens', 'output_tokens'].map((k) => [k, (u0[k] || 0) + (u1[k] || 0)]));
-      [r, j] = [r2, j2];
-    }
+  const ja = (i) => shown.has(CATALOG[i][0]);
+  const citou = (i) => askedNow.has(i) && estilo !== 'logo' && KEYS[i].keys.some((k) => k.includes(' '));
+  const indica = free ? !done : estilo === 'logo' || estilo === 'conversa';
+  const repetidos = (jj) => {
+    if (!indica) return [];
+    const ids = idsOf(jj), rep = ids.filter((i) => ja(i) && !citou(i)); if (rep.length || !ids.length) return rep;
+    const men = mentioned((jj.content || []).filter((c) => c.type === 'text').map((c) => c.text).join('\n').replace(/\n?(FILMES|SUGEST(?:Õ|O)ES):[^\n]*/gi, ''));
+    return ids.some((i) => KEYS[i].keys.length && !men.includes(i)) ? men.filter((i) => ja(i) && !askedNow.has(i) && !ids.includes(i)) : [];
+  };
+  const soma = (a, b) => Object.fromEntries(['input_tokens', 'cache_read_input_tokens', 'cache_creation_input_tokens', 'output_tokens'].map((k) => [k, ((a || {})[k] || 0) + ((b || {})[k] || 0)]));
+  const tentados = new Set();
+  for (let n = 0; n < 2 && r && r.ok && j; n++) {
+    const rep = repetidos(j); if (!rep.length) break;
+    rep.forEach((i) => tentados.add(i));
+    const [r2, j2] = await callAI([...system, { type: 'text', text: `ATENÇÃO: ${[...tentados].map((i) => '#' + i + ' ' + CATALOG[i][0]).join(' e ')} já foi indicado ou avaliado por esta pessoa. Escolha outro filme do catálogo no lugar, fora da lista PROIBIDO INDICAR. Se ela só perguntou sobre ele, responda e escreva FILMES: nenhum.` }]);
+    const antes = j.usage; [r, j] = [r2, j2]; if (j) j.usage = soma(antes, j.usage);
+  }
+  if (r && r.ok && j && repetidos(j).some((i) => !askedNow.has(i))) { // se só sobrou filme que ela mesma citou, o texto vai sem card e sem cobrar
+    const u = j.usage || {};
+    await db(env, 'chat_usage', { method: 'POST', body: [{ email: user.email, in_tokens: u.input_tokens || 0, cache_read: u.cache_read_input_tokens || 0, cache_write: u.cache_creation_input_tokens || 0, out_tokens: u.output_tokens || 0 }] }).catch(() => {});
+    await db(env, 'events', { method: 'POST', body: [{ kind: 'chat_repetiria', level: 'info', detail: user.email }] }).catch(() => {});
+    return json({ error: 'repetido', chat: free ? chatPicksLeft(picks) : left, ...(free ? { picks } : {}) }, 502);
   }
   const textOk = r && r.ok && (j.content || []).some((c) => c.type === 'text' && c.text && c.text.trim());
   if (!textOk) {
@@ -379,11 +408,14 @@ export const onRequestPost = async ({ request, env, waitUntil }) => {
     await db(env, 'events', { method: 'POST', body: [{ kind: 'chat_abuso', level: 'info', detail: user.email }] }).catch(() => {});
     if (flags.length + 1 >= 3) await notify(env, 'chat_bloqueio', `Chat pausado por 24h: ${user.email}`, [`${user.email} mandou 3 mensagens abusivas no chat em 24h. O chat dessa pessoa ficou pausado por 24 horas. O texto das mensagens não é guardado.`]);
   }
-  let films = ids.map((i) => filmCard(CATALOG[i], cur(CATALOG[i][0])));
+  let films = ids.filter((i) => !(indica && ja(i))).map((i) => filmCard(CATALOG[i], cur(CATALOG[i][0]))); // o que sobrou repetido aqui é filme que ela citou: sem card e sem cobrar
   let picked = false, usados = 0, saldoDepois = left;
   if (!free) {
     // 12/12/2026 (André): 1 crédito por filme indicado; "só uma dúvida" não traz filme; nunca mais filmes do que o saldo permite.
     films = films.slice(0, estilo === 'duvida' || estilo === 'papo' ? 0 : estilo === 'logo' ? 1 : maxFilmes);
+    // O registro vem antes de cobrar e de mostrar: se não gravar, o filme não aparece e nada é cobrado.
+    if (films.length) try { await gravarRegistro(db, env, user.email, films.map((f) => f.t)); }
+    catch (err) { console.log('chat registro', String(err).slice(0, 200)); return json({ error: 'ia', chat: left }, 502); }
     if (!owner) {
       const pagos = [];
       for (const f of films) { const v = await rpc(env, 'use_chat_credit', { p_email: user.email }).catch(() => -1); if (v < 0) break; pagos.push(f); saldoDepois = v; }
@@ -410,7 +442,7 @@ export const onRequestPost = async ({ request, env, waitUntil }) => {
   }
 
   const u = j.usage || {};
-  db(env, 'chat_usage', { method: 'POST', body: [{ email: user.email, in_tokens: u.input_tokens || 0, cache_read: u.cache_read_input_tokens || 0, cache_write: u.cache_creation_input_tokens || 0, out_tokens: u.output_tokens || 0 }] }).catch(() => {});
+  await db(env, 'chat_usage', { method: 'POST', body: [{ email: user.email, in_tokens: u.input_tokens || 0, cache_read: u.cache_read_input_tokens || 0, cache_write: u.cache_creation_input_tokens || 0, out_tokens: u.output_tokens || 0 }] }).catch(() => {});
   // Saldo da IA (avisos de US$ 20 e US$ 5): conferido em 1 a cada 10 mensagens, sem atrasar a resposta.
   if (Math.random() < 0.1) { const t = checarSaldoIA(env).catch(() => {}); if (typeof waitUntil === 'function') waitUntil(t); }
   // Aviso por e-mail ao dono quando o custo MÉDIO por mensagem (7 dias) passa do limite. Só é conferido quando
@@ -428,10 +460,15 @@ export const onRequestPost = async ({ request, env, waitUntil }) => {
       }
     } catch (err) { console.log('custo', String(err).slice(0, 200)); }
   }
-  // Guarda a conversa na conta da pessoa (histórico e perfil de gostos).
-  db(env, 'chat_messages', { method: 'POST', body: [
-    { email: user.email, role: 'user', content: msgs[msgs.length - 1].content, ...(conv ? { conv } : {}) },
-    { email: user.email, role: 'assistant', content: reply, films: films.length ? films.map((f) => f.t) : null, ...(conv ? { conv } : {}) },
-  ] }).catch(() => {});
+  // Guarda a conversa na conta da pessoa (histórico e perfil de gostos). 30/12/2026: as duas linhas precisam ter os MESMOS campos
+  // (o Supabase recusa o lote inteiro com 400 quando não têm; por isso nenhuma conversa era guardada) e a gravação é esperada.
+  await insiste(() => db(env, 'chat_messages', { method: 'POST', body: [
+    { email: user.email, role: 'user', content: msgs[msgs.length - 1].content, films: null, conv },
+    { email: user.email, role: 'assistant', content: reply, films: films.length ? films.map((f) => f.t) : null, conv },
+  ] })).catch(async (err) => {
+    console.log('chat_messages', String(err).slice(0, 200));
+    const ja24 = await db(env, `events?kind=eq.erro_chat_memoria&created_at=gte.${since}&select=id&limit=1`).catch(() => [1]);
+    if (!(ja24 && ja24.length)) await notify(env, 'erro_chat_memoria', 'O chat não conseguiu guardar uma conversa', [String(err).slice(0, 300), 'Os filmes indicados continuam registrados, então não se repetem.'], 'erro').catch(() => {});
+  });
   return json({ reply, films, k: films.length ? 'r' : clarify ? 'q' : '', chat: owner ? 999 : free ? chatPicksLeft(picks) : saldoDepois, usados, estilo, clarify, fdc, next, ...(free ? { picks, picked, done: done || (films[0] && films[0].t) || null } : {}), ...(abuse ? { warn: flags.length + 1 } : {}) });
 };
