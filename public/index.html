@@ -3130,6 +3130,19 @@ li:has(>.t)>.fa>.fic{top:var(--pc)}
 #list[style*=--afa] .novos ul:has(>li:nth-child(3))>li:has(>.fa){-webkit-mask:none;mask:none}
 @media(max-width:430px){#list .novos li.cx>.gfr>.selos{grid-row:3;grid-column:1/-1;justify-content:flex-start}}
 @media(max-width:360px){:is(#list,#grres,.qcards:not(.mtkc)) li.cx>.gfr .selos>*{font-size:9px;letter-spacing:.2px;padding-inline:5px}}
+/* 29/12/2026 (André): conta grátis = chat só com a seção de dúvidas (perguntas em botões, respostas fixas) */
+.chsubd{display:none}.chatd.duv .chsubd{display:block}
+.chatd.duv :is(.chsub:not(.chsubd),.chbalr,#chDone,#chSug,#chForm,.chrule,#chBuy,#chPay,#chNew,#chClr,.chtop>[data-wallet]){display:none!important}
+.chduv{flex:none;border-top:1px solid light-dark(#ecdcbf,#3e352d);padding:10px 0 2px}
+.chduv .chcats{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px 0 10px}.chduv .chcats::-webkit-scrollbar{display:none}
+.chduv .chcats button{flex:none}
+.chduv .chqs{display:grid;grid-template-columns:1fr 1fr;gap:8px;max-height:min(38vh,300px);overflow-y:auto}.chduv .chqs>button:last-child:nth-child(odd){grid-column:1/-1}
+.chduv .chqs button{min-height:48px;height:auto;padding:9px 10px!important;border-radius:18px!important;line-height:1.28;white-space:normal;text-align:center}
+.chduv .chmais{display:none;width:100%;min-height:44px;margin:0 0 4px;border:1px solid light-dark(#e3cfb0,#4a3f36);border-radius:999px;background:transparent;color:inherit;font:600 14px Inter,sans-serif;cursor:pointer}
+@media(max-width:899px){.chduv.fechado .chqs{display:none}.chduv.fechado .chmais{display:block}.chatd.duv .chlog{min-height:0!important;max-height:max(84px,calc(100dvh - 500px))!important}.chatd.duv:has(.chduv.fechado) .chlog{max-height:calc(100dvh - 292px)!important}.chatd.duv .chduv .chqs{max-height:min(46dvh,262px)}}.chduv .chqs .lida{opacity:.62}
+.chm.resp p{margin:0 0 8px}.chm.resp p:last-child{margin:0}.chm.resp ul{margin:0 0 8px;padding-left:18px}.chatd .chm.resp li{all:unset;display:list-item;list-style:disc outside!important;margin:0 0 5px}.chm.resp .ok{margin-top:6px;width:100%;min-height:44px}
+/* 29/12/2026 (André): espaço em "Conheça os Planos" (o botão é flex e engolia o espaço do texto) */
+.plb .plw{margin-right:.28em}
 </style>
 </head>
 <body class="guest visitor"><svg width="0" height="0" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true" focusable="false"><defs><radialGradient id="bnG" cx="32%" cy="26%" r="80%"><stop offset="0" stop-color="#c7484a"/><stop offset=".5" stop-color="#932328"/><stop offset="1" stop-color="#561015"/></radialGradient><radialGradient id="bnH" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#fff3df"/><stop offset="1" stop-color="#e7c9a8"/></radialGradient></defs></svg><script>/* 10/12/2026: /assinatura mostra só a página de vendas */if(/^\/assinatura\/?$/.test(location.pathname)){document.body.classList.add("salespage");document.title="Assinatura e planos · Pipoca com Feijão";}</script><script>/* 08/12/2026: aplica o último login salvo antes do primeiro desenho da tela (sem piscar "Entrar" ao atualizar) */try{var t=0;for(var i=0;i<localStorage.length;i++)if(/^sb-.*-auth-token$/.test(localStorage.key(i)))t=1;var m=t&&JSON.parse(localStorage.getItem("fdc:me")||"null");if(m&&m.loggedIn){var b=document.body;b.classList.remove("visitor");if(m.admin||m.active)b.classList.remove("guest");b.classList.add("pre");}}catch(e){}</script><script>/* 11/12/2026 (André): 1ª página de quem nunca resgatou um ingresso (e de quem vem do Instagram): só a marca, o título, o botão e o microtexto. Depois do 1º ingresso, a página completa. */try{var ua=navigator.userAgent||"",B=document.body,ig=/Instagram|FBAN|FBAV|FB_IAB|FBIOS|Threads|TikTok|musical_ly|Bytedance/i.test(ua)||/[?&]utm_source=instagram\b/i.test(location.search),ja=!!localStorage.getItem("pcf:resgatou")||/"pv"/.test(localStorage.getItem("fdc:trilha")||"");if(B.classList.contains("visitor")&&!B.classList.contains("salespage")&&!/[?&](trilha|ref|creditos|renovar|v)=|^\/f\//.test(location.search+location.pathname)&&(ig||!ja)){B.classList.add("entrada");if(ig)B.classList.add("igmode");}}catch(e){}</script>
@@ -3263,6 +3276,7 @@ li:has(>.t)>.fa>.fic{top:var(--pc)}
 <button type="button" id="chatHide" class="chathide" hidden aria-label="Esconder o chat" title="Esconder o chat">×</button><button type="button" id="chatShow" class="chatshow" hidden aria-label="Mostrar o chat Consulte o PCF" title="Consulte o PCF"><img src="/cena/fab-curador.webp?v=3" alt="" width="52" height="52" draggable="false"></button>
 <button type="button" id="chatFab" class="chatfab" hidden aria-label="Consulte o PCF: indicação personalizada"><img src="/cena/fab-curador.webp?v=3" alt="" width="40" height="40" draggable="false"><span class="ft">Não sei o que assistir</span></button>
 <dialog class="md chatd" id="dChat"><button type="button" class="mdx" data-close aria-label="Fechar">×</button><h3 class="chh"><img class="chcur" src="/cena/chat-curador.webp?v=3" alt="" width="52" height="52" draggable="false">Consulte o PCF</h3>
+<p class="chsub chsubd">Dúvidas sobre o Pipoca com Feijão</p>
 <p class="chsub">Converse com o curador: conte um filme que marcou você, o que quer sentir hoje ou o que não quer ver de jeito nenhum. Ele entende o seu gosto antes de indicar.</p>
 
 <div class="chbalr"><p class="chbal" id="chBal"></p><button type="button" class="chwal" id="chWal" data-wallet hidden aria-label="Abrir a carteira de créditos">🪙 Carteira</button></div>
@@ -3270,6 +3284,7 @@ li:has(>.t)>.fa>.fic{top:var(--pc)}
 <p class="chdone" id="chDone" hidden></p>
 <div class="chlog" id="chLog" aria-live="polite"></div>
 <div class="chsug" id="chSug"><p class="chhint">Escreva do seu jeito. Se quiser um empurrão:</p><div class="chqs" id="chQs"></div><button type="button" class="chmore" id="chMore" aria-expanded="false" aria-controls="chHelp"><span class="chmq" aria-hidden="true">?</span><span class="chmt">Dúvidas sobre o Pipoca com Feijão</span><span class="chmv" aria-hidden="true">›</span></button><div class="chhelp" id="chHelp" hidden><div class="chcats" id="chCats" role="tablist" aria-label="Assuntos"></div><div class="chqs" id="chHq"></div></div></div>
+<div class="chduv" id="chDuv" hidden></div>
 <form id="chForm" class="chform"><textarea id="chIn" rows="2" maxlength="500" placeholder="Ex.: vi Borgman e não paro de pensar nele" aria-label="Sua mensagem"></textarea><button type="submit" class="ok" id="chSend">Enviar</button></form>
 <p class="chrule">⚠️ Mensagens ofensivas ou obscenas pausam o chat por 24 horas.</p>
 <div class="chbuy" id="chBuy" hidden><p id="chBuyTx"><b>Seus créditos acabaram.</b> Compre 5 créditos por R$ 9,90 ou 10 por R$ 12,90 no cartão, ou ganhe participando da comunidade e indicando amigos.</p>
@@ -3320,5 +3335,5 @@ li:has(>.t)>.fa>.fic{top:var(--pc)}
 <p class="legal">Ao entrar, você concorda com os <a href="/termos.html" target="_blank">Termos de Uso e a Política de Privacidade</a>.</p>
 <p class="msg" id="lgMsg" role="status"></p>
 <div class="mdsp" aria-hidden="true"></div></dialog>
-<script type="module" src="/app.js?v=20261229u"></script>
+<script type="module" src="/app.js?v=20261229v"></script>
 </body></html>

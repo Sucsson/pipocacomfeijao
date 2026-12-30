@@ -650,7 +650,7 @@ function gratRes() {
     return `<button type="button" data-gf="${p}" class="${foi ? 'foi' : ''}${gostou ? ' gostou' : ''}${p === cur ? ' cur' : ''}${!fim && p === px ? ' prox' : ''}" style="--c1:${PREM[p][0]}" aria-label="Filme ${i + 1}, ${esc(PREM[p][1])}: ${foi ? 'descoberto' : 'descobrir'}"${p === cur ? ' aria-current="true"' : ''}><svg viewBox="0 0 64 64" aria-hidden="true">${foi ? ICON[p] : '<text x="32" y="45" text-anchor="middle">?</text>'}</svg></button>`; }).join('')}</div>`
     + `<p><b>${n} de ${F.length} descobertos</b>${fim ? ' · você abriu todos!' : n ? ` · ${F.length - n === 1 ? 'falta 1' : `faltam ${F.length - n}`}` : ''}</p>`;
   quotaEl.querySelectorAll('.grgo').forEach((b) => { b.textContent = fim ? '↻ Rever os 9 filmes' : n ? `▶ Continuar: ${F.length - n === 1 ? 'falta 1 filme' : `faltam ${F.length - n} filmes`}` : '▶ Descobrir o 1º filme'; b.classList.toggle('calmo', fim); });
-  const fe = quotaEl.querySelector('.grfecho'); if (fe) { fe.classList.toggle('fim', fim); fe.querySelector('h3').textContent = fim ? 'Você descobriu os 9. Agora combine tudo.' : 'O filme certo vai além do gênero'; }
+  const fe = quotaEl.querySelector('.grfecho'); if (fe) { fe.classList.toggle('fim', fim); fe.querySelector('h3').textContent = fim ? 'Você descobriu os 10. Agora combine tudo' : 'O filme certo vai além do gênero'; }
   $('grres').innerHTML = L.length ? `<p class="grsel">${L.length === 1 ? 'Este é o filme' : `Estes são os ${L.length} filmes`} da sua escolha</p><ul class="qcards grdoze${L.length < 3 ? ' poucos' : ''}">${L.map(gratCard).join('')}</ul>${gratProxHTML(px)}`
     : ativo ? '<div class="grvazio"><p>Nenhum dos seus 9 títulos tem essa combinação. Tente tirar um filtro, ou explore o acervo completo.</p><button type="button" class="grilim" data-paywall>✨ Descobertas ilimitadas</button></div>'
       : `<div class="grvazio"><p>${fim ? 'Use os filtros para rever qualquer um dos seus 9 filmes.' : 'Use os filtros acima ou vá direto ao próximo filme.'}</p><button type="button" class="grgo2" data-gprox>${fim ? '↻ Rever os 9 filmes' : `▶ ${n ? 'Próximo' : 'Primeiro'}: ${esc(PREM[px][1])}`}</button></div>`;
@@ -790,7 +790,14 @@ $('avf').addEventListener('click', (e) => { const b = e.target.closest('[data-av
 // Filtros avançados: abre e fecha; mostra quantos estão em uso
 const MORE = [selC, selP, selA, selGe, selDu, selCi, selN, selV, selO, selOs, selG];
 function moreCount() { const n = MORE.filter((x) => x !== selG && x.value).length + (selG.value && selG.value !== 'fonte' ? 1 : 0); $('moreN').textContent = n ? n : ''; $('moreN').hidden = !n; }
-$('more').addEventListener('click', () => { const box = $('fmore'), open = box.hidden; box.hidden = !open; $('more').setAttribute('aria-expanded', open); });
+// 29/12/2026 (André, vídeo): com o painel aberto, rolar para baixo para ver os cards recolhe os filtros para dentro do botão (o número de
+// filtros em uso continua nele). Só depois de 48 px de rolagem com a barra já presa no topo, e nunca com um menu de opções aberto.
+let FMY = null; const fmoreSet = (open) => { $('fmore').hidden = !open; $('more').setAttribute('aria-expanded', open); FMY = open ? scrollY : null; };
+$('more').addEventListener('click', () => fmoreSet($('fmore').hidden));
+$('fmore').addEventListener('pointerdown', () => { FMY = scrollY; }); $('fmore').addEventListener('change', () => { FMY = scrollY; });
+addEventListener('scroll', () => { if (FMY === null || $('fmore').hidden) return; const y = scrollY;
+  if (y < FMY || document.querySelector('.mcpop:not([hidden])') || $('bar').getBoundingClientRect().top > 1) { FMY = y; return; }
+  if (y - FMY > 48) fmoreSet(false); }, { passive: true });
 // Ao rolar e os cards do topo sumirem, a faixa compacta aparece na barra fixa.
 // 09/12/2026: com folga (histerese). Antes, com uma busca que deixava a página quase do tamanho da tela, compactar a barra
 // encurtava a página, o navegador subia a rolagem, a barra voltava ao normal, a página crescia... em ciclo: a tela "travava" piscando.
@@ -2065,6 +2072,18 @@ let CH = { chat: null, on: true }, CHM = LS.get('fdc:chat', []) || [], CHF = {},
 const newConv = () => { const c = (crypto.randomUUID ? crypto.randomUUID() : String(Math.random()).slice(2) + Date.now()).replace(/[^A-Za-z0-9]/g, '').slice(0, 24); LS.set('fdc:conv', c); return c; };
 let CONV = LS.get('fdc:conv', '') || newConv();
 const FREECHAT = () => CH.mode === 'picks';
+// 29/12/2026 (André): na conta grátis o chat é só a seção de dúvidas, com perguntas em botões e respostas fixas (functions/_duvidas.js), sem
+// campo para digitar e sem IA. Exceção: quem comprou indicações antes ainda conversa enquanto tiver saldo.
+const DUVCHAT = () => !!SESSION && !!ME.loggedIn && !FULL() && !ME.admin && !MCHAT && !(CH.mode === 'picks' && CH.chat > 0);
+let DUVC = 0, DUVQ = [];
+const duvResp = (R, pl) => R.map((b) => (Array.isArray(b) ? `<ul>${b.map((x) => `<li>${md(x)}</li>`).join('')}</ul>` : `<p>${md(b)}</p>`)).join('') + (pl ? '<button type="button" class="ok" data-paywall>Conhecer os planos</button>' : '');
+function duvDraw() {
+  const S = CH.duv || LS.get('pcf:duv', null), box = $('chDuv'); if (!S) { box.innerHTML = '<p class="msg">Carregando as perguntas…</p>'; return; }
+  if (!S[DUVC]) DUVC = 0;
+  box.innerHTML = `<div class="chcats" role="tablist" aria-label="Assuntos">${S.map(([t], i) => `<button type="button" role="tab" aria-selected="${i === DUVC}" class="${i === DUVC ? 'on' : ''}" data-dc="${i}">${esc(t)}</button>`).join('')}</div><div class="chqs">${S[DUVC][1].map(([q], i) => `<button type="button" data-dq="${i}"${DUVQ.includes(q) ? ' class="lida"' : ''}>${esc(q)}</button>`).join('')}</div><button type="button" class="chmais" data-dmais>Ver outras perguntas</button>`;
+  const on = box.querySelector('.chcats .on'), C = box.querySelector('.chcats'); if (on) C.scrollLeft = Math.max(0, on.offsetLeft - C.offsetLeft - 24);
+}
+function duvLog() { chLog.innerHTML = ''; DUVQ = []; $('chDuv').classList.remove('fechado'); chSay('a', '<b>Tire suas dúvidas</b><br>Escolha um assunto e toque na pergunta.', 'duvi'); }
 const convMsgs = () => CHM.filter((m) => m.conv === CONV);
 // Assinante: depois de 3 horas parado, a conversa recomeça do zero: a IA esquece as mensagens anteriores
 // (que continuam na tela, acima de "Nova conversa", e guardadas na conta).
@@ -2114,6 +2133,7 @@ const chFilm = (f) => { const el = document.createElement('div'); el.className =
 // 11/12/2026 (Ciclo 2): primeira conversa do assinante com o curador: como funciona e o custo, em poucas linhas.
 const CH_INTRO = () => `<b>Seu curador está pronto 🎬</b><br>A cada pedido, você escolhe: a indicação na hora (1 filme) ou especificar mais o que deseja (o curador faz até 2 perguntas e indica 2 filmes).<br><small>Cada filme indicado usa 1 crédito${CH.chat != null ? ` (você tem ${CH.chat})` : ''}. Perguntas e dúvidas não gastam.</small>`;
 function chDrawLog() {
+  if (dChat.classList.contains('duv') && DUVCHAT()) { duvLog(); return; }
   chLog.innerHTML = ''; $('chClr').hidden = !CHM.length;
   if (FULL() && !ME.admin && !CHM.some((m) => m.role === 'user')) chSay('a', CH_INTRO(), 'intro');
   let last;
@@ -2126,6 +2146,8 @@ function chDrawLog() {
   $('chSug').hidden = convMsgs().length > 0;
 }
 function chDraw() {
+  const duv = DUVCHAT(); if (duv !== dChat.classList.contains('duv')) { dChat.classList.toggle('duv', duv); if (duv) duvLog(); else chDrawLog(); }
+  $('chDuv').hidden = !duv; if (duv) duvDraw();
   const n = CH.chat, free = FREECHAT(), done = free && convFilm();
   // Conta grátis: pode conversar se ainda tem indicação ou se esta conversa já trouxe o filme (dúvidas não gastam).
   const can = free ? !!done || n > 0 : n > 0;
@@ -2142,7 +2164,7 @@ function chDraw() {
   $('chSubB').parentElement.hidden = FULL();
   $('chatFab').dataset.modo = getModo();
   mcChrome();
-  $('chatFab').innerHTML = `<img src="${FAB_IMG()}" alt="" width="40" height="40" draggable="false">` + '<span class="ft">Não sei o que assistir</span>' + (n === 0 || !SESSION ? ' <span class="lk" aria-hidden="true">🔒</span>' : '');
+  $('chatFab').innerHTML = `<img src="${FAB_IMG()}" alt="" width="40" height="40" draggable="false">` + `<span class="ft">${duv ? 'Tire suas dúvidas' : 'Não sei o que assistir'}</span>` + (!duv && (n === 0 || !SESSION) ? ' <span class="lk" aria-hidden="true">🔒</span>' : '');
 }
 function emOculto() { try { return localStorage.getItem('pcf:ocultarEmail') === '1'; } catch (e) { return false; } }
 const OLHO = '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="2"/></svg>';
@@ -2160,7 +2182,7 @@ fabModo();
 $('chNew').addEventListener('click', () => { CONV = newConv(); CHQ = false; cheSet(null); chIn.placeholder = 'Ex.: vi Borgman e não paro de pensar nele'; $('chMsg').textContent = FREECHAT() ? '' : 'Conversa nova: o curador começa do zero, mas continua lembrando do seu gosto.'; chDrawLog(); chDraw(); if (CH.chat > 0) setTimeout(() => chIn.focus({ preventScroll: true }), 60); });
 async function chLoad() {
   if (!SESSION || !SESSION.access_token) { chDraw(); return; }
-  try { const j = await api('/api/chat').then((x) => x.json()); if (j && 'chat' in j) { CH = j; if (j.picks) { ME.picks = j.picks; showQuota(); }
+  try { const j = await api('/api/chat').then((x) => x.json()); if (j && 'chat' in j) { CH = j; if (j.duv) LS.set('pcf:duv', j.duv); if (j.picks) { ME.picks = j.picks; showQuota(); }
       if (j.feedback) CHF = j.feedback;
       if (Array.isArray(j.history)) { CHM = j.history; LS.set('fdc:chat', CHM.slice(-30)); chDrawLog(); try { if (FULL()) { stats(); if (tab === 'desc') render(); } } catch (e) {} } // descobertas do curador
       if (j.gift) $('chMsg').innerHTML = '🎁 Presente de assinante: <b>5 créditos</b> liberados para você!';
@@ -2181,7 +2203,14 @@ function lockPage() { if (PLOCK.on) return; PLOCK.on = true; PLOCK.y = scrollY;
   document.body.classList.add('chatopen'); }
 function unlockPage() { if (!PLOCK.on) return; PLOCK.on = false; document.body.classList.remove('chatopen'); for (const k of PLOCK_CSS) document.body.style[k] = '';
   try { scrollTo({ top: PLOCK.y, behavior: 'instant' }); } catch (e) { scrollTo(0, PLOCK.y); } }
-dChat.addEventListener('close', () => { unlockPage(); fabModo(); });
+dChat.addEventListener('close', () => { unlockPage(); fabModo(); if (dChat.classList.contains('duv')) duvLog(); });
+$('chDuv').addEventListener('click', (e) => { const c = e.target.closest('[data-dc]'), b = e.target.closest('[data-dq]'), S = CH.duv || LS.get('pcf:duv', null); if (!S) return;
+  const abre = () => { $('chDuv').classList.remove('fechado'); chLog.scrollTop = chLog.scrollHeight; };
+  if (e.target.closest('[data-dmais]')) { abre(); return; }
+  if (c) { DUVC = +c.dataset.dc; duvDraw(); abre(); return; } if (!b) return;
+  const [q, R, pl] = S[DUVC][1][+b.dataset.dq]; if (!DUVQ.includes(q)) DUVQ.push(q); b.classList.add('lida');
+  $('chDuv').classList.add('fechado'); // no celular, as perguntas recolhem para a resposta caber
+  const u = chSay('u', esc(q)); chSay('a', duvResp(R, pl), 'resp'); chScroll(u); });
 // Aviso do chat na conta grátis sem indicação pelo chat: depende de onde a pessoa está na Maratona.
 function chPayHTML() {
   return '<p><b>🔒 O chat é exclusivo da assinatura.</b> Conversar com o curador sempre que quiser faz parte do Acervo Completo, com o catálogo inteiro e os filtros especiais.</p><button type="button" class="ok wide" data-paywall>✨ Descobertas ilimitadas</button>';
@@ -2196,6 +2225,7 @@ async function openChat() {
   // 13/12/2026 (vídeo de teste): conta grátis com a Maratona completa não tem indicação no chat; não mostrar o número guardado antes de carregar
   if (!FULL() && !ME.admin) { CH.chat = extraPicks(); CH.mode = 'picks'; }
   $('chMsg').textContent = ''; chDrawLog(); chDraw(); openD(dChat); lockPage(); await chLoad();
+  if (DUVCHAT()) { if (!CH.duv && !LS.get('pcf:duv', null)) $('chDuv').innerHTML = '<p class="msg">As perguntas não carregaram agora. Feche e abra de novo.</p>'; return; }
   if (!CH.on) $('chMsg').textContent = 'O chat está em manutenção. Volte daqui a pouco.';
   else if (CH.chat > 0 || (FREECHAT() && convFilm())) setTimeout(() => chIn.focus({ preventScroll: true }), 60);
   if (FREECHAT() && !convMsgs().length && CH.chat > 0) $('chMsg').textContent = 'Cada conversa traz 1 indicação. Perguntas para entender o seu pedido e dúvidas depois dela não gastam nada.';
