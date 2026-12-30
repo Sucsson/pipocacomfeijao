@@ -864,7 +864,7 @@ function showQuota() {
     if (ME.active && !ME.admin && ME.until) quotaEl.innerHTML = (ME.migrar ? '<button type="button" class="qmig" id="qMig"><span class="qmsh" aria-hidden="true"></span><span class="qmi" aria-hidden="true">🔄</span><span class="qmt"><b>Renove sua assinatura</b><small>Sem cobrança agora · leva 1 minuto</small></span><span class="qma" aria-hidden="true">›</span></button>' : '');
     else quotaEl.innerHTML = '';
     if (ME.migrar && $('qMig')) $('qMig').onclick = () => openApoio(false, ME.migrar);
-    try { guiaDraw(); } catch (e) {} quotaEl.hidden = !quotaEl.innerHTML; return; }
+    try { novosDraw(); guiaDraw(); } catch (e) {} quotaEl.hidden = !quotaEl.innerHTML; return; }
   rollB.disabled = false;
   if (!SESSION) { quotaEl.hidden = true; quotaEl.innerHTML = ''; return; } // visitante: só a chamada da trilha
   const P = PK(), pend = P.pend || 0, used = Math.max(0, Math.min(3, P.used || 0) - pend), left = P.left || 0, extra = extraPicks();
@@ -1380,6 +1380,14 @@ function guiaFeitos() {
   const st = iniEstado(), p = ppGet();
   return { chat: st === 'feito' || (st === 'andamento' && PK().pend < 2), filtros: st === 'feito', sorteio: !!p.sorteio, perfil: !!p.perfil };
 }
+// 30/12/2026 (André): aviso de que caíram créditos: uma linha no topo e o número na Carteira. Some ao abrir a Carteira.
+function novosDraw() {
+  const L = (FULL() && ME.novosCred) || [], v = L.reduce((a, x) => a + x.v, 0), b = $('walN');
+  b.hidden = !v; b.textContent = v ? '+' + v : ''; $('walBtn').setAttribute('aria-label', v ? `Carteira de créditos: ${v} ${pl(v, 'crédito novo', 'créditos novos')}` : 'Carteira de créditos');
+  quotaEl.querySelectorAll('.novcr').forEach((x) => x.remove()); if (!v) return;
+  const q = L[0].k === 'mensal' ? 'Créditos do mês' : L[0].n;
+  quotaEl.insertAdjacentHTML('beforeend', `<button type="button" class="novcr" data-wallet><span><b>${pl(v, 'Caiu', 'Caíram')} ${v} ${pl(v, 'crédito', 'créditos')} na sua carteira</b>${L.length > 1 ? `${L.length} ganhos novos. Toque para ver.` : esc(q)}</span><i aria-hidden="true">›</i></button>`);
+}
 function guiaDraw() {
   quotaEl.querySelectorAll('.guia,.guiam').forEach((x) => x.remove());
   if (!INI() || !iniEstado()) return;
@@ -1777,14 +1785,25 @@ function mostrarTema() {
   const b = $('tema'); if (!b) return; const escuro = temaAtual() === 'dark', t = escuro ? 'Mudar para o modo claro' : 'Mudar para o modo escuro';
   b.innerHTML = (escuro ? '<svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6L7 7M17 17l1.4 1.4M18.4 5.6L17 7M7 17l-1.4 1.4"/></svg>' : '<svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.2A8 8 0 0 1 9.800 4a8 8 0 1 0 10.200 10.200z"/></svg>') + '<span class="tl">Tema</span>'; b.setAttribute('aria-label', t); b.title = t;
 }
+// 30/12/2026 (André): a barra do navegador (topo e base da tela no iPhone) acompanha o modo escolhido, não o do aparelho.
+// O Safari só relê a cor da página quando algo muda na borda da tela: por isso a faixa na base, por um instante, ao trocar.
+function pintarBarra(troca) {
+  const c = temaAtual() === 'dark' ? '#1c1a17' : '#eadcc2';
+  document.querySelectorAll('meta[name="theme-color"]').forEach((m) => m.remove());
+  const m = document.createElement('meta'); m.name = 'theme-color'; m.content = c; document.head.append(m);
+  if (!troca) return;
+  const f = document.createElement('div'); f.setAttribute('aria-hidden', 'true');
+  f.style.cssText = `position:fixed;left:0;right:0;bottom:0;height:14px;z-index:9998;pointer-events:none;background-color:${c}`;
+  document.body.append(f); setTimeout(() => f.remove(), 450);
+}
 if ($('tema')) {
   $('tema').addEventListener('click', () => {
     const novo = temaAtual() === 'dark' ? 'light' : 'dark';
     document.documentElement.dataset.theme = novo; try { localStorage.setItem('pcf:tema', novo); } catch (e) {}
-    mostrarTema();
+    mostrarTema(); pintarBarra(true);
   });
-  mostrarTema();
-  try { matchMedia('(prefers-color-scheme: dark)').addEventListener('change', mostrarTema); } catch (e) {}
+  mostrarTema(); pintarBarra();
+  try { matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { mostrarTema(); pintarBarra(true); }); } catch (e) {}
 }
 const openD = (d) => { try { d.showModal(); } catch (e) { d.setAttribute('open', ''); } };
 // ---------- Nome de usuário (10/12/2026) ----------
@@ -2509,6 +2528,7 @@ async function openWallet() {
   $('wBody').innerHTML = '<p class="msg">Carregando…</p>'; openD(dWal);
   let j = null; try { j = await api('/api/carteira').then((r) => r.json()); } catch (e) {}
   if (!j || !j.ready) { $('wBody').innerHTML = '<p class="msg">A carteira não carregou agora. Tente de novo em instantes.</p>'; return; }
+  if ((ME.novosCred || []).length) { ME.novosCred = []; LS.set('fdc:me', ME); showQuota(); } // a Carteira mostra e o servidor marca como vistos
   const d = (t) => new Date(t).toLocaleDateString('pt-BR', { day: '2-digit', month: 'short' });
   const sign = (v) => (v > 0 ? '+' : '−') + Math.abs(v);
   let h = j.notices.length ? `<div class="wnew">🎉 ${j.notices.map((x) => `<b>${sign(x.delta)} ${pl(Math.abs(x.delta), 'crédito', 'créditos')}</b> · ${esc(x.note || '')}`).join('<br>')}</div>` : '';

@@ -22,6 +22,8 @@ export const onRequestGet = async ({ request, env }) => {
     active: isAdmin(user, env) || subActive(sub),
     until: sub ? sub.until : null,
     status: sub ? sub.status : null,
+    // 30/12/2026 (André): créditos que entraram e a pessoa ainda não viu (aviso e número na Carteira; abrir a Carteira marca como vistos)
+    ...(!isAdmin(user, env) && subActive(sub) ? { novosCred: ((await db(env, `credit_ledger?email=eq.${encodeURIComponent(user.email.toLowerCase())}&seen=eq.false&delta=gt.0&select=delta,kind,note&order=created_at.desc&limit=20`).catch(() => [])) || []).filter((r) => r.kind !== 'estorno').map((r) => ({ v: r.delta, k: r.kind, n: r.note || '' })) } : {}),
     // Contagem central das 3 indicações grátis (trilha + chat) e saldos comprados antes.
     picks: await pickStatus(env, user.email),
     // 11/12/2026 (André): pontos conquistados participando (resenhas, HYPAR, amigos indicados, Desafio do Mês), ao lado do nome.
