@@ -2145,6 +2145,18 @@ async function startPix(body, onPaid) {
 const dChat = $('dChat'), chLog = $('chLog'), chIn = $('chIn');
 const md = (t) => esc(t).replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>').replace(/\*/g, '');
 let CH = { chat: null, on: true }, CHM = LS.get('fdc:chat', []) || [], CHF = {}, CHQ = false;
+// 30/12/2026: de quem são as conversas guardadas neste aparelho (uma conta nunca vê nem herda a conversa de outra)
+let CHDE = LS.get('pcf:chatde', '') || (LS.get('fdc:me', null) || {}).email || '';
+// Conversas de antes do conserto (30/12, 18h30) não foram guardadas na conta: o que restou no aparelho é enviado uma vez.
+async function chRecupera() {
+  const eu = (SESSION && SESSION.user && SESSION.user.email) || ''; if (!eu) return;
+  if (CHDE.toLowerCase() !== eu.toLowerCase()) { CHM = []; LS.set('fdc:chat', []); }
+  CHDE = eu; LS.set('pcf:chatde', eu);
+  const feito = LS.get('pcf:chatrec', []) || []; if (feito.includes(eu)) return;
+  const msgs = CHM.filter((m) => m.at && Date.parse(m.at) < Date.parse('2026-12-30T21:30:00Z')).slice(-30).map((m) => ({ role: m.role, content: m.content, at: m.at, conv: m.conv, films: (m.films || []).map((f) => f.t || f) }));
+  if (msgs.length) { const r = await api('/api/chat-recuperar', { method: 'POST', body: JSON.stringify({ msgs }) }).catch(() => null); if (!r || !r.ok) return; }
+  LS.set('pcf:chatrec', [...feito, eu].slice(-10));
+}
 // Conversa atual. Na conta grátis, cada conversa que entrega um filme usa 1 indicação; dúvidas depois dela não gastam.
 const newConv = () => { const c = (crypto.randomUUID ? crypto.randomUUID() : String(Math.random()).slice(2) + Date.now()).replace(/[^A-Za-z0-9]/g, '').slice(0, 24); LS.set('fdc:conv', c); return c; };
 let CONV = LS.get('fdc:conv', '') || newConv();
@@ -2259,6 +2271,7 @@ fabModo();
 $('chNew').addEventListener('click', () => { CONV = newConv(); CHQ = false; cheSet(null); chIn.placeholder = 'Ex.: vi Borgman e não paro de pensar nele'; $('chMsg').textContent = FREECHAT() ? '' : 'Conversa nova: o curador começa do zero, mas continua lembrando do seu gosto.'; chDrawLog(); chDraw(); if (CH.chat > 0) setTimeout(() => chIn.focus({ preventScroll: true }), 60); });
 async function chLoad() {
   if (!SESSION || !SESSION.access_token) { chDraw(); return; }
+  try { await chRecupera(); } catch (e) {}
   try { const j = await api('/api/chat').then((x) => x.json()); if (j && 'chat' in j) { CH = j; if (j.duv) LS.set('pcf:duv', j.duv); if (j.picks) { ME.picks = j.picks; showQuota(); }
       if (j.feedback) CHF = j.feedback;
       if (Array.isArray(j.history) && (j.history.length || !CHM.length)) { // servidor sem histórico não apaga o que está no aparelho
