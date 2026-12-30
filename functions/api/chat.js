@@ -1,3 +1,4 @@
+import { CORTE } from './chat-recuperar.js';
 import CATALOG from '../_catalog.js';
 import CUR from '../_curadoria.js';
 import FICHAS from '../_fichas.js';
@@ -208,6 +209,7 @@ export const onRequestDelete = async ({ request, env }) => {
   const user = await getUser(request, env);
   if (!user) return json({ error: 'login' }, 401);
   await db(env, `chat_messages?email=eq.${encodeURIComponent(user.email)}`, { method: 'DELETE' }).catch(() => {});
+  await db(env, 'events', { method: 'POST', body: [{ kind: 'chat_apagado', level: 'info', detail: user.email }] }).catch(() => {}); // não repor pela recuperação (chat-recuperar.js)
   return json({ ok: true });
 };
 
@@ -263,13 +265,13 @@ export const onRequestPost = async ({ request, env, waitUntil }) => {
     const got = await db(env, `free_picks?email=eq.${encodeURIComponent(user.email)}&conv_id=eq.${encodeURIComponent(conv)}&select=title`).catch(() => []);
     done = got && got[0] ? got[0].title : null;
     if (!done && chatPicksLeft(picks) <= 0) return json({ error: 'paywall', picks, chat: 0 }, 402);
-    const day = new Date(Date.now() - 864e5).toISOString();
+    const day = [new Date(Date.now() - 864e5).toISOString(), CORTE].sort()[1]; // conversas recuperadas (antes do corte) não gastam os limites
     const [inConv, inDay] = await Promise.all([
-      db(env, `chat_messages?email=eq.${encodeURIComponent(user.email)}&conv=eq.${encodeURIComponent(conv)}&role=eq.user&select=id`).catch(() => []),
+      db(env, `chat_messages?email=eq.${encodeURIComponent(user.email)}&conv=eq.${encodeURIComponent(conv)}&role=eq.user&created_at=gte.${CORTE}&select=id`).catch(() => []),
       db(env, `chat_messages?email=eq.${encodeURIComponent(user.email)}&role=eq.user&created_at=gte.${day}&select=id`).catch(() => []),
     ]);
     // 08/12/2026: proteção de custo (functions/_teto_ia.js): limite total da conta grátis e teto diário de gasto do site
-    const total = await db(env, `chat_messages?email=eq.${encodeURIComponent(user.email)}&role=eq.user&select=id&limit=${TETO.GRATIS_TOTAL + 1}`).catch(() => []);
+    const total = await db(env, `chat_messages?email=eq.${encodeURIComponent(user.email)}&role=eq.user&created_at=gte.${CORTE}&select=id&limit=${TETO.GRATIS_TOTAL + 1}`).catch(() => []);
     if ((total || []).length >= TETO.GRATIS_TOTAL) return json({ error: 'limite_total', picks, chat: chatPicksLeft(picks) }, 429);
     if ((await tetoDoDia(env).catch(() => ({ atingido: false }))).atingido) return json({ error: 'teto', picks, chat: chatPicksLeft(picks) }, 429);
     if ((inConv || []).length >= FREE_MSGS_PER_CONV) return json({ error: 'limite_conversa', picks, chat: chatPicksLeft(picks) }, 429);
@@ -282,7 +284,7 @@ export const onRequestPost = async ({ request, env, waitUntil }) => {
   if (!owner && !free) {
     saldo = (await chatStatus(env, user)).chat; // garante o presente de assinante antes
     if (!(saldo > 0)) return json({ error: 'sem créditos', chat: 0 }, 402);
-    const dia = (await db(env, `chat_messages?email=eq.${encodeURIComponent(user.email)}&role=eq.user&created_at=gte.${since}&select=id&limit=${ASSIN_MSGS_DIA + 1}`).catch(() => [])) || [];
+    const dia = (await db(env, `chat_messages?email=eq.${encodeURIComponent(user.email)}&role=eq.user&created_at=gte.${[since, CORTE].sort()[1]}&select=id&limit=${ASSIN_MSGS_DIA + 1}`).catch(() => [])) || [];
     if (dia.length >= ASSIN_MSGS_DIA) return json({ error: 'limite_dia', chat: saldo }, 429); // proteção de custo: conversa sem indicação não gasta crédito
   }
   const maxFilmes = owner || free ? 2 : Math.min(2, saldo);
