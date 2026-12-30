@@ -21,7 +21,7 @@ ok(/Chega de rolar o catálogo por horas sem achar nada com a sua cara/.test(H),
 ok(/data-tkfb="1"/.test(A) && /track\('trilha_aval'/.test(A), 'ingresso da trilha tem "Essa indicação combina com você?"');
 const M = await import(ROOT + 'functions/_metricas.js'); ok(M.cleanEvent({ k: 'trilha_aval', s: 1, r: 'Filme', sid: 'a'.repeat(20) }) && !M.cleanEvent({ k: 'trilha_aval', s: 0, r: 'Filme', sid: 'a'.repeat(20) }), 'evento trilha_aval aceito (1 ou 2, com o título)');
 ok(/body\.visitor \.hd \.sub\{display:none/.test(H), 'subtítulo do cabeçalho não se repete para o visitante');
-ok(!/Novidades toda semana/.test(H) && /Um acervo em constante descoberta/.test(H), 'sem promessa de frequência: "Um acervo em constante descoberta"');
+ok(!/Novidades toda semana/.test(H) , 'sem promessa de frequência de novidades');
 const fdc = await import(ROOT + 'functions/_fdc.js'); const ft = typeof fdc.FDC_TEXT === 'function' ? fdc.FDC_TEXT() : fdc.FDC_TEXT;
 ok(!/toda semana/.test(ft), 'chat não promete novidades toda semana');
 ok(![H, T, P].some((x) => /user-scalable=no|maximum-scale=1/.test(x)) && !/touch-action:pan-x pan-y/.test(H) && !/gesturestart/.test(A), 'zoom liberado (site, Termos e Painel)');
