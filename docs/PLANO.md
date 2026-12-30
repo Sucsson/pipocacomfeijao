@@ -848,3 +848,4 @@ Pedido do André. Regras e técnica em `docs/porta-de-entrada.md`. Testes novos 
 
 - 29/12/2026 (André): **👍 sem moldura verde e sem selo "Você gostou"** no card; a marca fica só no botão (contorno e desenho em verde). O 👎 continua cinza com "Você já viu". CSS em `index.html`, `item()` em `app.js`.
 - 29/12/2026 (André): o card com 👍 ganhou um **fade verde bem fraco por dentro das bordas** (`li.bom>.pcfsig::after`; os ::before/::after do li são os recortes do picote, sem mexer no layout).
+- 29/12/2026 (André): **nome da premissa centralizado na faixa** do card (antes colado no picote). No celular, com 2 premissas, os desenhos ficam menores para não encostar nos nomes longos. Só CSS em `index.html`.
