@@ -2,7 +2,7 @@ import CATALOG from '../_catalog.js';
 import { CATALOG_TEXT, INSTRUCTIONS, MODOS, modoDe } from './chat.js';
 import { FDC_TEXT } from '../_fdc.js';
 import { perfilParaChat } from '../_perfil.js';
-import { tasteText, alreadyShown } from '../_gosto.js';
+import { tasteText, alreadyShown, lerRegistro } from '../_gosto.js';
 import { json, getUser, rpc, db, chatStatus, isAdmin, canSeeCatalog, addChatCredits, filmCard } from '../_lib.js';
 import CUR from '../_curadoria.js';
 import { grauPublico } from '../_grau.js';
@@ -122,13 +122,14 @@ export const onRequestPost = async ({ request, env }) => {
   const devolve = async () => { if (!owner) await addChatCredits(env, user.email, 1, 'estorno').catch(() => {}); };
   try {
     const e = encodeURIComponent(user.email);
-    const [past, fb, st, cp, ant, fp] = await Promise.all([
+    const [past, fb, st, cp, ant, fp, ind] = await Promise.all([
       db(env, `chat_messages?email=eq.${e}&select=role,content,films,conv&order=created_at.desc&limit=1000`).catch(() => []),
       db(env, `chat_feedback?email=eq.${e}&select=title,vote`).catch(() => []),
       user.id ? db(env, `user_state?user_id=eq.${encodeURIComponent(user.id)}&select=marks,lista`).catch(() => []) : [],
       db(env, `cine_profiles?email=eq.${e}&select=perfil,notas`).catch(() => []),
       anteriores(env, user.email),
       db(env, `free_picks?email=eq.${e}&select=title`).catch(() => []), // ingressos da conta grátis
+      lerRegistro(db, env, user.email), // o que o chat já indicou (30/12/2026)
     ]);
     const me = (st && st[0]) || {};
     const tasteIn = { rows: (past || []).slice(0, 300), feedback: Object.fromEntries((fb || []).map((f) => [f.title, f.vote])), marks: me.marks || {}, lista: me.lista || [] };
@@ -136,6 +137,7 @@ export const onRequestPost = async ({ request, env }) => {
     for (const x of ant || []) shown.add(String(x.detail).split('|').slice(1).join('|'));
     for (const t of me.lista || []) shown.add(typeof t === 'string' ? t : t && t.t);
     for (const x of fp || []) shown.add(x.title);
+    for (const t of ind) shown.add(t);
     for (const t of (Array.isArray(body.vistos) ? body.vistos : []).slice(0, 1200)) if (typeof t === 'string') shown.add(t); // 2ª trava: o que este aparelho já mostrou
     const pft = perfilParaChat(cp && cp[0]);
     const taste = [tasteText(tasteIn) || (pft ? 'PERFIL DE GOSTO (só desta pessoa):' : ''), pft].filter(Boolean).join('\n');

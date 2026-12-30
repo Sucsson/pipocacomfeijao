@@ -111,12 +111,12 @@ ok(aiCalls - calls0 === 2 && /já foi indicado ou avaliado/.test(sys()) && r.j.f
 AI.push(`Sim, é este:\nFILMES: ${idx(L1)}`);
 const calls1 = aiCalls;
 r = await call({ messages: [{ role: 'user', content: 'me fala de novo do O Lagosta' }], conv: 'convsub00003' }, 'tS');
-ok(aiCalls - calls1 === 1 && r.j.films[0].t === L1, 'se a pessoa pergunta por um filme já indicado, ele pode voltar');
+ok(aiCalls - calls1 === 1 && r.s === 200 && !r.j.films.length && /Sim, é este/.test(r.j.reply) && bal('sub@ex.com') === 7, 'pergunta sobre filme já indicado: responde, sem card e sem cobrar (30/12/2026)');
 
 // 5. Falha da IA continua devolvendo o crédito
 AI.push('fail');
 r = await call({ messages: [{ role: 'user', content: 'oi' }], conv: 'convsub00004' }, 'tS');
-ok(r.s === 502 && bal('sub@ex.com') === 6, 'falha da IA: crédito devolvido');
+ok(r.s === 502 && bal('sub@ex.com') === 7, 'falha da IA: crédito devolvido');
 
 // 6. Conta grátis: segue sem gastar com perguntas e indica 1 filme no fim
 T.credits.push({ email: 'ana@ex.com', balance: 1 }); // só quem comprou indicações antes ainda usa o chat
@@ -160,7 +160,7 @@ ok(/cada filme indicado pelo chat usa 1 crédito/.test(FDC_TEXT) && /Quero espec
   r = await call({ messages: [{ role: 'user', content: 'tem sustos?' }], conv: 'convest00002', estilo: 'duvida' }, 'tS');
   ok(r.s === 200 && !r.j.films.length && r.j.usados === 0 && bal('sub@ex.com') === 7 && /só uma dúvida/.test(sys()), '"É só uma dúvida": nenhum filme, nenhum crédito');
   T.chat_credits[0].balance = 1;
-  AI.push(`Dois.\nFILMES: ${idx(A2)}, ${idx(C2)}`);
+  AI.push(`Dois.\nFILMES: 15, 16`);
   r = await call({ messages: [{ role: 'user', content: 'me indica' }], conv: 'convest00003', estilo: 'conversa' }, 'tS');
   ok(r.s === 200 && r.j.films.length === 1 && bal('sub@ex.com') === 0 && /EXATAMENTE 1 filme/.test(sys()), 'com 1 crédito só, vem 1 filme (nunca saldo negativo)');
   r = await call({ messages: [{ role: 'user', content: 'mais um' }], conv: 'convest00004', estilo: 'logo' }, 'tS');

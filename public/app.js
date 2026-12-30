@@ -1416,7 +1416,7 @@ document.addEventListener('click', (e) => {
   openPerfil();
 });
 // 29/12/2026 (André): sorteio nunca repete. Tudo o que este aparelho já mostrou (sorteios, indicações, ingresso, filtros), marcou ou salvou.
-const jaSaiu = () => [...new Set([...descMap().keys(), ...Object.keys(MK), ...SV, ...(PICK ? [PICK[0]] : [])])];
+const jaSaiu = () => [...new Set([...descMap().keys(), ...Object.keys(MK), ...SV, ...Object.keys(CHF || {}), ...CHM.flatMap((m) => (m.films || []).map((f) => f.t || f)), ...(PICK ? [PICK[0]] : [])])];
 async function roll() {
   if (SESSION && !SESSION.access_token) await READY; // ainda confirmando o login salvo
   if (!FULL() && !SESSION) { openTrilha(); return; }
@@ -2261,7 +2261,8 @@ async function chLoad() {
   if (!SESSION || !SESSION.access_token) { chDraw(); return; }
   try { const j = await api('/api/chat').then((x) => x.json()); if (j && 'chat' in j) { CH = j; if (j.duv) LS.set('pcf:duv', j.duv); if (j.picks) { ME.picks = j.picks; showQuota(); }
       if (j.feedback) CHF = j.feedback;
-      if (Array.isArray(j.history)) { CHM = j.history; LS.set('fdc:chat', CHM.slice(-30)); chDrawLog(); try { if (FULL()) { stats(); if (tab === 'desc') render(); } } catch (e) {} } // descobertas do curador
+      if (Array.isArray(j.history) && (j.history.length || !CHM.length)) { // servidor sem histórico não apaga o que está no aparelho
+         CHM = j.history; LS.set('fdc:chat', CHM.slice(-30)); chDrawLog(); try { if (FULL()) { stats(); if (tab === 'desc') render(); } } catch (e) {} } // descobertas do curador
       if (j.gift) $('chMsg').innerHTML = '🎁 Presente de assinante: <b>5 créditos</b> liberados para você!';
       else if (j.newCredits > 0) $('chMsg').innerHTML = `🪙 Você ganhou <b>${j.newCredits} ${pl(j.newCredits, 'crédito', 'créditos')}</b>! <button type="button" class="lnk" data-wallet>Ver na carteira</button>`; } } catch (e) {}
   chSugDraw(); chDraw();
@@ -2469,7 +2470,7 @@ $('chForm').addEventListener('submit', async (e) => {
   try {
     const hist = CHM.filter((m) => m.conv === conv); // só a conversa atual (Nova indicação ou 3 h parado começam outra)
     if (FULL()) track('uso');
-    const r = await api('/api/chat', { method: 'POST', body: JSON.stringify({ messages: hist.slice(-10).map(({ role, content, k }) => (role === 'assistant' ? { role, content, k: k || '' } : { role, content })), lastClarify: CHQ, conv, modo: getModo(), ...(FREECHAT() ? {} : { estilo }) }) });
+    const r = await api('/api/chat', { method: 'POST', body: JSON.stringify({ messages: hist.slice(-10).map(({ role, content, k }) => (role === 'assistant' ? { role, content, k: k || '' } : { role, content })), lastClarify: CHQ, conv, modo: getModo(), vistos: jaSaiu(), ...(FREECHAT() ? {} : { estilo }) }) });
     const j = await r.json().catch(() => ({}));
     wait.remove();
     if ('chat' in j) CH.chat = j.chat;
@@ -2477,7 +2478,7 @@ $('chForm').addEventListener('submit', async (e) => {
     if (!r.ok) {
       CHM.pop();
       const LIM = { limite_conversa: 'Esta conversa chegou ao limite de mensagens. Toque em Nova indicação para começar outra.', limite_dia: 'Você chegou ao limite de mensagens de hoje. Volte amanhã!', limite_total: 'Você usou todas as mensagens do chat da conta grátis. Assine o Acervo Completo para continuar conversando com o curador.', teto: 'O chat da conta grátis fez uma pausa por hoje. Volte amanhã!' };
-      $('chMsg').textContent = r.status === 402 ? '' : r.status === 429 ? (LIM[j.error] || '⏸️ O chat foi pausado por 24 horas por mensagens fora das regras. Volte amanhã para pedir suas indicações.') : FREECHAT() ? 'Não consegui responder agora. Nenhuma indicação foi gasta; tente de novo.' : 'Não consegui responder agora. Seu crédito não foi descontado; tente de novo.';
+      $('chMsg').textContent = j.error === 'repetido' ? 'Só encontrei filmes que você já recebeu ou avaliou para esse pedido. Nada foi descontado: tente pedir de outro jeito.' : r.status === 402 ? '' : r.status === 429 ? (LIM[j.error] || '⏸️ O chat foi pausado por 24 horas por mensagens fora das regras. Volte amanhã para pedir suas indicações.') : FREECHAT() ? 'Não consegui responder agora. Nenhuma indicação foi gasta; tente de novo.' : 'Não consegui responder agora. Seu crédito não foi descontado; tente de novo.';
       chDrawLog(); chIn.value = t;
     } else {
       CHM.push({ role: 'assistant', content: j.reply || '', films: j.films || [], k: j.k != null ? j.k : (j.films || []).length ? 'r' : j.clarify ? 'q' : '', conv, at: new Date().toISOString() });
