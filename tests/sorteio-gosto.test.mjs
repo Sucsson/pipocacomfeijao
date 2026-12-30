@@ -51,7 +51,7 @@ ok(r.s === 402 && r.j.chat === 0, 'sem créditos: avisa e não sorteia');
   T.events = []; const rq = await cur.onRequestPost({ request: new Request('https://site.test/api/curador', { method: 'POST', headers: { authorization: 'Bearer tS' }, body: JSON.stringify({ vistos: [CATALOG[9][0]] }) }), env });
   ok((await rq.json()).t !== CATALOG[9][0], 'o que o aparelho já mostrou também não sai'); T.events = ev; }
 const A = fs.readFileSync(P + '/app.js', 'utf8'), H = fs.readFileSync(P + '/index.html', 'utf8');
-ok(/id="rollG" hidden>[^]*Sortear pelo meu gosto<small>1 crédito<\/small>/.test(H) && /rollG\.hidden = !FULL\(\)/.test(A), 'botão "Sortear pelo meu gosto · 1 crédito", só para assinantes');
+ok(/id="rollG" hidden>[^]*Sortear <\/span>pelo meu gosto<\/span><small>1 crédito<\/small>/.test(H) && /rollG\.hidden = !FULL\(\)/.test(A), 'botão "Sortear pelo meu gosto · 1 crédito", só para assinantes');
 ok(/pickEl\.classList\.toggle\('g-jao', g === 'jao'\)/.test(A) && !/g-poca/.test(H + A) && /src="\/cena\/curador-ingresso\.webp(\?v=\d+)?"/.test(A) && !/Escolhido|combina com você/.test(A.slice(A.indexOf('function showPick'), A.indexOf('function showPick') + 3000)), 'card sempre com o feijão (10/12/2026), sem texto de explicação');
 ok(/vistos: jaSaiu\(\)/.test(A) && /ineditos\.length \? ineditos/.test(A), 'o aparelho manda o que já mostrou, e o "Sortear um filme" também não repete');
 console.log(`\n${pass} ok, ${fail} falharam`); if (fail) process.exit(1);
