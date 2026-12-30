@@ -6,6 +6,7 @@ import ADAPT from '../_adaptacoes.js';
 import BAST from '../_bastidores.js';
 const LITP = { romance: 'no romance', novela: 'na novela', conto: 'no conto', contos: 'nos contos', livro: 'no livro', 'não ficção': 'no livro de não ficção', 'memórias': 'no livro de memórias' };
 import { FDC_TEXT, ASKS_ACCOUNT, SUGGESTIONS } from '../_fdc.js';
+import { DUVIDAS } from '../_duvidas.js'; // conta grátis: perguntas e respostas fixas, sem IA
 import { checkRewards } from '../_creditos.js';
 import { AVISOS, custoBRL, custoMedio } from '../_avisos.js';
 import { perfilParaChat } from '../_perfil.js';
@@ -223,7 +224,7 @@ export const onRequestGet = async ({ request, env }) => {
     return json({ ...(await chatStatus(env, user)), mode: 'credits', on: !!env.ANTHROPIC_API_KEY, newCredits: (unseen || []).reduce((a, r) => a + r.delta, 0), ...h });
   }
   const picks = await pickStatus(env, user.email);
-  return json({ chat: chatPicksLeft(picks), picks, mode: 'picks', ready: picks.ready, on: !!env.ANTHROPIC_API_KEY, ...h });
+  return json({ chat: chatPicksLeft(picks), picks, mode: 'picks', ready: picks.ready, on: !!env.ANTHROPIC_API_KEY, ...h, duv: DUVIDAS });
 };
 
 export const onRequestPost = async ({ request, env, waitUntil }) => {
