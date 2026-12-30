@@ -16,7 +16,7 @@ O André não deveria ter de repetir nada disto. Vale para todo vídeo novo, des
 11. **Trechos de filme sempre no perfil do vídeo 5**: moldura nítida com borda dourada sobre o próprio trecho desfocado e escurecido, dando amplitude; crédito embaixo.
 12. **Cortes sem cara de colagem**: fusão entre imagens em movimento, sem quadro congelado; mesmo plano com mesmo enquadramento, sem pulo de zoom.
 13. **Ao trocar uma cena, trocar o som dela**: nenhum efeito pode sobrar de uma cena que saiu (separar a voz da trilha e limpar); cada cena nova ganha o som da própria ação.
-14. **Poucas etiquetas**: só nomes ou dados que a voz e a imagem não dão. Encher de etiquetas cansa.
+14. **Poucas etiquetas, nunca amarelas** (André, 29/12/2026): só nomes ou dados que a voz e a imagem não dão. Encher de etiquetas cansa.
 15. **Ao revisar um vídeo pronto, mexer só no que reprova** (André, 21/12/2026): trocar o trecho, não remontar o vídeo; ilustração demais e cortes demais deixam o vídeo confuso.
 16. **Teste antes de mostrar.** Para cada cena, perguntar: qual é a ideia? Ela acrescenta algo à frase ou só a repete? Está à altura da capa? O crítico independente reprova animação literal, redundante ou genérica (`checklist-qualidade.md`).
 

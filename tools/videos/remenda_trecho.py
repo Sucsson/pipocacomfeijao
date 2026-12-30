@@ -34,7 +34,7 @@ def remenda(ent, sai, trechos, teto=33_300_000):
             wr.stdin.write(y.tobytes())
         wr.stdin.close(); wr.wait(); rd.wait()
     resto = os.path.getsize(ent) - sum(z for q, z, _ in pos if any(a <= q < b for a, b in bl))
-    for f_ in (1, .7, .5, .36, .26, .19, .14):
+    for f_ in (1, .7, .5, .36, .3, .26, .22, .19, .165, .14):
         x = [re.sub(r'b=([\d.]+)$', lambda m: f'b={float(m[1]) * f_:.2f}', re.sub(r'^3500k$', f'{int(3500 * f_)}k', v)) for v in cod]
         if '14' in x: x[x.index('14')] = str(round(14 + 6 * (1 / f_ - 1) ** .6))
         for n in range(len(bl)): run('ffmpeg', '-v', 'error', '-y', '-i', T(f'm{n}.mkv'), '-an', *base, *x, '-video_track_timescale', '15360', T(f'm{n}.mp4'))
