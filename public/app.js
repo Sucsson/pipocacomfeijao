@@ -2042,9 +2042,12 @@ function openApoio(paywall, mig) { track('assinar'); $('subMsg').textContent = '
     const n = $('migNota'); n.hidden = !MIG;
     if (MIG) { const d = MIG.ate ? new Date(new Date(MIG.ate).getTime() - 3 * 864e5) : null; const quando = d && d > Date.now() ? d.toLocaleDateString('pt-BR') : 'hoje';
       n.innerHTML = `🔄 <b>Renovação da sua assinatura</b> (o Pipoca com Feijão agora recebe pela conta da empresa). <b>Nada é cobrado agora:</b> a nova assinatura começa em <b>${esc(quando)}</b>, quando a atual renovaria, e a atual é cancelada sozinha. Seu acesso continua igual.`; }
-    // 13/12/2026 (André): o +5 do Anual só vale assinando em até 24 h depois de completar a Maratona (sem exceções)
-    { const ate = anualAte(), pg = document.querySelector('#dApoio .pl-anual .plg'), ab = $('anualBon'); pg.textContent = `🎁 +${RWD.anual || 5} créditos`; pg.hidden = !ate;
-      ab.hidden = !ate; if (ate) ab.innerHTML = `🎁 Assine o Plano Anual em até 24h e ganhe <b>+${RWD.anual || 5} créditos</b> para usar no chat`; } }
+    // 13/12/2026 (André): o +5 do Anual só vale assinando em até 24 h depois do ingresso (sem exceções).
+    // 30/12/2026 (André): o bônus aparece na oferta também para quem ainda não resgatou o ingresso (com a regra) e para o dono.
+    // Quem já perdeu o prazo, quem já assina e quem está renovando não veem: para eles o bônus não vale.
+    { const ate = MIG ? 0 : anualAte(), pode = !MIG && (ME.admin || (!FULL() && !PK().trilha_done)), n = RWD.anual || 5;
+      const pg = document.querySelector('#dApoio .pl-anual .plg'), ab = $('anualBon'); pg.textContent = `🎁 +${n} créditos`; pg.hidden = ab.hidden = !(ate || pode);
+      ab.innerHTML = ate ? `🎁 Assine o Anual até <b>${ateTxt(ate)}</b> e ganhe <b>+${n} créditos</b> para usar no chat` : `🎁 No Anual, <b>+${n} créditos</b> para usar no chat, assinando em até ${ANUAL_H} h depois de resgatar seu ingresso grátis`; } }
   { const an = document.querySelector('#dApoio input[name="plano"][value="anual"]'); if (an) { an.checked = true; mostraPlano(); } } // abre sempre com o Anual marcado
   { const me = $('subMpEmail'); if (!me.value && SESSION && SESSION.user && SESSION.user.email) me.value = SESSION.user.email; me.placeholder = SESSION ? 'E-mail da sua conta do Mercado Pago' : 'E-mail da sua conta do Mercado Pago';
     // O campo do e-mail do Mercado Pago fica recolhido: só aparece para quem toca em "usa outro e-mail?" (ou já tinha trocado antes).
