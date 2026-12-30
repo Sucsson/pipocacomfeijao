@@ -6,5 +6,5 @@ const H = fs.readFileSync(P + '/index.html', 'utf8'), A = fs.readFileSync(P + '/
 ok(H.indexOf('pcf:tema') > -1 && H.indexOf('pcf:tema') < H.indexOf('<body'), 'tema escolhido aplicado no <head>, antes do primeiro desenho (sem piscar)');
 ok(/<button type="button" class="ent tema" id="tema"[^>]*>☀️<\/button><button type="button" class="ent" id="entrar">/.test(H), 'botão ☀️/🌙 no topo, ao lado de Entrar/Sair (visitante e logado)');
 ok(/:root\[data-theme=light\]\{color-scheme:light\}:root\[data-theme=dark\]\{color-scheme:dark\}/.test(H), 'o CSS troca as cores pelo data-theme');
-ok(/localStorage\.setItem\('pcf:tema', novo\)/.test(A) && /b\.textContent = escuro \? '☀️' : '🌙'/.test(A), 'a escolha fica guardada no aparelho e o ícone mostra o modo para onde vai');
+ok(/localStorage\.setItem\('pcf:tema', novo\)/.test(A) && /b\.innerHTML = \(escuro \? '<svg/.test(A), 'a escolha fica guardada no aparelho e o ícone mostra o modo para onde vai');
 console.log(`\n${pass} ok, ${fail} falharam`); if (fail) process.exit(1);

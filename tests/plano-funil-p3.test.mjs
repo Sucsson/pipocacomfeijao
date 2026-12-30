@@ -108,7 +108,7 @@ ok(/até 3 e-mails na semana seguinte/.test(T) && /Não quero mais receber estes
 ok(!/toda semana|discussões e HYPAR/.test(L.slice(L.indexOf('export async function sendWelcome'), L.indexOf('// ---------- avisos para o dono'))), 'e-mail de boas-vindas sem promessa semanal e sem discussões');
 
 // ---- primeiros passos, convite de indicação e sessão em grupo
-ok(/\['nome', '✍️', 'Escolha seu nome de usuário para a Comunidade', 'Escolher nome', 'data-pp-nome'\]/.test(A) && /k !== 'nome' \|\| !ME\.nick/.test(A), 'passo "Escolha seu nome de usuário" (só para quem ainda não tem nome)');
+ok(/\$\{ME\.nick \? 'Trocar' : 'Escolher'\} nome de usuário/.test(A), 'nome de usuário: trocar ou escolher no Meu Perfil');
 ok(M.cleanEvent({ k: 'boasvindas', s: 5, sid: 'a'.repeat(20) }) && M.cleanEvent({ k: 'compartilhar', s: 3, r: 'Primer (2004)', sid: 'a'.repeat(20) }) && M.cleanEvent({ k: 'indique_convite', s: 0, r: 'Primer (2004)', sid: 'a'.repeat(20) }), 'métricas novas aceitas (nome escolhido, sessão, convite)');
 ok(/if \(nx === 'bom'\) refNudge\(t\);/.test(A) && /NUDGE_DIAS = 3/.test(A) && /\+\$\{r\.reward\} créditos/.test(A), 'depois de um 👍, convite de indicação com o valor real (no máximo a cada 3 dias)');
 ok(/if \(!FULL\(\) \|\| ME\.admin \|\| !SESSION\) return;\n  const last = Number\(LS\.get\('pcf:refnudge'/.test(A), 'convite só para assinante (quem tem link de indicação)');

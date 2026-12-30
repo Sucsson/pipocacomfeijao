@@ -1,5 +1,5 @@
-// Ciclo 2 (10/12/2026): primeiros passos do assinante (sortear, Perfil, curador, lista), um de cada vez, com "Ocultar";
-// e "Sugira um filme" como link discreto no topo do assinante. Teste de interface em jsdom.
+// 30/12/2026 (André): guia único "Comece por aqui" (chat, filtros, sorteio, Perfil), um passo de cada vez, com "Fazer depois".
+// Substitui os "primeiros passos" de 10/12. Teste de interface em jsdom.
 import fs from 'fs';
 import { JSDOM } from 'jsdom';
 const ROOT = new URL('..', import.meta.url).pathname.replace(/\/$/, '');
@@ -28,22 +28,26 @@ async function abrir(me) {
   try { w.eval(app); } catch (e) { console.log('erro ao carregar:', e.message); }
   await sleep(500); return { w, d: w.document, TR };
 }
-let { w, d, TR } = await abrir({ loggedIn: true, active: true, email: 'a@ex.com', nick: 'Ana', regras: true, until: '2027-01-10T00:00:00Z' });
-const pp = () => d.getElementById('pp');
-ok(pp() && !pp().hidden && /Primeiros passos no Acervo Completo/.test(pp().textContent) && /0 de 4/.test(pp().textContent), 'assinante vê os primeiros passos (0 de 4)');
-ok(pp().querySelectorAll('.ppb').length === 1 && pp().querySelector('[data-pp-roll]'), 'um passo de cada vez: só o próximo tem botão (Sortear)');
-ok(d.getElementById('pick').compareDocumentPosition(pp()) & 4, 'o quadro fica depois do filme sorteado');
-pp().querySelector('[data-pp-roll]').click(); await sleep(100);
-ok(/1 de 4/.test(pp().textContent) && pp().querySelector('li.ok') && pp().querySelector('[data-perfil].ppb'), 'sortear marca o 1º passo e o próximo é o Perfil');
-d.querySelector('#list .acts [data-v="salvar"]').click(); await sleep(50);
-ok(/2 de 4/.test(pp().textContent), 'salvar um filme marca o passo da lista');
-pp().querySelector('[data-pp-fim]').click(); await sleep(50);
-ok(pp().hidden, '"Ocultar" fecha o quadro');
-ok(JSON.parse(w.localStorage.getItem('pcf:pp:u1') || '{}').fim, 'a escolha de ocultar fica guardada no aparelho');
+const PK = { ready: true, used: 3, left: 0, trilha_done: true, trilha_left: 0, pend: 0 };
+const ME = { loggedIn: true, active: true, email: 'a@ex.com', nick: 'Ana', regras: true, until: '2027-01-10T12:00:00Z', pontos: 3 };
+let { w, d } = await abrir({ ...ME, picks: PK });
+const g = () => d.querySelector('#quota .guia'), n = () => g().querySelectorAll('.guiap i.on').length;
+ok(g() && /Comece por aqui/.test(g().textContent) && n() === 2 && g().querySelector('[data-guia="sorteio"]'), 'chat e filtros já feitos: o guia começa no sorteio (2 de 4)');
+ok(g().querySelectorAll('.guiab').length === 1 && !d.getElementById('pp'), 'um passo de cada vez, num guia só');
+g().querySelector('[data-guia-depois]').click(); await sleep(30);
+ok(!g() && /2 de 4/.test(d.querySelector('.guiam').textContent), '"Fazer depois" recolhe numa linha com o progresso');
+d.querySelector('.guiam').click(); await sleep(30);
+g().querySelector('[data-guia]').click(); await sleep(100);
+ok(n() === 3 && g().querySelector('[data-guia="perfil"]'), 'sortear marca o passo e o próximo é o Perfil');
+g().querySelector('[data-guia]').click(); await sleep(80);
+ok(!g() && !d.querySelector('.guiam') && d.getElementById('quota').hidden, 'concluído, o guia some');
+ok(d.getElementById('dPerf').open && /Assinatura ativa até/.test(d.getElementById('pfConta').textContent) && d.querySelector('#pfConta [data-trocar-nome]'), 'Meu Perfil mostra a validade da assinatura e a troca de nome');
+({ d } = await abrir({ ...ME, picks: { ...PK, pend: 2 } }));
+ok(g() && n() === 0 && g().querySelector('[data-guia="chat"]') && !/quiz/i.test(g().textContent), 'quem fez o quiz na conta começa pelo chat');
+({ d } = await abrir({ ...ME, admin: true, picks: { ...PK, pend: 1 } }));
+ok(g() && n() === 1 && g().querySelector('[data-guia="filtros"]'), 'o dono também vê o guia');
 ({ d } = await abrir({ loggedIn: true, active: false, email: 'g@ex.com', picks: { ready: true, used: 0, left: 3, trilha_left: 1, chat_left: 2 } }));
-ok(!d.getElementById('pp') || d.getElementById('pp').hidden, 'conta grátis não vê os primeiros passos');
-({ d } = await abrir({ loggedIn: true, active: true, admin: true, email: 'dono@ex.com' }));
-ok(!d.getElementById('pp') || d.getElementById('pp').hidden, 'o dono não vê os primeiros passos');
+ok(!g(), 'conta grátis não vê o guia');
 const H = fs.readFileSync(ROOT + '/public/index.html', 'utf8');
 ok(/body:not\(\.guest\) \.rolls \.sgr\{/.test(H), '"Sugira um filme" vira link discreto no topo do assinante');
 const M = await import(ROOT + '/functions/_metricas.js');

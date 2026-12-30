@@ -860,13 +860,11 @@ function showQuota() {
   rollG.hidden = !FULL();
   rollB.hidden = !FULL() && !SORTEIO_GRATIS; const rw = rollB.closest('.rolls'); if (rw) rw.hidden = !FULL() && !SORTEIO_GRATIS;
   if (!FULL() && !SORTEIO_GRATIS) pickEl.hidden = true;
-  if (FULL()) { quotaEl.hidden = !ME.active || ME.admin; rollB.disabled = false;
-    if (ME.active && !ME.admin && ME.until) quotaEl.innerHTML = `⭐ Assinante do acervo completo até <b>${new Date(ME.until).toLocaleDateString('pt-BR')}</b>`
-      + (ME.migrar ? '<button type="button" class="qmig" id="qMig"><span class="qmsh" aria-hidden="true"></span><span class="qmi" aria-hidden="true">🔄</span><span class="qmt"><b>Renove sua assinatura</b><small>Sem cobrança agora · leva 1 minuto</small></span><span class="qma" aria-hidden="true">›</span></button>' : '');
+  if (FULL()) { rollB.disabled = false; // 30/12/2026 (André): a validade da assinatura foi para o Meu Perfil
+    if (ME.active && !ME.admin && ME.until) quotaEl.innerHTML = (ME.migrar ? '<button type="button" class="qmig" id="qMig"><span class="qmsh" aria-hidden="true"></span><span class="qmi" aria-hidden="true">🔄</span><span class="qmt"><b>Renove sua assinatura</b><small>Sem cobrança agora · leva 1 minuto</small></span><span class="qma" aria-hidden="true">›</span></button>' : '');
     else quotaEl.innerHTML = '';
     if (ME.migrar && $('qMig')) $('qMig').onclick = () => openApoio(false, ME.migrar);
-    iniDraw(); // 16/12/2026 (André): "Comece por aqui"
-    try { ppDraw(); } catch (e) {} return; }
+    try { guiaDraw(); } catch (e) {} quotaEl.hidden = !quotaEl.innerHTML; return; }
   rollB.disabled = false;
   if (!SESSION) { quotaEl.hidden = true; quotaEl.innerHTML = ''; return; } // visitante: só a chamada da trilha
   const P = PK(), pend = P.pend || 0, used = Math.max(0, Math.min(3, P.used || 0) - pend), left = P.left || 0, extra = extraPicks();
@@ -905,31 +903,18 @@ function iniEstado() {
   if (P.trilha_done) return INI_OPEN ? 'fim' : 'feito'; // concluída: o botão some (vale também para quem fez a Maratona antes de assinar)
   return 'novo';
 }
-function iniDraw() {
-  if (!INI()) return; const st = iniEstado(); if (!st || st === 'feito') return;
-  quotaEl.querySelectorAll('.inib,.mara').forEach((x) => x.remove());
-  const P = PK(), pend = st === 'novo' ? 3 : st === 'fim' ? 0 : P.pend || 0, got = 3 - pend;
-  if (INI_OPEN || st === 'fim') { quotaEl.insertAdjacentHTML('beforeend', maraHTML(pend)); quotaEl.hidden = false; if (pend) mInicio(pend); return; }
-  const sub = st === 'novo' ? 'Comece pelo quiz de 7 perguntas' : got >= 2 ? '1 de 2 · agora, encontre um filme pelos filtros' : 'Encontre um filme conversando e outro pelos filtros';
-  quotaEl.insertAdjacentHTML('beforeend', `<button type="button" class="inib" data-ini><span class="inii" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M8 5.2v13.6a1 1 0 0 0 1.5.86l11-6.8a1 1 0 0 0 0-1.72l-11-6.8A1 1 0 0 0 8 5.2z" fill="#ffd76a"/></svg></span><span class="init"><b>Comece por aqui</b><small>${sub}</small></span><span class="inia" aria-hidden="true">›</span></button>`);
-  quotaEl.hidden = false;
+// Filme descoberto no chat (i = 1) ou nos filtros (i = 2): vai para a lista e o guia passa para o próximo passo.
+var INI_NOTA = '';
+function iniGuarda(i) {
+  const f = i > 0 ? (LS.get(QIND_K(), null) || [])[i] : null;
+  if (f && f.t) { if (!SV.has(f.t)) toggleSave(f.t); INI_NOTA = `${base(f.t)} está na sua lista.`; try { showSaved(); render(); } catch (e) {} }
+  if (!PK().pend) track('inicio_fim', 1);
+  guiaVer();
 }
-function iniFimHTML() {
-  // os 2 filmes entram na lista uma vez só (o do quiz é de antes da assinatura)
-  if (!LS.get(QIND_K() + ':inilista', 0)) {
-    (LS.get(QIND_K(), null) || []).slice(1, 3).forEach((f) => { if (f && f.t && !SV.has(f.t)) toggleSave(f.t); });
-    LS.set(QIND_K() + ':inilista', Date.now()); try { showSaved(); render(); } catch (e) {} track('inicio_fim', 1);
-  }
-  return '<div class="mfim2 inifim cele"><p class="mstamp" aria-hidden="true"><span>Tudo pronto</span></p><h3>Agora a plataforma já te conhece</h3>'
-    + '<p>Os 2 filmes estão na sua lista. Conversa com o curador ou filtros: agora é só escolher o seu jeito de descobrir.</p>'
-    + '<div class="inifa"><button type="button" class="ok" data-iniperf>Ver meu Perfil Cinematográfico</button><button type="button" class="o" data-inifim>Explorar o acervo</button></div></div>';
+function guiaVer() {
+  INI_OPEN = 0; showQuota(); const g = quotaEl.querySelector('.guia'); if (!g) return;
+  try { g.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center' }); } catch (e) {}
 }
-document.addEventListener('click', (e) => {
-  if (e.target.closest('[data-ini]')) { e.preventDefault(); INI_OPEN = 1; track('inicio_abre', 1); if (iniEstado() === 'novo') openTrilha(); else { showQuota(); maraVer(); } return; }
-  if (e.target.closest('[data-inimin]')) { e.preventDefault(); INI_OPEN = 0; showQuota(); return; }
-  if (e.target.closest('[data-inifim]')) { e.preventDefault(); LS.set(INI_K(), 'ok'); INI_OPEN = 0; showQuota(); return; }
-  if (e.target.closest('[data-iniperf]')) { e.preventDefault(); LS.set(INI_K(), 'ok'); INI_OPEN = 0; showQuota(); openPerfil(); }
-});
 // ---------- 12/12/2026 (André, funil da Maratona + diretrizes visuais): página da conta grátis ----------
 // O ingresso é uma MOLDURA de conquista em volta do CARD ORIGINAL do filme: numeração (01 · 02 · 03), origem (QUIZ · CHAT ·
 // FILTROS) e estado (Disponível · Em descoberta · Resgatado). Cada etapa usa a ferramenta original do site: o 2º sai no chat
@@ -982,7 +967,7 @@ function maraHTML(pend) {
     return i === got ? mtkHTML(i, null, 'disp', `<button type="button" class="y mgold" ${B && MDESC < 0 ? 'data-mbox' : got === 0 && INI() ? 'data-ini' : 'data-ticket'}><span class="mgsh" aria-hidden="true"></span>${(INI() ? MBTN_INI : MBTN)[i]}</button>`) : mtkHTML(i, null, 'bloq');
   };
   const B = MBOX(pend), ini = INI();
-  const box = B ? '' : ini ? iniFimHTML() : promoHTML() + mfimHTML();
+  const box = B || ini ? '' : promoHTML() + mfimHTML();
   const fol = ini ? '' : (document.querySelector('header>.follow') || {}).outerHTML || ''; // 13/12/2026 (André): "Siga @pipocacomfeijao1" acima do título
   const tit = ini ? `<p class="mk">Comece por aqui${pend ? '<button type="button" class="lnk inimin" data-inimin>Fazer depois</button>' : ''}</p>` : '<p class="mk">🎟️ Maratona Pipoca com Feijão</p>';
   return `<section class="mara qind${pend ? '' : ' mdone'}${ini ? ' maraini' : ''}" aria-label="${ini ? 'Comece por aqui' : 'Maratona Pipoca com Feijão'}">${fol.replace('class="follow"', 'class="follow mfol"')}${tit}${mprogHTML(got)}`
@@ -1064,7 +1049,7 @@ function mIr(i) {
 }
 document.addEventListener('click', (e) => { const b = e.target.closest('.mara [data-mgo], .mara [data-mi]'); if (!b) return; const s = mtksEl(); if (!s) return; e.preventDefault(); mIr(b.dataset.mi != null ? +b.dataset.mi : mAtual(s) + +b.dataset.mgo); });
 document.addEventListener('scroll', (e) => { const s = e.target; if (!s.classList || !s.classList.contains('mtks')) return; M_SCROLL = s.scrollLeft; const i = mAtual(s); if (Date.now() - M_REND > 400) M_IDX = i; const m = s.closest('.mara'); if (m) m.querySelectorAll('.mdots i').forEach((d, k) => d.classList.toggle('on', k + MOFF() === i)); }, true);
-function maraVer() { showQuota(); const m = maraEl(); if (m && m.scrollIntoView) m.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+function maraVer() { if (INI()) { guiaVer(); return; } showQuota(); const m = maraEl(); if (m && m.scrollIntoView) m.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
 // Próxima etapa: 2º no chat original, 3º nos filtros originais.
 function maraProx() { const P = PK(); if (P.pend === 2) mcOpen(); else if (P.pend === 1) mfStart(); else maraVer(); }
 // O ingresso recém-resgatado "voa" até a sua vaga (breve; nada com movimento reduzido) e a vaga confirma com um brilho.
@@ -1072,6 +1057,7 @@ function maraProx() { const P = PK(); if (P.pend === 2) mcOpen(); else if (P.pen
 // instante e o card desce sobre a moldura como um adesivo pressionado; o selo vira "Resgatado" e a seta chama para o próximo.
 // Com movimento reduzido, o ingresso só aparece no lugar.
 function mFly(from, i) {
+  if (INI()) { iniGuarda(i); return; } // 30/12/2026: o assinante segue no guia "Comece por aqui", sem a moldura da Maratona
   M_FLY = { i, ate: Date.now() + 3600 }; M_BOX = 0; showQuota();
   const m = maraEl(); if (!m) return;
   const rm = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -1378,50 +1364,48 @@ quotaEl.addEventListener('click', (e) => {
   if (e.target.closest('[data-mrel]')) { QIND_LOAD = ''; QIND_DONE = ''; showQuota(); return; }
   if (e.target.closest('[data-ticket]')) { if (PK().trilha_done && PK().pend) maraProx(); else openTrilha(); }
 });
-// ---------- Ciclo 2 (10/12/2026): primeiros passos do assinante ----------
-// Um passo de cada vez, sem tudo de uma vez: sortear, ver o Perfil Cinematográfico, falar com o curador e salvar um filme.
-// Depois dos 4, um último convite (Comunidade e créditos) e o quadro some. "Ocultar" fecha para sempre neste aparelho.
-// Detecta o que já foi feito: conversa com o curador (histórico do chat) e lista (sincronizada) valem em qualquer aparelho.
+// ---------- 30/12/2026 (André): guia único "Comece por aqui" (junta "Primeiros passos" e as descobertas do assinante) ----------
+// 4 passos, um de cada vez: conversa com o curador, filtros, sorteio e Meu Perfil. O chat e os filtros ficam gravados no
+// servidor (free_picks); sorteio e perfil, neste aparelho. "Fazer depois" recolhe o guia numa linha; concluído, ele some.
 const PP_KEY = () => 'pcf:pp:' + (SESSION && SESSION.user ? SESSION.user.id : '');
 const ppGet = () => LS.get(PP_KEY(), {}) || {};
-const ppMark = (k) => { if (!FULL() || ME.admin || !SESSION) return; const p = ppGet(); if (p[k]) return; p[k] = Date.now(); LS.set(PP_KEY(), p); track('boasvindas', { sorteio: 1, perfil: 2, curador: 3, lista: 4, nome: 5 }[k] || 0); ppDraw(); };
-const PP_STEPS = [
-  ['sorteio', '🎲', 'Sorteie seu primeiro filme do acervo', 'Sortear agora', 'data-pp-roll'],
-  ['perfil', '🎞️', 'Conheça o seu Perfil Cinematográfico', 'Ver meu perfil', 'data-perfil'],
-  ['curador', '💬', 'Faça a primeira pergunta ao curador', 'Perguntar', 'data-pp-chat'],
-  ['lista', '⭐', 'Salve um filme na sua lista', 'Ver o catálogo', 'data-pp-cat'],
-  // 11/12/2026 (Plano de execução do funil, etapa 5): nome de usuário para a Comunidade
-  ['nome', '✍️', 'Escolha seu nome de usuário para a Comunidade', 'Escolher nome', 'data-pp-nome'],
-];
-// O passo do nome só aparece para quem ainda não tem nome (ou escolheu pelo quadro).
-const ppSteps = () => PP_STEPS.filter(([k]) => k !== 'nome' || !ME.nick || ppGet().nome);
-function ppDone() {
-  const p = ppGet(), d = {};
-  for (const [k] of PP_STEPS) d[k] = !!p[k];
-  if (CHM.some((m) => m.role === 'user')) d.curador = true;
-  if (SV.size) d.lista = true;
-  if (ME.nick) d.nome = true;
-  return d;
+const ppMark = (k) => { if (!FULL() || !SESSION) return; const p = ppGet(); if (p[k]) return; p[k] = Date.now(); LS.set(PP_KEY(), p); track('boasvindas', { sorteio: 1, perfil: 2, curador: 3, lista: 4, nome: 5 }[k] || 0); ppDraw(); };
+const GUIA = {
+  chat: ['Encontre um filme conversando', 'Conte o que você quer assistir e o curador escolhe.', 'Conversar com o curador', 'conversar com o curador'],
+  filtros: ['Encontre um filme pelos filtros', 'Cruze Premissa, Emoção e Grau de Feijão.', 'Usar os filtros', 'usar os filtros'],
+  sorteio: ['Sorteie um filme do acervo', 'Um toque, e o acervo escolhe por você.', 'Sortear um filme', 'sortear um filme'],
+  perfil: ['Veja seu Perfil Cinematográfico', 'O retrato do seu gosto, que melhora conforme você usa o site.', 'Abrir meu perfil', 'ver seu Perfil Cinematográfico'],
+};
+function guiaFeitos() {
+  const st = iniEstado(), p = ppGet();
+  return { chat: st === 'feito' || (st === 'andamento' && PK().pend < 2), filtros: st === 'feito', sorteio: !!p.sorteio, perfil: !!p.perfil };
 }
-function ppDraw() {
-  let el = $('pp'); if (!el) { el = document.createElement('div'); el.id = 'pp'; el.className = 'pp'; pickEl.after(el); } // depois do filme sorteado, para o sorteio aparecer logo abaixo do botão
-  const p = ppGet();
-  if (!FULL() || ME.admin || !SESSION || p.fim) { el.hidden = true; el.innerHTML = ''; return; }
-  const ST = ppSteps(), d = ppDone(), n = ST.filter(([k]) => d[k]).length;
+function guiaDraw() {
+  quotaEl.querySelectorAll('.guia,.guiam').forEach((x) => x.remove());
+  if (!INI() || !iniEstado()) return;
+  const p = ppGet(), d = guiaFeitos(), K = Object.keys(GUIA), falta = K.filter((k) => !d[k]), n = K.length - falta.length;
+  // quem já tinha ocultado os primeiros passos só volta a ver o guia se faltar o chat ou os filtros, e recolhido
+  if (!falta.length || (p.fim && d.chat && d.filtros)) return;
   if (!p.visto) { p.visto = Date.now(); LS.set(PP_KEY(), p); track('boasvindas', 0); }
-  const prox = ST.find(([k]) => !d[k]);
-  el.hidden = false;
-  el.innerHTML = `<div class="pph"><b>${n < ST.length ? 'Primeiros passos no Acervo Completo' : 'Tudo pronto! 🎉'}</b><span class="ppn">${n} de ${ST.length}</span><button type="button" class="ppx" data-pp-fim aria-label="Ocultar os primeiros passos">Ocultar</button></div>`
-    + `<ol class="ppl">${ST.map(([k, i, t, b, a]) => `<li class="${d[k] ? 'ok' : prox && prox[0] === k ? 'cur' : ''}"><span class="ppi" aria-hidden="true">${d[k] ? '✓' : i}</span><span class="ppt">${esc(t)}</span>${!d[k] && prox && prox[0] === k ? `<button type="button" class="ppb" ${a}>${esc(b)}</button>` : ''}</li>`).join('')}</ol>`
-    + (n === ST.length ? '<p class="ppf">Próximos passos: escreva uma resenha na <a href="#comunidade">Comunidade</a> e veja <button type="button" class="lnk" data-wallet>como ganhar créditos</button> para conversar mais com o curador.</p>' : '');
+  if (p.depois || (p.fim && !p.abriu)) { quotaEl.insertAdjacentHTML('beforeend', `<button type="button" class="guiam" data-guia-abre><b>Comece por aqui</b><span>${n} de ${K.length}</span><i aria-hidden="true">›</i></button>`); return; }
+  const k = falta[0], quiz = k === 'chat' && iniEstado() === 'novo'; // assinou sem conta: nunca fez o quiz
+  const [t, x, b] = quiz ? ['Comece pelo quiz', '7 perguntas para conhecer o seu gosto.', 'Responder o quiz'] : GUIA[k];
+  const dep = falta.slice(1).map((y) => GUIA[y][3]), lista = dep.length > 1 ? dep.slice(0, -1).join(', ') + ' e ' + dep[dep.length - 1] : dep[0];
+  quotaEl.insertAdjacentHTML('beforeend', `<section class="guia" aria-label="Comece por aqui"><div class="guiah"><h2>Comece por aqui</h2><button type="button" data-guia-depois>Fazer depois</button></div>`
+    + `<div class="guiap" role="img" aria-label="${n} de ${K.length} passos concluídos">${K.map((_, i) => `<i class="${i < n ? 'on' : ''}"></i>`).join('')}</div>`
+    + (INI_NOTA ? `<p class="guian" role="status">✓ ${esc(INI_NOTA)}</p>` : '')
+    + `<h3>${t}</h3><p>${x}</p><button type="button" class="guiab" data-guia="${k}">${b}</button>${lista ? `<p class="guiad">Depois: ${lista}</p>` : ''}</section>`);
 }
+function ppDraw() { if (FULL()) showQuota(); }
 document.addEventListener('click', (e) => {
-  const b = e.target.closest('[data-pp-fim],[data-pp-roll],[data-pp-chat],[data-pp-cat],[data-pp-nome]'); if (!b) return;
-  if (b.hasAttribute('data-pp-nome')) { pedirNome(ME.nick ? false : 'escrever'); return; }
-  if (b.hasAttribute('data-pp-fim')) { const p = ppGet(); p.fim = Date.now(); LS.set(PP_KEY(), p); ppDraw(); return; }
-  if (b.hasAttribute('data-pp-roll')) { roll(); return; }
-  if (b.hasAttribute('data-pp-chat')) { openChat().then(() => { if (!chIn.value) chIn.value = 'Quero um filme para hoje: '; chIn.focus({ preventScroll: true }); }); return; }
-  if (b.hasAttribute('data-pp-cat')) { const bar = $('bar'); if (bar) bar.scrollIntoView({ behavior: 'smooth' }); }
+  const b = e.target.closest('[data-guia],[data-guia-depois],[data-guia-abre]'); if (!b) return;
+  e.preventDefault(); const p = ppGet();
+  if (b.hasAttribute('data-guia-depois')) { p.depois = Date.now(); delete p.abriu; LS.set(PP_KEY(), p); INI_NOTA = ''; showQuota(); return; }
+  if (b.hasAttribute('data-guia-abre')) { delete p.depois; p.abriu = Date.now(); LS.set(PP_KEY(), p); showQuota(); return; }
+  INI_NOTA = ''; const k = b.dataset.guia;
+  if (k === 'chat' || k === 'filtros') { INI_OPEN = 1; track('inicio_abre', 1); openTrilha(); return; } // com o quiz feito, abre a ferramenta da vez
+  if (k === 'sorteio') { roll(); return; }
+  openPerfil();
 });
 // 29/12/2026 (André): sorteio nunca repete. Tudo o que este aparelho já mostrou (sorteios, indicações, ingresso, filtros), marcou ou salvou.
 const jaSaiu = () => [...new Set([...descMap().keys(), ...Object.keys(MK), ...SV, ...(PICK ? [PICK[0]] : [])])];
@@ -1791,7 +1775,7 @@ const dLogin = $('dLogin'), dApoio = $('dApoio');
 const temaAtual = () => document.documentElement.dataset.theme || (matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
 function mostrarTema() {
   const b = $('tema'); if (!b) return; const escuro = temaAtual() === 'dark', t = escuro ? 'Mudar para o modo claro' : 'Mudar para o modo escuro';
-  b.textContent = escuro ? '☀️' : '🌙'; b.setAttribute('aria-label', t); b.title = t;
+  b.innerHTML = (escuro ? '<svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6L7 7M17 17l1.4 1.4M18.4 5.6L17 7M7 17l-1.4 1.4"/></svg>' : '<svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.2A8 8 0 0 1 9.800 4a8 8 0 1 0 10.200 10.200z"/></svg>') + '<span class="tl">Tema</span>'; b.setAttribute('aria-label', t); b.title = t;
 }
 if ($('tema')) {
   $('tema').addEventListener('click', () => {
@@ -2855,7 +2839,9 @@ async function pfLoad(force = false) {
 async function openPerfil() {
   if (!SESSION) { askLogin(); return; }
   if (SESSION && !SESSION.access_token) await READY;
-  PFEDIT = null; PFADJ = false; PFMAIS = false; $('pfBody').innerHTML = '<p class="msg">Montando o seu perfil… (pode levar alguns segundos)</p>'; openD(dPerf); ppMark('perfil');
+  PFEDIT = null; PFADJ = false; PFMAIS = false; $('pfBody').innerHTML = '<p class="msg">Montando o seu perfil… (pode levar alguns segundos)</p>';
+  $('pfConta').innerHTML = (FULL() && !ME.admin && ME.until ? `Assinatura ativa até <b>${new Date(ME.until).toLocaleDateString('pt-BR')}</b>` : '') + `<button type="button" data-trocar-nome>${ME.nick ? 'Trocar' : 'Escolher'} nome de usuário</button>`; // 30/12/2026 (André)
+  openD(dPerf); ppMark('perfil');
   await pfLoad(); pfDraw();
 }
 document.addEventListener('click', (e) => { if (e.target.closest('[data-perfil]')) { e.preventDefault(); openPerfil(); } });
@@ -3712,7 +3698,7 @@ function setMode() {
   // 10/12/2026: com nome de usuário, o topo mostra o nome (não o e-mail) e o lápis troca o nome
   const nk = SESSION && ME.nick ? ME.nick : '';
   $('acct').innerHTML = !em ? '' : nk
-    ? `<span class="who"><span class="emr"><span class="em">${esc(nk)}</span><button type="button" class="emh" data-trocar-nome aria-label="Trocar nome de usuário" title="Trocar nome de usuário">✏️</button>${ptsHTML()}</span><span class="atag">${tag}</span></span>`
+    ? `<span class="who"><span class="emr"><span class="em">${esc(nk)}</span><button type="button" class="emh" data-trocar-nome aria-label="Trocar nome de usuário" title="Trocar nome de usuário">✏️</button>${ptsHTML()}</span><span class="atag">${tag}${typeof ME.pontos === 'number' ? `<span class="ptm"> · ${ME.pontos} ${ME.pontos === 1 ? 'ponto' : 'pontos'}</span>` : ''}</span></span>`
     : `<span class="who"><span class="emr"><span class="em">${oc ? esc(String(em).replace(/^(.{1,2})[^@]*(@.*)$/, '$1•••$2')) : esc(em)}</span><button type="button" class="emh" data-ocultar-email aria-pressed="${oc}" aria-label="${oc ? 'Mostrar e-mail' : 'Ocultar e-mail'}" title="${oc ? 'Mostrar e-mail' : 'Ocultar e-mail'}">${oc ? OLHO_FECHADO : OLHO}</button></span><span class="atag">${tag}</span></span>`;
   $('acct').closest('.acctbar').classList.toggle('on', !!em);
   $('acct').hidden = !SESSION;

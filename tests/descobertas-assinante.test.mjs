@@ -89,10 +89,8 @@ ok(r.s === 200 && !r.j.full && r.j.pend === 2, 'conta grátis: Maratona igual a 
 
 // 5. Tela: botão na área do assinante e textos da iniciação
 const app = fs.readFileSync(ROOT + '/public/app.js', 'utf8'), html = fs.readFileSync(ROOT + '/public/index.html', 'utf8');
-ok(/class="inib" data-ini/.test(app) && /<b>Comece por aqui<\/b>/.test(app) && !/Suas 3 primeiras descobertas</.test(app), 'botão "Comece por aqui" na área do assinante');
-ok(/inicio: 1/.test(app) && /iniDraw\(\)/.test(app), 'a trilha do botão pede o passo a passo ao servidor');
-ok(/Fazer depois/.test(app) && /Agora a plataforma já te conhece/.test(app) && /data-iniperf/.test(app), '"Fazer depois", conclusão e convite ao Meu Perfil');
-ok(/\.quota \.inib\{/.test(html), 'estilo do botão no index.html');
+ok(/<h2>Comece por aqui<\/h2>/.test(app) && !/Suas 3 primeiras descobertas</.test(app), 'guia "Comece por aqui" na área do assinante');
+ok(/inicio: 1/.test(app) && /guiaDraw\(\)/.test(app), 'a trilha do guia pede o passo a passo ao servidor');
 
 // 6. Tela de verdade (jsdom): assinante novo vê o botão, faz a 1ª descoberta e o passo a passo fica na área dele
 {
@@ -129,10 +127,11 @@ ok(/\.quota \.inib\{/.test(html), 'estilo do botão no index.html');
   try { w.eval(app2); } catch (er) { console.log('erro ao carregar:', er.message); }
   await sleep(600);
   const q = d.getElementById('quota');
-  ok(!q.hidden && q.querySelector('.inib[data-ini]') && /Comece por aqui/.test(q.textContent) && /quiz/.test(q.textContent) && /Assinante do acervo completo/.test(q.textContent), 'tela: assinante novo vê o botão abaixo da linha da assinatura');
-  q.querySelector('[data-ini]').click(); await sleep(60);
+  const g = () => q.querySelector('.guia');
+  ok(!q.hidden && g() && /Comece pelo quiz/.test(g().textContent), 'tela: quem assinou sem conta vê o guia começando pelo quiz');
+  g().querySelector('[data-guia]').click(); await sleep(60);
   const body = d.getElementById('trBody');
-  ok(d.getElementById('dTrilha').open && body.querySelector('[data-a]'), 'tela: o botão abre o quiz (1ª descoberta)');
+  ok(d.getElementById('dTrilha').open && body.querySelector('[data-a]'), 'tela: sem o quiz feito, o guia abre o quiz');
   for (let i = 0; i < 7; i++) {
     body.querySelector('[data-a]').click(); await sleep(10);
     if (body.querySelector('[data-cont]')) { body.querySelector('[data-cont]').click(); await sleep(10); }
@@ -142,15 +141,8 @@ ok(/\.quota \.inib\{/.test(html), 'estilo do botão no index.html');
   ok(posts[0] && posts[0].inicio === 1, 'tela: a trilha do botão manda inicio: 1');
   ok(/Sua primeira descoberta/.test(body.textContent) && /Continuar/.test(body.textContent) && !/conta grátis/.test(body.textContent), 'tela: 1ª descoberta com a linguagem da iniciação (sem "conta grátis")');
   body.querySelector('[data-mara]').click(); await sleep(700);
-  const m = q.querySelector('.mara.maraini');
-  ok(m && /Comece por aqui/.test(m.textContent) && /0\/2/.test(m.textContent) && m.querySelectorAll('.mtks>.mtk').length === 2 && !m.querySelector('.mtk[data-i="0"]') && /Conversar com o curador/.test(m.textContent) && !/Resgatar/.test(m.textContent), 'tela: o passo a passo aparece na área do assinante (sem "resgatar ingressos")');
-  m.querySelector('[data-inimin]').click(); await sleep(60);
-  ok(!q.querySelector('.mara') && /conversando/.test((q.querySelector('.inib') || {}).textContent || '') && !/quiz/.test(q.querySelector('.inib').textContent), 'tela: com o quiz feito, o botão fala só das 2 etapas (chat e filtros)');
-  q.querySelector('[data-ini]').click(); await sleep(100);
-  ok(q.querySelector('.mara.maraini'), 'tela: tocar de novo no botão reabre de onde parou');
-  // 2ª descoberta pelo chat e 3ª pelos filtros (mesmas ferramentas da Maratona), depois a conclusão
-  q.querySelector('.mtk[data-i="1"] [data-mbox]').click(); await sleep(80);
-  d.querySelector('#mboxd [data-ticket]').click(); await sleep(120);
+  ok(!q.querySelector('.mara') && g().querySelector('[data-guia="chat"]') && !/quiz/i.test(g().textContent), 'tela: depois do quiz, o guia pede a conversa (sem a moldura de ingressos)');
+  g().querySelector('[data-guia]').click(); await sleep(120);
   const dChat = d.getElementById('dChat'), chLog = d.getElementById('chLog');
   ok(dChat.open && /Vamos encontrar um filme conversando\?/.test(chLog.textContent), 'tela: 2ª descoberta abre o chat com a linguagem da iniciação');
   d.getElementById('chIn').value = 'algo para dar risada';
@@ -160,20 +152,14 @@ ok(/\.quota \.inib\{/.test(html), 'estilo do botão no index.html');
   if (!d.getElementById('chForm').hidden && !chLog.querySelector('[data-mres]')) { d.getElementById('chIn').value = 'sem sustos'; d.getElementById('chForm').dispatchEvent(new w.Event('submit', { cancelable: true, bubbles: true })); await sleep(1300); }
   ok(chLog.querySelector('[data-mres]'), 'tela: o chat revela a 2ª descoberta');
   chLog.querySelector('[data-mres]').click(); await sleep(900);
-  ok(!dChat.open && /1\/2/.test(q.querySelector('.mpn').textContent) && q.querySelector('.mara.maraini'), 'tela: volta para o passo a passo do assinante com 1/2');
-  q.querySelector('.mtk[data-i="2"] [data-mbox]').click(); await sleep(80);
-  d.querySelector('#mboxd [data-ticket]').click(); await sleep(600);
+  ok(!dChat.open && g().querySelector('[data-guia="filtros"]') && /está na sua lista/.test(g().textContent), 'tela: o filme do chat vai para a lista e o guia passa aos filtros');
+  g().querySelector('[data-guia]').click(); await sleep(600);
   const muda = (id, v) => { const el = d.getElementById(id); el.value = v; el.dispatchEvent(new w.Event('change', { bubbles: true })); };
   muda('prem', 'T'); await sleep(10); muda('sent', 'n'); await sleep(10); muda('feij', '7'); await sleep(10);
   d.getElementById('mftip').querySelector('[data-mfsel]').click(); await sleep(80);
   d.querySelector('#mfres .mfpick').click(); await sleep(400);
   d.querySelector('[data-mfres]').click(); await sleep(1000);
-  const fim = q.querySelector('.inifim');
-  ok(/2\/2/.test(q.querySelector('.mpn').textContent) && fim && /Agora a plataforma já te conhece/.test(fim.textContent) && fim.querySelector('[data-iniperf]') && fim.querySelector('[data-inifim]') && !/Quero descobrir sem limites|assinatura/i.test(fim.textContent), 'tela: conclusão do assinante (sem oferta de assinatura), com Meu Perfil e "Explorar o acervo"');
-  const sv = (JSON.parse(w.localStorage.getItem('pcf:qind:u9:inilista') || '0'));
-  ok(sv > 0, 'tela: os 2 filmes vão para a lista (uma vez só)');
-  fim.querySelector('[data-inifim]').click(); await sleep(80);
-  ok(!q.querySelector('.inib') && !q.querySelector('.mara'), 'tela: depois de concluir, o botão sai da área do assinante');
+  ok(g().querySelector('[data-guia="sorteio"]') && g().querySelectorAll('.guiap i.on').length === 2 && /está na sua lista/.test(g().textContent), 'tela: depois dos filtros, faltam o sorteio e o Perfil (2 de 4)');
   if (process.env.SNAP) fs.writeFileSync(process.env.SNAP + '-ini.html', dom.serialize());
 }
 
