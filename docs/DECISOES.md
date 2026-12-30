@@ -26,7 +26,7 @@ Registro do que **vale hoje**. Criado em 20/12/2026 a partir do PLANO.md, dos do
 
 ## 2. Produto e site
 - **APROVADO** (16/12) **Nova porta de entrada: /historias.** O link da bio abre direto nela e o site tem a aba "Histórias". Página única: 5 histórias (vídeo + "Revelar a história"). A 1ª revelação é livre e a 2ª pede e-mail. Abaixo do card: "Mais N histórias como esta te esperam" (exceção à regra de esconder quantidades). A página entra no ar só com O Lagosta. Especificação em `historias.md`.
-- **APROVADO** (16/12) A Maratona vira **"Suas 3 primeiras descobertas"**, iniciação opcional do assinante (quiz → curador → filtros). Já no ar para o assinante; saiu da conta grátis em 28/12.
+- **APROVADO** (30/12) Iniciação opcional do assinante: **"Comece por aqui"**, com 2 etapas (conversa com o curador → filtros). O quiz não conta: a pessoa já fez ao criar a conta. A Maratona saiu da conta grátis em 28/12.
 - **APROVADO** (28/12) **Conta grátis: 1 ingresso + 9 títulos do acervo, encontrados por todos os filtros do site (1 por premissa, com a explicação de cada premissa; desde 29/12, fixos e iguais para todos, só filmes pouco conhecidos)** (`porta-de-entrada.md`). No 👎 do ingresso, nova descoberta (uma única vez). Botão "Descobertas ilimitadas" → assinatura. Chat fechado, Meu Perfil aberto. No ar.
 - **APROVADO** (30/12) **Fim dos 9 títulos mostra os outros 4 caminhos** (Sortear um filme, Sortear pelo meu gosto, Combinar filtros, Consultar o curador), em ingressos de uma linha que levam à assinatura, e as resenhas de outros assinantes ("Novas perspectivas"), no mesmo formato de ingresso, com o dourado só na faixa dos óculos, sem contorno, brilho nem a palavra "bônus". Ideia da Thaaty.
 - **APROVADO** (28/12) **Filme marcado com 👍 ou 👎 nunca é a primeira indicação** de nenhuma ferramenta; nos filtros vai para o fim: 👎 em cinza ("Você já viu"), 👍 com o card igual, sem moldura nem selo, só o botão marcado em verde e um fade verde bem fraco nas bordas (29/12; antes, moldura verde e "Você gostou"). Na conta grátis, a pessoa passa de filme em filme (fita dos 9, "Próximo filme", avanço sozinho depois do voto) e, ao completar, cai no "Descobertas ilimitadas" aceso. O convite fala do diferencial: combinar a ideia, a emoção e o Grau de Feijão, em vez de rótulos frios como "drama" e "comédia".
@@ -117,6 +117,7 @@ Registro do que **vale hoje**. Criado em 20/12/2026 a partir do PLANO.md, dos do
 | Pix para giros, indicações e créditos | Sem Pix (só cartão) | 10–11/12 |
 | Indicações grátis mensais e giros pagos | 3 grátis, depois Maratona | 06/12 → 12/12 |
 | **Maratona dos 3 ingressos como porta de entrada** | /historias + "Suas 3 primeiras descobertas" para o assinante | 15–16/12 |
+| **"Suas 3 primeiras descobertas"** (quiz + chat + filtros, 16/12) | "Comece por aqui": só chat e filtros | 30/12 |
 | Meu Perfil liberado na conta grátis | Só para assinantes | 13/12 |
 | Comunidade com discussões e comentários | Só resenhas e HYPAR | 10/12 |
 | Classificação indicativa / selo +18 | Faixa de aviso nos filmes pesados | 10/12 |

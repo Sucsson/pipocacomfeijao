@@ -11,12 +11,12 @@ Vale para a conta grátis. Substitui a Maratona dos 3 ingressos. A /historias (`
 6. **Chat fechado** na conta grátis (só quem comprou indicações antes ainda usa). Os sorteios e o 2º/3º ingresso são do assinante.
 
 ## Filme já marcado (👍 ou 👎), em todo o site
-- Nunca é a primeira indicação: fica fora do quiz, das novas rodadas, das "3 primeiras descobertas", do chat e dos dois sorteios.
+- Nunca é a primeira indicação: fica fora do quiz, das novas rodadas, das "Comece por aqui", do chat e dos dois sorteios.
 - Nos filtros e na busca o 👎 aparece **em cinza, com "Você já viu"**, e o 👍 **com o card igual, só com o botão 👍 marcado em verde e um fade verde bem fraco nas bordas** (29/12), os dois no fim da lista. O que a pessoa acabou de marcar fica no lugar até a próxima busca ou filtro. Em "avaliados", "minha lista" e "descobertas", aparece normal.
 
 ## Técnico
 - `functions/_degusta.js` (regras), `functions/api/degusta.js` (GET os 9 · POST troca), `gratDraw` em `public/app.js`, `tests/porta-de-entrada.test.mjs`.
 - Sem SQL novo: `events` guarda `gratis_troca` com o e-mail em hash. **Não apagar**: sem ele a conta ganharia outra troca. (`gratis_doze9` é do modelo antigo e não é mais lido.)
-- O 2º e o 3º ingresso seguem reservados (`trilha:N:p`): se a pessoa assinar, continua em "Suas 3 primeiras descobertas".
+- O 2º e o 3º ingresso seguem reservados (`trilha:N:p`): se a pessoa assinar, continua em "Comece por aqui".
 - Bônus de +5 do Anual: 24 h contadas do resgate do ingresso (`promo_credits.maratona_at`; no Painel, "Completaram a Maratona" passa a contar esses resgates). Crédito de recuperação desligado (`PROMO.ativo`), os já concedidos valem até vencer.
 - Quem já tinha resgatado 2 ou 3 ingressos continua vendo todos.
