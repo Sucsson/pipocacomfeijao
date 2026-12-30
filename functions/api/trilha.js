@@ -130,7 +130,7 @@ export const onRequestPost = async ({ request, env }) => {
   }).catch((e) => console.log('trail_answers', String(e).slice(0, 200)));
 
   // Assinante e dono: a trilha só indica, não mexe em contagem nenhuma.
-  // 16/12/2026 (André): exceção = "Suas 3 primeiras descobertas" (body.inicio). Aí o assinante segue o mesmo passo a passo
+  // 16/12/2026 (André): exceção = "Comece por aqui" (body.inicio). Aí o assinante segue o mesmo passo a passo
   // da Maratona (quiz → chat → filtros, progresso guardado em free_picks). Se não der para guardar (conta que já gastou as
   // indicações grátis antes de assinar, ou SQL antigo), devolve os 3 juntos como antes (full), sem erro.
   const cheio = async () => tickets(choose3(ans, Math.random, OPT), await pickStatus(env, user.email), { full: true, ...(assin && body.inicio ? { inicio: 'cheio' } : {}) }, ans);
@@ -193,7 +193,7 @@ async function resgatar(env, user, body) {
   const n = Number(body.resgate);
   if (n !== 2 && n !== 3) return json({ error: 'resgate' }, 400);
   if (n === 2 && typeof body.ler === 'string') { const r = lerTexto(body.ler); return json({ entendi: r.entendi, feijao: !!r.aj.f, tempo: !!r.aj.tm }); }
-  // 28/12/2026 (André): o 2º (chat) e o 3º (filtros) são só do assinante, em "Suas 3 primeiras descobertas"
+  // 28/12/2026 (André): o 2º (chat) e o 3º (filtros) são só do assinante, em "Comece por aqui"
   if (!(await canSeeCatalog(user, env))) return json({ error: 'assinatura' }, 403);
   const ans = await savedAnswers(env, user.email);
   if (!ans) return json({ error: 'respostas' }, 400);

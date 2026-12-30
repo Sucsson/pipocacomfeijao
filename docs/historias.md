@@ -19,6 +19,7 @@ Vale junto com `docs/posicionamento.md` (o produto é a descoberta; IA nos basti
 - Fechamento: os 3 filmes vão para a lista da pessoa e ela recebe o primeiro retrato do Meu Perfil Cinematográfico ("agora a plataforma já te conhece").
 - Sai da conta grátis: a Maratona e o que depende dela (inclusive o crédito único de recuperação de quem não assina em 5 dias). Quem não assinou fica com a /historias (1ª revelação livre, e-mail na 2ª).
 - Implementar na mesma leva da /historias.
+- **30/12/2026 (André): virou "Comece por aqui", com só 2 etapas (chat e filtros)**; o quiz a pessoa já fez ao criar a conta. Vale sobre o que está acima.
 - 16/12/2026 (André): **feito o lado do assinante** — botão "Suas 3 primeiras descobertas" na área do assinante, fica até concluir (ver PLANO.md). Ainda falta: boas-vindas logo depois do pagamento e tirar a Maratona da conta grátis (junto com a /historias).
 
 ## Depois da revelação: "Mais N histórias como esta te esperam" (decisão do André, 16/12/2026, 12h22)
