@@ -26,7 +26,7 @@ const api = await import(F + '/api/correcoes.js'), adm = await import(F + '/api/
 ok((await api.onRequestPost({ request: new Request('https://x/api/correcoes', { method: 'POST', body: '{}' }), env: {} })).status === 401 && (await adm.onRequestGet({ request: new Request('https://x/api/admin/correcoes'), env: {} })).status === 403, 'enviar exige login; Painel só para o dono');
 const A = fs.readFileSync(ROOT + '/public/admin.html', 'utf8');
 ok(/href="#correcoes"/.test(A) && /id="crCard"/.test(A) && /\/api\/admin\/correcoes/.test(A), 'Painel: Catálogo › Correções');
-ok(/Sugerir correção/.test((await import(F + '/_fdc.js')).FDC_TEXT), 'chat sabe explicar o ✏️ Sugerir correção');
+ok(!/Sugerir correção/.test((await import(F + '/_fdc.js')).FDC_TEXT), 'chat não oferece mais o ✏️ Sugerir correção (29/12/2026)');
 
 let JSDOM = null; try { ({ JSDOM } = await import('jsdom')); } catch (e) {}
 if (JSDOM) {
@@ -43,15 +43,8 @@ if (JSDOM) {
   w.scrollTo = () => {}; w.HTMLElement.prototype.scrollIntoView = () => {}; w.requestAnimationFrame = (f) => setTimeout(f, 0);
   try { w.eval(app); } catch (e) { console.log('erro ao carregar:', e.message); }
   await sleep(500);
-  const d = w.document, b = d.querySelector('#list .acts [data-corrigir]');
-  ok(b && b.textContent === '✏️', 'botão ✏️ em cada card do catálogo');
-  b.click(); await sleep(30);
-  ok(d.getElementById('dCorr').open && d.getElementById('crTit').textContent.length > 0 && d.getElementById('crV') && d.getElementById('crV').tagName === 'SELECT', 'abre a janela com o filme já no Grau de Feijão');
-  ok(!d.querySelector('#dCorr [data-ck="classind"]') && !d.querySelector('#dCorr [data-ck="onde"]'), 'só Grau de Feijão: sem classificação (10/12/2026) e sem onde assistir (28/12/2026)');
-  d.getElementById('crV').value = '7'; d.getElementById('crNote').value = 'vi ontem';
-  d.getElementById('crForm').dispatchEvent(new w.Event('submit', { cancelable: true })); await sleep(50);
-  ok(POSTS.length === 1 && POSTS[0].kind === 'grau' && POSTS[0].value === '7' && POSTS[0].note === 'vi ontem' && /Obrigado/.test(d.getElementById('crMsg').textContent), 'envia o aviso e agradece');
-  d.getElementById('dCorr').close();
+  const d = w.document;
+  ok(d.querySelector('#list .acts') && !d.querySelector('[data-corrigir]') && !d.getElementById('dCorr'), 'sem botão nem janela de correção no site (André, 29/12/2026); o que já chegou segue no Painel');
   ok(!d.querySelector('[data-onde]') && !d.getElementById('dOnde'), 'nenhum botão ou janela de onde assistir');
 } else console.log('(jsdom ausente: parte de tela pulada)');
 console.log(`\n${pass} ok, ${fail} falha(s)`);
