@@ -1865,6 +1865,54 @@ $('sgForm').addEventListener('submit', async (e) => {
   finally { btn.disabled = false; }
 });
 dSug.addEventListener('click', (e) => { if (e.target.closest('[data-find]')) dSug.close(); });
+// ---------- fale conosco (30/12/2026, André): só assinante. Conversa com a equipe; o contexto é escolhido por botões ----------
+// Nomes iguais aos de functions/_contato.js (ASSUNTOS). O dono lê e responde no Painel › Comunidade › Fale conosco.
+const FL_CTX = { assinatura: ['Assinatura e pagamento', ['Cobrança', 'Trocar de plano', 'Cancelar', 'Reembolso']], problema: ['Problema no site', ['Entrar na conta', 'Filtros e busca', 'Sorteios', 'Chat com o curador', 'Resenhas', 'Outra parte']], filme: ['Filme do acervo', ['Informação errada', 'Dúvida sobre o filme']], ideia: ['Ideia ou elogio', []], outro: ['Outro assunto', []] };
+const dFale = $('dFale'); let FL_A = '', FL_D = '';
+function flCtx() {
+  const chip = (k, v, n, on) => `<button type="button" data-${k}="${esc(v)}" aria-pressed="${on}">${esc(n)}</button>`;
+  const sub = FL_A ? FL_CTX[FL_A][1] : [];
+  $('flCtx').innerHTML = `<p>Sobre o que você quer falar?</p><div class="flchips">${Object.entries(FL_CTX).map(([k, a]) => chip('fla', k, a[0], k === FL_A)).join('')}</div>`
+    + (sub.length ? `<p>Mais especificamente <small>(opcional)</small></p><div class="flchips">${sub.map((d) => chip('fld', d, d, d === FL_D)).join('')}</div>` : '');
+}
+function flDraw(L) {
+  const el = $('flLog');
+  el.innerHTML = L.map((x) => `<div class="flm${x.de === 'equipe' ? ' eq' : ''}"><p>${esc(x.msg)}</p><small>${x.de === 'equipe' ? 'Pipoca com Feijão' : esc((FL_CTX[x.assunto] || ['Mensagem'])[0] + (x.detalhe ? ' › ' + x.detalhe : ''))} · ${new Date(x.at).toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' })}</small></div>`).join('');
+  el.scrollTop = el.scrollHeight;
+}
+async function flLoad() {
+  const r = await api('/api/contato'), j = await r.json().catch(() => ({}));
+  if (!r.ok || !j.msgs) return false;
+  flDraw(j.msgs); ME.fale = 0; $('faleN').hidden = true; return true;
+}
+function openFale() {
+  if (!FULL()) return;
+  $('flMsg').textContent = ''; flCtx(); openD(dFale); // o texto não enviado continua no campo se a pessoa fechar e abrir de novo
+  flLoad().catch(() => false).then((ok) => { if (!ok) $('flMsg').textContent = 'Não consegui carregar suas mensagens anteriores agora.'; });
+}
+document.addEventListener('click', (e) => { if (e.target.closest('[data-fale]')) { e.preventDefault(); openFale(); } });
+$('flCtx').addEventListener('click', (e) => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.fla) { FL_A = b.dataset.fla; FL_D = ''; } else FL_D = FL_D === b.dataset.fld ? '' : b.dataset.fld;
+  const sel = b.dataset.fla ? `[data-fla="${b.dataset.fla}"]` : `[data-fld="${b.dataset.fld}"]`;
+  $('flMsg').textContent = ''; flCtx(); const n = $('flCtx').querySelector(sel); if (n) n.focus();
+});
+$('flForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const m = $('flMsg'), btn = $('flBtn'), msg = $('flM').value.trim();
+  if (btn.disabled) return;
+  if (!FL_A) { m.textContent = 'Escolha o assunto da mensagem.'; return; }
+  if (msg.length < 2) { m.textContent = 'Escreva sua mensagem.'; $('flM').focus(); return; }
+  btn.disabled = true; m.textContent = 'Enviando…';
+  try {
+    const r = await api('/api/contato', { method: 'POST', body: JSON.stringify({ assunto: FL_A, detalhe: FL_D || undefined, msg }) });
+    const j = await r.json().catch(() => ({}));
+    if (r.status === 401) { dFale.close(); askLogin(); return; }
+    if (j.ok) { $('flM').value = ''; m.textContent = 'Mensagem enviada!'; await flLoad().catch(() => {}); return; }
+    m.textContent = j.error === 'limite' ? 'Você já mandou muitas mensagens hoje. Continue amanhã ou escreva para contato@pipocacomfeijao.com.br.' : j.error === 'assinante' ? 'O Fale conosco faz parte da assinatura. Escreva para contato@pipocacomfeijao.com.br.' : 'Não consegui enviar agora. Tente de novo ou escreva para contato@pipocacomfeijao.com.br.';
+  } catch (err) { m.textContent = 'Não consegui enviar agora. Tente de novo ou escreva para contato@pipocacomfeijao.com.br.'; }
+  finally { btn.disabled = false; }
+});
 // Entrar com Google: um toque, sem abrir o e-mail. A conta é a mesma do link por e-mail quando o e-mail é igual.
 async function googleLogin(btn, redirect, mkt, msg) {
   if (!sb || !GOOGLE) return;
@@ -3659,6 +3707,10 @@ function setMode() {
   $('sgrTop').hidden = !SESSION || !full; // 13/12/2026 (André): conta grátis não vê o "Sugira um filme" // 12/12/2026 (André): logado, o "Sugira um filme" vai para baixo do painel do usuário // carteira de créditos, ao lado do e-mail e do Sair
   { const dm = $('desMini'); if (dm) dm.hidden = true; } // 10/12/2026 (André, D7): sem "Desafio do Mês · Em breve"; o desafio só aparece quando estiver no ar
   $('pfBtn').hidden = !SESSION; // Meu Perfil Cinematográfico (6D). 28/12/2026 (André): também na conta grátis
+  $('faleBtn').hidden = !full; // 30/12/2026 (André): "Fale conosco" só na área do assinante
+  { const n = full ? ME.fale || 0 : 0, b = $('faleN'); b.textContent = n; b.hidden = !n; $('faleBtn').setAttribute('aria-label', n ? `Fale conosco: ${n} ${n === 1 ? 'resposta nova' : 'respostas novas'}` : 'Fale conosco'); }
+  // link do e-mail de resposta (/?fale=1) abre a conversa (com a sessão já carregada)
+  try { const q = new URLSearchParams(location.search); if (q.get('fale') && full && SESSION.access_token && !setMode.fale) { setMode.fale = 1; q.delete('fale'); history.replaceState(null, '', location.pathname + (q.toString() ? '?' + q : '') + location.hash); setTimeout(openFale, 300); } } catch (e) {}
   { const cp = $('chPf'); if (cp) cp.hidden = !full; }
   $('apoiar').hidden = full;
   $('teaser').hidden = full;

@@ -57,6 +57,7 @@ export const SQLS = [
   ['etapa17', 'supabase/etapa17.sql', 'Desafio do mês (quiz dos filmes, com o desafio de Natal pronto)', 'desafios?select=id&limit=1'],
   ['etapa18', 'supabase/etapa18.sql', '3 indicações grátis juntas no fim da trilha', 'rpc/fdc_trilha_tres'],
   ['etapa19', 'supabase/etapa19.sql', 'Crédito de recuperação: sorteio personalizado 5 dias depois da Maratona', 'promo_credits?select=email&limit=1'],
+  ['etapa20', 'supabase/etapa20.sql', 'Fale conosco: conversa com os assinantes', 'contact_messages?select=id&limit=1'],
 ];
 // SQL que depende de outro: sem o primeiro, o aviso é só o dele.
 export const SQL_DEP = { etapa6: 'sugestoes', etapa2b: 'etapa2', etapa8: 'etapa5', etapa9: 'etapa8', etapa10: 'etapa9', etapa12: 'sugestoes', etapa15: 'etapa1', etapa17: 'etapa3', etapa18: 'etapa15', etapa19: 'etapa1' };
@@ -82,6 +83,7 @@ export function montarAvisos(d) {
   if (d.ciConferir > 0) add('classind', 'acao', '🔞', `${pl(d.ciConferir, 'filme', 'filmes')} com possível classificação 18 para você conferir`, 'Alguma IA disse 18, mas não houve confirmação: o selo 18 só aparece no card depois que você confirmar.', '#sugestoes', d.ciConferir);
   if (d.tetoIA && d.tetoIA.atingido) add('teto_ia', 'acao', '⏸️', `Teto diário de IA atingido (US$ ${d.tetoIA.teto})`, `Gasto de hoje: US$ ${Number(d.tetoIA.gasto).toFixed(3)}. O chat e o Meu Perfil da conta grátis estão pausados até a meia-noite; assinantes seguem normais.`, '#chat');
   if (d.correcoes > 0) add('correcoes', 'acao', '✏️', pl(d.correcoes, 'sugestão de correção esperando análise', 'sugestões de correção esperando análise'), 'Grau de Feijão, classificação ou onde assistir: confira, aplique ou recuse.', '#correcoes', d.correcoes);
+  if (d.contato > 0) add('contato', 'acao', '✉️', `${pl(d.contato, 'assinante esperando', 'assinantes esperando')} resposta no Fale conosco`, `Assuntos: ${(d.contatoAssuntos || []).join(', ')}.`, '#fale', d.contato);
   if (d.moderacao > 0) add('mod', 'acao', '🚩', `${pl(d.moderacao, 'publicação', 'publicações')} da comunidade para moderar`, 'Denunciadas ou ocultadas automaticamente: decida se mantém, restaura ou remove.', '#comunidade', d.moderacao);
   if (d.indicacoes > 0) add('ref', 'acao', '🤝', `${pl(d.indicacoes, 'indicação de amigo pendente', 'indicações de amigos pendentes')}`, 'Passaram do teto do mês: aprovar concede os créditos, recusar não concede.', '#creditos', d.indicacoes);
   if (d.saldoIA != null && d.saldoIA < AVISOS.SALDO_IA_MIN_USD) add('saldoia', 'acao', '💳', `Saldo da IA (Anthropic) abaixo de US$ ${AVISOS.SALDO_IA_MIN_USD}`, `Estimativa: US$ ${Math.max(0, d.saldoIA).toFixed(2).replace('.', ',')} restantes. Sem saldo, o chat e os cards param. Recarregue na Anthropic e atualize o crédito em Chat com IA.`, '#chat', null, 'https://platform.claude.com/settings/billing');
