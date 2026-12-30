@@ -3082,24 +3082,40 @@ body.gfilt #grbar .clr{background:light-dark(#fffaf2,#221e1b);color:light-dark(#
 /* mesma estrutura nos 9: selo na faixa do topo e o respiro dividido por igual entre as partes */
 .mara #grres .grdoze>li>.t .st{display:none}.mara #grres .grdoze>li>.t .jv{position:absolute;left:12px;top:12px;z-index:2;margin:0}
 .qind #grres ul.grdoze>li:only-child{display:flex;flex-direction:column}
-.qind #grres ul.grdoze>li:only-child:has(>.fa)>:is(.sy,.m,.lit){margin-top:auto!important;padding-top:10px}
 .lit .tag.sab{background:light-dark(#fff0cf,#3a2a12);color:light-dark(#7a4a00,#ffd76a)}
 /* 29/12/2026 (André): os 9 cards com o mesmo tamanho (medidas em gratAltura, app.js) */
 #grres[style*=--gfa] ul.grdoze>li:only-child:is(:has(>.fa))::before,#grres[style*=--gfa] ul.grdoze>li:only-child:is(:has(>.fa))::after{top:calc(var(--gfa) - 10px)}
 #grres{position:relative}.qind #grres ul.grdoze>li:only-child{min-height:var(--gli,0);box-sizing:border-box}#grres[style*=--gfa] ul.grdoze>li:only-child{--fdT:var(--gfa)!important}.qind #grres ul.grdoze>li:only-child>.fa{min-height:var(--gfa,0);box-sizing:border-box}
 /* 29/12/2026 (André): o nome da premissa é sempre maior que o título do filme (17px), em todos os cards */
-li:has(>.t)>.fa .fwhy{font-size:21px;line-height:1.08;letter-spacing:.9px}li:has(>.t)>.fa.dupla .fwhy{font-size:20px;line-height:1.1;letter-spacing:.5px}li:has(>.t)>.fa.dupla .fwhy .w2{font-size:18.5px}
+li:has(>.t)>.fa .fwhy{font-size:21px;line-height:1.08;letter-spacing:.9px}li:has(>.t)>.fa.dupla .fwhy{font-size:20px;line-height:1.1;letter-spacing:.5px}li:has(>.t)>.fa.dupla .fwhy .w2{font-size:19.5px;line-height:1.05}
 /* 29/12/2026 (André): cards do acervo com o mesmo tamanho (medidas em acervoAltura, app.js); a sobra se divide entre as partes */
-#list>ul.acvm{position:absolute;left:0;top:0;visibility:hidden;pointer-events:none;display:grid;align-items:start;margin:0}#list>ul.acvm>li{content-visibility:visible!important}
+#list>ul.acvm{position:absolute;left:0;top:0;visibility:hidden;pointer-events:none;display:grid;align-items:start;margin:0}#list>ul.acvm>li{content-visibility:visible!important}#list>ul.acvm>li>.acts{height:var(--ach);box-sizing:border-box}
 #list{position:relative}#list>ul>li:not(.rvopen){min-height:var(--ali,0);box-sizing:border-box;contain-intrinsic-size:auto calc(var(--ali,600px) - 40px)}
 #list[style*=--afa]>ul>li:not(.rvopen){--fdT:var(--afa)!important}#list>ul>li:not(.rvopen)>.fa{min-height:var(--afa,0);box-sizing:border-box}#list[style*=--afa]>ul>li:not(.rvopen):has(>.fa)::before,#list[style*=--afa]>ul>li:not(.rvopen):has(>.fa)::after{top:calc(var(--afa) - 10px)}
-#list>ul>li:not(.rvopen):has(>.fa)>:is(.sy,.m,.lit){margin-top:auto!important;padding-top:10px}
-#list>ul>li.sc1:not(.rvopen)>.sy{font-size:16.5px;line-height:1.5}#list>ul>li.sc2:not(.rvopen)>.sy{font-size:18.5px;line-height:1.48}#list>ul>li:is(.sc1,.sc2):not(.rvopen)>.m{font-size:14.5px}
 #list>ul>li:not(.rvopen)>.t :is(.st,.jv){position:absolute;left:12px;top:12px;z-index:2;margin:0}#list>ul>li>.t:has(.jv) .st{display:none}
 .qind #grres ul.grdoze>li{animation:mpop .35s cubic-bezier(.2,.8,.2,1) both}@media(prefers-reduced-motion:reduce){.qind #grres ul.grdoze>li{animation:none}.grprem button{transition:none}}
 @media(min-width:900px){.qind ul.grdoze.poucos{grid-template-columns:repeat(auto-fit,minmax(0,380px));justify-content:center}}
 .grfecho{max-width:560px;margin:26px auto 6px;text-align:center}.grfecho p{margin:0 0 14px;font:400 15px/1.5 Inter,sans-serif}
 @media(prefers-reduced-motion:reduce){#list li.visto,.qcards li.visto{transition:none}}
+/* 29/12/2026 (André): card reorganizado. Tudo começa na mesma altura, sinopse maior, "Você sabia?" e "Adaptação literária" em caixa. Botões como antes. --sf (app.js, letraCards) = letra da sinopse que preenche o card */
+/* tamanhos: premissa (19,5 a 21) > título (19) > sinopse (até 17) */
+:is(#list,#grres,.qcards:not(.mtkc)) li.cx>.t{font-size:19px!important;line-height:1.25}
+:is(#list,#grres,.qcards:not(.mtkc)) li.cx>.gfr{display:grid!important;grid-template-columns:auto minmax(0,1fr);grid-auto-rows:auto;align-items:center;gap:6px 10px!important;margin:6px 0 0!important}
+:is(#list,#grres,.qcards:not(.mtkc)) li.cx>.gfr .tor{grid-column:1/-1;grid-row:1;display:block;margin:0;line-height:1.4;color:light-dark(#6e5a4c,#d3c6b0)}
+:is(#list,#grres,.qcards:not(.mtkc)) li.cx>.gfr .gf{grid-column:1;justify-self:start}
+:is(#list,#grres,.qcards:not(.mtkc)) li.cx>.gfr:has(>.nvd){grid-template-columns:minmax(0,1fr) auto}:is(#list,#grres,.qcards:not(.mtkc)) li.cx>.gfr:has(>.nvd) .tor{grid-column:1}:is(#list,#grres,.qcards:not(.mtkc)) li.cx>.gfr>.nvd{grid-column:2;justify-self:end;margin:0!important;white-space:nowrap}
+:is(#list,#grres,.qcards:not(.mtkc)) li.cx>.gfr .selos{grid-column:2;display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:5px}:is(#list,#grres,.qcards:not(.mtkc)) li.cx>.gfr .selos>*{margin:0!important;display:inline-flex}
+:is(#list,#grres,.qcards:not(.mtkc)) li.cx>.m{margin:0;font-size:13.5px!important;line-height:1.45!important;color:light-dark(#5f4c41,#d3c6b0)!important}
+:is(#list,#grres,.qcards:not(.mtkc)) li.cx>.sy{margin:0;font-size:var(--sf,16.5px)!important;line-height:1.47!important;color:light-dark(#2b1611,#fff7e6)}
+:is(#list,#grres,.qcards:not(.mtkc)) li.cx.s2>.sy{font-size:var(--sf,16px)!important}:is(#list,#grres,.qcards:not(.mtkc)) li.cx.s3>.sy{font-size:var(--sf,15px)!important}:is(#list,#grres,.qcards:not(.mtkc)) li.cx.s4>.sy{font-size:var(--sf,14px)!important}:is(#list,#grres,.qcards:not(.mtkc)) li.cx.fl>.lit{font-size:13px;line-height:1.38;padding:8px 11px!important}:is(#list,#grres,.qcards:not(.mtkc)) li.cx>.avp{padding:6px 9px!important;font-size:12.5px!important;line-height:1.35!important}:is(#list,#grres,.qcards:not(.mtkc)) li.cx.s0>.sy{font-size:var(--sf,17.5px)!important}
+:is(#list,#grres,.qcards:not(.mtkc)) li.cx>.lit{margin:0!important;padding:10px 13px!important;box-sizing:border-box;border-left:3px solid light-dark(#4a69c4,#9fb4ff);border-radius:4px 10px 10px 4px;background:light-dark(rgba(90,40,10,.07),rgba(0,0,0,.25));font-size:var(--lf,14.5px);line-height:1.42;color:light-dark(#3b2218,#f6ecd6)}
+:is(#list,#grres,.qcards:not(.mtkc)) li.cx>.lit:has(.sab){border-left-color:#e8b93c}:is(#list,#grres,.qcards:not(.mtkc)) li.cx>.lit{margin-top:auto!important}:is(#list,#grres,.qcards:not(.mtkc)) li.cx>:is(.sy,.m,.avp){margin-top:auto!important}:is(#list,#grres,.qcards:not(.mtkc)) li.cx>:is(.sy,.m,.avp){padding-top:9px}:is(#list,#grres,.qcards:not(.mtkc)) li.cx>.avp{margin-top:12px!important}:is(#list,#grres,.qcards:not(.mtkc)) li.cx>:is(.m,.avp):has(+.lit){margin-bottom:13px!important}:is(#list,#grres,.qcards:not(.mtkc)) li.cx>.acts{padding-top:14px!important}:is(#list,#grres,.qcards:not(.mtkc)) li.cx>.lit+.acts{margin-top:0!important}
+:is(#list,#grres,.qcards:not(.mtkc)) li.cx>.lit .tag{display:block;width:fit-content;margin:0 0 3px;padding:0;border:0;background:none!important}
+:is(#list,#grres,.qcards:not(.mtkc)) li.cx:has(>.avp)>.lit{font-size:var(--lf,13px);line-height:1.4;padding:7px 11px!important}:is(#list,#grres,.qcards:not(.mtkc)) li.cx:has(>.avp)>.lit .tag{display:inline;margin:0 6px 0 0}
+#list[style*=--afa] .novos ul:has(>li:nth-child(3))>li{--fdT:var(--afa)!important}#list .novos ul:has(>li:nth-child(3))>li>.fa{min-height:var(--afa,0);box-sizing:border-box}#list[style*=--afa] .novos ul:has(>li:nth-child(3))>li:has(>.fa)::before,#list[style*=--afa] .novos ul:has(>li:nth-child(3))>li:has(>.fa)::after{top:calc(var(--afa) - 10px)}
+#list[style*=--afa] .novos ul:has(>li:nth-child(3))>li:has(>.fa){-webkit-mask:none;mask:none}
+@media(max-width:430px){#list .novos li.cx>.gfr>.selos{grid-row:3;grid-column:1/-1;justify-content:flex-start}}
+@media(max-width:360px){:is(#list,#grres,.qcards:not(.mtkc)) li.cx>.gfr .selos>*{font-size:9px;letter-spacing:.2px;padding-inline:5px}}
 </style>
 </head>
 <body class="guest visitor"><svg width="0" height="0" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true" focusable="false"><defs><radialGradient id="bnG" cx="32%" cy="26%" r="80%"><stop offset="0" stop-color="#c7484a"/><stop offset=".5" stop-color="#932328"/><stop offset="1" stop-color="#561015"/></radialGradient><radialGradient id="bnH" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#fff3df"/><stop offset="1" stop-color="#e7c9a8"/></radialGradient></defs></svg><script>/* 10/12/2026: /assinatura mostra só a página de vendas */if(/^\/assinatura\/?$/.test(location.pathname)){document.body.classList.add("salespage");document.title="Assinatura e planos · Pipoca com Feijão";}</script><script>/* 08/12/2026: aplica o último login salvo antes do primeiro desenho da tela (sem piscar "Entrar" ao atualizar) */try{var t=0;for(var i=0;i<localStorage.length;i++)if(/^sb-.*-auth-token$/.test(localStorage.key(i)))t=1;var m=t&&JSON.parse(localStorage.getItem("fdc:me")||"null");if(m&&m.loggedIn){var b=document.body;b.classList.remove("visitor");if(m.admin||m.active)b.classList.remove("guest");b.classList.add("pre");}}catch(e){}</script><script>/* 11/12/2026 (André): 1ª página de quem nunca resgatou um ingresso (e de quem vem do Instagram): só a marca, o título, o botão e o microtexto. Depois do 1º ingresso, a página completa. */try{var ua=navigator.userAgent||"",B=document.body,ig=/Instagram|FBAN|FBAV|FB_IAB|FBIOS|Threads|TikTok|musical_ly|Bytedance/i.test(ua)||/[?&]utm_source=instagram\b/i.test(location.search),ja=!!localStorage.getItem("pcf:resgatou")||/"pv"/.test(localStorage.getItem("fdc:trilha")||"");if(B.classList.contains("visitor")&&!B.classList.contains("salespage")&&!/[?&](trilha|ref|creditos|renovar|v)=|^\/f\//.test(location.search+location.pathname)&&(ig||!ja)){B.classList.add("entrada");if(ig)B.classList.add("igmode");}}catch(e){}</script>
@@ -3266,14 +3282,6 @@ li:has(>.t)>.fa .fwhy{font-size:21px;line-height:1.08;letter-spacing:.9px}li:has
 <p class="gfh">O Grau de Feijão mede o quanto o filme foge do convencional, não se ele é bom. Sua nota fica só com a curadoria.</p>
 <p class="msg" id="sgMsg" role="status"></p><div class="bt"><button type="submit" class="ok" id="sgBtn">Enviar sugestão</button></div></form>
 <div id="sgMine"></div></dialog>
-<dialog class="md sugd corrd" id="dCorr" aria-labelledby="crTit"><button type="button" class="mdx" data-close aria-label="Fechar">×</button>
-<p class="ok1">✏️ Sugerir correção</p><h3 id="crTit"></h3>
-<p>Acha que este filme merece outro Grau de Feijão? Conte pra gente. A curadoria confere antes de mudar qualquer coisa no site.</p>
-<form id="crForm" novalidate>
-<div id="crF"></div>
-<label class="lb" for="crNote">Quer contar mais? <small>(opcional)</small></label><textarea id="crNote" maxlength="300" rows="2" placeholder="Ex.: é bem mais estranho do que parece"></textarea>
-<p class="msg" id="crMsg" role="status"></p><div class="bt"><button type="submit" class="ok" id="crBtn">Enviar</button></div></form>
-<div class="mdsp" aria-hidden="true"></div></dialog>
 <dialog class="md nomed" id="dNome" aria-labelledby="nmTit"><button type="button" class="mdx" data-close aria-label="Fechar">×</button>
 <h3 id="nmTit">Escolha seu nome de usuário</h3>
 <p class="nmx">É com esse nome que você vai aparecer em tudo no Pipoca com Feijão: no topo do site, nas resenhas, no ranking e no Desafio do mês. Ele identifica você para a comunidade, e o seu e-mail nunca é mostrado.</p>
@@ -3298,5 +3306,5 @@ li:has(>.t)>.fa .fwhy{font-size:21px;line-height:1.08;letter-spacing:.9px}li:has
 <p class="legal">Ao entrar, você concorda com os <a href="/termos.html" target="_blank">Termos de Uso e a Política de Privacidade</a>.</p>
 <p class="msg" id="lgMsg" role="status"></p>
 <div class="mdsp" aria-hidden="true"></div></dialog>
-<script type="module" src="/app.js?v=20261229i"></script>
+<script type="module" src="/app.js?v=20261229m"></script>
 </body></html>

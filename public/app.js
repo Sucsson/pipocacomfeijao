@@ -441,6 +441,7 @@ const bastSem = (d, sab) => { if (!sab) return bastHTML(d[0], d[19], d[20]); con
   if (f) { ['cu', 'pr', 'ba', 'el'].forEach((k) => { if (k in r) f[k] = r[k]; }); if (f.cu === sab) f.cu = ''; } return bastHTML(d[0], 'b' in r ? r.b : d[19] === sab ? '' : d[19], f); };
 const sabiaDe = (d) => { if (!FULL()) return !d[18] && (GRT.sabia || {})[d[0]] || ''; if (d[18] && d[18][1]) return ''; const f = d[20] && typeof d[20] === 'object' ? d[20] : {}, c = [d[19], f.cf ? '' : f.cu].filter((x) => typeof x === 'string' && x.length > 24);
   const cabe = 285 - String(d[7] || '').length - (base(d[0]).length > 24 ? 40 : 0) - (d[24] ? 60 : 0) - (String(d[10] || '').length > 22 ? 25 : 0); if (d[27]) return d[27]; return c.find((x) => x.length <= 115 && x.length <= cabe) || c.sort((x, y) => x.length - y.length).find((x) => x.length <= Math.min(cabe, 170)) || (c.length ? '' : mesmoDir(d)); };
+var MEDE = false, SF = {}; // letra da sinopse de cada card do acervo (letraCards)
 function item(d, muralArg) { const mural = muralArg === true; // mural: o 💬 leva à página do filme (o painel abre só na lista principal)
   const x = st(d), k = esc(d[0]), fav = FAV.has(d[0]);
   const SAVEB = `<button type="button" class="save" data-v="salvar" aria-pressed="${SV.has(d[0])}" aria-label="${SV.has(d[0]) ? 'Salvo na lista. Tocar para remover' : 'Salvar na lista'}">${SV.has(d[0]) ? TICK : 'Salvar'}</button>`;
@@ -449,8 +450,10 @@ function item(d, muralArg) { const mural = muralArg === true; // mural: o 💬 l
   // 28/12/2026 (André): filme com 👎 aparece em cinza ("Você já viu"); com 👍, o card fica igual e só o botão aparece marcado (29/12) (nas listas de avaliados, salvos e descobertas, normal)
   const jv = jaVisto(d);
   const ps0 = premOf(d), lc1 = PREM[ps0[0] || 'E'][0], lc2 = PREM[ps0[1] || ps0[0] || 'E'][0];
-  const sab = sabiaDe(d), sl = d[18] || sab ? 999 : String(d[7] || '').length + (base(d[0]).length > 24 ? 40 : 0); // sinopse curta em letra maior no acervo (cards do mesmo tamanho)
-  return `<li class="${x}${rvo ? ' rvopen' : ''}${jv && x !== 'bom' ? ' visto' : ''}${sl < 95 ? ' sc2' : sl < 135 ? ' sc1' : ''}" style="--c1:${lc1};--c2:${lc2}">${filmArt(d[0], d[13], d[4], d[14], false, fav)}<div class="t">${dispH(d).replace(/<span class="tor">.*?<\/span>/, '')}${oscHTML(d)}${x ? `<span class="st ${x}">${LBL[x]}</span>` : ''}${jv && x !== 'bom' ? '<span class="jv">Você já viu</span>' : ''}</div>${tab === 'desc' && DESC.has(d[0]) && !mural ? `<p class="dorig">${DESC_LBL[DESC.get(d[0]).o] || ''}${DESC.get(d[0]).at ? ' · ' + new Date(DESC.get(d[0]).at).toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' }) : ''}</p>` : ''}${(() => { const o = (dispH(d).match(/<span class="tor">.*?<\/span>/) || [''])[0], g = grauHTML(d); return o || g ? `<div class="gfr">${o}${g}</div>` : ''; })()}${synOrPrem(d, 'div')}${avisoHTML(d)}<div class="m">${ciHTML(d)}${esc(meta(d))}</div>${nvdHTML(d)}${litHTML(d[18])}${sab ? `<div class="lit"><span class="tag sab">✨ Você sabia?</span>${esc(sab)}</div>` : ''}${premBtn(d)}${premHTML(d)}${hasB(d) ? bastSem(d, sab) : ''}<div class="acts" data-t="${k}"><button type="button" class="ico" data-v="bom" aria-pressed="${x === 'bom'}" aria-label="Gostei">${THUMB}</button><button type="button" class="ico" data-v="ruim" aria-pressed="${x === 'ruim'}" aria-label="Não gostei">${THUMB.replace('aria-hidden="true"', 'aria-hidden="true" style="transform:scaleY(-1)"')}</button>${SAVEB}<i class="brk"></i><i class="brk brk2"></i>${hasB(d) && bastSem(d, sab) ? '<button type="button" class="bsb" data-v="bast" aria-expanded="false" aria-label="Bastidores" title="Bastidores">🎬</button>' : ''}${rvBtn(d[0], mural)}${FULL() || d.qsh ? `<button type="button" class="shb" data-share="${k}" aria-label="Compartilhar este filme" title="Compartilhar este filme">📤</button>` : ''}<button type="button" class="corr" data-corrigir="${k}" aria-label="Sugerir correção" title="Viu algo errado? Sugerir correção">✏️</button></div>${rvo ? `<div class="rvx">${rvInner()}</div>` : ''}<p class="pcfsig" aria-hidden="true"><b>Pipoca com Feijão</b> · pipocacomfeijao.com.br</p></li>`; // 13/12/2026 (André): assinatura do site (vai junto em qualquer print)
+  const sab = sabiaDe(d), n7 = String(d[7] || '').length, fl = Array.isArray(d[18]) ? 14 + String(d[18][1] || '').length + String(d[18][2] || '').length : sab.length, np = n7 + (d[24] ? 55 : 0) + (base(d[0]).length > 28 ? 25 : 0) + (fl > 66 ? 20 : 0), // muito texto = letra um pouco menor, para um card não esticar todos
+    sl = (np > 195 ? ' s4' : np > 150 ? ' s3' : np > 122 ? ' s2' : !d[18] && !sab && n7 < 95 ? ' s0' : '') + (fl > 66 || (np > 165 && fl > 50) ? ' fl' : ''), bs = MEDE ? '' : hasB(d) ? bastSem(d, sab) : '', orig = (dispH(d).match(/<span class="tor">.*?<\/span>/) || [''])[0], selos = oscHTML(d), nvd = nvdHTML(d);
+  // 29/12/2026 (André): card reorganizado: título, título original, Grau (esquerda) e selos (direita), sinopse maior, ficha, fato numa caixa. Botões como antes (ele não gostou de tudo numa linha), sem o ✏️ de correção
+  return `<li class="${x}${rvo ? ' rvopen' : ''}${jv && x !== 'bom' ? ' visto' : ''}${sl} cx" style="--c1:${lc1};--c2:${lc2}${SF[d[0]] ? `;--sf:${SF[d[0]][0]}px${SF[d[0]][1] ? `;--lf:${SF[d[0]][1]}px` : ''}` : ''}">${filmArt(d[0], d[13], d[4], d[14], false, fav)}<div class="t">${dispH(d).replace(/<span class="tor">.*?<\/span>/, '')}${x ? `<span class="st ${x}">${LBL[x]}</span>` : ''}${jv && x !== 'bom' ? '<span class="jv">Você já viu</span>' : ''}</div>${tab === 'desc' && DESC.has(d[0]) && !mural ? `<p class="dorig">${DESC_LBL[DESC.get(d[0]).o] || ''}${DESC.get(d[0]).at ? ' · ' + new Date(DESC.get(d[0]).at).toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' }) : ''}</p>` : ''}${orig || selos || nvd || +d[22] ? `<div class="gfr">${orig}${nvd}${grauHTML(d)}${selos ? `<span class="selos">${selos}</span>` : ''}</div>` : ''}${synOrPrem(d, 'div')}<div class="m">${ciHTML(d)}${esc(meta(d))}</div>${avisoHTML(d)}${litHTML(d[18])}${sab ? `<div class="lit"><span class="tag sab">✨ Você sabia?</span>${esc(sab)}</div>` : ''}${premBtn(d)}${premHTML(d)}${bs}<div class="acts" data-t="${k}"><button type="button" class="ico" data-v="bom" aria-pressed="${x === 'bom'}" aria-label="Gostei">${THUMB}</button><button type="button" class="ico" data-v="ruim" aria-pressed="${x === 'ruim'}" aria-label="Não gostei">${THUMB.replace('aria-hidden="true"', 'aria-hidden="true" style="transform:scaleY(-1)"')}</button>${SAVEB}<i class="brk"></i><i class="brk brk2"></i>${bs ? '<button type="button" class="bsb" data-v="bast" aria-expanded="false" aria-label="Bastidores" title="Bastidores">🎬</button>' : ''}${rvBtn(d[0], mural)}${FULL() || d.qsh ? `<button type="button" class="shb" data-share="${k}" aria-label="Compartilhar este filme" title="Compartilhar este filme">📤</button>` : ''}</div>${rvo ? `<div class="rvx">${rvInner()}</div>` : ''}<p class="pcfsig" aria-hidden="true"><b>Pipoca com Feijão</b> · pipocacomfeijao.com.br</p></li>`; // 13/12/2026 (André): assinatura do site (vai junto em qualquer print)
 }
 
 // 13/12/2026 (André): nos cards, segurar o dedo (ou botão direito) não abre o menu de copiar/salvar. Campos de texto seguem normais.
@@ -627,7 +630,10 @@ function gratAltura() {
     const m = document.createElement('div'); m.className = 'grmede'; m.setAttribute('aria-hidden', 'true'); m.inert = true; m.style.width = w + 'px';
     m.innerHTML = GRT.films.map((d) => `<ul class="qcards grdoze poucos">${gratCard(d)}</ul>`).join('');
     R.append(m); const max = (s) => Math.ceil(Math.max(0, ...[...m.querySelectorAll(s)].map((x) => x.getBoundingClientRect().height)));
-    const fa = max('li>.fa'); m.style.setProperty('--gfa', fa + 'px'); R.style.setProperty('--gfa', fa + 'px'); R.style.setProperty('--gli', max('li') + 'px'); m.remove(); GRT.alt = ch;
+    const fa = max('li>.fa'); m.style.setProperty('--gfa', fa + 'px'); R.style.setProperty('--gfa', fa + 'px');
+    const L = [...m.querySelectorAll('.grdoze>li')], s1 = m.querySelector('.sy'), lc = s1 && letraCards(L, s1.getBoundingClientRect().width); // mesma regra do acervo: a letra preenche o card
+    if (lc) { L.forEach((l, i) => { SF[l.querySelector('.acts').dataset.t] = [lc[1][i]]; l.style.setProperty('--sf', lc[1][i] + 'px'); }); const c = R.querySelector('.grdoze>li'), a = c && SF[c.querySelector('.acts').dataset.t]; if (a) c.style.setProperty('--sf', a[0] + 'px'); }
+    R.style.setProperty('--gli', Math.ceil(Math.max(0, ...L.map((l) => l.getBoundingClientRect().height))) + 'px'); m.remove(); GRT.alt = ch;
   }
 }
 addEventListener('resize', () => { if (gratOn()) gratAltura(); });
@@ -655,15 +661,37 @@ function gratRes() {
 // os de mais texto) e todos usam a altura do maior; a sobra é dividida entre as partes (CSS "cards do acervo com o mesmo tamanho").
 var ACV = '';
 const acvPeso = (d) => base(d[0]).length * 2.2 + String(d[10] || '').length * .6 + String(d[7] || '').length + String(meta(d)).length + (d[18] ? 60 + String(typeof d[18] === 'string' ? d[18] : JSON.stringify(d[18])).length : sabiaDe(d) ? 40 + sabiaDe(d).length : 0) + (premOf(d).length > 1 ? 45 : 0) + (isNew(d) ? 40 : 0) + (d[24] ? 70 : 0) + (d[25] || d[26] ? 20 : 0);
+// 29/12/2026 (André): o card não pode sobrar espaço nem ficar apertado. A altura é a menor em que todos cabem, e em cada card a letra da
+// sinopse é a maior que ainda cabe nela (de SFMIN a SFMAX, sempre menor que o título, 19px). Mede os cards uma vez (guardado no aparelho) e calcula as linhas no canvas.
+const SFMIN = 14.5, SFMAX = 16.5, SFLH = 1.47; let acvCtx = null;
+function letraCards(L, larg) { // L = [li já desenhados]; devolve [altura, letras]
+  const X = acvCtx = acvCtx || document.createElement('canvas').getContext('2d'); if (!X) return null;
+  const s0 = L.find((l) => l.querySelector('.sy')); if (!s0) return null; X.font = `400 100px ${getComputedStyle(s0.querySelector('.sy')).fontFamily}`;
+  const W = new Map(), wl = (p) => { let v = W.get(p); if (v === undefined) W.set(p, v = X.measureText(p).width / 100); return v; }, sp = wl(' ');
+  const R = L.map((l) => { const e = l.querySelector('.sy'); return { x: l.querySelector('.lit') ? SFMAX : SFMAX + 1, h: l.getBoundingClientRect().height - (e ? e.getBoundingClientRect().height - 9 : 0), p: e ? (e.textContent.match(/[^\s-]+-?|-/g) || []).map((x, i, a) => [wl(x), i && !/-$/.test(a[i - 1])]) : [] }; });
+  const alt = (p, f) => { let n = 1, x = 0; const m = larg / f * .997; for (const [a, b] of p) { const q = x ? x + (b ? sp : 0) + a : a; if (q > m) { n++; x = a; } else x = q; } return p.length ? n * f * SFLH : 0; };
+  const T = Math.max(...R.map((r) => r.h + alt(r.p, SFMIN)));
+  return [T, R.map((r) => { let f = r.x; while (f > SFMIN && r.h + alt(r.p, f) > T + .5) f -= .25; return f; })];
+}
 function acervoAltura(refaz) {
   if (!FULL() || !D.length) return; const u = list.querySelector(':scope>ul'), li = u && u.querySelector('li:not(.rvopen)'); if (!li) return;
   const w = li.getBoundingClientRect().width, ch = w + '|' + D.length + '|' + Object.keys(NB).length; if (!w || ACV === ch) return; ACV = ch;
-  const usa = (fa, h) => { list.style.setProperty('--afa', fa + 'px'); list.style.setProperty('--ali', h + 'px'); };
-  const P = D.map((d) => [acvPeso(d), d]).sort((a, b) => b[0] - a[0]).slice(0, 220), k = ch + '|' + Math.round(P.reduce((n, x) => n + x[0], 0)), g = LS.get('pcf:acv', null);
-  if (!refaz && g && g.k === k) { usa(g.fa, g.h); return; } // já medido neste aparelho
-  const m = document.createElement('ul'); m.className = 'acvm'; m.setAttribute('aria-hidden', 'true'); m.inert = true; m.style.gridTemplateColumns = (w - .5) + 'px'; m.innerHTML = P.map((x) => item(x[1], true)).join('');
-  list.append(m); const max = (s) => Math.ceil(Math.max(0, ...[...m.querySelectorAll(s)].map((x) => x.getBoundingClientRect().height)));
-  const fa = max('li>.fa'); m.style.setProperty('--afa', fa + 'px'); const h = max('li'); m.remove(); usa(fa, h); LS.set('pcf:acv', { k, fa, h });
+  const usa = (fa, h, sf) => { list.style.setProperty('--afa', fa + 'px'); list.style.setProperty('--ali', h + 'px'); SF = sf;
+    list.querySelectorAll(':scope>ul:not(.acvm)>li,.novos>ul>li').forEach((l) => { const a = l.querySelector('.acts'), f = a && SF[a.dataset.t]; if (f) { l.style.setProperty('--sf', f[0] + 'px'); if (f[1]) l.style.setProperty('--lf', f[1] + 'px'); else l.style.removeProperty('--lf'); } }); };
+  const k = ch + '|i|' + Math.round(D.reduce((n, d) => n + acvPeso(d), 0)), g = LS.get('pcf:acv', null);
+  const ft = !document.fonts || !document.fonts.check || ['.t', '.t .ty', '.fwhy', '.tor', '.sy', '.m', '.lit', '.avp'].every((q) => { const e = u.querySelector('li ' + q); if (!e) return true; const c = getComputedStyle(e); try { return document.fonts.check(`${c.fontStyle} ${c.fontWeight} 16px ${c.fontFamily}`); } catch (x) { return true; } });
+  if (g && g.k === k && g.sf && (g.ft || !refaz)) { usa(g.fa, g.h, g.sf); return; } // já medido neste aparelho
+  if (!ft && !refaz) { ACV = ''; return; } // a letra do site ainda está carregando: mede uma vez só, quando ela chegar
+  SF = {}; const m = document.createElement('ul'); m.className = 'acvm'; m.style.setProperty('--ali', '0px'); m.style.setProperty('--ach', li.querySelector('.acts').getBoundingClientRect().height + 'px'); m.setAttribute('aria-hidden', 'true'); m.inert = true; m.style.gridTemplateColumns = (w - .5) + 'px'; MEDE = true; try { m.innerHTML = D.map((d) => item(d, true).replace(/<svg[^]*?<\/svg>/g, (x) => x.match(/^<svg[^>]*>/)[0] + '</svg>').replace(/(<div class="acts"[^>]*>)[^]*?<\/div>/, '$1</div>')).join(''); } finally { MEDE = false; } // versão leve: sem desenhos, painel nem botões (a altura dos botões é igual em todos)
+  list.append(m); const L = [...m.children], H = (l) => l.getBoundingClientRect().height, fa = Math.ceil(Math.max(0, ...L.map((l) => { const e = l.querySelector('.fa'); return e ? H(e) : 0; }))); m.style.setProperty('--afa', fa + 'px');
+  const s1 = L[0].querySelector('.sy'), r = s1 && letraCards(L, s1.getBoundingClientRect().width); let h = 0, sf = [];
+  if (r) { sf = r[1]; const lf = [], poe = (i) => { L[i].style.setProperty('--sf', sf[i] + 'px'); if (lf[i]) L[i].style.setProperty('--lf', lf[i] + 'px'); else L[i].style.removeProperty('--lf'); }; L.forEach((l, i) => poe(i)); // confere no próprio card: quem passou diminui
+    for (let n = 0; n < 6; n++) { const P = L.map(H).map((x, i) => (x > r[0] + 1 && sf[i] > SFMIN ? i : -1)).filter((i) => i >= 0); if (!P.length) break; P.forEach((i) => { sf[i] = Math.max(SFMIN, sf[i] - .5); poe(i); }); }
+    for (const [z, y] of [[15.5, 1.03]]) { // ainda sobrou: cresce também a caixa do fato; o resto vira respiro igual entre as partes (CSS)
+      const V = L.map(H).map((x, i) => (r[0] - x > 16 ? i : -1)).filter((i) => i >= 0), ant = V.map((i) => [sf[i], lf[i]]); V.forEach((i) => { lf[i] = z; sf[i] = Math.min(17.5, Math.round(sf[i] * y * 4) / 4); poe(i); });
+      V.map((i) => H(L[i])).forEach((x, n) => { if (x > r[0] + 1) { [sf[V[n]], lf[V[n]]] = ant[n]; poe(V[n]); } }); }
+    sf = sf.map((f, i) => (lf[i] ? [f, lf[i]] : [f])); }
+  h = Math.ceil(Math.max(0, ...L.map(H))); const o = {}; L.forEach((l, i) => { if (sf[i]) o[l.querySelector('.acts').dataset.t] = sf[i]; }); m.remove(); usa(fa, h, o); LS.set('pcf:acv', { k, fa, h, sf: o, ft });
 }
 let acvT = 0; addEventListener('resize', () => { clearTimeout(acvT); acvT = setTimeout(acervoAltura, 120); });
 if (document.fonts) { const re = () => { ACV = ''; try { acervoAltura(true); } catch (e) {} }; if (document.fonts.ready) document.fonts.ready.then(re); if (document.fonts.addEventListener) document.fonts.addEventListener('loadingdone', re); } // letra carregada = medir de novo
@@ -1448,7 +1476,7 @@ function showPick() {
   const g = PICKG ? 'jao' : ''; // 10/12/2026: o card do sorteio pelo gosto sempre com o feijão
   pickEl.classList.toggle('gosto', !!g); pickEl.classList.toggle('g-jao', g === 'jao');
   { const ps = premOf(d); pickEl.style.setProperty('--c1', PREM[ps[0] || 'E'][0]); pickEl.style.setProperty('--c2', PREM[ps[1] || ps[0] || 'E'][0]); } // 12/12/2026: mesmo design dos cards da lista
-  pickEl.innerHTML = `${filmArt(d[0], d[13], d[4], d[14], true, FAV.has(d[0]))}<button type="button" class="x" aria-label="Fechar">×</button>${g ? '<div class="pgrow"><p class="pgb">✨ Sorteio personalizado</p><img class="pgm" src="/cena/curador-ingresso.webp?v=3" alt="" aria-hidden="true"></div>' : ''}<p class="k">Hoje você vai assistir…</p><h3>${dispH(d).replace(/<span class="tor">.*?<\/span>/, '')}${oscHTML(d)}</h3>${(() => { const o = (dispH(d).match(/<span class="tor">.*?<\/span>/) || [''])[0], g = grauHTML(d); return o || g ? `<div class="gfr">${o}${g}</div>` : ''; })()}${synOrPrem(d, 'p')}<p class="m">${ciHTML(d)}${esc(meta(d))}</p>${avisoHTML(d)}${litHTML(d[18])}${premBtn(d)}${premHTML(d)}${hasB(d) ? bastHTML(d[0], d[19], d[20]) : ''}<div class="acts pacts"><button type="button" class="ico" data-pv="bom" aria-pressed="${st(d) === 'bom'}" aria-label="Gostei">${THUMB}</button><button type="button" class="ico" data-pv="ruim" aria-pressed="${st(d) === 'ruim'}" aria-label="Não gostei">${THUMB.replace('aria-hidden="true"', 'aria-hidden="true" style="transform:scaleY(-1)"')}</button><button type="button" class="save sv" aria-pressed="${SV.has(d[0])}" aria-label="${SV.has(d[0]) ? 'Salvo na lista. Tocar para remover' : 'Salvar na lista'}">${SV.has(d[0]) ? TICK : 'Salvar'}</button><button type="button" class="corr" data-corrigir="${esc(d[0])}" aria-label="Sugerir correção" title="Sugerir correção">✏️</button><i class="brk"></i>${hasB(d) ? '<button type="button" class="bsb bs" aria-expanded="false" aria-label="Bastidores">🎬</button>' : ''}<i class="brk brk2"></i><a class="cmb" href="${fhash(d[0])}" aria-label="Resenhas">💬</a><button type="button" class="shb" data-share="${esc(d[0])}" aria-label="Compartilhar este filme">📤</button></div><p class="pcfsig" aria-hidden="true"><b>Pipoca com Feijão</b> · pipocacomfeijao.com.br</p>`; // 13/12/2026 (André): assinatura do site também no filme sorteado
+  pickEl.innerHTML = `${filmArt(d[0], d[13], d[4], d[14], true, FAV.has(d[0]))}<button type="button" class="x" aria-label="Fechar">×</button>${g ? '<div class="pgrow"><p class="pgb">✨ Sorteio personalizado</p><img class="pgm" src="/cena/curador-ingresso.webp?v=3" alt="" aria-hidden="true"></div>' : ''}<p class="k">Hoje você vai assistir…</p><h3>${dispH(d).replace(/<span class="tor">.*?<\/span>/, '')}${oscHTML(d)}</h3>${(() => { const o = (dispH(d).match(/<span class="tor">.*?<\/span>/) || [''])[0], g = grauHTML(d); return o || g ? `<div class="gfr">${o}${g}</div>` : ''; })()}${synOrPrem(d, 'p')}<p class="m">${ciHTML(d)}${esc(meta(d))}</p>${avisoHTML(d)}${litHTML(d[18])}${premBtn(d)}${premHTML(d)}${hasB(d) ? bastHTML(d[0], d[19], d[20]) : ''}<div class="acts pacts"><button type="button" class="ico" data-pv="bom" aria-pressed="${st(d) === 'bom'}" aria-label="Gostei">${THUMB}</button><button type="button" class="ico" data-pv="ruim" aria-pressed="${st(d) === 'ruim'}" aria-label="Não gostei">${THUMB.replace('aria-hidden="true"', 'aria-hidden="true" style="transform:scaleY(-1)"')}</button><button type="button" class="save sv" aria-pressed="${SV.has(d[0])}" aria-label="${SV.has(d[0]) ? 'Salvo na lista. Tocar para remover' : 'Salvar na lista'}">${SV.has(d[0]) ? TICK : 'Salvar'}</button><i class="brk"></i>${hasB(d) ? '<button type="button" class="bsb bs" aria-expanded="false" aria-label="Bastidores">🎬</button>' : ''}<i class="brk brk2"></i><a class="cmb" href="${fhash(d[0])}" aria-label="Resenhas">💬</a><button type="button" class="shb" data-share="${esc(d[0])}" aria-label="Compartilhar este filme">📤</button></div><p class="pcfsig" aria-hidden="true"><b>Pipoca com Feijão</b> · pipocacomfeijao.com.br</p>`; // 13/12/2026 (André): assinatura do site também no filme sorteado
   pickEl.hidden = false;
 }
 showPick();
@@ -2024,36 +2052,6 @@ async function startPix(body, onPaid) {
 }
 
 
-// ---------- ✏️ Sugerir correção (08/12/2026): Grau de Feijão ----------
-// Vai para a fila do Painel (Catálogo › Correções); nada muda no site sem a curadoria conferir.
-const dCorr = $('dCorr'); let CR = { t: '', k: '' };
-const CR_CI = [['L', 'L · Livre'], ['10', '10 anos'], ['12', '12 anos'], ['14', '14 anos'], ['16', '16 anos'], ['18', '18 anos'], ['NC', 'Não foi classificado no Brasil']];
-function crFields() {
-  document.querySelectorAll('#dCorr [data-ck]').forEach((b) => b.setAttribute('aria-checked', String(b.dataset.ck === CR.k)));
-  const d = (D || []).find((x) => x[0] === CR.t) || (PICK && PICK[0] === CR.t ? PICK : null), g = d ? +d[22] || 0 : 0;
-  $('crF').innerHTML = CR.k === 'grau' ? `<p class="cnow">Hoje: ${g ? '🫘 ' + g + '/10' : 'ainda sem Grau de Feijão publicado'}. O grau mede o quanto o filme foge do convencional, não se ele é bom.</p><label class="lb" for="crV">Que Grau de Feijão ele merece?</label><select id="crV"><option value="">Escolha</option>${Array.from({ length: 10 }, (_, i) => `<option value="${i + 1}">${i + 1}/10${i === 0 ? ' · mais perto do convencional' : i === 9 ? ' · extremamente inesperado' : ''}</option>`).join('')}</select>`
-    : CR.k === 'classind' ? `<label class="lb" for="crV">Qual é a classificação indicativa certa no Brasil?</label><select id="crV"><option value="">Escolha</option>${CR_CI.map(([v, l]) => `<option value="${v}">${l}</option>`).join('')}</select>`
-    : '<p class="cnow">Escolha acima o que você quer corrigir.</p>';
-}
-function openCorr(t, k) {
-  if (!SESSION) { askLogin(); return; }
-  const d = (D || []).find((x) => x[0] === t) || (PICK && PICK[0] === t ? PICK : null);
-  CR = { t, k: k || 'grau' }; $('crTit').textContent = d ? disp(d) : t; $('crNote').value = ''; $('crMsg').textContent = ''; $('crBtn').disabled = false; $('crForm').hidden = false;
-  crFields(); openD(dCorr);
-}
-document.addEventListener('click', (e) => { const b = e.target.closest('[data-corrigir]'); if (!b) return; e.preventDefault(); openCorr(b.dataset.corrigir, b.dataset.ck || ''); });
-dCorr.addEventListener('click', (e) => { const b = e.target.closest('[data-ck]'); if (!b || !dCorr.contains(b)) return; CR.k = b.dataset.ck; crFields(); const v = $('crV'); if (v) v.focus({ preventScroll: true }); });
-$('crForm').addEventListener('submit', async (e) => {
-  e.preventDefault(); const m = $('crMsg'), v = $('crV');
-  if (!CR.k) { m.textContent = 'Escolha o que você quer corrigir.'; return; }
-  if (!v || !v.value.trim()) { m.textContent = 'Escolha um valor.'; v && v.focus(); return; }
-  $('crBtn').disabled = true; m.textContent = 'Enviando…';
-  let r = null; try { r = await api('/api/correcoes', { method: 'POST', body: JSON.stringify({ film: CR.t, kind: CR.k, value: v.value.trim(), note: $('crNote').value }) }); } catch (er) {}
-  const j = r ? await r.json().catch(() => ({})) : {};
-  if (r && r.ok) { m.textContent = j.repetida ? 'Você já tinha mandado esse aviso. Obrigado!' : '✅ Obrigado! A curadoria vai conferir.'; setTimeout(() => { if (dCorr.open) dCorr.close(); }, 1600); return; }
-  $('crBtn').disabled = false;
-  m.textContent = j.error === 'limite' ? 'Você já mandou muitos avisos hoje. Volte amanhã!' : j.error === 'link' ? 'Sem links no comentário, por favor.' : j.error === 'valor' ? 'Confira o que você escreveu.' : 'Não consegui enviar agora. Tente de novo em instantes.';
-});
 // ---------- chat de indicação personalizada ----------
 const dChat = $('dChat'), chLog = $('chLog'), chIn = $('chIn');
 const md = (t) => esc(t).replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>').replace(/\*/g, '');
