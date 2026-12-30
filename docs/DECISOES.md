@@ -52,6 +52,7 @@ Registro do que **vale hoje**. Criado em 20/12/2026 a partir do PLANO.md, dos do
 - **APROVADO** Grau de Feijão: a IA propõe e o André revisa no Painel antes de aparecer.
 
 ## 5. Instagram
+- 29/12/2026 (André) · APROVADO: **sem etiquetas amarelas nos vídeos** (tarjas com nome de filme, lugar, ano, chamada ou LINK NA BIO). Detalhe em `videos-instagram.md`.
 - **APROVADO** (17/12) Estratégia em 3 frentes:
   1. Vídeo de abertura e vídeos especiais (histórias animadas, para conversão).
   2. **Vídeos em escala** (público; prioridade; meta de 1 a cada 2 dias).
