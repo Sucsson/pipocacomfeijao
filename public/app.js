@@ -711,7 +711,9 @@ const GRVIAS = [
   ['#3e8a7e', 'Combinar filtros', 'Premissa, Emoção e Grau de Feijão de uma vez.', '<g class="ln"><path d="M12 19h40M12 32h40M12 45h40"/></g><circle class="ac" cx="24" cy="19" r="5.6"/><circle class="ac" cx="42" cy="32" r="5.6"/><circle class="ac" cx="20" cy="45" r="5.6"/>'],
   ['#6c5aa8', 'Consultar o curador', 'Conte o que quer sentir e ele indica.', '<path class="fl" d="M12 15h40a4 4 0 0 1 4 4v20a4 4 0 0 1-4 4H31L20 53V43h-8a4 4 0 0 1-4-4V19a4 4 0 0 1 4-4z"/><path class="ln" d="M12 15h40a4 4 0 0 1 4 4v20a4 4 0 0 1-4 4H31L20 53V43h-8a4 4 0 0 1-4-4V19a4 4 0 0 1 4-4z"/><circle class="ac" cx="21" cy="29" r="3.2"/><circle class="ac" cx="32" cy="29" r="3.2"/><circle class="ac" cx="43" cy="29" r="3.2"/>'],
 ];
-const GRVIASH = '<div class="grvias"><p class="grvs">Você descobriu os 10 com o quiz e as premissas. Ainda existem 4 caminhos.</p><ul>' + GRVIAS.map(([c, t, x, i], n) => `<li style="--c1:${c};--n:${n}"><button type="button" data-paywall data-via="${n + 1}"><svg viewBox="0 0 64 64" aria-hidden="true">${i}</svg><b>${t}</b><span>${x}</span></button></li>`).join('') + '</ul></div>';
+const GRVIASH = '<div class="grvias"><p class="grvs">Você descobriu os 10 com o quiz e as premissas. Ainda existem 4 caminhos.</p><ul>' + GRVIAS.map(([c, t, x, i], n) => `<li style="--c1:${c};--n:${n}"><button type="button" data-paywall data-via="${n + 1}"><svg viewBox="0 0 64 64" aria-hidden="true">${i}</svg><b>${t}</b><span>${x}</span></button></li>`).join('') + '</ul>'
+  // 30/12/2026 (André): bônus = as resenhas dos outros assinantes, como novas perspectivas sobre o mesmo filme
+  + '<button type="button" class="grbonus" data-paywall data-via="5"><i>Bônus</i><div><b>Novas perspectivas</b><span>Leia as resenhas de outros assinantes e veja o filme por outros pontos de vista.</span></div></button></div>';
 function gratDraw(pend) {
   const lk = QIND_K() + '|' + pend, fs = (LS.get(QIND_K(), null) || []).slice(0, 3 - pend);
   if (fs.length < 3 - pend && SESSION && SESSION.user && QIND_LOAD !== lk) qLoad(lk);
