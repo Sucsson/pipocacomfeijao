@@ -3084,7 +3084,7 @@ body.gfilt #grbar .clr{background:light-dark(#fffaf2,#221e1b);color:light-dark(#
 #grres[style*=--gfa] ul.grdoze>li:only-child:is(:has(>.fa))::before,#grres[style*=--gfa] ul.grdoze>li:only-child:is(:has(>.fa))::after{top:calc(var(--gfa) - 10px)}
 #grres{position:relative}.qind #grres ul.grdoze>li:only-child{min-height:var(--gli,0);box-sizing:border-box}#grres[style*=--gfa] ul.grdoze>li:only-child{--fdT:var(--gfa)!important}.qind #grres ul.grdoze>li:only-child>.fa{min-height:var(--gfa,0);box-sizing:border-box}
 /* 29/12/2026 (André): o nome da premissa é sempre maior que o título do filme (17px), em todos os cards */
-li:has(>.t)>.fa .fwhy{font-size:21px;line-height:1.08;letter-spacing:.9px}li:has(>.t)>.fa.dupla .fwhy{font-size:20px;line-height:1.1;letter-spacing:.5px}li:has(>.t)>.fa.dupla .fwhy .w2{font-size:18.5px}
+li:has(>.t)>.fa .fwhy{font-size:21px;line-height:1.08;letter-spacing:.9px}li:has(>.t)>.fa.dupla .fwhy{font-size:20px;line-height:1.1;letter-spacing:.5px}li:has(>.t)>.fa.dupla .fwhy .w2{font-size:19.5px;line-height:1.05}
 /* 29/12/2026 (André): cards do acervo com o mesmo tamanho (medidas em acervoAltura, app.js); a sobra se divide entre as partes */
 #list>ul.acvm{position:absolute;left:0;top:0;visibility:hidden;pointer-events:none;display:grid;align-items:start;margin:0}#list>ul.acvm>li{content-visibility:visible!important}#list>ul.acvm>li>.acts{height:var(--ach);box-sizing:border-box}
 #list{position:relative}#list>ul>li:not(.rvopen){min-height:var(--ali,0);box-sizing:border-box;contain-intrinsic-size:auto calc(var(--ali,600px) - 40px)}
@@ -3095,14 +3095,16 @@ li:has(>.t)>.fa .fwhy{font-size:21px;line-height:1.08;letter-spacing:.9px}li:has
 .grfecho{max-width:560px;margin:26px auto 6px;text-align:center}.grfecho p{margin:0 0 14px;font:400 15px/1.5 Inter,sans-serif}
 @media(prefers-reduced-motion:reduce){#list li.visto,.qcards li.visto{transition:none}}
 /* 29/12/2026 (André): card reorganizado. Tudo começa na mesma altura, sinopse maior, "Você sabia?" e "Adaptação literária" em caixa. Botões como antes. --sf (app.js, letraCards) = letra da sinopse que preenche o card */
+/* tamanhos: premissa (19,5 a 21) > título (19) > sinopse (até 17) */
+:is(#list,#grres,.qcards:not(.mtkc)) li.cx>.t{font-size:19px!important;line-height:1.25}
 :is(#list,#grres,.qcards:not(.mtkc)) li.cx>.gfr{display:grid!important;grid-template-columns:auto minmax(0,1fr);grid-auto-rows:auto;align-items:center;gap:6px 10px!important;margin:6px 0 0!important}
 :is(#list,#grres,.qcards:not(.mtkc)) li.cx>.gfr .tor{grid-column:1/-1;grid-row:1;display:block;margin:0;line-height:1.4;color:light-dark(#6e5a4c,#d3c6b0)}
 :is(#list,#grres,.qcards:not(.mtkc)) li.cx>.gfr .gf{grid-column:1;justify-self:start}
 :is(#list,#grres,.qcards:not(.mtkc)) li.cx>.gfr:has(>.nvd){grid-template-columns:minmax(0,1fr) auto}:is(#list,#grres,.qcards:not(.mtkc)) li.cx>.gfr:has(>.nvd) .tor{grid-column:1}:is(#list,#grres,.qcards:not(.mtkc)) li.cx>.gfr>.nvd{grid-column:2;justify-self:end;margin:0!important;white-space:nowrap}
 :is(#list,#grres,.qcards:not(.mtkc)) li.cx>.gfr .selos{grid-column:2;display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:5px}:is(#list,#grres,.qcards:not(.mtkc)) li.cx>.gfr .selos>*{margin:0!important;display:inline-flex}
 :is(#list,#grres,.qcards:not(.mtkc)) li.cx>.m{margin:0;font-size:13.5px!important;line-height:1.45!important;color:light-dark(#5f4c41,#d3c6b0)!important}
-:is(#list,#grres,.qcards:not(.mtkc)) li.cx>.sy{margin:0;font-size:var(--sf,17px)!important;line-height:1.47!important;color:light-dark(#2b1611,#fff7e6)}
-:is(#list,#grres,.qcards:not(.mtkc)) li.cx.s2>.sy{font-size:var(--sf,16px)!important}:is(#list,#grres,.qcards:not(.mtkc)) li.cx.s3>.sy{font-size:var(--sf,15px)!important}:is(#list,#grres,.qcards:not(.mtkc)) li.cx.s4>.sy{font-size:var(--sf,14px)!important}:is(#list,#grres,.qcards:not(.mtkc)) li.cx.fl>.lit{font-size:13px;line-height:1.38;padding:8px 11px!important}:is(#list,#grres,.qcards:not(.mtkc)) li.cx>.avp{padding:6px 9px!important;font-size:12.5px!important;line-height:1.35!important}:is(#list,#grres,.qcards:not(.mtkc)) li.cx.s0>.sy{font-size:var(--sf,18px)!important}
+:is(#list,#grres,.qcards:not(.mtkc)) li.cx>.sy{margin:0;font-size:var(--sf,16.5px)!important;line-height:1.47!important;color:light-dark(#2b1611,#fff7e6)}
+:is(#list,#grres,.qcards:not(.mtkc)) li.cx.s2>.sy{font-size:var(--sf,16px)!important}:is(#list,#grres,.qcards:not(.mtkc)) li.cx.s3>.sy{font-size:var(--sf,15px)!important}:is(#list,#grres,.qcards:not(.mtkc)) li.cx.s4>.sy{font-size:var(--sf,14px)!important}:is(#list,#grres,.qcards:not(.mtkc)) li.cx.fl>.lit{font-size:13px;line-height:1.38;padding:8px 11px!important}:is(#list,#grres,.qcards:not(.mtkc)) li.cx>.avp{padding:6px 9px!important;font-size:12.5px!important;line-height:1.35!important}:is(#list,#grres,.qcards:not(.mtkc)) li.cx.s0>.sy{font-size:var(--sf,17.5px)!important}
 :is(#list,#grres,.qcards:not(.mtkc)) li.cx>.lit{margin:0!important;padding:10px 13px!important;box-sizing:border-box;border-left:3px solid light-dark(#4a69c4,#9fb4ff);border-radius:4px 10px 10px 4px;background:light-dark(rgba(90,40,10,.07),rgba(0,0,0,.25));font-size:var(--lf,14.5px);line-height:1.42;color:light-dark(#3b2218,#f6ecd6)}
 :is(#list,#grres,.qcards:not(.mtkc)) li.cx>.lit:has(.sab){border-left-color:#e8b93c}:is(#list,#grres,.qcards:not(.mtkc)) li.cx>.lit{margin-top:auto!important}:is(#list,#grres,.qcards:not(.mtkc)) li.cx>:is(.sy,.m,.avp){margin-top:auto!important}:is(#list,#grres,.qcards:not(.mtkc)) li.cx>:is(.sy,.m,.avp){padding-top:9px}:is(#list,#grres,.qcards:not(.mtkc)) li.cx>.avp{margin-top:12px!important}:is(#list,#grres,.qcards:not(.mtkc)) li.cx>:is(.m,.avp):has(+.lit){margin-bottom:13px!important}:is(#list,#grres,.qcards:not(.mtkc)) li.cx>.acts{padding-top:14px!important}:is(#list,#grres,.qcards:not(.mtkc)) li.cx>.lit+.acts{margin-top:0!important}
 :is(#list,#grres,.qcards:not(.mtkc)) li.cx>.lit .tag{display:block;width:fit-content;margin:0 0 3px;padding:0;border:0;background:none!important}
@@ -3309,5 +3311,5 @@ li:has(>.t)>.fa .fwhy{font-size:21px;line-height:1.08;letter-spacing:.9px}li:has
 <p class="legal">Ao entrar, você concorda com os <a href="/termos.html" target="_blank">Termos de Uso e a Política de Privacidade</a>.</p>
 <p class="msg" id="lgMsg" role="status"></p>
 <div class="mdsp" aria-hidden="true"></div></dialog>
-<script type="module" src="/app.js?v=20261229k"></script>
+<script type="module" src="/app.js?v=20261229l"></script>
 </body></html>

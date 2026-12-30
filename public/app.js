@@ -662,13 +662,13 @@ function gratRes() {
 var ACV = '';
 const acvPeso = (d) => base(d[0]).length * 2.2 + String(d[10] || '').length * .6 + String(d[7] || '').length + String(meta(d)).length + (d[18] ? 60 + String(typeof d[18] === 'string' ? d[18] : JSON.stringify(d[18])).length : sabiaDe(d) ? 40 + sabiaDe(d).length : 0) + (premOf(d).length > 1 ? 45 : 0) + (isNew(d) ? 40 : 0) + (d[24] ? 70 : 0) + (d[25] || d[26] ? 20 : 0);
 // 29/12/2026 (André): o card não pode sobrar espaço nem ficar apertado. A altura é a menor em que todos cabem, e em cada card a letra da
-// sinopse é a maior que ainda cabe nela (de SFMIN a SFMAX). Mede os cards uma vez (guardado no aparelho) e calcula as linhas no canvas.
-const SFMIN = 14.5, SFMAX = 17.5, SFLH = 1.47; let acvCtx = null;
+// sinopse é a maior que ainda cabe nela (de SFMIN a SFMAX, sempre menor que o título, 19px). Mede os cards uma vez (guardado no aparelho) e calcula as linhas no canvas.
+const SFMIN = 14.5, SFMAX = 16.5, SFLH = 1.47; let acvCtx = null;
 function letraCards(L, larg) { // L = [li já desenhados]; devolve [altura, letras]
   const X = acvCtx = acvCtx || document.createElement('canvas').getContext('2d'); if (!X) return null;
   const s0 = L.find((l) => l.querySelector('.sy')); if (!s0) return null; X.font = `400 100px ${getComputedStyle(s0.querySelector('.sy')).fontFamily}`;
   const W = new Map(), wl = (p) => { let v = W.get(p); if (v === undefined) W.set(p, v = X.measureText(p).width / 100); return v; }, sp = wl(' ');
-  const R = L.map((l) => { const e = l.querySelector('.sy'); return { x: l.querySelector('.lit') ? SFMAX : SFMAX + 2.5, h: l.getBoundingClientRect().height - (e ? e.getBoundingClientRect().height - 9 : 0), p: e ? (e.textContent.match(/[^\s-]+-?|-/g) || []).map((x, i, a) => [wl(x), i && !/-$/.test(a[i - 1])]) : [] }; });
+  const R = L.map((l) => { const e = l.querySelector('.sy'); return { x: l.querySelector('.lit') ? SFMAX : SFMAX + 1, h: l.getBoundingClientRect().height - (e ? e.getBoundingClientRect().height - 9 : 0), p: e ? (e.textContent.match(/[^\s-]+-?|-/g) || []).map((x, i, a) => [wl(x), i && !/-$/.test(a[i - 1])]) : [] }; });
   const alt = (p, f) => { let n = 1, x = 0; const m = larg / f * .997; for (const [a, b] of p) { const q = x ? x + (b ? sp : 0) + a : a; if (q > m) { n++; x = a; } else x = q; } return p.length ? n * f * SFLH : 0; };
   const T = Math.max(...R.map((r) => r.h + alt(r.p, SFMIN)));
   return [T, R.map((r) => { let f = r.x; while (f > SFMIN && r.h + alt(r.p, f) > T + .5) f -= .25; return f; })];
@@ -678,7 +678,7 @@ function acervoAltura(refaz) {
   const w = li.getBoundingClientRect().width, ch = w + '|' + D.length + '|' + Object.keys(NB).length; if (!w || ACV === ch) return; ACV = ch;
   const usa = (fa, h, sf) => { list.style.setProperty('--afa', fa + 'px'); list.style.setProperty('--ali', h + 'px'); SF = sf;
     list.querySelectorAll(':scope>ul:not(.acvm)>li,.novos>ul>li').forEach((l) => { const a = l.querySelector('.acts'), f = a && SF[a.dataset.t]; if (f) { l.style.setProperty('--sf', f[0] + 'px'); if (f[1]) l.style.setProperty('--lf', f[1] + 'px'); else l.style.removeProperty('--lf'); } }); };
-  const k = ch + '|h|' + Math.round(D.reduce((n, d) => n + acvPeso(d), 0)), g = LS.get('pcf:acv', null);
+  const k = ch + '|i|' + Math.round(D.reduce((n, d) => n + acvPeso(d), 0)), g = LS.get('pcf:acv', null);
   const ft = !document.fonts || !document.fonts.check || ['.t', '.t .ty', '.fwhy', '.tor', '.sy', '.m', '.lit', '.avp'].every((q) => { const e = u.querySelector('li ' + q); if (!e) return true; const c = getComputedStyle(e); try { return document.fonts.check(`${c.fontStyle} ${c.fontWeight} 16px ${c.fontFamily}`); } catch (x) { return true; } });
   if (g && g.k === k && g.sf && (g.ft || !refaz)) { usa(g.fa, g.h, g.sf); return; } // já medido neste aparelho
   if (!ft && !refaz) { ACV = ''; return; } // a letra do site ainda está carregando: mede uma vez só, quando ela chegar
@@ -688,7 +688,7 @@ function acervoAltura(refaz) {
   if (r) { sf = r[1]; const lf = [], poe = (i) => { L[i].style.setProperty('--sf', sf[i] + 'px'); if (lf[i]) L[i].style.setProperty('--lf', lf[i] + 'px'); else L[i].style.removeProperty('--lf'); }; L.forEach((l, i) => poe(i)); // confere no próprio card: quem passou diminui
     for (let n = 0; n < 6; n++) { const P = L.map(H).map((x, i) => (x > r[0] + 1 && sf[i] > SFMIN ? i : -1)).filter((i) => i >= 0); if (!P.length) break; P.forEach((i) => { sf[i] = Math.max(SFMIN, sf[i] - .5); poe(i); }); }
     for (const [z, y] of [[15.5, 1.03]]) { // ainda sobrou: cresce também a caixa do fato; o resto vira respiro igual entre as partes (CSS)
-      const V = L.map(H).map((x, i) => (r[0] - x > 16 ? i : -1)).filter((i) => i >= 0), ant = V.map((i) => [sf[i], lf[i]]); V.forEach((i) => { lf[i] = z; sf[i] = Math.round(sf[i] * y * 4) / 4; poe(i); });
+      const V = L.map(H).map((x, i) => (r[0] - x > 16 ? i : -1)).filter((i) => i >= 0), ant = V.map((i) => [sf[i], lf[i]]); V.forEach((i) => { lf[i] = z; sf[i] = Math.min(17.5, Math.round(sf[i] * y * 4) / 4); poe(i); });
       V.map((i) => H(L[i])).forEach((x, n) => { if (x > r[0] + 1) { [sf[V[n]], lf[V[n]]] = ant[n]; poe(V[n]); } }); }
     sf = sf.map((f, i) => (lf[i] ? [f, lf[i]] : [f])); }
   h = Math.ceil(Math.max(0, ...L.map(H))); const o = {}; L.forEach((l, i) => { if (sf[i]) o[l.querySelector('.acts').dataset.t] = sf[i]; }); m.remove(); usa(fa, h, o); LS.set('pcf:acv', { k, fa, h, sf: o, ft });
