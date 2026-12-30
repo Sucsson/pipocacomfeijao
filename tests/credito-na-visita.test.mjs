@@ -24,4 +24,7 @@ led[0].seen = true; j = await me(); t(!j.novosCred.length, 'depois de aberta a C
 zera(25, false); await me(); t(!led.length, 'sem assinatura ativa: não entra');
 zera(25, true, 'dono@x.com'); await me(); t(!led.length, 'dono: não entra');
 zera(25); cai = true; j = await me(); t(j.loggedIn && j.active, 'falha na conferência não derruba o login');
+zera(25, true, 'dono@x.com'); const G = await import('../functions/api/admin/chatgift.js');
+const dar = () => G.onRequestPost({ env, request: new Request('https://x/g', { method: 'POST', headers: { authorization: 'Bearer t' }, body: JSON.stringify({ email: 'ana@x.com', qty: 3 }) }) });
+await dar(); await dar(); t(led.length === 2 && led.every((r) => r.kind === 'dono' && r.delta === 3 && !r.seen), 'cortesia do Painel: entra sempre e gera aviso');
 console.log(`\n${ok} ok, ${bad} falharam`); if (bad) process.exit(1);
