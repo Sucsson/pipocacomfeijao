@@ -2128,7 +2128,7 @@ function chDraw() {
   // Conta grátis: pode conversar se ainda tem indicação ou se esta conversa já trouxe o filme (dúvidas não gastam).
   const can = free ? !!done || n > 0 : n > 0;
   $('chBal').textContent = n == null ? '' : free ? (n > 0 ? `🎟️ ${n} ${pl(n, 'indicação disponível', 'indicações disponíveis')} pelo chat` : '') : n > 0 ? `💬 Você tem ${n} ${pl(n, 'crédito', 'créditos')}` : '🔒 Você não tem créditos disponíveis';
-  $('chWal').hidden = !!MCHAT || !WAL_OK; // 14/12/2026 (André): carteira só dentro do chat, ao lado do saldo
+  $('chWal').hidden = !!MCHAT || !WAL_OK; // carteira também dentro do chat, ao lado do saldo
   $('chDone').hidden = !done;
   if (done) $('chDone').innerHTML = `🎟️ Esta conversa já trouxe sua indicação: <b>${esc(done.t)}</b>. Tire dúvidas sobre ela à vontade, sem gastar nada${n > 0 ? ', ou toque em <b>Nova indicação</b>' : ''}.`;
   $('chNew').hidden = !convMsgs().length; $('chNew').textContent = free ? '＋ Nova indicação' : '＋ Nova conversa';
@@ -3598,8 +3598,8 @@ function setMode() {
     : `<span class="who"><span class="emr"><span class="em">${oc ? esc(String(em).replace(/^(.{1,2})[^@]*(@.*)$/, '$1•••$2')) : esc(em)}</span><button type="button" class="emh" data-ocultar-email aria-pressed="${oc}" aria-label="${oc ? 'Mostrar e-mail' : 'Ocultar e-mail'}" title="${oc ? 'Mostrar e-mail' : 'Ocultar e-mail'}">${oc ? OLHO_FECHADO : OLHO}</button></span><span class="atag">${tag}</span></span>`;
   $('acct').closest('.acctbar').classList.toggle('on', !!em);
   $('acct').hidden = !SESSION;
-  // 14/12/2026 (André): a carteira saiu da área do usuário e fica só no chat (WAL_OK diz quem tem carteira)
-  WAL_OK = !!SESSION && (full || !!extraPicks()); $('walBtn').hidden = true; // 12/12/2026: conta grátis não tem créditos (só quem ainda tem saldo comprado antes vê a carteira)
+  // 29/12/2026 (André): a carteira volta para a área do usuário, ao lado do "Meu perfil", e continua no chat (WAL_OK diz quem tem carteira)
+  WAL_OK = !!SESSION && (full || !!extraPicks()); $('walBtn').hidden = !WAL_OK; // 12/12/2026: conta grátis não tem créditos (só quem ainda tem saldo comprado antes vê a carteira)
   $('sgrTop').hidden = !SESSION || !full; // 13/12/2026 (André): conta grátis não vê o "Sugira um filme" // 12/12/2026 (André): logado, o "Sugira um filme" vai para baixo do painel do usuário // carteira de créditos, ao lado do e-mail e do Sair
   { const dm = $('desMini'); if (dm) dm.hidden = true; } // 10/12/2026 (André, D7): sem "Desafio do Mês · Em breve"; o desafio só aparece quando estiver no ar
   $('pfBtn').hidden = !SESSION; // Meu Perfil Cinematográfico (6D). 28/12/2026 (André): também na conta grátis

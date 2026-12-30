@@ -40,6 +40,7 @@ Registro do que **vale hoje**. Criado em 20/12/2026 a partir do PLANO.md, dos do
 ## 3. Preços e monetização
 - **APROVADO** (13/12) **Mensal R$ 14,90 · Anual R$ 119,90**, exibido como R$ 9,99/mês. Fundadores ficam no Mensal de R$ 9,99 até cancelar e podem migrar para o Anual. O plano de fundador nunca aparece em público.
 - **APROVADO** Só cartão, sem Pix, enquanto for MEI. Sem parcelamento por enquanto (reavaliar com dados).
+- **APROVADO** (29/12) **Carteira ao lado do "Meu perfil"** na área do usuário, além do chat (antes, desde 14/12, só no chat).
 - **APROVADO** Créditos do chat: 10 de presente para o assinante, +10 no Anual. Amigo indicado que assina rende **5** (13/12). Primeira resenha +3. Resenha com 10 HYPAR +3 (oculto). Pacotes à venda só na carteira (5 por R$ 9,90; 10 por R$ 12,90).
 - **APROVADO** (20/12) **Bônus de +5 créditos do Anual**: vale para quem assina o Anual até 24 h depois de resgatar o ingresso (28/12); quando a /historias entrar, também para quem deixar o e-mail nela.
 - **APROVADO** (20/12) **Recuperação de quem não assina**: sai o crédito único de sorteio. Quem deixou o e-mail na /historias e não assinou recebe, depois de 3 dias (ajustável), um e-mail com mais uma história revelada e o convite para a assinatura. Entra junto com a /historias.
