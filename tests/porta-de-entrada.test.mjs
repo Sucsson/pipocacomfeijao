@@ -113,7 +113,7 @@ await muda('feij', '9'); await muda('nota', '-6'); await muda('dur', 'c'); ok(!c
 d.getElementById('clr').click(); await sleep(20);
 let umCada = true; for (const p of 'ETRAIXSDM') { await muda('prem', p); if (cards() !== 1) umCada = false; } ok(umCada && /9 de 9/.test(q().querySelector('.grprog p').textContent), 'as 9 premissas somam os 9 títulos');
 q().querySelector('.grdoze>li [data-v=bom]').click(); await sleep(20);
-{ const li = q().querySelector('.grdoze>li'); ok(li.classList.contains('bom') && !li.classList.contains('visto') && /Você gostou/.test(li.textContent), '👍 nos 9: verde, "Você gostou"'); }
+{ const li = q().querySelector('.grdoze>li'); ok(li.classList.contains('bom') && !li.classList.contains('visto') && !li.querySelector('.jv') && li.querySelector('[data-v=bom]').getAttribute('aria-pressed') === 'true', '👍 nos 9: card igual, só o botão marcado'); }
 q().querySelector('.grdoze>li [data-v=ruim]').click(); await sleep(20); ok(q().querySelector('.grdoze>li').classList.contains('visto') && /Você já viu/.test(q().querySelector('.grdoze>li').textContent), '👎 nos 9: cinza, "Você já viu"');
 ok(q().querySelector('.grfecho').classList.contains('fim') && /Você descobriu os 9/.test(q().querySelector('.grfecho').textContent) && q().querySelector('.grpx2.ult'), 'completou: o convite acende');
 q().querySelector('.grpx2').click(); await sleep(10); ok(q().querySelector('.grfecho').classList.contains('chegou'), 'do último filme, cai no "Descobertas ilimitadas"');
@@ -127,7 +127,7 @@ const alfa = CAT.slice(0, 40).map((x) => x[0]).sort((a, b) => a.localeCompare(b,
 d = await abre(true, { [alfa[0]]: 'bom', [alfa[1]]: 'ruim' });
 ok(!d.getElementById('quota').contains(d.getElementById('bar')), 'assinante: a barra fica no lugar dela');
 const lis = () => [...d.querySelectorAll('#list>ul>li')];
-ok(lis().length === 40 && !lis()[0].classList.contains('visto') && lis().slice(-2).map((x) => x.className).sort().join() === 'bom,ruim visto' && /Você gostou/.test(lis().slice(-2).find((x) => x.className === 'bom').textContent) && /Você já viu/.test(lis().slice(-2).find((x) => x.className !== 'bom').textContent), 'assinante: marcados no fim da lista, 👍 em verde e 👎 em cinza');
+ok(lis().length === 40 && !lis()[0].classList.contains('visto') && lis().slice(-2).map((x) => x.className).sort().join() === 'bom,ruim visto' && !lis().slice(-2).find((x) => x.className === 'bom').querySelector('.jv') && /Você já viu/.test(lis().slice(-2).find((x) => x.className !== 'bom').textContent), 'assinante: marcados no fim da lista, 👍 sem selo e 👎 em cinza');
 d.querySelector('[data-tab=aval]').click(); await sleep(20);
 ok(lis().length === 2 && !lis().some((x) => x.classList.contains('visto')), 'em "avaliados", aparecem normais');
 console.log(f ? `${f} falharam` : 'todos ok'); process.exit(f ? 1 : 0);
