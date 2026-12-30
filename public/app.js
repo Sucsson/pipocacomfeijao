@@ -1425,27 +1425,29 @@ const ICON = {
 const hsh = (t) => { let h = 2166136261; for (const ch of String(t)) { h ^= ch.charCodeAt(0); h = Math.imul(h, 16777619); } return h >>> 0; };
 const ART = new Map();
 const premOf = (d) => [...(d[13] || 'E')].filter((c) => PREM[c]);
+// 29/12/2026: a figura destes desenhos não está no meio da própria moldura (64×64); % que recoloca no centro
+const ICMEIO = { E: 6.25, R: -6.25 };
 function filmArt(t, prem, y, lab, big, fav) {
   // 08/12/2026: o número de resenhas saiu da arte do card (agora fica em destaque no botão 💬 da comunidade)
   const key = [t, prem, lab, big, fav].join('|'); if (ART.has(key)) return ART.get(key);
   const ps = [...(prem || 'E')].filter((c) => PREM[c]); if (!ps.length) ps.push('E');
   const c1 = PREM[ps[0]][0], c2 = PREM[ps[1] || ps[0]][0], h = hsh(t);
   const label = PREM[ps[0]][1]; // sempre o tipo de premissa, para não entregar nada do filme
-  const tilt = (h % 13) - 6, dx = ((h >>> 5) % 15) - 7, dy = ((h >>> 9) % 9) - 4, sc = (92 + ((h >>> 13) % 17)) / 100; // 10/12/2026 (refino C5): cada filme com o símbolo num ponto e tamanho um pouco diferentes
+  const tilt = (h % 13) - 6, dx = ((h >>> 5) % 15) - 7, sc = (92 + ((h >>> 13) % 17)) / 100; // 10/12/2026 (refino C5): cada filme com o símbolo num ponto e tamanho um pouco diferentes; 29/12: só para os lados, na altura fica centralizado com o nome
   // 12/12/2026 (André): com 2 premissas, a faixa se divide nas duas cores e os dois símbolos se unem por um elo no meio
   if (ps[1] && ps[1] !== ps[0]) {
     const html2 = `<div class="fa dupla${fav ? ' fav' : ''}" style="--c1:${c1};--c2:${c2}" title="${esc(ps.slice(0, 2).map((c) => PREM[c][1]).join(' + '))}">`
       + `<span class="fwhy"><span class="w1">${esc(PREM[ps[0]][1])}</span><span class="w2"><em aria-hidden="true">+</em> ${esc(PREM[ps[1]][1])}</span></span>`
-      + `<span class="fpair" aria-hidden="true"><svg class="fp1" viewBox="0 0 64 64" style="--c:var(--c1)">${ICON[ps[0]]}</svg>`
+      + `<span class="fpair" aria-hidden="true"><svg class="fp1" viewBox="0 0 64 64" style="--c:var(--c1);translate:0 ${ICMEIO[ps[0]] || 0}%">${ICON[ps[0]]}</svg>`
       + '<svg class="felo" viewBox="0 0 28 18"><circle cx="10" cy="9" r="6.5" style="stroke:var(--c1)"/><circle cx="18" cy="9" r="6.5" style="stroke:var(--c2)"/></svg>'
-      + `<svg class="fp2" viewBox="0 0 64 64" style="--c:var(--c2)">${ICON[ps[1]]}</svg></span>`
+      + `<svg class="fp2" viewBox="0 0 64 64" style="--c:var(--c2);translate:0 ${ICMEIO[ps[1]] || 0}%">${ICON[ps[1]]}</svg></span>`
       + (fav ? `<span class="fstar" title="Favorito do Público" aria-label="Favorito do Público">${STAR(18)}</span>` : '')
       + '</div>';
     ART.set(key, html2); return html2;
   }
   const html = `<div class="fa${fav ? ' fav' : ''}" style="--c1:${c1};--c2:${c2}" title="${esc(ps.map((c) => PREM[c][1]).join(' · '))}">`
     + `<span class="fwhy">${esc(label)}</span>` // 11/12/2026: a faixa mostra só o tipo de premissa, sem a frase de cima (pedido do André)
-    + `<svg class="fic" viewBox="0 0 64 64" aria-hidden="true" style="--c:var(--c1);transform:translate(${dx}px,${dy}px) rotate(${tilt}deg) scale(${sc})">${ICON[ps[0]]}</svg>`
+    + `<svg class="fic" viewBox="0 0 64 64" aria-hidden="true" style="--c:var(--c1);transform:translate(${dx}px,${ICMEIO[ps[0]] || 0}%) rotate(${tilt}deg) scale(${sc})">${ICON[ps[0]]}</svg>`
     + (ps[1] && ps[1] !== ps[0] ? `<svg class="fic2" viewBox="0 0 64 64" aria-hidden="true" style="--c:var(--c2)">${ICON[ps[1]]}</svg>` : '')
     + (fav ? `<span class="fstar" title="Favorito do Público" aria-label="Favorito do Público">${STAR(18)}</span>` : '')
     + '</div>';
@@ -1577,26 +1579,27 @@ async function shImage(d, op = {}) {
     g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(f(59), 'rgba(0,0,0,0)'); g.addColorStop(f(58), shRgba(c1, 0.55)); g.addColorStop(f(56.5), shRgba(c2, 0.55)); g.addColorStop(f(55.5), 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(0,0,0,0)');
     c.fillStyle = g; c.fillRect(X, Y, CW, FA);
   }
-  // símbolos da premissa
+  // símbolos da premissa (29/12/2026: desenho e nome na mesma linha do meio da faixa, PC, como no card do site)
+  const PC = (FA / k - 9) / 2;
   const svgIc = (p, cc) => shImg(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="512" height="512"><style>.ln{fill:none;stroke:${shMix(cc, INK, 0.85)};stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}.fl{fill:${shRgba(cc, 0.22)}}.ac{fill:${shMix(cc, INK, 0.85)}}</style>${ICON[p]}</svg>`);
   if (dupla) {
     const [a, b2, elo] = await Promise.all([svgIc(ps[0], c1), svgIc(ps[1], c2), shImg(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 28 18" width="280" height="180"><circle cx="10" cy="9" r="6.5" fill="none" stroke-width="2.6" stroke="${c1}"/><circle cx="18" cy="9" r="6.5" fill="none" stroke-width="2.6" stroke="${c2}"/></svg>`)]);
-    if (a) c.drawImage(a, X + 241.6 * k, Y + 7 * k, 34 * k, 34 * k);
-    if (elo) c.drawImage(elo, X + 279.6 * k, Y + 17.45 * k, 20.4 * k, 13.1 * k);
-    if (b2) c.drawImage(b2, X + 302 * k, Y + 7 * k, 34 * k, 34 * k);
+    if (a) c.drawImage(a, X + 241.6 * k, Y + (PC - 17 + 0.34 * (ICMEIO[ps[0]] || 0)) * k, 34 * k, 34 * k);
+    if (elo) c.drawImage(elo, X + 279.6 * k, Y + (PC - 6.55) * k, 20.4 * k, 13.1 * k);
+    if (b2) c.drawImage(b2, X + 302 * k, Y + (PC - 17 + 0.34 * (ICMEIO[ps[1]] || 0)) * k, 34 * k, 34 * k);
   } else {
-    const h = hsh(d[0]), tilt = (h % 13) - 6, dx = ((h >>> 5) % 15) - 7, dy = ((h >>> 9) % 9) - 4, sc = (92 + ((h >>> 13) % 17)) / 100;
+    const h = hsh(d[0]), tilt = (h % 13) - 6, dx = ((h >>> 5) % 15) - 7, sc = (92 + ((h >>> 13) % 17)) / 100;
     const im = await svgIc(ps[0], c1);
-    if (im) { const sz = 59 * k; c.save(); c.translate(X + (309 + dx) * k, Y + (38 + dy) * k); c.rotate(tilt * Math.PI / 180); c.scale(sc, sc); c.drawImage(im, -sz / 2, -sz / 2, sz, sz); c.restore(); }
+    if (im) { const sz = 59 * k; c.save(); c.translate(X + (309 + dx) * k, Y + (PC + 0.59 * (ICMEIO[ps[0]] || 0)) * k); c.rotate(tilt * Math.PI / 180); c.scale(sc, sc); c.drawImage(im, -sz / 2, -sz / 2, sz, sz); c.restore(); }
   }
   // nome da premissa (e a segunda embaixo, "+ NOME", na cor dela)
   c.textBaseline = 'alphabetic';
   if (dupla) {
-    c.font = `800 ${15 * k}px ${COND}`; ls(1.1 * k + 'px'); c.fillStyle = lab(c1); let t1 = PREM[ps[0]][1].toUpperCase(); while (t1.length > 4 && c.measureText(t1).width > 220 * k) t1 = t1.slice(0, -2).trimEnd() + '…'; c.fillText(t1, X + P, Y + 59.5 * k);
-    c.font = `800 ${13.5 * k}px ${COND}`; c.fillStyle = lab(c2); let t2 = '+ ' + PREM[ps[1]][1].toUpperCase(); while (t2.length > 4 && c.measureText(t2).width > 220 * k) t2 = t2.slice(0, -2).trimEnd() + '…'; c.fillText(t2, X + P, Y + 76 * k);
+    c.font = `800 ${15 * k}px ${COND}`; ls(1.1 * k + 'px'); c.fillStyle = lab(c1); let t1 = PREM[ps[0]][1].toUpperCase(); while (t1.length > 4 && c.measureText(t1).width > 220 * k) t1 = t1.slice(0, -2).trimEnd() + '…'; c.fillText(t1, X + P, Y + (PC - 2.85) * k);
+    c.font = `800 ${13.5 * k}px ${COND}`; c.fillStyle = lab(c2); let t2 = '+ ' + PREM[ps[1]][1].toUpperCase(); while (t2.length > 4 && c.measureText(t2).width > 220 * k) t2 = t2.slice(0, -2).trimEnd() + '…'; c.fillText(t2, X + P, Y + (PC + 13.1) * k);
   } else {
     c.font = `800 ${16 * k}px ${COND}`; ls(1.1 * k + 'px'); c.fillStyle = lab(c1); const lb = shWrap(c, PREM[ps[0]][1].toUpperCase(), CW - 110 * k, 2);
-    lb.forEach((l, i) => c.fillText(l, X + P, Y + 53 * k - (lb.length - 1 - i) * 18.4 * k));
+    lb.forEach((l, i) => c.fillText(l, X + P, Y + (PC + 5.8 + (i - (lb.length - 1) / 2) * 18.4) * k));
   }
   ls('0px');
   // picote de bolinhas (8 px entre elas) e os recortes de ingresso nas laterais

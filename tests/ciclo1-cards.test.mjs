@@ -11,7 +11,7 @@ ok(/<div class="t">\$\{dispH\(d\)\.replace\(/.test(item) && /class="gfr">\$\{ori
 ok(item.indexOf("synOrPrem(d, 'div')") < item.indexOf('<div class="m">') && item.indexOf('<div class="m">') < item.indexOf('litHTML(d[18])'), 'país, gênero, duração e nota logo abaixo da sinopse (André, 29/12/2026)');
 const meta = A.match(/const meta = \(d\) => .*$/m)[0];
 ok(/IMDb\\u00a0/.test(meta) && /\)\.replace\(\/ \/g, '\\u00a0'\)/.test(meta) && /durTxt\(d\)/.test(meta), 'C3: duração e IMDb sem quebra no meio');
-ok(/translate\(\$\{dx\}px,\$\{dy\}px\) rotate\(\$\{tilt\}deg\) scale\(\$\{sc\}\)/.test(A), 'C5: símbolo da arte com posição e tamanho próprios de cada filme');
+ok(/translate\(\$\{dx\}px,\$\{ICMEIO\[ps\[0\]\] \|\| 0\}%\) rotate\(\$\{tilt\}deg\) scale\(\$\{sc\}\)/.test(A), 'C5: símbolo da arte varia de lado e tamanho em cada filme, centralizado na altura com o nome');
 const css = H.slice(H.indexOf('refinos dos cards'), H.indexOf('refinos dos cards') + 1500);
 ok(!/mask|filter|backdrop-filter/.test(css.replace(/Nada de mask\/filter aqui/, '')), 'nenhum mask/filter novo nos cards (regra do iPhone)');
 console.log(`\n${f ? f + ' falharam' : 'todos ok'}`); process.exit(f ? 1 : 0);
