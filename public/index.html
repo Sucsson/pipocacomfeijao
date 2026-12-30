@@ -2960,6 +2960,8 @@ body.chatoff #chatFab,body.chatoff #chatShow,body.chatoff #chatHide{display:none
 .acts>.cmb{order:5!important;flex:1 1 100%!important;max-width:100%!important}.acts>.brk2{order:7!important}.acts>.bsb{order:8!important}.acts>.shb{order:9!important}
 .acts:not(:has(>.bsb))>.shb{flex:1 1 100%!important;max-width:100%!important}
 @media(max-width:899px){.acctbar.on:has(#pfBtn:not([hidden])) .plw{display:none}}
+/* 29/12/2026 (André): Carteira ao lado do Meu perfil. Em celular estreito, os dois ficam só com o texto, para caber */
+@media(max-width:379px){.acctbar.on:has(#walBtn:not([hidden])) :is(#pfBtn,#walBtn){font-size:0;gap:0;padding:0 4px}.acctbar.on:has(#walBtn:not([hidden])) :is(#pfBtn,#walBtn) .wt{font-size:12.5px;white-space:nowrap}}
 /* 28/12/2026 (André): conta grátis = 1 ingresso + 9 títulos (docs/porta-de-entrada.md); filme já marcado em cinza */
 #list li.visto,.qcards li.visto{filter:grayscale(1);opacity:.62;transition:opacity .2s,filter .2s}
 #list li.visto:hover,#list li.visto:focus-within,.qcards li.visto:hover,.qcards li.visto:focus-within{opacity:.92}
