@@ -856,3 +856,4 @@ Pedido do André. Regras e técnica em `docs/porta-de-entrada.md`. Testes novos 
 - 30/12/2026 (André): no fim dos 9, **bônus "Novas perspectivas"** (resenhas de outros assinantes) abaixo dos 4 caminhos; métrica `degusta` 8.
 - 30/12/2026 (André): o bônus do fim dos 9 usa o mesmo ingresso dos caminhos (faixa, desenho e picote), em dourado, com óculos 3D e selo "Bônus"; "Sortear um filme" passou de dourado para azul para o bônus se destacar.
 - 30/12/2026 (André): saiu a palavra "Bônus" do "Novas perspectivas"; filtros viraram "Premissas, Emoções e Graus de Feijão"; a frase de apoio diz "5 caminhos".
+- 30/12/2026 (André): "Novas perspectivas" sem contorno, brilho nem título amarelo; dourado só na faixa do desenho.
