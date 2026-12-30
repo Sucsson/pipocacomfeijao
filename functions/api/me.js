@@ -14,6 +14,8 @@ export const onRequestGet = async ({ request, env }) => {
     // Nome de usuário (10/12/2026): usado em todo o site; sem nome, o site pede para escolher. Veja _nome.js.
     ...(await nomeDaConta(env, user.email).catch(() => ({ nick: null, regras: false }))),
     admin: isAdmin(user, env),
+    // 30/12/2026: respostas do Fale conosco ainda não lidas (número no botão)
+    ...(isAdmin(user, env) || subActive(sub) ? { fale: ((await db(env, `contact_messages?email=eq.${encodeURIComponent(user.email.toLowerCase())}&de=eq.equipe&lida_at=is.null&select=id&limit=50`).catch(() => [])) || []).length } : {}),
     active: isAdmin(user, env) || subActive(sub),
     until: sub ? sub.until : null,
     status: sub ? sub.status : null,

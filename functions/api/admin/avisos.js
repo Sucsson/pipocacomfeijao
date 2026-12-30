@@ -9,6 +9,7 @@ import { montarAvisos, custoMedio, sqlStatus } from '../../_avisos.js';
 import { checarSaldoIA, lerCredito, salvarCredito } from '../../_saldo_ia.js';
 import { rodarRecuperacao } from '../../_recupera.js';
 import { rodarPromo } from '../../_promo.js';
+import { nomeAssunto } from '../../_contato.js';
 // Painel > 🔔 Avisos: o que precisa da ação do dono e as novidades desde a última visita.
 // GET ?since=ISO (última visita, guardada no navegador do dono) &put=US$ colocados na Anthropic (campo de Chat com IA).
 // Cada consulta falha sozinha: se uma tabela não existe, vira aviso de "rode o SQL", nunca derruba a lista.
@@ -22,7 +23,7 @@ export const onRequestGet = async ({ request, env, waitUntil }) => {
   const q = (p) => db(env, p).then((r) => r || []).catch(() => null); // null = falhou
   const sql = await sqlStatus(q);
   const semana = new Date(now - 7 * 864e5).toISOString();
-  const [sug, corr, posts, reports, refs, subs, usage, novosPosts, novasSug, users, evs, uso7] = await Promise.all([
+  const [sug, corr, posts, reports, refs, subs, usage, novosPosts, novasSug, users, evs, uso7, cont] = await Promise.all([
     sql.sugestoes ? q('suggestions?status=eq.nova&select=id') : null,
     sql.etapa13 ? q('corrections?status=eq.nova&select=id') : null,
     sql.etapa2 ? q('posts?status=eq.hidden&select=id') : null,
@@ -36,6 +37,7 @@ export const onRequestGet = async ({ request, env, waitUntil }) => {
     // alertas que o site já registra (os mesmos que vão por e-mail): 7 dias para os problemas, desde a última visita para as novidades
     q(`events?created_at=gt.${enc(since < semana ? since : semana)}&kind=in.(assinatura_nova,assinatura_cancelled,assinatura_paused,cobranca_paga,cobranca_recusada,reembolso,chat_bloqueio,erro_chat,erro_webhook,erro_reembolso)&select=kind,detail,created_at&order=created_at.desc&limit=2000`),
     q(`chat_usage?created_at=gt.${enc(semana)}&select=in_tokens,cache_read,cache_write,out_tokens&limit=100000`), // custo médio por mensagem (7 dias)
+    sql.etapa20 ? q('contact_messages?status=eq.nova&de=eq.pessoa&select=email,assunto&limit=1000') : null, // Fale conosco esperando resposta
   ]);
   // Saldo da IA: o crédito informado fica no banco (site_config). Primeira vez: usa o valor que estava só no navegador.
   if (Number.isFinite(put) && put > 0 && !(await lerCredito(env).catch(() => null))) await salvarCredito(env, put).catch(() => {});
@@ -52,6 +54,7 @@ export const onRequestGet = async ({ request, env, waitUntil }) => {
     sql,
     sugNovas: (sug || []).length,
     correcoes: (corr || []).length,
+    contato: new Set((cont || []).map((r) => r.email)).size, contatoAssuntos: [...new Set((cont || []).map((r) => nomeAssunto(r.assunto)))],
     tetoIA: await tetoDoDia(env).catch(() => null),
     grauPendentes: grau.filter((g) => !(g && g[1] > 0)).length,
     grauPublicados: grau.filter((g) => g && g[1] > 0).length,
