@@ -1,13 +1,16 @@
 import { nomeDaConta } from '../_nome.js';
 import { linhaPromo, estadoPromo } from '../_promo.js';
 import { promoCard } from './curador.js';
-import { REWARDS } from '../_creditos.js';
+import { REWARDS, checkRewards } from '../_creditos.js';
 import { pontosDe, RANK_KINDS } from '../_comunidade.js';
 import { db, json, getUser, getSub, subActive, isAdmin, pickStatus, migracaoMP, naContaAntiga, isFundador, renovacaoAutorizada } from '../_lib.js';
 export const onRequestGet = async ({ request, env }) => {
   const user = await getUser(request, env);
   if (!user) return json({ loggedIn: false });
   const sub = await getSub(env, user.email);
+  // 30/12/2026 (André): recompensas já liberadas (ex.: 1ª resenha depois de 24 h no ar) entram na visita, sem precisar abrir a Carteira.
+  // Antes de montar a resposta, para os pontos ao lado do nome já virem certos. Cada recompensa tem chave única: não paga duas vezes.
+  if (!isAdmin(user, env) && subActive(sub)) await checkRewards(env, user.email).catch(() => {});
   return json({
     loggedIn: true,
     email: user.email,
