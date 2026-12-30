@@ -11,8 +11,8 @@ ok(!/class="hrs"/.test(hero) && !/class="hkick"/.test(hero), 'topo sem subtítul
 ok(/body\.visitor \.gx2,body\.visitor header>\.follow,body\.visitor #comu\{display:none!important\}/.test(H), 'visitante não vê "Assinar acervo completo", "Siga @…" nem a Comunidade no topo da página');
 ok(!/id="alem"/.test(H), 'saiu "O que existe além da experiência gratuita"');
 ok((H.match(/data-demo/g) || []).length === 1 && H.indexOf('id="como"') < H.indexOf('vsec hdemo'), 'um único ingresso de exemplo, logo depois de Como funciona (André, 11/12/2026: Como funciona é a 1ª seção abaixo do botão)');
-const ordem = ['id="como"', 'vsec hdemo', 'class="transp"', 'id="planos"', 'id="faqT"', 'class="vfim vis-only"', '<div class="vcta vis-only">'].map((k) => H.indexOf(k));
-ok(ordem.every((p) => p > 0) && ordem.every((p, i) => !i || p > ordem[i - 1]), 'ordem: Como funciona → ingresso → transparência → planos → FAQ → fechamento');
+const ordem = ['id="como"', 'vsec hdemo', 'id="planos"', 'class="nosdois"', 'class="transp1"', 'id="faqT"', 'class="vfim vis-only"', '<div class="vcta vis-only">'].map((k) => H.indexOf(k));
+ok(ordem.every((p) => p > 0) && ordem.every((p, i) => !i || p > ordem[i - 1]), 'ordem: Como funciona → ingresso → planos → o que vem nos dois → transparência → FAQ → fechamento');
 const faq = H.slice(H.indexOf('id="faqT"'), H.indexOf('</div>', H.indexOf('id="faqT"')));
 ok((faq.match(/<details>/g) || []).length === 5, 'FAQ da página inicial com 5 perguntas');
 ok((H.match(/<button[^>]*data-trilha>[\s\S]{0,80}Resgatar meu ingresso<\/button>/g) || []).length === 3 && !/Descubra gratuitamente<\/button>/.test(H), 'o mesmo CTA só 3 vezes: topo, depois do ingresso e no fim');

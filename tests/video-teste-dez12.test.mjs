@@ -63,7 +63,7 @@ for (const pend of [2, 0]) {
 }
 // 7. Textos da página e das janelas
 ok(/Resgate seu ingresso e abra 9 títulos/.test(html) && !/Receba 3 indicações feitas para você/.test(html) && /resgate seu ingresso e conheça 9 títulos/.test(html), 'Como funciona e descrição falam em ingressos');
-ok(/você tem acesso ao acervo completo, a um curador que conhece o seu gosto/.test(html) && !/receber 3 indicações personalizadas de uma vez|recebe 3 indicações personalizadas de uma vez/.test(html), 'assinatura e perguntas frequentes atualizadas');
+ok(/Os dois planos dão acesso a tudo/.test(html) && !/receber 3 indicações personalizadas de uma vez|recebe 3 indicações personalizadas de uma vez/.test(html), 'assinatura e perguntas frequentes atualizadas');
 ok(/pcf:nomeDepois:' \+ String\(ME\.email\)/.test(app), '"Escolher depois" do nome vale por conta (outra conta no mesmo aparelho é perguntada)');
 // 8. Filtros: card borrado com a mesma faixa de premissas do revelado
 {

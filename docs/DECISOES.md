@@ -155,6 +155,7 @@ Registro do que **vale hoje**. Criado em 20/12/2026 a partir do PLANO.md, dos do
 - 29/12/2026 (André, vídeo): ao rolar para baixo com os **Filtros avançados** abertos, o painel recolhe para dentro do botão (fica o número de filtros em uso); não recolhe com um menu de opções aberto.
 - 29/12/2026 (André): **sorteio nunca repete filme**. "Sortear pelo meu gosto": o filme é registrado antes de aparecer; sem conseguir ler ou gravar, não sorteia e devolve o crédito; o aparelho também manda o que já mostrou. "Sortear um filme" também não repete até o acervo acabar, e o chat não indica o que já saiu no sorteio. Teste: `tests/sorteio-gosto.test.mjs`.
 - 30/12/2026 (André): **crédito da 1ª resenha: mantém a espera de 24 h** e entra sozinho na visita seguinte, sem abrir a Carteira.
+- 30/12/2026 (André): **página dos planos só com o necessário** (planos, o que vem nos dois, garantias e perguntas frequentes); os benefícios em detalhe ficam em "Descobertas ilimitadas".
 - 30/12/2026 (André): **tela inicial do assinante**: atalhos iguais, um só dourado por bloco, Comunidade e "Sugira um filme" lado a lado, igual no celular e no PC. "Fale conosco" aparece como "Contato".
 - 30/12/2026 (André): **"Comece por aqui" é um guia único de 4 passos** (chat, filtros, sorteio, Perfil); substitui os "Primeiros passos".
 - 30/12/2026 (André): **fundo do modo claro em creme**; os cards não mudam.
