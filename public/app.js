@@ -36,7 +36,7 @@ let tab = 'all';
 // 10/12/2026 (Ciclo 2): "Minhas descobertas" = filmes que a plataforma te indicou: curador no chat (vem do histórico do servidor),
 // sorteio pelo gosto, sorteios e ingresso da trilha (estes três ficam neste aparelho, em pcf:desc). Mais recentes primeiro.
 const DESC_LBL = { curador: '💬 Indicado pelo curador', gosto: '🫘 Sorteado pelo seu gosto', sorteio: '🎲 Sorteado', trilha: '🎟️ Ingresso da trilha', premissa: '💡 Descoberto pelos filtros' };
-const descAdd = (t, o) => { if (!t) return; const m = LS.get('pcf:desc', {}) || {}; m[t] = { o, at: Date.now() }; const k = Object.keys(m); if (k.length > 300) k.sort((a, b) => m[a].at - m[b].at).slice(0, k.length - 300).forEach((x) => delete m[x]); LS.set('pcf:desc', m); };
+const descAdd = (t, o) => { if (!t) return; const m = LS.get('pcf:desc', {}) || {}; m[t] = { o, at: Date.now() }; const k = Object.keys(m); if (k.length > 800) k.sort((a, b) => m[a].at - m[b].at).slice(0, k.length - 800).forEach((x) => delete m[x]); LS.set('pcf:desc', m); };
 function descMap() {
   const m = new Map(Object.entries(LS.get('pcf:desc', {}) || {}));
   for (const msg of CHM) if (msg.role !== 'user') for (const fl of msg.films || []) { const t = fl && (fl.t || fl[0]); const at = Date.parse(msg.at || '') || 0; if (t && (!m.has(t) || m.get(t).at < at)) m.set(t, { o: 'curador', at }); }
@@ -1397,13 +1397,15 @@ document.addEventListener('click', (e) => {
   if (b.hasAttribute('data-pp-chat')) { openChat().then(() => { if (!chIn.value) chIn.value = 'Quero um filme para hoje: '; chIn.focus({ preventScroll: true }); }); return; }
   if (b.hasAttribute('data-pp-cat')) { const bar = $('bar'); if (bar) bar.scrollIntoView({ behavior: 'smooth' }); }
 });
+// 29/12/2026 (André): sorteio nunca repete. Tudo o que este aparelho já mostrou (sorteios, indicações, ingresso, filtros), marcou ou salvou.
+const jaSaiu = () => [...new Set([...descMap().keys(), ...Object.keys(MK), ...SV, ...(PICK ? [PICK[0]] : [])])];
 async function roll() {
   if (SESSION && !SESSION.access_token) await READY; // ainda confirmando o login salvo
   if (!FULL() && !SESSION) { openTrilha(); return; }
   if (!FULL() && !SORTEIO_GRATIS) return;
   rollB.disabled = true; track('sorteio', FULL() ? 1 : 0);
   try {
-    if (FULL() && D.length) { const outros = D.filter((x) => !PICK || x[0] !== PICK[0]), novos = outros.filter((x) => !st(x)), pool = novos.length ? novos : outros; /* 28/12/2026 (André): nunca sai um filme já marcado (👍 ou 👎) */ PICK = pool[Math.floor(Math.random() * pool.length)]; PICKG = null; LS.set('fdc:pickg', null); if (PICK) { track('sorteado', 0, PICK[0]); ppMark('sorteio'); descAdd(PICK[0], 'sorteio'); } }
+    if (FULL() && D.length) { const outros = D.filter((x) => !PICK || x[0] !== PICK[0]), novos = outros.filter((x) => !st(x)), ja = new Set(jaSaiu()), ineditos = novos.filter((x) => !ja.has(x[0])), pool = ineditos.length ? ineditos : novos.length ? novos : outros; /* 28/12/2026 (André): nunca sai um filme já marcado (👍 ou 👎); 29/12: nem um que já saiu, até o acervo acabar */ PICK = pool[Math.floor(Math.random() * pool.length)]; PICKG = null; LS.set('fdc:pickg', null); if (PICK) { track('sorteado', 0, PICK[0]); ppMark('sorteio'); descAdd(PICK[0], 'sorteio'); } }
     else { const j = await fetch('/api/roll').then((r) => r.json()); if (!j.prev) throw new Error('prev'); PREV = j.prev; }
     rollB.classList.remove('spin'); void rollB.offsetWidth; rollB.classList.add('spin');
     showPick();
@@ -1728,7 +1730,7 @@ rollG.addEventListener('click', async () => {
   if (!FULL() || rollG.disabled) return;
   rollG.disabled = true; rgMsg.hidden = true; track('sorteio_gosto', 1);
   try {
-    const r = await api('/api/curador', { method: 'POST', body: JSON.stringify({}) }); let j = {}; try { j = await r.json(); } catch (e) {}
+    const r = await api('/api/curador', { method: 'POST', body: JSON.stringify({ vistos: jaSaiu() }) }); let j = {}; try { j = await r.json(); } catch (e) {}
     if (j.chat != null && CH) { CH.chat = j.chat; try { chDraw(); } catch (e) {} }
     if (r.status === 402) { rgMsg.innerHTML = 'Seus créditos acabaram. <button type="button" data-wallet>Ver como ganhar mais</button>'; rgMsg.hidden = false; }
     else if (!r.ok || !j.t) { rgMsg.textContent = j.msg || 'Não consegui sortear agora. Tente de novo.'; rgMsg.hidden = false; }
