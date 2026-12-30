@@ -845,3 +845,6 @@ A Maratona (jornada dos 3 ingressos) é só o mecanismo de aquisição, coleta d
 
 ## Porta de entrada: 1 ingresso + 12 títulos (28/12/2026)
 Pedido do André. Regras e técnica em `docs/porta-de-entrada.md`. Testes novos em `tests/porta-de-entrada.test.mjs`; os da Maratona na conta grátis foram retirados ou passados para o assinante.
+
+- 29/12/2026 (André): **👍 sem moldura verde e sem selo "Você gostou"** no card; a marca fica só no botão (contorno e desenho em verde). O 👎 continua cinza com "Você já viu". CSS em `index.html`, `item()` em `app.js`.
+- 29/12/2026 (André): o card com 👍 ganhou um **fade verde bem fraco por dentro das bordas** (`li.bom>.pcfsig::after`; os ::before/::after do li são os recortes do picote, sem mexer no layout).
