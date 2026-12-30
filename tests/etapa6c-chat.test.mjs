@@ -160,7 +160,7 @@ ok(/cada filme indicado pelo chat usa 1 crédito/.test(FDC_TEXT) && /Quero espec
   r = await call({ messages: [{ role: 'user', content: 'tem sustos?' }], conv: 'convest00002', estilo: 'duvida' }, 'tS');
   ok(r.s === 200 && !r.j.films.length && r.j.usados === 0 && bal('sub@ex.com') === 7 && /só uma dúvida/.test(sys()), '"É só uma dúvida": nenhum filme, nenhum crédito');
   T.chat_credits[0].balance = 1;
-  AI.push(`Dois.\nFILMES: 15, 16`);
+  AI.push(`Dois.\nFILMES: 16, 17`);
   r = await call({ messages: [{ role: 'user', content: 'me indica' }], conv: 'convest00003', estilo: 'conversa' }, 'tS');
   ok(r.s === 200 && r.j.films.length === 1 && bal('sub@ex.com') === 0 && /EXATAMENTE 1 filme/.test(sys()), 'com 1 crédito só, vem 1 filme (nunca saldo negativo)');
   r = await call({ messages: [{ role: 'user', content: 'mais um' }], conv: 'convest00004', estilo: 'logo' }, 'tS');
