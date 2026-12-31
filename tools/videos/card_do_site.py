@@ -6,7 +6,7 @@ from playwright.async_api import async_playwright
 RAIZ = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 F = {  # vídeo: (filme, mistério?, esconde a curiosidade?)
  '1': ('Reality (2012)', 0, 0), '2': ('Alquimia das Almas (2022)', 1, 1), '3': ('Coherence (2013)', 1, 0), '4': ('Berberian Sound Studio (2012)', 0, 0),
- '5': ('Vidas em Jogo (The Game, 1997)', 1, 1), '6': ('Tokyo Sonata (2008)', 0, 0), '8': ('A Vida em Preto e Branco (Pleasantville, 1998)', 1, 1), '7': ('100', 0, 0), '9': ('A Onda (2008)', 1, 1)}   # 7 = card trancado do 100 Years (fora do acervo), mesma medida
+ '5': ('Vidas em Jogo (The Game, 1997)', 1, 1), '6': ('Tokyo Sonata (2008)', 0, 0), '8': ('A Vida em Preto e Branco (Pleasantville, 1998)', 1, 1), '7': ('100', 0, 0), '9': ('A Onda (2008)', 0, 0)}   # 7 = card trancado do 100 Years (fora do acervo), mesma medida
 CUR = {  # "Você sabia?" dos filmes em mistério: fato conferido que não entrega o título (29/12/2026)
  '2': 'O roteiro foi escrito a quatro mãos, por duas irmãs.',
  '5': 'O roteiro foi vendido em 1991 e levou seis anos para chegar às telas.',

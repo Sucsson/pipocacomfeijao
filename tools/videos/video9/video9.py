@@ -117,7 +117,7 @@ def cena_capa(t):
 import cena_card_padrao as CP
 N_CARD=139.68; CP.FAIXA[9]=(0,115); CP.LEG['9']=[]
 def cena_card(n): return CP.quadro(9,int(round((n-N_CARD)*30)))
-CE,CF,CO='Experimenter (2015)','Nascido para Matar (1987)','??? (2008)'     # o filme do acervo fica em mistério: crédito com o mesmo ??? do card
+CE,CF,CO='Experimenter (2015)','Nascido para Matar (1987)','A Onda (2008)'     # filme revelado (André, 31/12)
 def mo(n,a,b,cred='',ini=0,rate=1.0,perto=1.0):
     f=lambda t:moldura(n,t-a,b-a,cred,ini,rate,perto); f.mol=True; f.gr=cred; return (a,f)
 LN=[(0,ilus(1,[(0,.5,.5,1.0),(1.9,.5,.42,1.1),(2.75,.58,.24,1.75),(3.9,.58,.23,1.8),(4.9,.24,.42,1.55),(6.0,.45,.35,1.15),(8.3,.57,.22,1.75),(8.8,.57,.21,1.8),(9.75,.24,.02,1.8)],([(.86,.27,.16,.18)],lambda t:.10+.08*math.sin(t*1.9)))),
