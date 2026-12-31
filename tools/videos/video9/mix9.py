@@ -25,6 +25,8 @@ def voz_pronta():
     v = np.frombuffer(raw, np.float32).astype(float); out = np.zeros(N); c = [0, int(P_ABRE * SR), len(v)]
     for a, b in zip(c, c[1:]):
         x = v[a:b].copy(); f = int(.01 * SR); x[:f] *= np.linspace(0, 1, f); x[-f:] *= np.linspace(1, 0, f); i = int(round(T(a / SR) * SR)); out[i:i + len(x)] += x
+    corta = lambda i: np.sqrt((v[max(0, i - 960):i + 960] ** 2).mean())                 # TRAVA: a abertura nunca entra em cima de uma palavra
+    assert corta(c[1]) < 10 ** (-48 / 20), ('PALAVRA CORTADA na abertura', P_ABRE)
     return out
 def main():
     voz = voz_pronta(); mu, _ = sf.read(f'{PASTA}/trilha-{op}.wav'); mu = mu[:N]
