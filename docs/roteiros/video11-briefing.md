@@ -72,3 +72,7 @@ Música de elevador irônica no gancho e na segunda → estoura em festa no happ
 ## 6. Narração (31/12/2026, aguardando o André ouvir)
 Rafael, eleven_v4, pt-BR, similaridade 0,75, fluxo `XwvAQ8krcwer1QYvHgBr`: gancho `yN1vCZrfbXEHl5P7l0bH` (0,4) e resto `csc7H5Axg4Jx8lglbHQ1` (0,6). 1.403 créditos.
 Com respiro curto entre as frases (`tools/videos/video11/narracao/respiro11.py`, sem esticar a voz): `narracao-video11.mp3`, 2:27, média de 3,03 palavras por segundo. Texto conferido por transcrição automática (modelo medium), sem palavra faltando.
+
+## 7. Imagens (31/12/2026)
+Prontas em `tools/videos/video11/img/`: 1 a 10. Faltam a 11, a 12, a 13 e a 14 (capa), pedidas em `video11-imagens-chatgpt-parte2.txt` (A a D). A letra E refaz a 3 com o homem sério, porque a narração diz "você responde, sério" e nela ele sorri.
+O ChatGPT improvisou duas a mais: `extra-palhaco.png` (o pai no picadeiro, de braços abertos), sugerida para "Ele sabe. E vai mesmo assim"; e `extra-cinema.png` (pai e filha rindo no cinema), de reserva, porque adianta a reconciliação do filme em mistério.
