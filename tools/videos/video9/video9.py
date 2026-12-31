@@ -68,7 +68,8 @@ def moldura(n,tl,dur,cred,ini=0,rate=1.0,perto=1.0):
     sh=np.zeros((H//4,W//4),np.uint8); cv2.rectangle(sh,(x0//4,y0//4+3),((x0+fw_)//4,(y0+fh_)//4+4),165,-1); bg=cv2.multiply(bg,cv2.merge([255-cv2.resize(cv2.GaussianBlur(sh,(0,0),5),(W,H))]*3),scale=1/255)
     bg[y0:y0+fh_,x0:x0+fw_]=cv2.resize(f,(fw_,fh_),interpolation=cv2.INTER_AREA); cv2.rectangle(bg,(x0-2,y0-2),(x0+fw_+1,y0+fh_+1),(60,170,225),3,cv2.LINE_AA)
     if cred:
-        f_=font(INTR,21); reg=bg[y0+fh_+10:y0+fh_+50]; pim=Image.fromarray(cv2.cvtColor(reg,cv2.COLOR_BGR2RGB)); ImageDraw.Draw(pim).text((x0+fw_-f_.getlength(cred)-4,4),cred,font=f_,fill=(176,165,146)); reg[:]=cv2.cvtColor(np.array(pim),cv2.COLOR_RGB2BGR)
+        # crédito legível no celular sem disputar com a legenda (André, 31/12): 29 px, bege claro, sombra suave
+        f_=font(INTR,29); reg=bg[y0+fh_+8:y0+fh_+60]; pim=Image.fromarray(cv2.cvtColor(reg,cv2.COLOR_BGR2RGB)); d_=ImageDraw.Draw(pim); xy=(x0+fw_-f_.getlength(cred)-6,5); d_.text((xy[0]+1,xy[1]+2),cred,font=f_,fill=(0,0,0)); d_.text(xy,cred,font=f_,fill=(204,194,175)); reg[:]=cv2.cvtColor(np.array(pim),cv2.COLOR_RGB2BGR)
     return bg
 # ---------- cenas ----------
 _AB={}
@@ -134,7 +135,7 @@ import cena_card_padrao as CP
 N_CARD=139.68; N_JAN=TP.velho([w[1] for w in TP.NOVO if w[0]=='janela...'][-1]+AB-.13)-AB-XF; CP.FAIXA[9]=(0,142); CP.LEG['9']=[]      # a janela aparece junto com a palavra
 TJ=[w[1] for w in TP.NOVO if w[0]=='janela...'][-1]+AB      # a legenda fica embaixo até a frase dita sobre o card acabar
 def cena_card(n): return CP.quadro(9,int(round((n-N_CARD)*30)))
-CM='Helter Skelter: An American Myth (2020)'; CE,CF,CO='Experimenter (2015)','Nascido para Matar (1987)','A Onda (2008)'     # filme revelado (André, 31/12)
+CS='Charlie Says (2018)'; CM='Helter Skelter: An American Myth (2020)'; CE,CF,CO='Experimenter (2015)','Nascido para Matar (1987)','A Onda (2008)'     # filme revelado (André, 31/12)
 def mo(n,a,b,cred='',ini=0,rate=1.0,perto=1.0):
     f=lambda t:moldura(n,t-a,b-a,cred,ini,rate,perto); f.mol=True; f.gr=cred; return (a,f)
 LN=[(0,ilus(1,[(0,.5,.5,1.0),(1.9,.5,.42,1.1),(2.75,.58,.24,1.75),(3.9,.58,.23,1.8),(4.9,.24,.42,1.55),(6.0,.45,.35,1.15),(8.3,.57,.22,1.75),(8.8,.57,.21,1.8),(9.75,.24,.02,1.8)],([(.86,.27,.16,.18)],lambda t:.10+.08*math.sin(t*1.9)))),
@@ -148,7 +149,8 @@ L2=[(N1+.001,cena_sala),(33.75,cena_sombra),
  mo('fm_pyle',77.15,78.08,CF,.2),mo('fm_rosca',78.08,79.15,CF),mo('fm_flexao',79.15,80.25,CF),
  (80.25,ilus(7,[(80.25,.54,.2,1.75),(82.4,.5,.36,1.25),(85.1,.5,.42,1.12),(86.3,.5,.66,1.45),(86.95,.5,.66,1.5)],([(.55,.2,.06,.04)],lambda t:.10+.05*math.sin(t*1.5)))),
  (86.95,ilus(8,[(86.95,.3,.3,1.75),(87.7,.42,.3,1.45),(89.9,.6,.3,1.14)],([(.23,.22,.09,.12)],lambda t:.10+.10*math.sin(t*2.3)))),
- (89.9,ilus(9,[(89.9,.5,.5,1.0),(92.0,.38,.36,1.4),(94.9,.45,.58,1.35),(97.3,.8,.34,1.6),(98.4,.34,.35,1.9),(101.0,.38,.35,2.1),(102.4,.5,.34,1.9),(104.25,.42,.34,2.3)],([(.37,.2,.1,.04),(.36,.42,.3,.12)],lambda t:.08+.07*math.sin(t*2.1)))),
+ *( [mo('cs_rancho',89.9,92.0,CS),mo('cs_violao',92.0,95.1,CS)] if os.environ.get('MESA') else [] ),
+ (95.1 if os.environ.get('MESA') else 89.9,ilus(9,([(95.1,.5,.5,1.0),(95.7,.5,.5,1.02)] if os.environ.get('MESA') else [(89.9,.5,.5,1.0),(92.0,.38,.36,1.4),(94.9,.45,.58,1.35)])+[(97.3,.8,.34,1.6),(98.4,.34,.35,1.9),(101.0,.38,.35,2.1),(102.4,.5,.34,1.9),(104.25,.42,.34,2.3)],([(.37,.2,.1,.04),(.36,.42,.3,.12)],lambda t:.08+.07*math.sin(t*2.1)))),
  (104.25,ilus(10,[(104.25,.4,.45,1.5),(106.7,.45,.5,1.1),(107.75,.7,.5,1.15)],([(.32,.41,.07,.05),(.515,.43,.07,.05),(.4,.49,.28,.06)],vela))),
  mo('ma_ele',107.65,111.2,CM),mo('ma_elas',111.2,114.65,CM),(114.65,luzes(12,[(114.65,.5,.75,1.3),(116.8,.5,.5,1.0),(119.2,.66,.24,1.4)])),
  mo('on_corredor',119.2,121.5,CO,.03,.42),mo('on_patio',121.5,122.65,CO,0,.42),mo('on_loiro',122.65,123.5,CO,0,.8),mo('on_menino',123.5,124.6,CO,0,.5),mo('on_trio',124.6,126.05,CO,0,.47),mo('on_karo',126.05,127.35,CO,0,.85),
