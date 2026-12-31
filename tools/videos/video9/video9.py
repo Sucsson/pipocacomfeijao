@@ -113,7 +113,7 @@ def cena_xis(t):                        # a luz da janela acende e desenha a som
     im,e=_AC['xis']; k=.25+.75*sm((t-109.2)/1.1); return grao(cheia(cam_k(cv2.addWeighted(im,k,e,1-k,0),[(107.7,.9,.1,2.3),(109.6,.9,.12,2.5),(111.2,.24,.42,1.9),(112.3,.3,.44,1.6),(114.65,.5,.5,1.0)],t)),t)
 def cena_capa(t):
     if 'capa' not in _AC: _AC['capa']=arte(15)
-    h,w=_AC['capa'].shape[:2]; return grao(cheia(cam_k(vapor(_AC['capa'],t,.30*w,.49*h,10,-.09*h,.45),[(154.6,.66,.24,1.6),(157.4,.5,.42,1.0),(160.6,.45,.42,1.05),(164.7,.26,.42,1.5)],t)),t)
+    h,w=_AC['capa'].shape[:2]; return grao(cheia(cam_k(vapor(_AC['capa'],t,.30*w,.49*h,10,-.09*h,.45),[(156.4,.62,.26,1.45),(158.6,.5,.42,1.0),(160.8,.46,.42,1.05),(164.7,.26,.42,1.5)],t)),t)
 import cena_card_padrao as CP
 N_CARD=139.68; CP.FAIXA[9]=(0,115); CP.LEG['9']=[]
 def cena_card(n): return CP.quadro(9,int(round((n-N_CARD)*30)))
@@ -138,15 +138,15 @@ L2=[(N1+.001,cena_sala),(33.75,cena_sombra),
  mo('on_prof',127.35,128.4,'',0,.68),mo('on_vira',128.4,129.2,'',.12),mo('on_depe',129.2,131.2,'',0,.6),mo('on_turma',131.2,132.1,'',0,.65),mo('sa_marco',132.1,133.35),mo('sa_branco',133.35,134.58),
  mo('sa_entra',134.58,136.5),mo('sa_geral',136.5,138.5,'',.6),mo('sa_meio',138.5,N_CARD),(N_CARD,cena_card),
  (143.5,luzes(13,[(143.5,.13,.23,2.5),(144.9,.15,.24,2.35),(145.6,.27,.27,2.15),(147.3,.29,.27,2.1),(148.2,.55,.26,2.1),(149.4,.57,.26,2.1),(150.4,.8,.25,2.1),(151.05,.79,.26,2.0),(152.2,.6,.86,1.25)])),
- (152.15,ilus(14,[(152.15,.52,.24,1.5),(152.9,.52,.25,1.42),(154.65,.5,.45,1.0)],([(.24,.14,.12,.06)],lambda t:.10+.07*math.sin(t*2)))),
- (154.62,cena_capa)]
+ (152.15,ilus(14,[(152.15,.52,.24,1.5),(152.9,.52,.25,1.42),(154.4,.5,.45,1.0),(156.5,.5,.42,1.07)],([(.24,.14,.12,.06)],lambda t:.10+.07*math.sin(t*2)))),
+ (156.4,cena_capa)]
 CEN=[(a,f,0) for a,f in LN]+[(N1,cena_cine,1)]+[(v(a) if a>N1+.01 else N1+AB,f,2) for a,f in L2]+[(T_FIN,None,3)]
 INI=[c[0] for c in CEN]
 def roda(i,t):
     a,f,k=CEN[i]; return tela_final(t-T_FIN) if k==3 else f(t if k<2 else t-AB)
 def n_mol(i): return getattr(CEN[i][1],'mol',False)
 def quadro(tn):
-    t=TP.velho(tn); i=max(k for k,a in enumerate(INI) if a<=t+1e-6); fr=roda(i,t); xf=0 if i<2 or (n_mol(i) and n_mol(i-1)) else XF     # entre planos do mesmo filme, corte seco
+    t=TP.velho(tn); i=max(k for k,a in enumerate(INI) if a<=t+1e-6); fr=roda(i,t); xf=0 if i<2 or (n_mol(i) and n_mol(i-1)) else (.6 if CEN[i][1] is cena_capa else XF)     # entre planos do mesmo filme, corte seco
     if xf and t<INI[i]+xf: k=sm((t-INI[i])/xf); fr=cv2.addWeighted(roda(i-1,t),1-k,fr,k,0)
     if CEN[i][2] in(1,3): return fr
     if CEN[i][1] is not cena_card: fr=topo(fr,9)

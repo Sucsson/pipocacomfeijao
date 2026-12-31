@@ -17,7 +17,7 @@ CAT=[ # (início, nome, sensação, nível em relação à voz (dB), quanto a vo
  (49.05,'botao','tensão que sobe a cada botão',-7,7,.12),(58.95,'silencio','frio: ele parou de gritar',-9,7,.12),(63.55,'jaleco','autoridade vazia',-8,8,.4),(71.68,'quartel','ordem: marcha',-5,6,.05),(79.5,'umso','isolado: menos um',-6,7,.08),
  (82.6,'noite','ameaça muda',-8,7,.3),(89.3,'obedecer','a ordem amolece',-6,7,.3),(92.25,'familia','aconchego bonito demais',-6,7,.5),(106.6,'manda','o chão some',-7,7,.15),(110.1,'xis','devoção',-8,8,.4),(117.0,'acreditar','grandeza perturbadora',-5,7,.4),
  (121.55,'escola','expectativa: e se fosse aqui',-7,7,.3),(131.6,'semana','um dia de cada vez, cada vez mais iguais',-6,7,.1),(139.2,'ela','isolamento: o problema é ela',-7,7,.1),(142.05,'card','mistério',-7,8,.4),
- (145.9,'rampa','descida: cada verbo, um degrau',-5,7,.3),(154.55,'mae','volta para casa',-6,7,.1),(156.95,'fecho','acolhimento com graça',-6,7,.3)]
+ (145.9,'rampa','descida: cada verbo, um degrau',-5,7,.3),(154.55,'mae','volta para casa',-6,7,.4),(156.95,'fecho','o mesmo clima da mãe, até o fim',-6.5,7,.9)]
 VIR=[(W(c[0]),c[1]) for c in CAT]; ALVO={c[1]:c[3] for c in CAT}; CEDE={c[1]:c[4] for c in CAT}
 EXATO=('esquerda','botao','rampa')                         # partes presas às palavras: tempo palavra a palavra; nas outras, o andamento fica constante
 TOM=dict(quartel=-2,umso=-2,familia=3,manda=3)                # muda de tom ao entrar no quartel e na seita, para não soar uma música só
@@ -132,9 +132,11 @@ class B_:
             bumbo(P,t,.7+.1*i); P.n('piano',t,x+('1' if x=='A#' else '2'),2.2,.7); ac(P,f"cello/{x}{'2' if x=='A#' else '3'} viola/{('A3','G3','F3')[i]}",t,2.2,.4+.06*i,1500,.2); anda(P,'cello_spic',t,min(t+2.3,153.7),.25/(1+(i>1)),x+('2' if x=='A#' else '3'),.45+.08*i,-.2)
         timpano(P,152.6,'A2',.6,1.25); cresce(P,a,153.8,-6,0)
     def mae(P,a,b): P.n('piano',a+.05,'D3',2,.5); P.n('viola_pizz',a+.55,'F#4',.3,.5,.2); P.n('viola_pizz',a+1.05,'A4',.3,.5,.2); P.n('fag_st',a+1.55,'D3',.3,.55,-.2)
-    def fecho(P,a,b):
-        fim=FIM-3.45+.2; passo(P,a,fim,.25,[('viola_pizz','D4 - A3 - F#4 D4 A3 -','90609360',1,.2),('baixo','D2 - - - G2 - A2 -','90006050',1,-.1)]); [madeira(P,t,.4) for t in np.arange(a+.05,fim-.1,.5)]; anda(P,'clar_st',161.8,fim,.5,'F#4 A4 B4 A4',.42,.2)
-        ac(P,'cello/D3 viola/A3 viola/F#4 baixo_arco/D2',fim,2.4,.46,2600); bumbo(P,fim,.5); P.n('glock',fim+.5,'D6',1.6,.42,.3)
+    def fecho(P,a,b):                                   # continua no clima da frase da mãe: nada clareia de repente (André, 31/12)
+        fim=FIM-3.45+.2; [madeira(P,t,.28) for t in np.arange(a+.3,fim-.3,1.)]; [P.n('piano',t,x,2.6,.42) for t,x in ((a+.1,'D2'),(a+2.6,'B1'),(a+5.1,'G1'),(a+7.6,'A1'))]
+        for t,q in ((a,'cello/D3 viola/A3'),(a+2.5,'cello/B2 viola/F#3'),(a+5.,'cello/G2 viola/D3'),(a+7.5,'cello/A2 viola/E3')): ac(P,q,t,2.7,.36,1500,.25)
+        ac(P,'cello/D3 viola/A3 viola/F#4 baixo_arco/D2',fim,2.6,.44,2200,.2); P.n('piano',fim,'D2',2.6,.5)
+    def mae(P,a,b): P.n('piano',a+.05,'D2',2.6,.46); ac(P,'cello/D3 viola/F#3',a,2.6,.36,1500,.3)
 M_=AQ+'/../assets/musicas/'; E=M_+'eleven/'
 BANCO=dict(casa=(E+'orquestra-desenho-anos-30-B.mp3',0),janela=(E+'misterio-caixa-de-musica-B.mp3',.5),sala=(E+'orquestra-desenho-anos-30-C.mp3',1),esquerda=(E+'orquestra-desenho-anos-30-C.mp3',14.7),sombra=(E+'noir-jazz-tensao-C.mp3',0),pertencer=(E+'misterio-caixa-de-musica-C.mp3',0),
  botao=(E+'noir-jazz-tensao-C.mp3',10),silencio=(E+'misterio-caixa-de-musica-C.mp3',3),jaleco=(E+'misterio-caixa-de-musica-C.mp3',7.6),quartel=(E+'epico-orquestral-tragico-B.mp3',2),umso=(E+'epico-orquestral-tragico-B.mp3',10),noite=(E+'noir-jazz-tensao-A.mp3',0),obedecer=(E+'noir-jazz-tensao-A.mp3',7),
