@@ -1,6 +1,6 @@
 # Vídeo 11 · Sessão 011 · "Sua segunda-feira começa na sexta" · briefing (31/12/2026)
 
-Roteiro aprovado: `video11-segunda-comeca-na-sexta.txt`. Imagens: `video11-imagens-chatgpt.txt`. **Briefing aguardando o OK do André**; a narração só é gravada depois.
+Roteiro aprovado: `video11-segunda-comeca-na-sexta.txt`. Imagens: `video11-imagens-chatgpt.txt`. **Briefing aprovado pelo André em 31/12/2026.**
 
 ## 1. Ideia
 - **Ponto de vista:** o palhaço é a sexta-feira e a gente vive de segunda.
@@ -68,3 +68,7 @@ Música de elevador irônica no gancho e na segunda → estoura em festa no happ
 - O Palhaço: Benjamim acha que perdeu a graça, pergunta quem vai fazê-lo rir, deixa o picadeiro e volta (Guia da Semana, Tribuna de Minas). "Com vontade" é leitura nossa.
 - Patch Adams: o nariz é uma bombinha de lavagem intestinal (Phoenix New Times); ele pergunta o nome da paciente (transcrição, Clip.cafe); os médicos tratam os pacientes pela doença (TV Tropes).
 - Toni Erdmann: "você é feliz?" e ela não consegue responder (Grignoux); dentadura no bolso da camisa (NPR); restaurante, peruca e dentes (NME); algema sem chave (Marginal Revolution).
+
+## 6. Narração (31/12/2026, aguardando o André ouvir)
+Rafael, eleven_v4, pt-BR, similaridade 0,75, fluxo `XwvAQ8krcwer1QYvHgBr`: gancho `yN1vCZrfbXEHl5P7l0bH` (0,4) e resto `csc7H5Axg4Jx8lglbHQ1` (0,6). 1.403 créditos.
+Com respiro curto entre as frases (`tools/videos/video11/narracao/respiro11.py`, sem esticar a voz): `narracao-video11.mp3`, 2:27, média de 3,03 palavras por segundo. Texto conferido por transcrição automática (modelo medium), sem palavra faltando.
