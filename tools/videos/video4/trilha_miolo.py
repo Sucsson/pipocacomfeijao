@@ -31,7 +31,7 @@ OPC = {   # gancho · Psicose · Tubarão · metade do sucesso · O Iluminado ·
 # (início, fim, sensação, fonte, fusão de entrada, fusão de saída, dB sob a voz, dB na pausa)
 CAT = [(3.45, 13.45, 'curiosidade: do que ele foge?', OPC['g'], .8, .15, -31, -26), (21.9, 25.9, 'um lugar vazio demais', lambda: vento(6), .8, .8, -36, -32),
  (28.75, 34.5, 'sala de cinema, tema da página', lambda: bossa(6.6), .25, .7, -29, -22), (34.2, 38.95, 'clássico, elegância e perigo', OPC['p'], .6, .35, -30, -26),
- (38.7, 43.1, 'sem música: só a água', lambda: agua(5), .5, .6, -35, -31), (42.9, 47.75, 'a música que ele escreveu escondido', OPC['p'], .5, .3, -30, -26), (50.8, 58.9, 'ele mudou de ideia; e a faca?', OPC['p'], .5, .5, -31, -26),
+ (38.7, 43.1, 'sem música: só a água', lambda: agua(5), .5, .6, -35, -31), (50.8, 58.9, 'ele mudou de ideia; e a faca?', OPC['p'], .5, .5, -31, -26),
  (58.6, 65.25, 'o mar e o que não aparece', OPC['t'], .5, .12, -30, -26), (73.75, 78.6, 'grandeza: metade do sucesso', OPC['m'], .4, .5, -29, -25), (78.3, 86.1, 'frio, o caminho contrário', OPC['i'], .5, .12, -30, -26),
  (95.0, 100.2, 'o monstro no ouvido', OPC['s'], .5, .8, -30, -25), (99.8, 126.2, 'estúdio vazio: chiado e zumbido (decisão do André: sem música no Berberian)', lambda: fita(27), .8, .8, -40, -37), (131.0, 138.15, 'pergunta no escuro', OPC['q'], .9, .3, -31, -27)]
 m = np.zeros(N // 480 + 1)      # máscara da fala, a partir das palavras (100 por segundo)
@@ -48,8 +48,28 @@ for a, b, sens, fonte, fi, fo, dv, dp in CAT:
     w = int(.8 * SR); nv = np.sqrt(np.convolve((x ** 2).mean(1), np.ones(w) / w, 'same') + 1e-9); x = x * (nv.max() * .7 / np.maximum(nv, nv.max() * .12))[:, None] ** .6; x /= rms(x)     # nivela um pouco: a trilha não some no meio
     f = fala[ia:ib]; meio = filt(x, [900, 4200], 'band'); x = x - meio * .45 * f; g = db(dv) * f + db(dp) * (1 - f)
     e = np.ones(n); k = int(fi * SR); e[:k] = np.sin(np.linspace(0, np.pi / 2, k)); k = int(fo * SR); e[-k:] *= np.cos(np.linspace(0, np.pi / 2, k)); bus[ia:ib] += x * g * e[:, None]
-out = base + bus; pk = np.abs(out).max(); print(OP, 'pico', round(20 * np.log10(pk), 2)); 
-if pk > db(-1): out = np.where(np.abs(out) > db(-1.5), np.sign(out) * (db(-1.5) + (1 - db(-1.5)) * .5 * np.tanh((np.abs(out) - db(-1.5)) / .1)), out)
+# o som de Psicose nasce com o desenho do violino (André, 31/12): o próprio golpe de cordas do trecho, repetido em pulso até cair no original em 48,44 s
+G0 = 48.44; from scipy.signal import stft, istft; from scipy.ndimage import median_filter
+def notas(x):       # tira o chiado do chuveiro e deixa as cordas (o que é contínuo no tempo e fino na frequência)
+    o = []
+    for c in x.T: _, _, Z = stft(c, SR, nperseg=4096, noverlap=3584); M = np.abs(Z); h = median_filter(M, (1, 25)); r = median_filter(M, (41, 1)); w = np.clip((h / (r + 1e-9) - 1.5) / 2.0, 0, 1); o.append(istft(Z * w, SR, nperseg=4096, noverlap=3584)[1][:len(x)])
+    return np.stack(o, 1)
+n = int(.61 * SR); q = np.arange(n) / SR; tom = notas(base[int(48.44 * SR):int(49.6 * SR)]); tom = np.pad(tom, ((0, max(0, n * 2 - len(tom))), (0, 0)))[int(.1 * SR):int(.1 * SR) + n]
+def arco(f0, sem):  # o golpe do arco: ataque com raspado, afinação que escorrega para cima e várias cordas juntas
+    z = np.zeros((n, 2)); rg = np.random.default_rng(sem)
+    for v in range(8):
+        d = rg.uniform(-9, 9); f = f0 * 2 ** ((d - 95 * np.exp(-q / .045) + 5 * np.sin(2 * np.pi * rg.uniform(5, 7) * q + v)) / 1200); ph = 2 * np.pi * np.cumsum(f) / SR + rg.uniform(0, 6); s_ = sum(np.sin(ph * h) / h ** 1.15 for h in range(1, 8) if f0 * h < 15000); pn = rg.uniform(.25, .75); z += np.stack([s_ * (1 - pn), s_ * pn], 1) * (1 + .25 * filt(rg.normal(0, 1, n), 60, 'low') * 12)[:, None]
+    ra = filt(rg.normal(0, 1, (n, 2)), [2200, 8000], 'band') * np.exp(-q / .05)[:, None]; return z / rms(z) + .55 * ra / rms(ra)
+F0 = 2540 / 2; E_ = (np.minimum(1, q / .014) * (.35 + .65 * np.exp(-np.maximum(0, q - .1) * 5)) * np.clip((n / SR - q) / .09, 0, 1))[:, None]
+viol = np.zeros_like(base)
+for k in range(9, 0, -1):
+    t0 = G0 - .61 * k; i0 = int(t0 * SR); gr = (tom / rms(tom) * .8 + arco(F0 * 2, k) * .75 + arco(F0, 50 + k) * .35 * np.clip((9 - k) / 5, 0, 1)) * E_; ref = rms(gr[:int(.3 * SR)]); nivel = -20.5 if k == 9 else np.interp(t0, [43.4, 46.0, 47.4, 48.0], [-27, -26, -23, -21]); viol[i0:i0 + n] += gr * db(nivel) / ref
+for atr, g in ((.031, .3), (.057, .22), (.093, .16), (.141, .1)): z = int(atr * SR); viol[z:] += np.roll(filt(viol, 6000, 'low'), 1, 1)[:-z] * g * .6      # um pouco de banheiro azulejado
+bus += viol; out = base + bus; pk = np.abs(out).max(); print(OP, 'pico', round(20 * np.log10(pk), 2)); 
+
+if pk > db(-1.2):     # limitador suave de pico
+    from scipy.ndimage import minimum_filter1d, uniform_filter1d
+    g = np.minimum(1, db(-1.3) / np.maximum(np.abs(out).max(1), 1e-9)); g = uniform_filter1d(minimum_filter1d(g, int(.012 * SR)), int(.006 * SR)); out = out * g[:, None]
 sf.write(SAI, out, SR); sf.write(SAI[:-4] + '-trilha.wav', bus, SR)
 for a, b, s, *_ in CAT:
     k = slice(int(a * SR), int(b * SR)); print(f'{a:6.1f}-{b:6.1f}  voz+efeitos {20*np.log10(rms(base[k])):6.1f}  trilha {20*np.log10(rms(bus[k])):6.1f}  {s}')
