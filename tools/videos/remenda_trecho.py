@@ -34,11 +34,15 @@ def remenda(ent, sai, trechos, teto=33_300_000):
             wr.stdin.write(y.tobytes())
         wr.stdin.close(); wr.wait(); rd.wait()
     resto = os.path.getsize(ent) - sum(z for q, z, _ in pos if any(a <= q < b for a, b in bl))
-    for f_ in (1, .7, .5, .36, .3, .26, .22, .19, .165, .14):
-        x = [re.sub(r'b=([\d.]+)$', lambda m: f'b={float(m[1]) * f_:.2f}', re.sub(r'^3500k$', f'{int(3500 * f_)}k', v)) for v in cod]
+    F_ = (1, .7, .5, .36, .3, .26, .22, .19, .165, .14)
+    def tenta(k):          # comprime os blocos com o nível k e devolve o tamanho total
+        f_ = F_[k]; x = [re.sub(r'b=([\d.]+)$', lambda m: f'b={float(m[1]) * f_:.2f}', re.sub(r'^3500k$', f'{int(3500 * f_)}k', v)) for v in cod]
         if '14' in x: x[x.index('14')] = str(round(14 + 6 * (1 / f_ - 1) ** .6))
         for n in range(len(bl)): run('ffmpeg', '-v', 'error', '-y', '-i', T(f'm{n}.mkv'), '-an', *base, *x, '-video_track_timescale', '15360', T(f'm{n}.mp4'))
-        if resto + sum(os.path.getsize(T(f'm{n}.mp4')) for n in range(len(bl))) <= teto: break
+        return x, resto + sum(os.path.getsize(T(f'm{n}.mp4')) for n in range(len(bl)))
+    lo, hi, ult, k = 0, len(F_) - 1, None, 5          # busca o maior nível que cabe no teto, sem passar por todos
+    while lo < hi: x, z = tenta(k); ult = k; lo, hi = (lo, k) if z <= teto else (k + 1, hi); k = (lo + hi) // 2
+    if ult != lo: x, z = tenta(lo)
     usado = x; partes = []; p = 0
     def copia(x, y):
         n = f'c{x}.mp4'; run('ffmpeg', '-v', 'error', '-y', '-ss', f'{x / FPS + (.001 if x else 0):.5f}', '-i', ent, '-an', '-c', 'copy', '-frames:v', str(y - x), '-video_track_timescale', '15360', T(n)); partes.append([n, y - x, x])
