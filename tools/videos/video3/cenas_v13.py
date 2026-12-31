@@ -1,6 +1,6 @@
 """Vídeo 3 · v13 (31/12/2026; a v12 é a mesma sem a cena c11): as animações desenhadas por código dão lugar às ilustrações do André (ChatGPT), animadas com câmera, profundidade e luz.
 Mesmo método da v27 do vídeo 2 (../video2/cenas_v27.py). Falta a imagem 11 (mesa dos bilhetes, 2:18 a 2:24).
-uso: python3 cenas_v12.py entrada.mp4 saida.mp4 [teto]      (TESTE=q1,q2,... gera folha em /tmp/v3.jpg)"""
+uso: python3 cenas_v13.py entrada.mp4 saida.mp4 [teto]      (TESTE=q1,q2,... gera folha em /tmp/v3.jpg)"""
 import os, sys, math, json, cv2, numpy as np
 AQ = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [AQ + '/..', AQ + '/../lib', AQ + '/../video2']
 import cenas_v27 as C
