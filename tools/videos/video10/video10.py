@@ -53,6 +53,7 @@ def vapor(im,t,x,y,dx,dy,e=1.):
         u=(t*.55+i/12)%1; cv2.circle(m,(int((x+dx*u+14*math.sin(u*7+i))/4),int((y+dy*u+12*math.sin(u*5+i*2))/4)),int(3+20*u),int(80*e*math.sin(math.pi*u)),-1)
     m=cv2.resize(cv2.GaussianBlur(m,(0,0),7),(w,h)); return cv2.add(im,cv2.merge([m]*3))
 _AC={}
+_TP=cv2.merge([cv2.convertScaleAbs(np.repeat((255*(1-.62*np.clip(1-(np.arange(H)-95)/150,0,1)*np.clip((np.arange(H)+60)/110,0,1)))[:,None],W,1).astype(np.uint8))]*3)     # o topo escurece de leve para a marca ficar legível sobre papel claro e lâmpadas
 def ilus(n,ks,luz=None):          # ilustração com câmera por keyframes e, se houver, uma luz viva: luz=(ovais, função de t)
     def f(t):
         if n not in _AC: im=arte(n); _AC[n]=(im,oval(im,*luz[0]) if luz else None)
@@ -62,7 +63,7 @@ _lut=lambda g,k:np.clip(255*(np.arange(256)/255)**g*k,0,255).astype(np.uint8)
 CLARO={**{n:_lut(.80,1.10) for n in('fe_livro','fe_abre','fe_bib')}}
 def lento(n,tl,rate,ini):
     fr_=clip(M+'seg/'+n+'.mp4'); x=min(len(fr_)-1.001,max(0,(ini+tl*rate)*30)); i=int(x); k=x-i; d=lambda j:cv2.imdecode(fr_[min(j,len(fr_)-1)],cv2.IMREAD_COLOR)
-    return d(i) if k<.12 or rate>.95 else cv2.addWeighted(d(i),1-k,d(i+1),k,0)
+    return d(int(round(x))) if k<.12 or rate>.95 or n[:2] in('fe','bn') else cv2.addWeighted(d(i),1-k,d(i+1),k,0)
 MW,MH=1056,880; CX={}; INTEIRO=()
 def moldura(n,tl,dur,cred,ini=0,rate=1.0,perto=1.0):
     f=lento(n,tl,rate,ini)
@@ -138,7 +139,7 @@ L2=[mo('bn_canta',N1+.001,20.5,CB,.3),mo('bn_perto',20.5,22.62,CB,.5),
  mo('fe_salao',67.1,68.75,CA,.03,.68),mo('fe_danca',68.75,71.0,CA,0,.52),
  (71.0,ilus(9,[(71.0,.25,.38,1.55),(73.0,.4,.40,1.15),(74.1,.62,.38,1.3),(75.9,.80,.36,1.9)],([(.61,.40,.13,.07),(.55,.5,.32,.10)],vela))),
  mo('ke_sol',75.8,77.45,CK,0),mo('ke_olha',77.45,83.25,CK,.75,.94),mo('ke_praia',83.25,85.45,CK,.6),mo('ke_patins',85.45,86.38,CK),mo('ke_grupo',86.38,87.98,CK,.2),
- mo('ke_soco',87.98,89.2,CK,.3),mo('ke_luva',89.2,91.05,CK,0),mo('ke_grupo2',91.05,92.0,CK),mo('ke_cidade',92.0,92.95,CK,1.2),mo('ke_porta',92.95,94.05,CK,0),
+ mo('ke_fala',87.98,91.05,CK,0,.78),mo('ke_grupo2',91.05,92.0,CK),mo('ke_cidade',92.0,92.95,CK,1.2),mo('ke_porta',92.95,94.05,CK,0),
  (94.05,ilus(10,[(94.05,.5,.40,1.0),(95.4,.45,.30,1.35),(97.2,.37,.24,1.9)],([(.5,.05,.22,.08)],lambda t:.10+.08*math.sin(t*2.0)))),
  mo('ke_monte',97.12,98.7,CK,.2),
  (98.7,ilus(11,[(98.7,.17,.30,2.1),(100.7,.2,.33,2.0),(101.3,.84,.58,2.0),(102.4,.84,.58,2.05),(103.8,.5,.36,1.12),(105.4,.5,.34,1.2),(107.2,.49,.24,1.9)],([(.14,.25,.12,.09),(.49,.46,.2,.10)],lambda t:.07+.05*math.sin(t*1.5)))),
@@ -157,7 +158,7 @@ def quadro(tn):
     t=tn; i=max(k for k,a in enumerate(INI) if a<=t+1e-6); fr=roda(i,t); xf=0 if i in(0,3) or (n_mol(i) and n_mol(i-1)) else XF
     if xf and t<INI[i]+xf: k=sm((t-INI[i])/xf); fr=cv2.addWeighted(roda(i-1,t),1-k,fr,k,0)
     if CEN[i][2] in(1,3): return fr
-    if CEN[i][1] is not cena_card: fr=topo(fr,10)
+    if CEN[i][1] is not cena_card: fr=topo(cv2.multiply(fr,_TP,scale=1/255) if not n_mol(i) else fr,10)
     if CEN[i][1] is cena_perg: return fr            # a pergunta já está escrita na tela
     return legenda(fr,tn,CH,y=1600 if CEN[i][1] is cena_card else 1290)
 def faixa(a):

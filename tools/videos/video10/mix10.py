@@ -69,6 +69,11 @@ def main():
         voz = voz * janela(113.55, 120.35, 2.5)                                                        # a voz caía no trecho da flor
     cl, _ = sf.read(AQ + '/../assets/tela_final_clique_audio.flac'); cl = np.stack([cl, cl], 1) if cl.ndim == 1 else cl; cl = cl[:int(3.1 * SR)] * np.clip((3.1 - np.arange(min(len(cl), int(3.1 * SR))) / SR) / .3, 0, 1)[:, None]; ck = np.zeros_like(mu); i = int((FIM - 3.45) * SR); L = min(len(cl), N - i); ck[i:i + L] = cl[:L]
     ck -= 0; ck *= .5 * np.abs(voz).max() / (np.abs(ck).max() + 1e-9)
+    z_ = np.arange(N) / SR; jan = lambda x0, x1, g, r=.1: 10 ** (g * np.clip(np.minimum((z_ - x0 + r) / r, (x1 + r - z_) / r), 0, 1) / 20)
+    if op == 'A':                                                     # retoques do Agente 09 (31/12): acentos na altura da voz, vitrine em 1–4 kHz e fecho
+        for x0, x1, g in ((15.5, 15.8, -4), (90.05, 90.35, -3), (99.05, 99.3, -3), (126.75, 127., -2)): mu *= jan(x0, x1, g)[:, None]
+        f_, t_, Z = stft(mu.T, SR, nperseg=2048); sb = (f_ >= 1000) & (f_ <= 4000); Z[:, sb, :] *= np.interp(t_, z_, jan(36.3, 41.5, -2, .3))[None, None, :]; q = istft(Z, SR, nperseg=2048)[1].T[:N]; mu = np.pad(q, ((0, N - len(q)), (0, 0)))
+        k6 = jan(146.3, 156.2, -1, .3); mu *= k6[:, None]; voz = voz * k6; f_, t_, V = stft(voz, SR, nperseg=2048)
     mix = mu + voz[:, None] + ck; tmp = f'{FAIXAS}/cru-{op}.wav'; saida = f'{PASTA}/video10-trilha-{op}.mp3'
     ganho, lim = 6.0, .80                                             # acerta ganho e teto medindo o próprio mp3
     for volta in range(8):

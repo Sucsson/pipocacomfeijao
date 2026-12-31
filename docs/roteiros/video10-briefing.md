@@ -74,7 +74,7 @@ Rafael, eleven_v4, pt-BR, similaridade 0,75, fluxo `hp2Zepgfabk3xWLnbHM8`: ganch
 Com respiro entre as frases (`tools/videos/video10/narracao/respiro10.py`, sem esticar a voz): `narracao-video10.mp3`, 2:34, média de 3,1 palavras por segundo. Texto conferido por transcrição automática; "ir embora" é dito, mas rápido.
 Aprovada pelo André em 31/12 ("ok").
 
-## 7. Trilha (31/12/2026, aguardando a escolha do André)
+## 7. Trilha (31/12/2026, escolhida pelo André: A, "o A ficou otimo")
 Três propostas em `tools/videos/video10/trilha10.py` (instrumentos VSCO 2 CE, clonar em /home/claude/v8/inst/vsco) e `mix10.py`: **A "O figurino"**, uma valsa de galã que troca de roupa em cada filme e só resolve no fim (recomendada); **B "O ensaio"**, ritmo e humor, com a bossa da página no Ken; **C "Banco"**, faixas prontas. Medidas, não ouvidas: −14 LUFS, sem vácuo no mix. Ainda sem parecer do Agente 09.
 
 ## 8. Imagens (31/12/2026): completas
@@ -82,3 +82,6 @@ Três propostas em `tools/videos/video10/trilha10.py` (instrumentos VSCO 2 CE, c
 
 ## 9. Montagem v1 (31/12/2026, 2:40)
 `cortes10.py` e `video10.py`; capa em `capa.png`; card em mistério em `assets/cards_padrao/video10.png`. Três versões, só muda a trilha (A, B, C), enviadas na conversa para o André escolher. Sem efeitos sonoros além do clique final. **Sem parecer dos Agentes 09 e 10 e fora da página Vídeos prontos**: os dois entram depois da escolha da trilha.
+
+## 10. Versão v2 (31/12/2026)
+Trilha A, correções dos Agentes 09 e 10. Pareceres em `docs/auditorias/2026-12-31-agente*-video10-*.md`. Portão LIBERADO para o sha `2f5c924520c7`. Na página Vídeos prontos.
