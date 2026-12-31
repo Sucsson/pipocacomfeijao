@@ -76,3 +76,6 @@ Aprovada pelo André em 31/12 ("ok").
 
 ## 7. Trilha (31/12/2026, aguardando a escolha do André)
 Três propostas em `tools/videos/video10/trilha10.py` (instrumentos VSCO 2 CE, clonar em /home/claude/v8/inst/vsco) e `mix10.py`: **A "O figurino"**, uma valsa de galã que troca de roupa em cada filme e só resolve no fim (recomendada); **B "O ensaio"**, ritmo e humor, com a bossa da página no Ken; **C "Banco"**, faixas prontas. Medidas, não ouvidas: −14 LUFS, sem vácuo no mix. Ainda sem parecer do Agente 09.
+
+## 8. Imagens (31/12/2026)
+Aprovadas para uso em `tools/videos/video10/img/`: 1 a 7, 9 e 12. O ChatGPT se perdeu e improvisou cenas com manequim (coroa, máscaras, janela), que não entram; o espelho rachado e o jantar ao luar ficam de reserva. Refazer: 8, 10 (cabeça virada ao contrário), 11, 13, 14 e 15, em `video10-imagens-chatgpt-parte2.txt` (A a F, nessa ordem). A 13 trocou a máquina de escrever pela caneta-tinteiro da 12, que na 14 passa para a mão dele.
