@@ -6,9 +6,11 @@
 import sys, os, numpy as np, soundfile as sf
 AQ=os.path.dirname(os.path.abspath(__file__)); sys.path[:0]=[AQ,AQ+'/../video8',AQ+'/../video7',AQ+'/../lib']
 import trilha_sensacoes as ts
-from trilha_sensacoes import ac, anda, cresce, sala
+from trilha_sensacoes import ac, anda, sala
 from trilha_tema import Pista, SR, m, filt, bumbo, timpano, caixa, pand, chocalho, madeira
-AB,N1=2.4,14.62; FALA=164.577; FIM=FALA+AB+.05+3.45; N=int(FIM*SR); T=lambda n:n+(AB if n>=N1 else 0)
+import tempo9 as TP
+AB,N1=2.4,14.62; FALA=164.577; FIM=FALA+AB+.05+3.45; T=lambda n:n+(AB if n>=N1 else 0)     # partitura nos tempos antigos
+W=TP.novo; FIMN=W(FIM); N=int(FIMN*SR)                                                      # e gravada nos tempos da voz nova
 CAT=[ # (início, nome, sensação, nível em relação à voz (dB), quanto a voz abaixa a música (dB), fusão de entrada)
  (0.,'casa','graça: bronca de mãe',-6,7,0),(10.1,'janela','curiosidade: a pergunta fica no ar',-7,7,.5),(14.62,'abertura','convite: a casa do canal',-3.5,7,.2),
  (17.02,'sala','estranheza educada',-8,8,.4),(30.75,'esquerda','constrangimento: um por um',-6,6,.15),(36.15,'sombra','incômodo: a sombra cede',-8,8,.5),(46.5,'pertencer','alívio: é só uma linha',-6,7,.4),
@@ -16,11 +18,14 @@ CAT=[ # (início, nome, sensação, nível em relação à voz (dB), quanto a vo
  (82.6,'noite','ameaça muda',-8,7,.3),(89.3,'obedecer','a ordem amolece',-6,7,.3),(92.25,'familia','aconchego bonito demais',-6,7,.5),(106.6,'manda','o chão some',-7,7,.15),(110.1,'xis','devoção',-8,8,.4),(117.0,'acreditar','grandeza perturbadora',-5,7,.4),
  (121.55,'escola','expectativa: e se fosse aqui',-7,7,.3),(131.6,'semana','um dia de cada vez, cada vez mais iguais',-6,7,.1),(139.2,'ela','isolamento: o problema é ela',-7,7,.1),(142.05,'card','mistério',-7,8,.4),
  (145.9,'rampa','descida: cada verbo, um degrau',-5,7,.3),(154.55,'mae','volta para casa',-6,7,.1),(156.95,'fecho','acolhimento com graça',-6,7,.3)]
-VIR=[(c[0],c[1]) for c in CAT]; ALVO={c[1]:c[3] for c in CAT}; CEDE={c[1]:c[4] for c in CAT}
+VIR=[(W(c[0]),c[1]) for c in CAT]; ALVO={c[1]:c[3] for c in CAT}; CEDE={c[1]:c[4] for c in CAT}
+EXATO=('esquerda','botao','rampa')                         # partes presas às palavras: tempo palavra a palavra; nas outras, o andamento fica constante
 TOM=dict(quartel=-2,umso=-2,familia=3,manda=3)                # muda de tom ao entrar no quartel e na seita, para não soar uma música só
 class Tom(Pista):
     tr=0
     def n(s,nome,t,n,*a,**k): Pista.n(s,nome,t,m(n)+s.tr,*a,**k)
+    def poe(s,t,x,g=1.,pan=0.): Pista.poe(s,s.w(t),x,g,pan)
+def cresce(P,t0,t1,a=-14.,b=0.): x=np.arange(len(P.y))/SR+P.t0; P.y*=(10**(np.interp(x,[P.w(t0),P.w(t1)],[a,b])/20))[:,None]
 ESQ=[x+AB for x in (28.42,29.16,29.86,30.54)]; APERTA=[T(x) for x in (50.48,53.66,55.62)]
 # a cantiga: três descidas e um pouso, em ré
 C1='A4:1 B4:.5 A4:.5 F#4:1'; C2='G4:1 A4:.5 G4:.5 E4:1'; C3='F#4:1 G4:.5 F#4:.5 D4:1'; C4='E4:1.5 F#4:.5 D4:1'; CANT=' '.join((C1,C2,C3,C4))
@@ -94,7 +99,7 @@ def passo(P,a,b,be,cam,f=.5):                            # B: quem anda no compa
     for ins,nt,des,g,p in cam: anda(P,ins,a+.03,b-.03,be,nt,f*g,p,des)
 class B_:
     be=.25
-    def casa(P,a,b): passo(P,.02,9.9,.25,[('madeira_','','',1,0)] if False else [('viola_pizz','D4 - A3 - D4 F4 A3 -','90609360',1,.2),('baixo','D2 - - - A1 - - -','90006000',1,-.1)]); [madeira(P,t,.45) for t in np.arange(.02,9.9,.5)]; anda(P,'fag_st',5.02,9.9,.5,'D3 F3 A2 D3',.5,-.2)
+    def casa(P,a,b): passo(P,.02,9.9,.25,[('madeira_','','',1,0)] if False else [('viola_pizz','D4 - A3 - D4 F4 A3 -','90609360',1,.2),('baixo','D2 - - - A1 - - -','90006000',1,-.1)]); [madeira(P,t,.45) for t in np.arange(.02,9.9,.5)]; P.n('cello_trem',5.02,'D3',4.7,.34,-.1,1200,.5)
     def janela(P,a,b): P.n('cello_trem',a,'D3',4.4,.36,-.1,1200,.4); [madeira(P,t,.4) for t in np.arange(a+.1,14.3,.5)]; P.n('piano',12.4,'D2',2.4,.6); P.n('viola',12.5,'D#4',2.0,.3,.2,1500,.6)
     def sala(P,a,b): passo(P,a,b,.25,[('marimba','D3 - F3 - D3 A3 - -','90609350',1,-.2),('baixo','D2 - - - - - A1 -','90000060',1,0)]); [madeira(P,t,.35) for t in np.arange(a+.03,b,.5)]; anda(P,'viola_pizz',23.0,b,.25,'- F4 - A4 - - E4 -',.4,.25)
     def esquerda(P,a,b): [(P.n('piano',t,'D3',.3,.7),P.n('viola_pizz',t,'D4',.3,.65),bumbo(P,t,.4+.12*i)) for i,t in enumerate(ESQ)]; P.n('cello_trem',33.8,'D3',2.3,.36,-.1,1200,.5); [madeira(P,t,.45) for t in (34.5,35.0,35.5)]
@@ -138,7 +143,7 @@ BANCO=dict(casa=(E+'orquestra-desenho-anos-30-B.mp3',0),janela=(E+'misterio-caix
 def compoe(op):
     out=np.zeros((N,2)); from pcf_som import rd
     for i,(a,n,_,alvo,ced,fe) in enumerate(CAT):
-        ult=i+1==len(CAT); b=FIM if ult else CAT[i+1][0]; fs=0 if ult else CAT[i+1][5]
+        ult=i+1==len(CAT); av,bv=a,FIM if ult else CAT[i+1][0]; a,b=W(av),W(bv) if not ult else FIMN; fs=0 if ult else CAT[i+1][5]
         if n=='abertura':
             import trilhas7 as t7
             Q=t7.Pista('abertura',a-.6,b-a+1.2); t7.abertura(Q,'A'); y=np.concatenate([np.zeros((int(.5*SR),2)),Q.y]); t0=a-.6
@@ -147,7 +152,7 @@ def compoe(op):
             if '/eleven/' in f:                                  # entrada mais próxima da pedida em que a faixa não tem trecho mudo
                 c=[(sum(r[j:j+L]<.12*np.median(r)),abs(j/10-ini),j/10) for j in range(0,max(1,min(195,len(r))-L))]; ini=min(c)[2]; pr=min(.6,ini,a)
             i0=int((ini-pr)*SR); y=x[i0:i0+int((b-a+pr+1.)*SR)]; t0=a-pr
-        else: P=Tom(a,b); P.tr=TOM.get(n,0); getattr(A_ if op=='A' else B_,n)(P,a,b); y=sala(P.y); t0=P.t0
+        else: P=Tom(a,b); P.tr=TOM.get(n,0); P.w=(lambda t,av=av,bv=bv,a=a,b=b: a+(t-av)*(b-a)/(bv-av)) if n not in EXATO else W; getattr(A_ if op=='A' else B_,n)(P,av,bv); y=sala(P.y); t0=P.t0
         x=np.arange(len(y))/SR+t0; e=np.ones(len(y)); fe_=max(fe,.01)
         if i: e*=np.sin(np.clip((x-(a-fe_/2))/fe_,0,1)*np.pi/2)
         solta=max(fs,.05); fim=b+solta/2

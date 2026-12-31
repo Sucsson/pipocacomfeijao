@@ -5,7 +5,10 @@ import sys, os, subprocess, re, numpy as np, soundfile as sf
 from scipy.signal import stft, istft
 AQ = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [AQ, AQ + '/../video8', AQ + '/../lib']
 from scipy.ndimage import uniform_filter1d
-from trilha9 import SR, T, VIR, FIM, N1 as P_ABRE
+from trilha9 import SR, VIR, FIMN as FIM
+import tempo9 as TP
+P_ABRE=TP.N1
+def T(t): return t+(TP.AB if t>=P_ABRE else 0)
 from scipy.signal import butter, sosfilt
 def hp(x, f, o=2): return sosfilt(butter(o, f, 'high', fs=SR, output='sos'), x, axis=0)
 import medir_mix as mm
@@ -17,7 +20,7 @@ if op=='C': ALVO={k:v-1.5 for k,v in ALVO.items()}
 FX=.12
 def liso(x, s): return uniform_filter1d(x, int(s * SR), mode='nearest')
 def voz_pronta():
-    raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', AQ + '/narracao/narracao-video9.mp3', '-af', 'highpass=f=70,acompressor=threshold=-22dB:ratio=2.5:attack=6:release=140:knee=4',
+    raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', AQ + '/narracao/seria/narracao-video9.mp3', '-af', 'highpass=f=70,acompressor=threshold=-22dB:ratio=2.5:attack=6:release=140:knee=4',
                           '-ac', '1', '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True, check=True).stdout
     v = np.frombuffer(raw, np.float32).astype(float); out = np.zeros(N); c = [0, int(P_ABRE * SR), len(v)]
     for a, b in zip(c, c[1:]):
