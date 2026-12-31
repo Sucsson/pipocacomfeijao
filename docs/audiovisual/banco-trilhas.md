@@ -52,3 +52,9 @@ Já usadas no vídeo 4 v15: noir B, épico B e C, caixa de música B. As outras 
 | A · piano e cordas (Rhodes no Aftersun, caixinha na valsa, piano frio no Tokyo) | Íntimo, nostálgico, cinematográfico | Vídeo 6 final: gancho, Aftersun, Tokyo (melodia uma oitava abaixo) |
 | B · cordas | Orquestral, pesada | Não usada (cordas enchem a banda da voz) |
 | C · ambiente (pads e piano abafado) | Introspectivo, discreto | Vídeo 6 final: À Procura, A Vida é Bela, síntese, reflexão, fecho |
+
+## Síntese própria do vídeo 10 (`tools/videos/video10/trilha10.py`)
+| Proposta | Clima | Usada em |
+|---|---|---|
+| A · "O figurino" | Valsa de galã que troca de roupa a cada filme e só resolve no fim | Vídeo 10 v2 (escolhida pelo André) |
+| B · "O ensaio" | Ritmo e humor, com a bossa da página no Ken | Não usada |
