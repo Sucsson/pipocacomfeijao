@@ -5,6 +5,7 @@ import os,sys,json,math,subprocess,difflib,re,unicodedata,cv2,numpy as np
 from multiprocessing import Pool
 AQ=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,AQ+'/../lib'); sys.path.insert(0,AQ+'/../capas'); sys.path.insert(0,AQ+'/..')
 from pcf_visual import *
+from tempo10 import DG,novo,velho
 M='/home/claude/v10/'; cv2.setNumThreads(1)
 AB,N1=2.4,17.5                       # abertura de cinema: duração e onde entra, no tempo da narração
 def v(n): return n+(AB if n>=N1 else 0)
@@ -19,7 +20,7 @@ def palavras():                     # texto do roteiro com o tempo da voz
             for x,l in zip(S[i0:i1],L): d=(t1-t0)*l/sum(L); out.append([x,c,c+d]); c+=d
     return out
 PAL=palavras(); FALA=153.99; T_FIN=v(FALA)+.05; FIM=T_FIN+3.45; XF=.2
-def tokens(): return [[re.sub(r'^"','“',w).replace('"','”').upper(),v(x),v(y)] for w,x,y in PAL]
+def tokens(): return [[re.sub(r'^"','“',w).replace('"','”').upper(),novo(v(x)),novo(v(y))] for w,x,y in PAL]
 def blocos(tk):                      # quebra no fim da frase mesmo com aspas de fechamento
     o,c=[],[]
     for x in tk:
@@ -156,7 +157,7 @@ def roda(i,t):
     a,f,k=CEN[i]; return tela_final(t-T_FIN) if k==3 else f(t if k<2 else t-AB)
 def n_mol(i): return getattr(CEN[i][1],'mol',False)
 def quadro(tn):
-    t=tn; i=max(k for k,a in enumerate(INI) if a<=t+1e-6); fr=roda(i,t); xf=0 if i in(0,3) or (n_mol(i) and n_mol(i-1)) else XF
+    t=velho(tn); i=max(k for k,a in enumerate(INI) if a<=t+1e-6); fr=roda(i,t); xf=0 if i in(0,3) or (n_mol(i) and n_mol(i-1)) else XF
     if xf and t<INI[i]+xf: k=sm((t-INI[i])/xf); fr=cv2.addWeighted(roda(i-1,t),1-k,fr,k,0)
     if CEN[i][2] in(1,3): return fr
     if CEN[i][1] is not cena_card: fr=topo(cv2.multiply(fr,_TP,scale=1/255) if not n_mol(i) else fr,10)
@@ -172,6 +173,6 @@ if __name__=='__main__':
         for s in os.environ['TESTT'].split(','): t=float(s); x=cv2.resize(quadro(t),(216,384),interpolation=cv2.INTER_AREA); cv2.putText(x,s,(4,380),0,.5,(0,255,255),1); I.append(x)
         while len(I)%9: I.append(I[0]*0)
         cv2.imwrite(M+'quadros.jpg',np.vstack([np.hstack(I[k:k+9]) for k in range(0,len(I),9)]),[1,90]); sys.exit()
-    n=int(FIM*30); c=[n*k//8 for k in range(9)]; so=os.environ.get('PARTES'); idx=[int(x) for x in so.split(',')] if so else range(8)
+    n=int((FIM-DG)*30); c=[n*k//8 for k in range(9)]; so=os.environ.get('PARTES'); idx=[int(x) for x in so.split(',')] if so else range(8)
     with Pool(int(os.environ.get('NP',2))) as p: p.map(faixa,[(c[k],c[k+1],M+f'parte{k}.mp4') for k in idx],chunksize=1)
     open(M+'partes.txt','w').write(''.join(f"file '{M}parte{k}.mp4'\n" for k in range(8))); subprocess.run(['ffmpeg','-v','error','-y','-f','concat','-safe','0','-i',M+'partes.txt','-c','copy',sys.argv[1]],check=True); print('ok',n/30)

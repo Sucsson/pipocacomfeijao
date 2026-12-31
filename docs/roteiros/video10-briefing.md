@@ -88,3 +88,7 @@ Trilha A, correções dos Agentes 09 e 10. Pareceres em `docs/auditorias/2026-12
 
 ## 11. Versão v3 (31/12/2026)
 Imagens 17 (farda suja de sopa, 0:57,6) e 18 (corredor dos camarins, 2:26), sem a borda de papel. Som igual ao da v2. Agente 10 APROVADO, sha `981c312d55f1`. Exportação em duas passadas a 1400 kb/s, para caber no limite de 32 MB da página.
+
+## 12. Versão v6 (31/12/2026)
+Pausas do gancho encurtadas (`tempo10.py`). Ordem para refazer o som: `trilha10.py A nova.wav` → `emenda10.py trilha-aprovada.wav nova.wav trilha-A.wav` → `mix10.py A pasta` → `confere10.py`. A trilha aprovada (a síntese varia um pouco a cada vez) está só no workspace da montagem; dentro do vídeo final ela está mixada.
+Lição: silêncio digital inserido entre frases, com a música subindo no buraco, soa como tranco. Preferir a pausa da própria gravação.
