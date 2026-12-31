@@ -6,10 +6,10 @@ from multiprocessing import Pool
 AQ=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,AQ+'/../lib'); sys.path.insert(0,AQ+'/../capas'); sys.path.insert(0,AQ+'/..')
 from pcf_visual import *
 M='/home/claude/v9/'; cv2.setNumThreads(1)
+import tempo9 as TP
 AB,N1=2.4,14.62                      # abertura de cinema: duração e onde entra, no tempo da narração
 def v(n): return n+(AB if n>=N1 else 0)
-DUR_N=164.577; T_FIN=v(DUR_N)+.05; FIM=T_FIN+3.45; XF=.2
-import tempo9 as TP
+DUR_N=TP.FALAV; T_FIN=v(DUR_N)+.05; FIM=T_FIN+3.45; XF=.2
 def tokens(): return [[re.sub(r'^"','“',w).replace('"','”').upper(),x+(AB if x>=TP.N1 else 0),y+(AB if x>=TP.N1 else 0)] for w,x,y in TP.NOVO]     # legenda já no tempo da voz nova
 def blocos(tk):                      # quebra no fim da frase mesmo com aspas de fechamento
     o,c=[],[]
@@ -111,13 +111,28 @@ def vela(t): return .12+.10*math.sin(t*9.1)+.07*math.sin(t*14.3+1)
 def cena_xis(t):                        # a luz da janela acende e desenha a sombra nas testas
     if 'xis' not in _AC: im=arte(11); _AC['xis']=(im,cv2.convertScaleAbs(im,alpha=.5))
     im,e=_AC['xis']; k=.25+.75*sm((t-109.2)/1.1); return grao(cheia(cam_k(cv2.addWeighted(im,k,e,1-k,0),[(107.7,.9,.1,2.3),(109.6,.9,.12,2.5),(111.2,.24,.42,1.9),(112.3,.3,.44,1.6),(114.65,.5,.5,1.0)],t)),t)
+PERG=[['E','você,'],['qual','frase','dita'],['pela','sua','mãe'],['que','você','só','foi'],['entender','depois?']]; N_P0,N_P1=TP.Q0,TP.Q0+TP.DQ
+_i=max(i for i,w in enumerate(TP.NOVO) if w[0]=='qual')-2; _PT=[TP.velho(w[1]+AB)-AB for w in TP.NOVO[_i:_i+14]]     # as palavras sobem junto com a voz
+def cena_perg(n):
+    fr=cover(fundo_pergunta(),W,H,.5,.5,1+.05*sm((n-N_P0)/5))
+    def dr(d,im):
+        f=fw(FRA,118,700); y=430; k=0
+        for ln in PERG:
+            x=540-d.textlength(' '.join(ln),font=f)/2
+            for w_ in ln:
+                a=cl((n-_PT[k]+.06)/.16); col=GOLD if ln is PERG[-1] else PAPER
+                if a>0: d.text((x+3,y+4+int(16*(1-a))),w_,font=f,fill=(0,0,0,int(160*a))); d.text((x,y+int(16*(1-a))),w_,font=f,fill=col+(int(255*a),))
+                x+=d.textlength(w_+' ',font=f); k+=1
+            y+=146
+    return pil(fr,dr)
 def cena_capa(t):
     if 'capa' not in _AC: _AC['capa']=arte(15)
-    h,w=_AC['capa'].shape[:2]; return grao(cheia(cam_k(vapor(_AC['capa'],t,.30*w,.49*h,10,-.09*h,.45),[(156.4,.62,.26,1.45),(158.6,.5,.42,1.0),(160.8,.46,.42,1.05),(164.7,.26,.42,1.5)],t)),t)
+    h,w=_AC['capa'].shape[:2]; return grao(cheia(cam_k(vapor(_AC['capa'],t,.30*w,.49*h,10,-.09*h,.45),[(N_P1,.62,.26,1.45),(N_P1+3,.5,.42,1.0),(N_P1+5.4,.46,.42,1.05),(TP.FALAV+.1,.26,.42,1.5)],t)),t)
 import cena_card_padrao as CP
-N_CARD=139.68; CP.FAIXA[9]=(0,115); CP.LEG['9']=[]
+N_CARD=139.68; N_JAN=TP.velho([w[1] for w in TP.NOVO if w[0]=='janela...'][-1]+AB-.13)-AB-XF; CP.FAIXA[9]=(0,142); CP.LEG['9']=[]      # a janela aparece junto com a palavra
+TJ=[w[1] for w in TP.NOVO if w[0]=='janela...'][-1]+AB      # a legenda fica embaixo até a frase dita sobre o card acabar
 def cena_card(n): return CP.quadro(9,int(round((n-N_CARD)*30)))
-CE,CF='Experimenter (2015)','Nascido para Matar (1987)'          # o filme do acervo fica em mistério: sem crédito
+CE,CF,CO='Experimenter (2015)','Nascido para Matar (1987)','A Onda (2008)'     # filme revelado (André, 31/12)
 def mo(n,a,b,cred='',ini=0,rate=1.0,perto=1.0):
     f=lambda t:moldura(n,t-a,b-a,cred,ini,rate,perto); f.mol=True; f.gr=cred; return (a,f)
 LN=[(0,ilus(1,[(0,.5,.5,1.0),(1.9,.5,.42,1.1),(2.75,.58,.24,1.75),(3.9,.58,.23,1.8),(4.9,.24,.42,1.55),(6.0,.45,.35,1.15),(8.3,.57,.22,1.75),(8.8,.57,.21,1.8),(9.75,.24,.02,1.8)],([(.86,.27,.16,.18)],lambda t:.10+.08*math.sin(t*1.9)))),
@@ -134,12 +149,12 @@ L2=[(N1+.001,cena_sala),(33.75,cena_sombra),
  (89.9,ilus(9,[(89.9,.5,.5,1.0),(92.0,.38,.36,1.4),(94.9,.45,.58,1.35),(97.3,.8,.34,1.6),(98.4,.34,.35,1.9),(101.0,.38,.35,2.1),(102.4,.5,.34,1.9),(104.25,.42,.34,2.3)],([(.37,.2,.1,.04),(.36,.42,.3,.12)],lambda t:.08+.07*math.sin(t*2.1)))),
  (104.25,ilus(10,[(104.25,.4,.45,1.5),(106.7,.45,.5,1.1),(107.75,.7,.5,1.15)],([(.32,.41,.07,.05),(.515,.43,.07,.05),(.4,.49,.28,.06)],vela))),
  (107.75,cena_xis),(114.65,luzes(12,[(114.65,.5,.75,1.3),(116.8,.5,.5,1.0),(119.2,.66,.24,1.4)])),
- mo('on_corredor',119.2,121.5,'',.03,.42),mo('on_patio',121.5,122.65,'',0,.42),mo('on_loiro',122.65,123.5,'',0,.8),mo('on_menino',123.5,124.6,'',0,.5),mo('on_trio',124.6,126.05,'',0,.47),mo('on_karo',126.05,127.35,'',0,.85),
- mo('on_prof',127.35,128.4,'',0,.68),mo('on_vira',128.4,129.2,'',.12),mo('on_depe',129.2,131.2,'',0,.6),mo('on_turma',131.2,132.1,'',0,.65),mo('sa_marco',132.1,133.35),mo('sa_branco',133.35,134.58),
- mo('sa_entra',134.58,136.5),mo('sa_geral',136.5,138.5,'',.6),mo('sa_meio',138.5,N_CARD),(N_CARD,cena_card),
- (143.5,luzes(13,[(143.5,.13,.23,2.5),(144.9,.15,.24,2.35),(145.6,.27,.27,2.15),(147.3,.29,.27,2.1),(148.2,.55,.26,2.1),(149.4,.57,.26,2.1),(150.4,.8,.25,2.1),(151.05,.79,.26,2.0),(152.2,.6,.86,1.25)])),
+ mo('on_corredor',119.2,121.5,CO,.03,.42),mo('on_patio',121.5,122.65,CO,0,.42),mo('on_loiro',122.65,123.5,CO,0,.8),mo('on_menino',123.5,124.6,CO,0,.5),mo('on_trio',124.6,126.05,CO,0,.47),mo('on_karo',126.05,127.35,CO,0,.85),
+ mo('on_prof',127.35,128.4,CO,0,.68),mo('on_vira',128.4,129.2,CO,.12),mo('on_depe',129.2,131.2,CO,0,.6),mo('on_turma',131.2,132.1,CO,0,.65),mo('sa_marco',132.1,133.35,CO),mo('sa_branco',133.35,134.58,CO),
+ mo('sa_entra',134.58,136.5,CO),mo('sa_geral',136.5,138.5,CO,.6),mo('sa_meio',138.5,N_CARD,CO),(N_CARD,cena_card),
+ (N_JAN,luzes(13,[(N_JAN,.13,.23,2.5),(145.0,.15,.24,2.35),(145.6,.27,.27,2.15),(147.3,.29,.27,2.1),(148.2,.55,.26,2.1),(149.3,.57,.26,2.1),(150.05,.8,.25,2.1),(150.5,.8,.25,2.08),(151.6,.5,.28,1.0),(152.4,.5,.28,1.0)])),
  (152.15,ilus(14,[(152.15,.52,.24,1.5),(152.9,.52,.25,1.42),(154.4,.5,.45,1.0),(156.5,.5,.42,1.07)],([(.24,.14,.12,.06)],lambda t:.10+.07*math.sin(t*2)))),
- (156.4,cena_capa)]
+ (N_P0,cena_perg),(N_P1,cena_capa)]
 CEN=[(a,f,0) for a,f in LN]+[(N1,cena_cine,1)]+[(v(a) if a>N1+.01 else N1+AB,f,2) for a,f in L2]+[(T_FIN,None,3)]
 INI=[c[0] for c in CEN]
 def roda(i,t):
@@ -150,8 +165,8 @@ def quadro(tn):
     if xf and t<INI[i]+xf: k=sm((t-INI[i])/xf); fr=cv2.addWeighted(roda(i-1,t),1-k,fr,k,0)
     if CEN[i][2] in(1,3): return fr
     if CEN[i][1] is not cena_card: fr=topo(fr,9)
-    if 0: return fr                                    # a pergunta já está escrita na tela: sem legenda, inclusive na passagem para a cena seguinte
-    return legenda(fr,tn,CH,y=1600 if CEN[i][1] is cena_card else 1290)
+    if CEN[i][1] is cena_perg: return fr                                    # a pergunta já está escrita na tela: sem legenda, inclusive na passagem para a cena seguinte
+    return legenda(fr,tn,CH,y=1600 if CEN[i][1] is cena_card or (CEN[i-1][1] is cena_card and tn<TJ-.05) else 1290)
 def faixa(a):
     i0,i1,out=a; p=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','bgr24','-s',f'{W}x{H}','-r','30','-i','-','-c:v','libx264','-preset','veryfast','-crf','17','-pix_fmt','yuv420p',out],stdin=subprocess.PIPE)
     for i in range(i0,i1): p.stdin.write(quadro(i/30).tobytes())

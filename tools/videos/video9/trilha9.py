@@ -9,7 +9,7 @@ import trilha_sensacoes as ts
 from trilha_sensacoes import ac, anda, sala
 from trilha_tema import Pista, SR, m, filt, bumbo, timpano, caixa, pand, chocalho, madeira
 import tempo9 as TP
-AB,N1=2.4,14.62; FALA=164.577; FIM=FALA+AB+.05+3.45; T=lambda n:n+(AB if n>=N1 else 0)     # partitura nos tempos antigos
+AB,N1=2.4,14.62; FALA=TP.FALAV; FIM=FALA+AB+.05+3.45; T=lambda n:n+(AB if n>=N1 else 0)     # partitura nos tempos antigos
 W=TP.novo; FIMN=W(FIM); N=int(FIMN*SR)                                                      # e gravada nos tempos da voz nova
 CAT=[ # (início, nome, sensação, nível em relação à voz (dB), quanto a voz abaixa a música (dB), fusão de entrada)
  (0.,'casa','graça: bronca de mãe',-6,7,0),(10.1,'janela','curiosidade: a pergunta fica no ar',-7,7,.5),(14.62,'abertura','convite: a casa do canal',-3.5,7,.2),
@@ -133,8 +133,8 @@ class B_:
         timpano(P,152.6,'A2',.6,1.25); cresce(P,a,153.8,-6,0)
     def mae(P,a,b): P.n('piano',a+.05,'D3',2,.5); P.n('viola_pizz',a+.55,'F#4',.3,.5,.2); P.n('viola_pizz',a+1.05,'A4',.3,.5,.2); P.n('fag_st',a+1.55,'D3',.3,.55,-.2)
     def fecho(P,a,b):                                   # continua no clima da frase da mãe: nada clareia de repente (André, 31/12)
-        fim=FIM-3.45+.2; [madeira(P,t,.28) for t in np.arange(a+.3,fim-.3,1.)]; [P.n('piano',t,x,2.6,.42) for t,x in ((a+.1,'D2'),(a+2.6,'B1'),(a+5.1,'G1'),(a+7.6,'A1'))]
-        for t,q in ((a,'cello/D3 viola/A3'),(a+2.5,'cello/B2 viola/F#3'),(a+5.,'cello/G2 viola/D3'),(a+7.5,'cello/A2 viola/E3')): ac(P,q,t,2.7,.36,1500,.25)
+        fim=FIM-3.45+.2; [madeira(P,t,.28) for t in np.arange(a+.3,fim-.3,1.)]; L=[('D2','cello/D3 viola/A3'),('B1','cello/B2 viola/F#3'),('G1','cello/G2 viola/D3'),('A1','cello/A2 viola/E3')]; k=max(4,round((fim-a)/2.5)); p=(fim-a)/k
+        for i in range(k): x,q=L[i%4] if i<k-1 else L[3]; P.n('piano',a+i*p+.1,x,p+.1,.42); ac(P,q,a+i*p,p+.2,.36,1500,.25)          # os mesmos quatro acordes, até o fim: a pergunta não muda o clima
         ac(P,'cello/D3 viola/A3 baixo_arco/D2',fim,2.6,.32,1500,.2); P.n('piano',fim,'D2',2.6,.38)
     def mae(P,a,b): P.n('piano',a+.05,'D2',2.6,.46); ac(P,'cello/D3 viola/F#3',a,2.6,.36,1500,.3)
 M_=AQ+'/../assets/musicas/'; E=M_+'eleven/'
