@@ -6,8 +6,9 @@ from scipy.signal import stft, istft
 AQ = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [AQ, AQ + '/../video8', AQ + '/../lib']
 from scipy.ndimage import uniform_filter1d
 from trilha10 import SR, VIR, FIM, N1, AB
-P_ABRE=N1
-def T(t): return t+(AB if t>=P_ABRE else 0)
+from tempo10 import DG,CORTES,LIMPA
+VIR=[(max(0,t-DG),n) for t,n in VIR]; FIM-=DG; P_ABRE=N1-DG     # tempos novos, com as pausas do gancho encurtadas
+def T(t): return t+(AB if t>=P_ABRE-1e-3 else 0)      # a folga evita que o arredondamento deixe a voz entrar antes da abertura
 from scipy.signal import butter, sosfilt
 def hp(x, f, o=2): return sosfilt(butter(o, f, 'high', fs=SR, output='sos'), x, axis=0)
 import medir_mix as mm
@@ -18,10 +19,15 @@ from trilha10 import CAT, ALVO, CEDE
 if op=='C': ALVO={k:v-1.5-3*(k=='nome') for k,v in ALVO.items()}
 FX=.12
 def liso(x, s): return uniform_filter1d(x, int(s * SR), mode='nearest')
+def enxuga(v):                            # tira o silêncio excedente e o resto de respiração do gancho
+    v = v.copy()
+    for a, b in LIMPA: i, j = int(a * SR), int(b * SR); v[i:j] *= np.cos(np.linspace(0, np.pi / 2, j - i)) ** 2      # some aos poucos, sem corte
+    for a, b in CORTES[::-1]: v = np.delete(v, slice(int(a * SR), int(b * SR)))
+    return v
 def voz_pronta():
     raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', AQ + '/narracao/narracao-video10.mp3', '-af', 'highpass=f=70,acompressor=threshold=-22dB:ratio=2.5:attack=6:release=140:knee=4',
                           '-ac', '1', '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True, check=True).stdout
-    v = np.frombuffer(raw, np.float32).astype(float); out = np.zeros(N); c = [0, int(P_ABRE * SR), len(v)]
+    v = np.frombuffer(raw, np.float32).astype(float); v = enxuga(v); out = np.zeros(N); c = [0, int(P_ABRE * SR), len(v)]
     for a, b in zip(c, c[1:]):
         x = v[a:b].copy(); f = int(.01 * SR); x[:f] *= np.linspace(0, 1, f); x[-f:] *= np.linspace(1, 0, f); i = int(round(T(a / SR) * SR)); out[i:i + len(x)] += x
     return out
@@ -34,7 +40,7 @@ def main():
     while i < len(fala):                                             # desce pouco antes da próxima; entre palavras coladas ela não se mexe
         j = i
         while j < len(fala) and not fala[j]: j += 1
-        if j - i >= 30: d[i + 4:j - 8 if j < len(fala) else j] = 0
+        if j - i >= 30 and i > 700: d[i + 4:j - 8 if j < len(fala) else j] = 0
         i = max(j, i + 1)
     duck = liso(np.interp(np.arange(N), (np.arange(len(d)) + .5) * w, d), .16)
     g = np.ones(N); alto = hp(mu.mean(1), 200)
@@ -71,9 +77,10 @@ def main():
     ck -= 0; ck *= .5 * np.abs(voz).max() / (np.abs(ck).max() + 1e-9)
     z_ = np.arange(N) / SR; jan = lambda x0, x1, g, r=.1: 10 ** (g * np.clip(np.minimum((z_ - x0 + r) / r, (x1 + r - z_) / r), 0, 1) / 20)
     if op == 'A':                                                     # retoques do Agente 09 (31/12): acentos na altura da voz, vitrine em 1–4 kHz e fecho
-        for x0, x1, g in ((15.5, 15.8, -4), (90.05, 90.35, -3), (99.05, 99.3, -3), (126.75, 127., -2)): mu *= jan(x0, x1, g)[:, None]
-        f_, t_, Z = stft(mu.T, SR, nperseg=2048); sb = (f_ >= 1000) & (f_ <= 4000); Z[:, sb, :] *= np.interp(t_, z_, jan(36.3, 41.5, -2, .3))[None, None, :]; q = istft(Z, SR, nperseg=2048)[1].T[:N]; mu = np.pad(q, ((0, N - len(q)), (0, 0)))
-        k6 = jan(146.3, 156.2, -1, .3); mu *= k6[:, None]; voz = voz * k6; f_, t_, V = stft(voz, SR, nperseg=2048)
+        for x0, x1, g in ((15.5, 15.8, -4), (90.05, 90.35, -3), (99.05, 99.3, -3), (126.75, 127., -2)): mu *= jan(x0 - DG, x1 - DG, g)[:, None]
+        for x0, x1, g, r in ((1.95, 2.15, 3, .2), (5.82, 6.0, 7, .15), (8.6, 9.05, -4, .1)): mu *= jan(x0, x1, g, r)[:, None]      # gancho v5: a música segura as duas pausas curtas e não incha depois de 'some'
+        f_, t_, Z = stft(mu.T, SR, nperseg=2048); sb = (f_ >= 1000) & (f_ <= 4000); Z[:, sb, :] *= np.interp(t_, z_, jan(36.3 - DG, 41.5 - DG, -2, .3))[None, None, :]; q = istft(Z, SR, nperseg=2048)[1].T[:N]; mu = np.pad(q, ((0, N - len(q)), (0, 0)))
+        k6 = jan(146.3 - DG, 156.2 - DG, -1, .3); mu *= k6[:, None]; voz = voz * k6; f_, t_, V = stft(voz, SR, nperseg=2048)
     mix = mu + voz[:, None] + ck; tmp = f'{FAIXAS}/cru-{op}.wav'; saida = f'{PASTA}/video10-trilha-{op}.mp3'
     ganho, lim = 6.0, .80                                             # acerta ganho e teto medindo o próprio mp3
     for volta in range(8):

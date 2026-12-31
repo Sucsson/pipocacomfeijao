@@ -8,6 +8,7 @@ AQ=os.path.dirname(os.path.abspath(__file__)); sys.path[:0]=[AQ,AQ+'/../video8',
 from trilha_sensacoes import ac, anda, sala
 from trilha_tema import Pista, SR, m, filt, bumbo, timpano, caixa, pand, chocalho, madeira
 AB,N1=2.4,17.5; FALA=153.99; FIM=FALA+AB+.05+3.45; N=int(FIM*SR); V=lambda t:t+(AB if t>=N1 else 0)
+from tempo10 import DG       # o gancho encurtou DG segundos: só a 'estreia' é tocada mais curta; o resto entra igual, DG segundos antes
 CAT=[ # (início, nome, sensação, nível em relação à voz (dB), quanto a voz abaixa a música (dB), fusão de entrada)
  (0.,'estreia','noite de gala: o papel é seu',-6,7,0),(V(12.3),'nome','a música para no meio: qual é o meu nome?',-7,7,.1),(N1,'abertura','convite: a casa do canal',-3.5,7,.2),
  (V(17.5),'branca','anos 30, brincalhão',-7,7,.3),(V(33.5),'vitrine','bonito e vazio',-7.5,8,.4),(V(39.6),'tira','a beleza cai: castelo no escuro',-7,8,.15),
@@ -38,7 +39,7 @@ def palma(P,t,f): P.perc('VSCO 1 Percussion/varWood/slapstick1.wav',t,f*.5,.1,.3
 class A_:
     def estreia(P,a,b):
         be=.40; timpano(P,.05,'D3',.6); valsa(P,.05,b-.3,be,('baixo','trompa_st'),.5); P.frase('violino',.05,T1,be,.62,.1); P.frase('trompete',.05,T1,be,.42,-.1); P.frase('violino',.05+12*be,T2.replace('D5:3','C#5:2'),be,.6,.1); P.frase('flauta',.05+12*be,T2.replace('D5:3','C#5:2'),be,.5,.3)
-        ac(P,'viola/A3 cello/D3',.05,4.6,.4,2600); ac(P,'viola/F#3 cello/D3',.05+12*be,4.6,.4,2600); ac(P,'violino/D5 viola/F#4 viola/A3 cello/D3',10.7,2.0,.42,2600,.2); [P.n('harpa',9.9+j*.07,x,1.4,.45,.2) for j,x in enumerate('D4 F#4 A4 D5 F#5'.split())]
+        ac(P,'viola/A3 cello/D3',.05,4.6,.4,2600); ac(P,'viola/F#3 cello/D3',.05+12*be,4.6,.4,2600); ac(P,'viola/E4 cello/A2',8.9,1.35,.34,2000,.3); ac(P,'violino/D5 viola/F#4 viola/A3 cello/D3',10.7-DG*.7,2.0-DG*.3,.42,2600,.2); [P.n('harpa',9.9+j*.07,x,1.4,.45,.2) for j,x in enumerate('D4 F#4 A4 D5 F#5'.split())]
     def nome(P,a,b): P.n('clar',a+.15,'C#5',1.2,.42,.2); P.n('viola_pizz',13.9,'A3',.3,.5); P.n('viola_pizz',14.3,'C#4',.3,.5); P.n('fag_st',15.1,'A2',.3,.62,-.2); P.n('fag_st',15.55,'G#2',.3,.62,-.2); P.n('cello_trem',a+.1,'A3',4.6,.24,-.1,1200,.5); P.n('glock',16.9,'C#6',1.,.36,.3)
     def branca(P,a,b):
         be=.26; dois(P,a+.05,b-.1,be,('baixo','viola_pizz'),.55,'D D G A D Bm Em A'); t='A4:1 D5:1 E5:1 F#5:1 E5:1 D5:1 B4:2 B4:1 E5:1 D5:1 C#5:3 A4:2'
@@ -110,7 +111,7 @@ def banco(f,ini,a,b):
 def compoe(op):
     out=np.zeros((N,2)); import trilhas7 as t7
     for i,(a,n,_,alvo,ced,fe) in enumerate(CAT):
-        ult=i+1==len(CAT); b=FIM if ult else CAT[i+1][0]; fs=0 if ult else CAT[i+1][5]
+        ult=i+1==len(CAT); b=FIM if ult else CAT[i+1][0]-(0 if i else DG); fs=0 if ult else CAT[i+1][5]
         if n=='abertura': Q=t7.Pista('abertura',a-.6,b-a+1.2); t7.abertura(Q,'A'); y=np.concatenate([np.zeros((int(.5*SR),2)),Q.y]); t0=a-.6
         elif op=='C': y,t0=banco(*BANCO[n],a,b)
         elif op=='B' and n in ('ken','fecho'):                # a bossa da página
@@ -124,8 +125,8 @@ def compoe(op):
         solta=max(fs,.05); fim=b+solta/2
         if fs<=.15 and not ult: solta=.35; fim=b+.33
         if not ult: e*=np.cos(np.clip((x-(fim-solta))/solta,0,1)*np.pi/2)
-        y=filt(y*e[:,None],38,'high'); s=(x>=a)&(x<b); nv=np.sqrt((filt(y[s].mean(1),200,'high')**2).mean())+1e-9; i0=int(t0*SR); y=y/nv*.08
+        y=filt(y*e[:,None],38,'high'); s=(x>=a)&(x<b); nv=np.sqrt((filt(y[s].mean(1),200,'high')**2).mean())+1e-9; i0=int((t0-(DG if i else 0))*SR); y=y/nv*.08
         if i0<0: y=y[-i0:]; i0=0
         L=min(len(y),N-i0); out[i0:i0+L]+=y[:L]
-    k=int(.9*SR); out[-k:]*=np.cos(np.linspace(0,np.pi/2,k))[:,None]; return out/np.abs(out).max()*.89
+    out=out[:int((FIM-DG)*SR)]; k=int(.9*SR); out[-k:]*=np.cos(np.linspace(0,np.pi/2,k))[:,None]; return out/np.abs(out).max()*.89
 if __name__=='__main__': y=compoe(sys.argv[1]); sf.write(sys.argv[2],y.astype(np.float32),SR,subtype='PCM_24'); print('ok',sys.argv[1],len(y)/SR)
