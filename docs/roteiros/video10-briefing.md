@@ -77,5 +77,8 @@ Aprovada pelo André em 31/12 ("ok").
 ## 7. Trilha (31/12/2026, aguardando a escolha do André)
 Três propostas em `tools/videos/video10/trilha10.py` (instrumentos VSCO 2 CE, clonar em /home/claude/v8/inst/vsco) e `mix10.py`: **A "O figurino"**, uma valsa de galã que troca de roupa em cada filme e só resolve no fim (recomendada); **B "O ensaio"**, ritmo e humor, com a bossa da página no Ken; **C "Banco"**, faixas prontas. Medidas, não ouvidas: −14 LUFS, sem vácuo no mix. Ainda sem parecer do Agente 09.
 
-## 8. Imagens (31/12/2026)
-Prontas em `tools/videos/video10/img/`: 1 a 7, 9, 11, 12 (versão do amanhecer, com terno, pasta e caneta vermelha, que combina com a 13), 13, 14 e 15 (capa). O ChatGPT se perdeu e improvisou cenas com manequim (coroa, máscaras, janela), que não entram; o espelho rachado e o jantar ao luar ficam de reserva. Faltam só a 8 e a 10 (nas duas tentativas o homem saiu de costas com as pernas para a frente): `video10-imagens-chatgpt-parte2.txt`, A e B.
+## 8. Imagens (31/12/2026): completas
+`tools/videos/video10/img/`, 1 a 15 (15 = capa), mais a 16 (boneco de madeira se coroando no espelho), que o ChatGPT improvisou e entrou em "todo mundo quer ser galã… a hora do beijo".
+
+## 9. Montagem v1 (31/12/2026, 2:40)
+`cortes10.py` e `video10.py`; capa em `capa.png`; card em mistério em `assets/cards_padrao/video10.png`. Três versões, só muda a trilha (A, B, C), enviadas na conversa para o André escolher. Sem efeitos sonoros além do clique final. **Sem parecer dos Agentes 09 e 10 e fora da página Vídeos prontos**: os dois entram depois da escolha da trilha.
