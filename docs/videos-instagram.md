@@ -47,6 +47,8 @@ O André vai continuar o vídeo 4 numa conversa nova (lá o Pexels/Pixabay deve 
 
 ## Lógica do roteiro (molde: vídeo 1)
 
+**Antes de escrever: `docs/identidade-textual.md`** (as seis características do texto do Pipoca com Feijão, 30/12/2026).
+
 > **Pedido de trechos de vídeo (21/12/2026, regra do André):** sempre que pedir ao André para gravar um trecho de filme, mandar junto o link direto de onde ele está (o clipe no YouTube/Dailymotion, com o minuto quando houver, ou a busca já apontada para a cena), nunca só a descrição da cena.
 
 > **Passo zero de todo roteiro (21/12/2026, regra do André):** antes de escrever qualquer roteiro, e já com a pesquisa feita (22/12/2026), parar e escolher **um ponto de vista interessante**, uma perspectiva que mude o jeito de olhar o tema. Só depois escrever. Exemplo do vídeo 6: o tema era "demitidos que fingem trabalhar" (Tokyo Sonata); a perspectiva escolhida foi "os filmes que fazem homem chorar: o pai que segura tudo sozinho pra família não ver ele cair", que quebra o estereótipo do homem que não se emociona. Ao apresentar um roteiro ao André, dizer primeiro em uma frase qual é o ponto de vista. A abertura **sempre fala com o espectador**.
