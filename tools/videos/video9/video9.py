@@ -1,4 +1,4 @@
-# Vídeo 9 · Sessão 009 · "Pra variar, sua mãe está certa". Texto do André, 31/12/2026.
+# Vídeo 9 · Sessão 009 · "Pra variar, sua mãe estava certa". Texto do André, 31/12/2026.
 # Trechos em /home/claude/v9/seg (cortes9.py), ilustrações do André em img/, card em assets/cards_padrao/video9.png, voz em narracao/. Nada desenhado por código: ilustração animada e trecho real.
 # uso: python3 video9.py mudo.mp4      (TESTT=t1,t2,... gera uma folha em /home/claude/v9/quadros.jpg)
 import os,sys,json,math,subprocess,difflib,re,unicodedata,cv2,numpy as np
@@ -73,7 +73,7 @@ def cena_cine(t):
         b=cv2.imread(ASSETS+'sala_cinema_base.png'); a=arte(15); h,w=a.shape[:2]; im=a[int(h*.135):int(h*.135)+int(w*.915)]; Q=np.float32([(279,398),(1012,316),(1028,1000),(279,1000)])
         Mx=cv2.getPerspectiveTransform(np.float32([(0,0),(im.shape[1],0),(im.shape[1],im.shape[0]),(0,im.shape[0])]),Q); m=np.zeros((H,W),np.float32); cv2.fillConvexPoly(m,Q.astype(np.int32),1.); m=cv2.GaussianBlur(m,(0,0),1.5)[...,None]
         c=(b*(1-m)+cv2.warpPerspective(im,Mx,(W,H),flags=cv2.INTER_AREA)*.95*m).astype(np.uint8); P=lambda z:cabecalho(Image.fromarray(cv2.cvtColor(z,cv2.COLOR_BGR2RGB)),'SESSÃO 009')
-        U=lambda p:cv2.cvtColor(np.array(p),cv2.COLOR_RGB2BGR); _AB.update(a=U(P(b)),b=U(P(c)),c=U(titulo(P(c),'Pra variar,','sua mãe está certa')))
+        U=lambda p:cv2.cvtColor(np.array(p),cv2.COLOR_RGB2BGR); _AB.update(a=U(P(b)),b=U(P(c)),c=U(titulo(P(c),'Pra variar,','sua mãe estava certa')))
     tl=t-N1; fr=cv2.addWeighted(_AB['a'],1-sm((tl-.15)/.35),_AB['b'],sm((tl-.15)/.35),0); k=eo((tl-.6)/.35); fr=cv2.addWeighted(fr,1-k,_AB['c'],k,0)
     z=1+.05*sm(tl/AB); return cv2.warpAffine(fr,np.float32([[z,0,540*(1-z)],[0,z,900*(1-z)]]),(W,H),flags=cv2.INTER_LINEAR)
 ROST=[(.955,.27),(.75,.27),(.505,.27),(.32,.27),(.11,.28)]; ESQ=(28.42,29.16,29.86,30.54)      # rostos da mesa, da direita para a esquerda, e o instante de cada "Esquerda"
