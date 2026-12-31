@@ -130,6 +130,7 @@ def cena_capa(t):
     h,w=_AC['capa'].shape[:2]; return grao(cheia(cam_k(vapor(_AC['capa'],t,.30*w,.49*h,10,-.09*h,.45),[(N_P1,.62,.26,1.45),(N_P1+3,.5,.42,1.0),(N_P1+5.4,.46,.42,1.05),(TP.FALAV+.1,.26,.42,1.5)],t)),t)
 import cena_card_padrao as CP
 N_CARD=139.68; N_JAN=TP.velho([w[1] for w in TP.NOVO if w[0]=='janela...'][-1]+AB-.13)-AB-XF; CP.FAIXA[9]=(0,142); CP.LEG['9']=[]      # a janela aparece junto com a palavra
+TJ=[w[1] for w in TP.NOVO if w[0]=='janela...'][-1]+AB      # a legenda fica embaixo até a frase dita sobre o card acabar
 def cena_card(n): return CP.quadro(9,int(round((n-N_CARD)*30)))
 CE,CF,CO='Experimenter (2015)','Nascido para Matar (1987)','A Onda (2008)'     # filme revelado (André, 31/12)
 def mo(n,a,b,cred='',ini=0,rate=1.0,perto=1.0):
@@ -165,7 +166,7 @@ def quadro(tn):
     if CEN[i][2] in(1,3): return fr
     if CEN[i][1] is not cena_card: fr=topo(fr,9)
     if CEN[i][1] is cena_perg: return fr                                    # a pergunta já está escrita na tela: sem legenda, inclusive na passagem para a cena seguinte
-    return legenda(fr,tn,CH,y=1600 if CEN[i][1] is cena_card or (CEN[i-1][1] is cena_card and t<INI[i]+xf-.01) else 1290)
+    return legenda(fr,tn,CH,y=1600 if CEN[i][1] is cena_card or (CEN[i-1][1] is cena_card and tn<TJ-.05) else 1290)
 def faixa(a):
     i0,i1,out=a; p=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','bgr24','-s',f'{W}x{H}','-r','30','-i','-','-c:v','libx264','-preset','veryfast','-crf','17','-pix_fmt','yuv420p',out],stdin=subprocess.PIPE)
     for i in range(i0,i1): p.stdin.write(quadro(i/30).tobytes())
