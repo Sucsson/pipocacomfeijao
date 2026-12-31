@@ -68,13 +68,15 @@ def main():
         mu = mu + grave * (janela(36.1, 38.55, -5) - 1)[:, None]                                       # o tambor entrava de susto
         mu = mu * (janela(94.45, 96.9, -1) * janela(140.15, 143.4, -3))[:, None]                       # orgulho e final um pouco abaixo da voz
         voz = voz * janela(113.55, 120.35, 2.5)                                                        # a voz caía no trecho da flor
-    cl, _ = sf.read(AQ + '/../assets/tela_final_clique_audio.flac'); cl = np.stack([cl, cl], 1) if cl.ndim == 1 else cl; ck = np.zeros_like(mu); i = int((FIM - 3.45) * SR); L = min(len(cl), N - i); ck[i:i + L] = cl[:L]
+    cl, _ = sf.read(AQ + '/../assets/tela_final_clique_audio.flac'); cl = np.stack([cl, cl], 1) if cl.ndim == 1 else cl; cl = cl[:int(3.1 * SR)] * np.clip((3.1 - np.arange(min(len(cl), int(3.1 * SR))) / SR) / .3, 0, 1)[:, None]; ck = np.zeros_like(mu); i = int((FIM - 3.45) * SR); L = min(len(cl), N - i); ck[i:i + L] = cl[:L]
     ck -= 0; ck *= .5 * np.abs(voz).max() / (np.abs(ck).max() + 1e-9)
+    for x0, x1, g in ((7.0, 7.6, -2), (30.7, 31.5, -3), (133.8, 134.5, -2), (158.9, 159.6, -2), (163.9, 165.5, -2)):      # retoques do Agente 09 (31/12)
+        z = np.arange(N) / SR; mu *= (10 ** (g * np.clip(np.minimum(z - x0 + .15, x1 + .15 - z) / .15, 0, 1) / 20))[:, None]
     mix = mu + voz[:, None] + ck; tmp = f'{FAIXAS}/cru-{op}.wav'; saida = f'{PASTA}/video9-trilha-{op}.mp3'
     ganho, lim = 6.0, .80                                             # acerta ganho e teto medindo o próprio mp3
     for volta in range(8):
         sf.write(tmp, (mix * 10 ** (ganho / 20)).astype(np.float32), SR, subtype='FLOAT')
-        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', tmp, '-af', f'aresample=192000,alimiter=limit={lim}:attack=3:release=60:level=false,aresample={SR}', '-c:a', 'libmp3lame', '-b:a', '112k', saida], check=True)
+        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', tmp, '-af', f'aresample=192000,alimiter=limit={lim}:attack=3:release=60:level=false,aresample={SR}', '-c:a', 'libmp3lame', '-b:a', '320k', saida], check=True)
         I, pk, lra = mm.ebur(saida)
         if abs(I + 14) <= .15 and pk <= -1.5: break
         ganho += -14 - I

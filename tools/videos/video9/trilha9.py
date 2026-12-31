@@ -116,10 +116,10 @@ class B_:
         while t<b-.04: caixa(P,t,(.85,.4,.55,.4)[k%4]); k%4==0 and (bumbo(P,t,.85),timpano(P,t,'D2',.7)); t+=.18; k+=1
         anda(P,'trb_st',a+.02,b,.36,'D2 D2 F2 D2',.7,.2); anda(P,'trompa_st',74.0,b,.36,'A3 A3 A#3 A3',.62,-.2); anda(P,'cello_spic',a+.02,b,.18,'D3',.55,-.2,'9565')
     umso=A_.umso
-    def noite(P,a,b): ac(P,'cello_trem/D3 baixo_trem/D2',a,b-a,.42,1000,0); [bumbo(P,t+d,.5*g) for t in np.arange(a+.3,b-.4,1.0) for d,g in((0,1),(.25,.7))]; P.n('viola',85.2,'D#4',3.6,.28,.2,1300,.8)
+    def noite(P,a,b): ac(P,'cello_trem/D3 baixo_trem/D2',a,(b-a)*1.12,.42,1000,0); [bumbo(P,t+d,.5*g) for t in np.arange(a+.3,b-.4,1.0) for d,g in((0,1),(.25,.7))]; P.n('viola',85.2,'D#4',3.6,.28,.2,1300,.8)
     def obedecer(P,a,b): P.n('piano',a+.05,'D2',2.6,.65); [caixa(P,a+.1+j*.25,.45-.03*j) for j in range(10)]; ac(P,'cello/D3 viola/A3 viola/F#4',90.8,1.6,.36,2000,.4)
     def familia(P,a,b): passo(P,a,b,.25,[('harpa','D4 F#4 A4 F#4 B4 A4 F#4 A4','85658565',1,.2),('baixo','D2 - - - - - A1 -','90000060',.9,-.1)]); [madeira(P,t,.28) for t in np.arange(a+.03,b,.5)]; ac(P,'viola/A3 viola/F#4 cello/D3',a,7.1,.34,2000,.2); ac(P,'viola/B3 viola/G4 cello/G3',a+7,7.3,.36,2200,.2); [P.n('glock',t,x,1.2,.32,.3) for t,x in ((96.3,'A5'),(98.3,'F#5'),(102.3,'B5'),(104.3,'A5'))]
-    def manda(P,a,b): [madeira(P,t,.5) for t in (106.9,107.4,107.9)]; bumbo(P,108.12,.9); P.n('piano',108.12,'D1',2.6,.8); P.n('baixo_trem',108.1,'D2',2.5,.5,0,900,.3)
+    def manda(P,a,b): P.n('cello_trem',a,'D3',2.4,.32,-.1,900,.4); [madeira(P,t,.5) for t in (106.9,107.4,107.9)]; bumbo(P,108.12,.9); P.n('piano',108.12,'D1',2.6,.8); P.n('baixo_trem',108.1,'D2',2.5,.5,0,900,.3)
     def xis(P,a,b): passo(P,a,b,.25,[('glock','D5 - - - F5 - - -','70006000',.75,.3),('cello_spic','D3 - D3 -','6040',.8,-.2)]); [madeira(P,t,.35) for t in np.arange(a+.03,b,.5)]; ac(P,'cello_trem/D3 viola/F3',a,b-a,.34,1200,.2)
     def acreditar(P,a,b):
         passo(P,a,b,.25,[('viola_spic','D4 A3 F#4 A3','9565',1,.2),('cello_spic','D3','9595',1,-.2),('trompa_st','D4 - - -','9000',1,0)]); [(bumbo(P,t,.8),timpano(P,t,'D2',.7),caixa(P,t+.5,.5)) for t in np.arange(a+.03,b-.2,1.)]; ac(P,'violino/F#5 violino/A4 viola/D4 cello/D3 baixo_arco/D2',a,4.6,.5,3200,.3)
@@ -127,15 +127,15 @@ class B_:
     semana=A_.semana; ela=A_.ela
     def card(P,a,b): [madeira(P,t,.42) for t in np.arange(a+.05,b,.5)]; anda(P,'viola_pizz',a+.05,b-.2,.25,'D4 - G#4 - F4 - G#4 -',.45,.2); P.n('piano',a+.05,'D2',2.5,.55); P.n('glock',143.1,'G#5',1.3,.38,.3)
     def rampa(P,a,b):
-        [madeira(P,t,.45) for t in np.arange(a+.05,b-.3,.5)]
+        ac(P,'cello/D3 viola/A3',a,2.6,.34,1500,.2); [madeira(P,t,.45) for t in np.arange(a+.05,b-.3,.5)]
         for i,(t,x) in enumerate(((T(145.1),'D'),(T(147.44),'C'),(T(149.56),'A#'))):
-            bumbo(P,t,.7+.1*i); P.n('piano',t,x+('1' if x=='A#' else '2'),2.2,.7); ac(P,f"cello/{x}{'2' if x=='A#' else '3'} viola/{('A3','G3','F3')[i]}",t,2.2,.4+.06*i,1500,.2); anda(P,'cello_spic',t,min(t+2.3,153.7),.25/(1+(i>1)),x+('2' if x=='A#' else '3'),.45+.08*i,-.2)
+            bumbo(P,t,.7+.1*i); P.n('piano',t,x+('1' if x=='A#' else '2'),2.2,.7); ac(P,f"cello/{x}{'2' if x=='A#' else '3'} viola/{('A3','G3','F3')[i]}",t,(2.2,2.2,3.5)[i],.4+.06*i,1500,.2); anda(P,'cello_spic',t,min(t+2.3,153.7),.25/(1+(i>1)),x+('2' if x=='A#' else '3'),.45+.08*i,-.2)
         timpano(P,152.6,'A2',.6,1.25); cresce(P,a,153.8,-6,0)
     def mae(P,a,b): P.n('piano',a+.05,'D3',2,.5); P.n('viola_pizz',a+.55,'F#4',.3,.5,.2); P.n('viola_pizz',a+1.05,'A4',.3,.5,.2); P.n('fag_st',a+1.55,'D3',.3,.55,-.2)
     def fecho(P,a,b):                                   # continua no clima da frase da mãe: nada clareia de repente (André, 31/12)
         fim=FIM-3.45+.2; [madeira(P,t,.28) for t in np.arange(a+.3,fim-.3,1.)]; [P.n('piano',t,x,2.6,.42) for t,x in ((a+.1,'D2'),(a+2.6,'B1'),(a+5.1,'G1'),(a+7.6,'A1'))]
         for t,q in ((a,'cello/D3 viola/A3'),(a+2.5,'cello/B2 viola/F#3'),(a+5.,'cello/G2 viola/D3'),(a+7.5,'cello/A2 viola/E3')): ac(P,q,t,2.7,.36,1500,.25)
-        ac(P,'cello/D3 viola/A3 viola/F#4 baixo_arco/D2',fim,2.6,.44,2200,.2); P.n('piano',fim,'D2',2.6,.5)
+        ac(P,'cello/D3 viola/A3 baixo_arco/D2',fim,2.6,.32,1500,.2); P.n('piano',fim,'D2',2.6,.38)
     def mae(P,a,b): P.n('piano',a+.05,'D2',2.6,.46); ac(P,'cello/D3 viola/F#3',a,2.6,.36,1500,.3)
 M_=AQ+'/../assets/musicas/'; E=M_+'eleven/'
 BANCO=dict(casa=(E+'orquestra-desenho-anos-30-B.mp3',0),janela=(E+'misterio-caixa-de-musica-B.mp3',.5),sala=(E+'orquestra-desenho-anos-30-C.mp3',1),esquerda=(E+'orquestra-desenho-anos-30-C.mp3',14.7),sombra=(E+'noir-jazz-tensao-C.mp3',0),pertencer=(E+'misterio-caixa-de-musica-C.mp3',0),

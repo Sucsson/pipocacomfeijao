@@ -19,3 +19,6 @@ Catálogo completo (clima, instrumentos, onde já foi usada) em `docs/audiovisua
 Faixas que o André baixa em https://www.facebook.com/sound/collection (liberadas para uso no Facebook e no Instagram, inclusive comercial; NÃO valem para TikTok/YouTube). Nome do arquivo: `clima - Nome da faixa (Meta Sound Collection)`. Usar como opções de trilha junto com as sintetizadas (sempre 3 opções por momento antes de colocar). Nunca usar música comercial original (ex.: trilha de trailer) — mesmo baixinha é reconhecida.
 - `alegre - Sunny Day Instrumental` (3:19; entra no clima logo no começo; parte mais cheia a partir de 0:43)
 - `comedia - Bag Of Tricks` (0:58; introdução vazia até 0:08, depois balanço completo; usado na comédia do Ferris no vídeo 4)
+
+## Atenção: som da tela final
+`tela_final_clique_audio.flac` traz, a partir de 3,2 s, uma sobra de música de outro vídeo (achado do Agente 09 em 31/12/2026). Usar só o clique (1,14 a 1,20 s, como nos vídeos 7 e 8) ou cortar em 3,1 s com saída suave (vídeo 9). Os vídeos 4, 5 e 6 têm no script o arquivo inteiro: conferir o último segundo antes de publicar.
