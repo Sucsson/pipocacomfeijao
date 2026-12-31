@@ -76,7 +76,8 @@ def moldura(n,tl,dur,cred,ini=0,rate=1.0,perto=1.0):
     sh=np.zeros((H//4,W//4),np.uint8); cv2.rectangle(sh,(x0//4,y0//4+3),((x0+fw_)//4,(y0+fh_)//4+4),165,-1); bg=cv2.multiply(bg,cv2.merge([255-cv2.resize(cv2.GaussianBlur(sh,(0,0),5),(W,H))]*3),scale=1/255)
     bg[y0:y0+fh_,x0:x0+fw_]=cv2.resize(f,(fw_,fh_),interpolation=cv2.INTER_AREA); cv2.rectangle(bg,(x0-2,y0-2),(x0+fw_+1,y0+fh_+1),(60,170,225),3,cv2.LINE_AA)
     if cred:
-        f_=font(INTR,21); reg=bg[y0+fh_+10:y0+fh_+50]; pim=Image.fromarray(cv2.cvtColor(reg,cv2.COLOR_BGR2RGB)); ImageDraw.Draw(pim).text((x0+fw_-f_.getlength(cred)-4,4),cred,font=f_,fill=(176,165,146)); reg[:]=cv2.cvtColor(np.array(pim),cv2.COLOR_RGB2BGR)
+        # crédito legível no celular sem disputar com a legenda (André, 31/12): 29 px, bege claro, sombra suave
+        f_=font(INTR,29); reg=bg[y0+fh_+8:y0+fh_+60]; pim=Image.fromarray(cv2.cvtColor(reg,cv2.COLOR_BGR2RGB)); d_=ImageDraw.Draw(pim); xy=(x0+fw_-f_.getlength(cred)-6,5); d_.text((xy[0]+1,xy[1]+2),cred,font=f_,fill=(0,0,0)); d_.text(xy,cred,font=f_,fill=(204,194,175)); reg[:]=cv2.cvtColor(np.array(pim),cv2.COLOR_RGB2BGR)
     return bg
 # ---------- cenas ----------
 _AB={}
@@ -106,7 +107,7 @@ def neve(n,ks):                         # a neve da ilustração ganha queda: fl
         m=cv2.GaussianBlur(m,(0,0),1.3); return grao(cheia(cam_k(cv2.add(im,cv2.merge([m]*3)),ks,t)),t)
     return f
 PERG=[['E','você,'],['tá','vivendo'],['o','papel'],['que','escolheu'],['ou','o','que'],['escreveram'],['pra','você?']]; PERG_HL=(2,3,5,6)     # em amarelo, só os dois blocos com as palavras-chave
-N_P0,N_P1=128.75,132.95; _i=max(i for i,w in enumerate(PAL) if w[0]=='vivendo')-3; _PT=[w[1] for w in PAL[_i:_i+15]]
+N_P0,N_P1=128.75,133.12; _i=max(i for i,w in enumerate(PAL) if w[0]=='vivendo')-3; _PT=[w[1] for w in PAL[_i:_i+15]]
 def cena_perg(n):
     fr=cover(fundo_pergunta(),W,H,.5,.5,1+.05*sm((n-N_P0)/5))
     def dr(d,im):
@@ -156,13 +157,15 @@ INI=[c[0] for c in CEN]
 def roda(i,t):
     a,f,k=CEN[i]; return tela_final(t-T_FIN) if k==3 else f(t if k<2 else t-AB)
 def n_mol(i): return getattr(CEN[i][1],'mol',False)
+# a legenda não invade a cena vizinha: as palavras da pergunta só existem na própria pergunta, e as de antes do card não descem para o lugar da legenda do card
+_c0,_q0,_q1=[novo(v(x)) for x in (N_CARD,N_P0,N_P1)]; CH_CENAS=[c for c in CH if not _q0-.05<=c[0][1]<_q1-.05]; CH_CARD=[c for c in CH if _c0-.05<=c[0][1]<_q0-.05]
 def quadro(tn):
-    t=velho(tn); i=max(k for k,a in enumerate(INI) if a<=t+1e-6); fr=roda(i,t); xf=0 if i in(0,3) or (n_mol(i) and n_mol(i-1)) else XF
+    t=velho(tn); i=max(k for k,a in enumerate(INI) if a<=t+1e-6); fr=roda(i,t); xf=0 if i in(0,3) or (n_mol(i) and n_mol(i-1)) or CEN[i-1][1] is cena_perg else XF
     if xf and t<INI[i]+xf: k=sm((t-INI[i])/xf); fr=cv2.addWeighted(roda(i-1,t),1-k,fr,k,0)
     if CEN[i][2] in(1,3): return fr
     if CEN[i][1] is not cena_card: fr=topo(cv2.multiply(fr,_TP,scale=1/255) if not n_mol(i) else fr,10)
     if CEN[i][1] is cena_perg: return fr            # a pergunta já está escrita na tela
-    return legenda(fr,tn,CH,y=1600 if CEN[i][1] is cena_card else 1290)
+    return legenda(fr,tn,CH_CARD,y=1600) if CEN[i][1] is cena_card else legenda(fr,tn,CH_CENAS,y=1290)
 def faixa(a):
     i0,i1,out=a; p=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','bgr24','-s',f'{W}x{H}','-r','30','-i','-','-c:v','libx264','-preset','veryfast','-crf','17','-pix_fmt','yuv420p',out],stdin=subprocess.PIPE)
     for i in range(i0,i1): p.stdin.write(quadro(i/30).tobytes())
