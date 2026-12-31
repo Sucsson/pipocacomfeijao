@@ -1,5 +1,6 @@
 """Vídeos 2, 3 e 4 (31/12/2026, pedido do André): os trechos de filme em tela cheia passam para a janela menor dos últimos vídeos, com o próprio
-trecho desfocado no fundo. Usa a imagem que já está no MP4 (cortada na vertical): ela aparece inteira, reduzida, sem novo corte.
+trecho desfocado no fundo. Usa a imagem que já está no MP4 (cortada na vertical). Janela de ponta a ponta (1020 px), como nos vídeos 5 a 8.
+Cena a cena (31/12): só vai para a janela o trecho que corta rosto ou ação em tela cheia (dicionário SO); o que cabe bem segue em tela cheia, como o Rocky com o cachorro.
 Base da janela em y=1190, crédito em 1202 e legenda em 1290, como nos vídeos 5 a 8. Legendas lidas do próprio vídeo: videoN/janelas_legendas.json.
 uso: python3 janela_menor.py N entrada.mp4 saida.mp4 [teto]      TESTE=q1,q2,... gera /tmp/jan.jpg"""
 import os, sys, json, cv2, numpy as np
@@ -8,7 +9,7 @@ import pcf_visual as P
 from moldura_padrao import legenda
 W, H, BASE, YCRED = 1080, 1920, 1190, 1202
 Y0, Y1 = 152, 1196                       # parte da tela cheia sem cabeçalho e sem crédito
-LJ = int(os.environ.get('LARG', 868)); HJ = int(os.environ.get('ALT', 0)) or round(LJ * (Y1 - Y0) / W / 2) * 2
+LJ = int(os.environ.get('LARG', 1020)); HJ = int(os.environ.get('ALT', 0)) or round(LJ * (Y1 - Y0) / W / 2) * 2
 JP, PA, UN, WB = 'Imagens: Jurassic Park · Universal Pictures', 'Imagens: Pousando no Amor · tvN / Netflix', ' · Universal Pictures', ' · Warner Bros.'
 # (A = 1º quadro da fusão, 1º limpo, último limpo, B = 1º quadro da cena seguinte, [(a partir do quadro, crédito)])
 C = {2: [(669, 677, 744, 754, [(0, 'Imagens: abertura de Avenida Brasil · TV Globo')]), (1033, 1041, 1184, 1195, [(0, JP)]), (1605, 1613, 1672, 1680, [(0, PA)]), (1997, 2005, 2187, 2197, [(0, PA)]), (3035, 3042, 3098, 3108, [(0, JP)])],
@@ -25,6 +26,9 @@ def janela(f, cred, n):
     if cred: bg = P.pil(bg, lambda d, im: d.text((x1 - d.textlength(cred, font=P.font(P.INTR, 21)), YCRED), cred, font=P.font(P.INTR, 21), fill=(214, 202, 180, 215)))
     return P.topo(bg, n)
 C = {v: [(a - 2 * (a < i0), i0, i1, b + 2 * (b > i1 + 1), cr) for a, i0, i1, b, cr in L] for v, L in C.items()}      # dois quadros de folga nas fusões
+# trechos que vão para a janela; os outros ficam em tela cheia: 2 Avenida Brasil, vila suíça, pata do T-Rex · 3 "I am your father", Forrest, Casablanca · 4 Ferris, Psicose, Tubarão, O Iluminado, Shining
+SO = {2: (1, 3), 3: (0, 3, 4, 5), 4: (7,)}
+C = {v: [L[k] for k in SO[v]] for v, L in C.items()}
 def monta(n, ent):
     c = cv2.VideoCapture(ent); g = lambda i: (c.set(1, i), c.read()[1])[1]; L = json.load(open(f'{AQ}/video{n}/janelas_legendas.json')); TR = []
     for A, i0, i1, B, cr in C[n]:
