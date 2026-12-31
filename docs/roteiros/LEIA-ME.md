@@ -14,6 +14,6 @@ Cópia de leitura para o André, só com os textos: Claude Doc "Roteiros dos ví
 | 6 | O pai que segura a casa | `video6-pai-que-esconde.txt` |
 | 7 | O futuro tem 188 anos | `video7-188-anos.txt` |
 | 8 | O mundo está ficando cinza | `video8-mundo-cinza.txt` |
-| 9 | Pra variar, sua mãe está certa | `video9-sua-mae-esta-certa.txt` |
+| 9 | Pra variar, sua mãe estava certa | `video9-sua-mae-esta-certa.txt` |
 | 10 | Todo mundo quer ser galã | `video10-todo-mundo-quer-ser-gala.txt` |
 | guardado | O Japão que finge trabalhar | `tokyo-sonata.txt` |

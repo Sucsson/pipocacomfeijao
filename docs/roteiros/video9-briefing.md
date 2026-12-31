@@ -1,11 +1,11 @@
-# Vídeo 9 · Sessão 009 · "Pra variar, sua mãe está certa" · briefing (31/12/2026)
+# Vídeo 9 · Sessão 009 · "Pra variar, sua mãe estava certa" · briefing (31/12/2026)
 
 Substitui o briefing de 27/12. Roteiro final: `video9-sua-mae-esta-certa.txt`. Imagens: `video9-imagens-chatgpt.txt`. Narração aprovada pelo André em 31/12 ("está ótimo"): `tools/videos/video9/narracao/` (2:45; tempos em `palavras.json`). **Aguardando o André aprovar este briefing.**
 
 ## 1. Ideia
 - **Ponto de vista:** ninguém começa pela janela. A pergunta parece absurda, mas muita gente chega a um estágio em que ela passa a ser razoável.
 - **Filme do acervo:** A Onda (2008), **em mistério**. Quem comenta JANELA recebe o link por direct, nunca na resposta pública.
-- **Capa:** PRA VARIAR, / SUA MÃE ESTÁ CERTA.
+- **Capa:** PRA VARIAR, / SUA MÃE ESTAVA CERTA.
 
 ## 1b. Direção de arte
 - **TOM DA NARRAÇÃO (André, 31/12/2026): sério.** "Não gosto desse tom bem humorado do narrador pra esse vídeo, simplesmente não combina." 3ª gravação (`narracao/seria/`, gancho `ypV7A3mCz7Wbn2OcOIKL` a 0.4, resto `JTpQcb2G8S1PMQcWc7eH` a 0.6; 2:40), aguardando aprovação. Aprovada, refazer os tempos do vídeo e da trilha. Nas marcações: serious, firm, clear projection, steady volume, no humor, carioca accent.
