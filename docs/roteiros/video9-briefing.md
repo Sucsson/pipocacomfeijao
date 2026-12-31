@@ -44,10 +44,10 @@ Substitui o briefing de 27/12. Roteiro final: `video9-sua-mae-esta-certa.txt`. I
 - **Nascido para Matar:** marcha 0:05 a 0:15; fila de recrutas 0:20; deitados com o fuzil 0:23 a 0:25; sargento 0:25, 0:29 e 1:30; formação 0:31.
 - **A Onda:** pátio 0:07; professor 0:08; turma em pé 0:15; aluno de pé falando 0:20; alunos se olhando 0:21 a 0:23. Na turma em pé há uma aluna de vermelho à direita: recortar, para não antecipar a "quarta".
 
-**Faltam (link de cena):**
-- corte de cabelo: https://www.youtube.com/watch?v=SRYi4orfQ9A
-- flexões por causa da rosquinha: https://www.youtube.com/watch?v=DjIOYOYIErc
-- turma de camisa branca na sala + aluna de vermelho: https://www.youtube.com/watch?v=R-GHXeYlgdY&t=2100s (por volta de 35 a 40 min, tempo não conferido nesta cópia)
+**Cenas avulsas, recebidas e conferidas em 31/12 (trechos completos, nada mais a gravar):**
+- corte de cabelo (42 s; usar 0:03 a 0:41): recortar a marca do canal no canto inferior direito.
+- rosquinha (32 s): ordem do sargento 0:01 a 0:06; flexões com ele em pé no centro 0:14 a 0:29. Recortar a marca Movieclips (canto inferior esquerdo); não usar depois de 0:29.
+- A Onda, sala (46 s): ela entra de vermelho e a turma está de branco 0:08 a 0:15 (plano geral 0:11 a 0:15); sentada no meio deles 0:23 a 0:27; professor 0:41. Bicicletas 0:00 a 0:08, ela de vermelho e ele de branco.
 - dormitório à noite: resolvido com a imagem 7 do ChatGPT.
 - **Não usar:** golpes e o banheiro de Nascido para Matar (no trailer, o trecho azul de 1:43 a 1:53); em A Onda, qualquer plano com o nome, o símbolo, a pichação ou o cartaz do grupo (é o nome do filme), a arma e o auditório.
 - Crédito do trecho: Nascido para Matar e Experimenter com nome; A Onda sem nome.
