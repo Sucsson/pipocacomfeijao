@@ -39,6 +39,7 @@ Substitui o briefing de 27/12. Roteiro final: `video9-sua-mae-esta-certa.txt`. I
 | 2:34–2:45 | acervo, link na bio, bordão | TELA FINAL com clique |
 
 ## 3. Trechos para o André gravar (tela, 5 a 15 s cada)
+**Primeiro os três trailers inteiros (regra de 31/12); os links de cena abaixo só valem para o que faltar neles.**
 - **Experimenter** (máquina, botão, homem de jaleco): https://www.youtube.com/watch?v=83MuxHAKfEg · reserva https://www.dailymotion.com/video/x70vkui
 - **Nascido para Matar**, corte de cabelo: https://www.youtube.com/results?search_query=full+metal+jacket+opening+haircut+scene
 - marcha e oração do fuzil: https://www.youtube.com/results?search_query=full+metal+jacket+this+is+my+rifle+prayer+scene

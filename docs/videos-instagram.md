@@ -118,6 +118,7 @@ O André vai continuar o vídeo 4 numa conversa nova (lá o Pexels/Pixabay deve 
 - **Moldura no espaço padrão em todos os vídeos (André, 30/12/2026)**: base da moldura em y=1190, crédito em 1202, legenda em 1290, fundo do próprio trecho desfocado e escuro. Molduras mais altas sobem.
 - **Etiquetas com respiro abaixo da marca do topo**: nunca quase encostando em "PIPOCA COM FEIJÃO · SESSÃO 00X" (no vídeo 1, desceram 28 px: começam em y≈178).
 - Antes de entregar, revisar etiqueta por etiqueta: ela diz algo que a narração e a cena ainda não disseram?
+- **Trechos para o André gravar: primeiro o trailer** (regra do André, 31/12/2026, vale para todos os vídeos). Mandar só o link do trailer de cada filme e a lista de cenas; link específico de cena, só para o que não estiver no trailer. O navegador da nuvem não reproduz o YouTube: ele grava o trailer inteiro, o Claude separa as cenas e só então pede o que faltar.
 - Fontes de imagem, nesta ordem: trechos reais (gravações de tela do André) → banco de imagens (Wikimedia Commons, Pexels) → imagens do ChatGPT. Usar a cena **mais icônica** do filme citado. Cortar tarjas pretas, interface do YouTube e logos de canal.
 - Equilibrar animações explicativas, fotos e trechos de vídeo; não encaixar vídeo que não cabe na sequência.
 - Criar animação sempre que o roteiro trouxer pergunta, linha do tempo, número ou valor; números contam ao vivo.
