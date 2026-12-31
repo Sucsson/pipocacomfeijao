@@ -92,3 +92,6 @@ Imagens 17 (farda suja de sopa, 0:57,6) e 18 (corredor dos camarins, 2:26), sem 
 ## 12. Versão v6 (31/12/2026)
 Pausas do gancho encurtadas (`tempo10.py`). Ordem para refazer o som: `trilha10.py A nova.wav` → `emenda10.py trilha-aprovada.wav nova.wav trilha-A.wav` → `mix10.py A pasta` → `confere10.py`. A trilha aprovada (a síntese varia um pouco a cada vez) está só no workspace da montagem; dentro do vídeo final ela está mixada.
 Lição: silêncio digital inserido entre frases, com a música subindo no buraco, soa como tranco. Preferir a pausa da própria gravação.
+
+## 13. Versão v8 (31/12/2026)
+Crédito no padrão do vídeo 9 (29 px) e legenda separada por cena (`CH_CENAS`, `CH_CARD`), para nenhuma palavra vazar para a pergunta final ou para o card. Som idêntico ao da v6. Agente 10 APROVADO.
