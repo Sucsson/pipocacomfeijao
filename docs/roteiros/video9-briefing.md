@@ -8,6 +8,7 @@ Substitui o briefing de 27/12. Roteiro final: `video9-sua-mae-esta-certa.txt`. I
 - **Capa:** PRA VARIAR, / SUA MÃE ESTÁ CERTA.
 
 ## 1b. Direção de arte
+- **TOM DA NARRAÇÃO (André, 31/12/2026): sério.** "Não gosto desse tom bem humorado do narrador pra esse vídeo, simplesmente não combina." 3ª gravação (`narracao/seria/`, gancho `ypV7A3mCz7Wbn2OcOIKL` a 0.4, resto `JTpQcb2G8S1PMQcWc7eH` a 0.6; 2:40), aguardando aprovação. Aprovada, refazer os tempos do vídeo e da trilha. Nas marcações: serious, firm, clear projection, steady volume, no humor, carioca accent.
 - **MUDANÇA (André, 31/12/2026, vale sobre o que segue): a rampa vira PRANCHA.** Sem perigo, "pular" não faz sentido. Prancha estreita, sem corrimão, que sai da janela, cresce um trecho por virada (madeira PERTENCER, aço OBEDECER, lâmpadas ACREDITAR) e termina no vazio. Continua valendo: ninguém em cima da prancha, na janela ou caindo, nem na capa. Trocar as imagens 5, 8, 12, 13 e 15 (`video9-imagens-chatgpt-parte3.txt`); na 14, recortar a rampa do canto direito. As linhas do teste já estão na parede da imagem 3.
 - **Fio 1 · a rampa dos verbos** (ideia do André): da janela à rua, um trecho por virada: PERTENCER (madeira feita à mão), OBEDECER (aço militar), ACREDITAR (tapete e lâmpadas). Cada trecho aparece no **fim** da sua virada: o degrau só fica pronto depois que a pessoa o desceu. O absurdo vira saída normal.
 - **Fio 2 · o casaco vermelho:** quem você era. A mãe oferece, ele vai ficando para trás, reaparece na aluna de vermelho do filme, e a mãe devolve.
