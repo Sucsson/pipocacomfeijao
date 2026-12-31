@@ -96,7 +96,7 @@ O André vai continuar o vídeo 4 numa conversa nova (lá o Pexels/Pixabay deve 
 - Esticar a voz na edição (rubberband) soa "muito esquisito": se uma frase sair atropelada, **regravar só a frase** e encaixar no silêncio antes e depois.
 
 - **Não marcar "quietly", "softly", "low", "grave" ou "tense" em série** (31/12/2026, vídeo 9): a voz cai de volume e de tom e o André recusou. Usar conversational, curious, firm, amused, warmly, e poucas pausas.
-- O André citou o padrão como 40% no gancho e **70% no resto** (31/12/2026); a 2ª gravação do vídeo 9 usa 70%. Os vídeos anteriores foram gravados a 60%.
+- **Estabilidade continua a de sempre: 40% no gancho e 60% no resto** (confirmado pelo André em 31/12/2026). Exceção: a 2ª gravação do vídeo 9 saiu com 70% no resto.
 - Conferir as palavras com o faster-whisper local (grátis), nunca com a transcrição do ElevenLabs (gastou 165 créditos).
 
 ## Animações: ideia, nunca literalidade
