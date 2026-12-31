@@ -13,7 +13,8 @@ DUR_N=TP.FALAV; T_FIN=v(DUR_N)+.05; FIM=T_FIN+3.45; XF=.2
 def tokens(): return [[re.sub(r'^"','“',w).replace('"','”').upper(),x+(AB if x>=TP.N1 else 0),y+(AB if x>=TP.N1 else 0)] for w,x,y in TP.NOVO]     # legenda já no tempo da voz nova
 def blocos(tk):                      # quebra no fim da frase mesmo com aspas de fechamento
     o,c=[],[]
-    for x in tk:
+    for i,x in enumerate(tk):
+        if x[0]=='A' and i+1<len(tk) and tk[i+1][0].startswith('ONDA') and c: o.append(c); c=[]     # o nome do filme não se parte
         c.append(x)
         if len(c)>=3 or len(' '.join(y[0] for y in c))>15 or x[0].rstrip('”')[-1:] in '.,?!:': o.append(c); c=[]
     return o+([c] if c else [])
