@@ -1,5 +1,7 @@
 # Vídeos 2, 3 e 4: trechos de filme em janela menor
 
+> **Resolvido em 31/12/2026, sem regravar.** O André pediu para só ajustar o que já existia: a imagem atual foi reduzida para a janela (vídeos 2 v34, 3 v16 e 4 v16). A lista abaixo fica como referência.
+
 Pedido do André (31/12/2026): os trechos de filme dos primeiros vídeos seguem o padrão dos últimos, em **janela menor na horizontal, com o próprio trecho desfocado no fundo**. Exceção aprovada: Rocky com o cachorro (vídeo 5, 1:31), que cabe em tela cheia. Os vídeos 1 e 5 já estão no padrão.
 
 Falta a gravação de tela na horizontal: os arquivos guardados já estão cortados na vertical. Primeiro o trailer; cena específica só para o que não vem em trailer.
