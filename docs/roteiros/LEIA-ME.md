@@ -16,4 +16,5 @@ Cópia de leitura para o André, só com os textos: Claude Doc "Roteiros dos ví
 | 8 | O mundo está ficando cinza | `video8-mundo-cinza.txt` |
 | 9 | Pra variar, sua mãe estava certa | `video9-sua-mae-esta-certa.txt` |
 | 10 | Todo mundo quer ser galã | `video10-todo-mundo-quer-ser-gala.txt` |
+| 11 | Sua segunda-feira começa na sexta | `video11-segunda-comeca-na-sexta.txt` |
 | guardado | O Japão que finge trabalhar | `tokyo-sonata.txt` |
