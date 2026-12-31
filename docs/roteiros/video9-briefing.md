@@ -38,7 +38,7 @@ Substitui o briefing de 27/12. Roteiro final: `video9-sua-mae-esta-certa.txt`. I
 | 2:32–2:34 | sua mãe tava certa | IMAGEM 14 |
 | 2:34–2:45 | acervo, link na bio, bordão | TELA FINAL com clique |
 
-**Imagens (31/12):** 1 a 8 e 10 aprovadas para uso. A 9 volta (quem pendura o casaco saiu com a roupa da mãe). Faltam 11 a 15: o ChatGPT perdeu a lista e improvisou outras seis cenas, que não entram. Novo pedido, em conversa nova e com três referências: `video9-imagens-chatgpt-parte2.txt` (ordem: 12, 13, 14, 11, 9, 15).
+**Imagens completas em 31/12, segunda leva aprovada para uso (`tools/videos/video9/img/`).** Histórico: 1 a 8 e 10 aprovadas para uso. A 9 volta (quem pendura o casaco saiu com a roupa da mãe). Faltam 11 a 15: o ChatGPT perdeu a lista e improvisou outras seis cenas, que não entram. Novo pedido, em conversa nova e com três referências: `video9-imagens-chatgpt-parte2.txt` (ordem: 12, 13, 14, 11, 9, 15).
 
 ## 3. Trechos para o André gravar (tela, 5 a 15 s cada)
 **Recebidos em 31/12: os três trailers inteiros (2560×1072), conferidos corte a corte.** Tempos da gravação:

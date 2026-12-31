@@ -6,11 +6,12 @@ from playwright.async_api import async_playwright
 RAIZ = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 F = {  # vídeo: (filme, mistério?, esconde a curiosidade?)
  '1': ('Reality (2012)', 0, 0), '2': ('Alquimia das Almas (2022)', 1, 1), '3': ('Coherence (2013)', 1, 0), '4': ('Berberian Sound Studio (2012)', 0, 0),
- '5': ('Vidas em Jogo (The Game, 1997)', 1, 1), '6': ('Tokyo Sonata (2008)', 0, 0), '8': ('A Vida em Preto e Branco (Pleasantville, 1998)', 1, 1), '7': ('100', 0, 0)}   # 7 = card trancado do 100 Years (fora do acervo), mesma medida
+ '5': ('Vidas em Jogo (The Game, 1997)', 1, 1), '6': ('Tokyo Sonata (2008)', 0, 0), '8': ('A Vida em Preto e Branco (Pleasantville, 1998)', 1, 1), '7': ('100', 0, 0), '9': ('A Onda (2008)', 1, 1)}   # 7 = card trancado do 100 Years (fora do acervo), mesma medida
 CUR = {  # "Você sabia?" dos filmes em mistério: fato conferido que não entrega o título (29/12/2026)
  '2': 'O roteiro foi escrito a quatro mãos, por duas irmãs.',
  '5': 'O roteiro foi vendido em 1991 e levou seis anos para chegar às telas.',
  '7': 'Mil convidados ganharam ingressos de metal para deixar de herança aos descendentes.',
+ '9': 'Na Alemanha, mais de dois milhões de pessoas foram ao cinema para ver este filme.',
  '8': 'Quase todas as imagens foram tratadas digitalmente, para a cor surgir aos poucos. Na época, isso era raro em Hollywood.'}
 CSS = '''*,*::before,*::after{animation:none!important;transition:none!important}
 .tkmist{display:inline-block;position:relative;padding:3px 24px;margin:-4px 0 -3px;background:#f0c43c;color:#1a120e;font:800 22px/1.2 "Barlow Condensed",Barlow,sans-serif;letter-spacing:3px;border-radius:7px;
@@ -36,6 +37,7 @@ async def main(cat, out):
           await new Promise(r=>setTimeout(r,800)); const li=list.querySelector(':scope>ul>li'); return [list.style.cssText, li&&li.getBoundingClientRect().width, li&&li.getBoundingClientRect().height, document.documentElement.dataset.theme||'']; }''', D)
         print(r)
         for n, (t, m, x) in F.items():
+            if os.environ.get('SO', n) != n: continue
             await ev('''([t,m,x,q0])=>{ const sete=t==='100', d=D.find(q=>q[0]===(sete?'Coherence (2013)':t)).slice(); if(x){d[19]='.';d[27]=q0;if(d[20])d[20]={...d[20],cu:'',di:''};}
               const u=list.querySelector(':scope>ul'); u.innerHTML=item(d,true); const li=u.firstElementChild; li.style.contentVisibility='visible';
               if(m){ const T=li.querySelector('.t'); T.innerHTML='<span class="tkmist">???</span>'; const o=li.querySelector('.tor'); if(o)o.remove(); const v=li.querySelector('.gfr>.nvd'); if(v){const z=document.createElement('span'); z.className='selos'; v.replaceWith(); z.append(v); li.querySelector('.gfr').append(z);} }
