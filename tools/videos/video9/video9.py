@@ -115,7 +115,7 @@ def vela(t): return .12+.10*math.sin(t*9.1)+.07*math.sin(t*14.3+1)
 def cena_xis(t):                        # a luz da janela acende e desenha a sombra nas testas
     if 'xis' not in _AC: im=arte(11); _AC['xis']=(im,cv2.convertScaleAbs(im,alpha=.5))
     im,e=_AC['xis']; k=.25+.75*sm((t-109.2)/1.1); return grao(cheia(cam_k(cv2.addWeighted(im,k,e,1-k,0),[(107.7,.9,.1,2.3),(109.6,.9,.12,2.5),(111.2,.24,.42,1.9),(112.3,.3,.44,1.6),(114.65,.5,.5,1.0)],t)),t)
-PERG=[['E','você,'],['qual','frase','dita'],['pela','sua','mãe'],['que','você','só','foi'],['entender','depois?']]; PERG_HL=('frase','mãe','entender','depois?'); N_P0,N_P1=TP.Q0,TP.Q0+TP.DQ     # em amarelo, só as palavras-chave da pergunta
+PERG=[['E','você,','qual'],['frase','dita'],['pela','sua','mãe'],['que','você','só','foi'],['entender','depois?']]; PERG_HL=(1,2,4); N_P0,N_P1=TP.Q0,TP.Q0+TP.DQ     # em amarelo, blocos inteiros (linhas) com as palavras-chave, sem intercalar com o branco
 _i=max(i for i,w in enumerate(TP.NOVO) if w[0]=='qual')-2; _PT=[TP.velho(w[1]+AB)-AB for w in TP.NOVO[_i:_i+14]]     # as palavras sobem junto com a voz
 def cena_perg(n):
     fr=cover(fundo_pergunta(),W,H,.5,.5,1+.05*sm((n-N_P0)/5))
@@ -124,7 +124,7 @@ def cena_perg(n):
         for ln in PERG:
             x=540-d.textlength(' '.join(ln),font=f)/2
             for w_ in ln:
-                a=cl((n-_PT[k]+.06)/.16); col=GOLD if w_ in PERG_HL else PAPER
+                a=cl((n-_PT[k]+.06)/.16); col=GOLD if any(ln is PERG[j] for j in PERG_HL) else PAPER
                 if a>0: d.text((x+3,y+4+int(16*(1-a))),w_,font=f,fill=(0,0,0,int(160*a))); d.text((x,y+int(16*(1-a))),w_,font=f,fill=col+(int(255*a),))
                 x+=d.textlength(w_+' ',font=f); k+=1
             y+=146
