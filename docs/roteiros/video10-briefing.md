@@ -72,3 +72,7 @@ Glamour de estreia → jazz dos anos 30 brincalhão → castelo sombrio que amol
 ## 6. Narração (31/12/2026, aguardando o André ouvir)
 Rafael, eleven_v4, pt-BR, similaridade 0,75, fluxo `hp2Zepgfabk3xWLnbHM8`: gancho `wTv66cXQwT3ANNbjmyQG` (0,4; 2ª direção: animado, falando sério, sem riso. O André recusou a 1ª, `JQTHhwuZG292z2xsmWpf`, porque os parabéns sorrindo soavam como deboche; `D7G4oW8LaGflceNRDRlc`, só séria, não usada) e resto `HzaqqthPwGnTghKm9rui` (0,6). 1.291 créditos.
 Com respiro entre as frases (`tools/videos/video10/narracao/respiro10.py`, sem esticar a voz): `narracao-video10.mp3`, 2:34, média de 3,1 palavras por segundo. Texto conferido por transcrição automática; "ir embora" é dito, mas rápido.
+Aprovada pelo André em 31/12 ("ok").
+
+## 7. Trilha (31/12/2026, aguardando a escolha do André)
+Três propostas em `tools/videos/video10/trilha10.py` (instrumentos VSCO 2 CE, clonar em /home/claude/v8/inst/vsco) e `mix10.py`: **A "O figurino"**, uma valsa de galã que troca de roupa em cada filme e só resolve no fim (recomendada); **B "O ensaio"**, ritmo e humor, com a bossa da página no Ken; **C "Banco"**, faixas prontas. Medidas, não ouvidas: −14 LUFS, sem vácuo no mix. Ainda sem parecer do Agente 09.
