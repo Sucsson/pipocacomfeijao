@@ -39,14 +39,17 @@ Substitui o briefing de 27/12. Roteiro final: `video9-sua-mae-esta-certa.txt`. I
 | 2:34–2:45 | acervo, link na bio, bordão | TELA FINAL com clique |
 
 ## 3. Trechos para o André gravar (tela, 5 a 15 s cada)
-**Primeiro os três trailers inteiros (regra de 31/12); os links de cena abaixo só valem para o que faltar neles.**
-- **Experimenter** (máquina, botão, homem de jaleco): https://www.youtube.com/watch?v=83MuxHAKfEg · reserva https://www.dailymotion.com/video/x70vkui
-- **Nascido para Matar**, corte de cabelo: https://www.youtube.com/results?search_query=full+metal+jacket+opening+haircut+scene
-- marcha e oração do fuzil: https://www.youtube.com/results?search_query=full+metal+jacket+this+is+my+rifle+prayer+scene
-- flexões por causa da rosquinha: https://www.youtube.com/results?search_query=full+metal+jacket+jelly+doughnut+scene
-- dormitório, só a aproximação: https://www.youtube.com/results?search_query=full+metal+jacket+blanket+party+scene
-- **A Onda**: turma em pé, camisas brancas, aluna de vermelho. No filme: 34:07 a 35:41 e 35:42 a 39:23. Trailer: https://www.youtube.com/results?search_query=die+welle+2008+trailer · cena: https://www.youtube.com/results?search_query=die+welle+2008+karo+rotes+shirt+szene
-- **Não usar:** golpes e o banheiro de Nascido para Matar; em A Onda, qualquer plano com o nome, o símbolo, a pichação ou o cartaz do grupo (é o nome do filme), a arma e o auditório.
+**Recebidos em 31/12: os três trailers inteiros (2560×1072), conferidos corte a corte.** Tempos da gravação:
+- **Experimenter: completo.** Máquina 0:17 a 0:27; homem de jaleco claro à mesa 0:20 e 0:24; painel com a mão 0:38; mão no botão 1:24.
+- **Nascido para Matar:** marcha 0:05 a 0:15; fila de recrutas 0:20; deitados com o fuzil 0:23 a 0:25; sargento 0:25, 0:29 e 1:30; formação 0:31.
+- **A Onda:** pátio 0:07; professor 0:08; turma em pé 0:15; aluno de pé falando 0:20; alunos se olhando 0:21 a 0:23. Na turma em pé há uma aluna de vermelho à direita: recortar, para não antecipar a "quarta".
+
+**Faltam (link de cena):**
+- corte de cabelo: https://www.youtube.com/watch?v=SRYi4orfQ9A
+- flexões por causa da rosquinha: https://www.youtube.com/watch?v=DjIOYOYIErc
+- turma de camisa branca na sala + aluna de vermelho: https://www.youtube.com/watch?v=R-GHXeYlgdY&t=2100s (por volta de 35 a 40 min, tempo não conferido nesta cópia)
+- dormitório à noite: resolvido com a imagem 7 do ChatGPT.
+- **Não usar:** golpes e o banheiro de Nascido para Matar (no trailer, o trecho azul de 1:43 a 1:53); em A Onda, qualquer plano com o nome, o símbolo, a pichação ou o cartaz do grupo (é o nome do filme), a arma e o auditório.
 - Crédito do trecho: Nascido para Matar e Experimenter com nome; A Onda sem nome.
 
 ## 4. Intenção sonora (mapa do Agente 09 depois da aprovação; 3 opções por trilha nova; sem música dos filmes)
