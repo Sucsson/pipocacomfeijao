@@ -1,11 +1,11 @@
-"""Vídeo 3 · v12 (30/12/2026): as animações desenhadas por código dão lugar às ilustrações do André (ChatGPT), animadas com câmera, profundidade e luz.
+"""Vídeo 3 · v13 (31/12/2026; a v12 é a mesma sem a cena c11): as animações desenhadas por código dão lugar às ilustrações do André (ChatGPT), animadas com câmera, profundidade e luz.
 Mesmo método da v27 do vídeo 2 (../video2/cenas_v27.py). Falta a imagem 11 (mesa dos bilhetes, 2:18 a 2:24).
 uso: python3 cenas_v12.py entrada.mp4 saida.mp4 [teto]      (TESTE=q1,q2,... gera folha em /tmp/v3.jpg)"""
 import os, sys, math, json, cv2, numpy as np
 AQ = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [AQ + '/..', AQ + '/../lib', AQ + '/../video2']
 import cenas_v27 as C
 from cenas_v27 import P, W, H, FH, D, oval, suave, ks, filma, luz, masc, pisca, cheia, grao
-C.LEG = json.load(open(AQ + '/cenas_v12_legendas.json')); _I = {}
+C.LEG = json.load(open(AQ + '/cenas_v13_legendas.json')); _I = {}
 def arte(n):
     if n not in _I:
         im = cv2.imread(f'{AQ}/arte/{n}.jpg'); k = 1882 / im.shape[1] if im.shape[0] > im.shape[1] * 1.5 else 3000 / im.shape[0]; im = cv2.resize(im, None, fx=k, fy=k, interpolation=cv2.INTER_LANCZOS4); b = cv2.GaussianBlur(im, (0, 0), 1.6); _I[n] = cv2.addWeighted(im, 1.4, b, -.4, 0)
@@ -76,7 +76,16 @@ def c10(i):         # um diretor, uma sala, uma câmera: o filme inteiro cabe nu
     im = arte('10-casa'); s = im.shape; t = i / 30; L = brilho('10', s, (.25, .49, .09, .05, 1), (.33, .32, .05, .04, .5), (.42, .62, .33, .16, .35)); K = brilho('10k', s, (.88, .07, .12, .06, 1), (.56, .505, .05, .03, 1), b=6)
     def o(u, v, X, Y): return X + (np.clip(.18 - v, 0, .18) * 6 * np.clip(.36 - u, 0, .36) + np.clip(v - .88, 0, .12) * 5) * 26 * np.sin(t * 1.5 + u * 11), Y
     p = prof('10', s, (.12, .95, .3, .1, 1), (.9, .92, .2, .12, 1), (.12, .05, .3, .12, 1), (.15, .7, .08, .16, .6), (.5, .72, .25, .13, .4)); return filma(luz(luz(im, L, .05 + .08 * pisca(t)), K, .12 + .22 * math.sin(t * 2.7)), p, ks([(3983, .2, .62, 2.0), (4018, .24, .62, 1.85), (4050, .5, .64, 1.8), (4082, .5, .6, 1.5), (4118, .5, .5, 1.0), (4155, .52, .5, 1.03)], i), onda=o, amp=34)
-CEN = [(255, 581, [(255, c1), (374, c2)]), (944, 1099, [(944, c3)]), (1205, 1554, [(1205, c4)]), (2131, 2395, [(2131, c5)]), (2583, 2754, [(2583, c6)]), (3081, 3618, [(3081, c7), (3227, c8), (3392, c9)]), (3983, 4149, [(3983, c10)])]
+def c11(i):         # v13: a estrada é um rolo de filme; a luz corre por ela e, em "virou filme", chega ao sol
+    im = arte('12-estrada'); s = im.shape; t = i / 30; q = P.sm((i - 3616) / 46); fl = P.sm((i - 3659) / 7) * (.75 + .25 * math.exp(-max(0, i - 3666) / 14)); L = brilho('11', s, (.87, .255, .16, .07, .9), (.87, .253, .085, .034, 1), b=7)
+    F = np.float32([(400, 880), (510, 845), (620, 810), (740, 780), (850, 745), (895, 690), (830, 650), (700, 625), (560, 600), (460, 575), (540, 548), (680, 535), (770, 524), (700, 508), (600, 494), (530, 484)]); S = np.concatenate([[0], np.cumsum(np.hypot(*np.diff(F, axis=0).T))]); z = q * S[-1]; T = masc('g11', lambda: np.mgrid[0:s[0] // 4, 0:s[1] // 4].astype(np.float32) * 4 / s[1] * 942); a = 0
+    for k in range(7):          # rastro
+        w = max(0, z - k * 34); x, y = np.interp(w, S, F[:, 0]), np.interp(w, S, F[:, 1]); e = .35 + .65 * np.clip((y - 480) / 300, 0, 1); a = np.maximum(a, (1 - k / 8) * np.exp(-((T[1] - x) / (62 * e)) ** 2 - ((T[0] - y) / (74 * e)) ** 2))
+    M = cv2.resize(a.astype(np.float32), (s[1], s[0])) * .75 * np.clip((i - 3612) / 8, 0, 1) * (1 - .6 * fl) + L * (.05 + .05 * math.sin(t * 2.2) + .42 * fl)
+    def o(u, v, X, Y):
+        c_ = np.clip((.26 - v) * 6, 0, 1); X = X - c_ * (i - 3648) * .55 + c_ * 4 * np.sin(v * 40 + t * 1.3); h = g2(u, v, .24, .22, .1, .035); X = X + h * 5 * np.sin(t * 5 + u * 50); m = g2(u, v, .3, .53, .12, .05); return X + m * 4 * np.sin(t * 6 + v * 60), Y
+    p = prof('11', s, (.2, .65, .24, .5, 1), (.85, .7, .16, .26, .85), (.5, .98, .7, .08, 1), (.7, .46, .3, .09, .35)); return filma(luz(im, M, 1), p, ks([(3608, .5, .5, 1.0), (3634, .56, .42, 1.18), (3664, .72, .33, 1.55), (3690, .76, .31, 1.68)], i), onda=o, amp=38)
+CEN = [(255, 581, [(255, c1), (374, c2)]), (944, 1099, [(944, c3)]), (1205, 1554, [(1205, c4)]), (2131, 2395, [(2131, c5)]), (2583, 2754, [(2583, c6)]), (3081, 3685, [(3081, c7), (3227, c8), (3392, c9), (3612, c11)]), (3983, 4149, [(3983, c10)])]
 SECO = {2583}       # aqui o vídeo já tinha corte seco
 def monta(ent):
     c = cv2.VideoCapture(ent); g = lambda n: (c.set(1, n), c.read()[1])[1]; TR = []
