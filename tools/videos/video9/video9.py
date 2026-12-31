@@ -51,7 +51,7 @@ def ilus(n,ks,luz=None):          # ilustração com câmera por keyframes e, se
         im,m=_AC[n]; return grao(cheia(cam_k(brilho(im,m,luz[1](t)) if luz else im,ks,t)),t)
     return f
 _lut=lambda g,k:np.clip(255*(np.arange(256)/255)**g*k,0,255).astype(np.uint8)
-CLARO={**{n:_lut(.80,1.10) for n in('ma_ele','ma_x1','ma_x2')},**{n:_lut(.78,1.12) for n in('ex_mao','ex_1234','ex_amarra','ex_nervoso','ex_testa','ex_choro','ex_jaleco','ex_jaleco2')},**{n:_lut(.86,1.08) for n in('fm_marcha','fm_fuzil','on_corredor','on_karo','on_menino')}}
+CLARO={**{n:_lut(.80,1.10) for n in('ma_ele','ma_elas')},**{n:_lut(.78,1.12) for n in('ex_mao','ex_1234','ex_amarra','ex_nervoso','ex_testa','ex_choro','ex_jaleco','ex_jaleco2')},**{n:_lut(.86,1.08) for n in('fm_marcha','fm_fuzil','on_corredor','on_karo','on_menino')}}
 def lento(n,tl,rate,ini):
     fr_=clip(M+'seg/'+n+'.mp4'); x=min(len(fr_)-1.001,max(0,(ini+tl*rate)*30)); i=int(x); k=x-i; d=lambda j:cv2.imdecode(fr_[min(j,len(fr_)-1)],cv2.IMREAD_COLOR)
     return d(i) if k<.12 or rate>.95 else cv2.addWeighted(d(i),1-k,d(i+1),k,0)
@@ -113,9 +113,6 @@ def luzes(n,ks):                        # lâmpadas da própria ilustração cin
         im,a,b=_AC['lz',n]; return grao(cheia(cam_k(brilho(brilho(im,a,.16+.16*math.sin(t*4.2)),b,.16-.16*math.sin(t*4.2)),ks,t)),t)
     return f
 def vela(t): return .12+.10*math.sin(t*9.1)+.07*math.sin(t*14.3+1)
-def cena_xis(t):                        # a luz da janela acende e desenha a sombra nas testas
-    if 'xis' not in _AC: im=arte(11); _AC['xis']=(im,cv2.convertScaleAbs(im,alpha=.5))
-    im,e=_AC['xis']; k=.45+.55*sm((t-109.11)/.6); return grao(cheia(cam_k(cv2.addWeighted(im,k,e,1-k,0),[(109.11,.93,.07,2.3),(111.2,.93,.05,2.75)],t)),t)          # só a janela: as seguidoras aparecem de verdade em seguida
 PERG=[['E','você,','qual'],['frase','dita'],['pela','sua','mãe'],['que','você','só','foi'],['entender','depois?']]; PERG_HL=(1,2,4); N_P0,N_P1=TP.Q0,TP.Q0+TP.DQ     # em amarelo, blocos inteiros (linhas) com as palavras-chave, sem intercalar com o branco
 _i=max(i for i,w in enumerate(TP.NOVO) if w[0]=='qual')-2; _PT=[TP.velho(w[1]+AB)-AB for w in TP.NOVO[_i:_i+14]]     # as palavras sobem junto com a voz
 def cena_perg(n):
@@ -153,7 +150,7 @@ L2=[(N1+.001,cena_sala),(33.75,cena_sombra),
  (86.95,ilus(8,[(86.95,.3,.3,1.75),(87.7,.42,.3,1.45),(89.9,.6,.3,1.14)],([(.23,.22,.09,.12)],lambda t:.10+.10*math.sin(t*2.3)))),
  (89.9,ilus(9,[(89.9,.5,.5,1.0),(92.0,.38,.36,1.4),(94.9,.45,.58,1.35),(97.3,.8,.34,1.6),(98.4,.34,.35,1.9),(101.0,.38,.35,2.1),(102.4,.5,.34,1.9),(104.25,.42,.34,2.3)],([(.37,.2,.1,.04),(.36,.42,.3,.12)],lambda t:.08+.07*math.sin(t*2.1)))),
  (104.25,ilus(10,[(104.25,.4,.45,1.5),(106.7,.45,.5,1.1),(107.75,.7,.5,1.15)],([(.32,.41,.07,.05),(.515,.43,.07,.05),(.4,.49,.28,.06)],vela))),
- mo('ma_ele',107.65,109.11,CM,0,0.96),(109.11,cena_xis),mo('ma_x1',111.2,113.21,CM,0,0.68),mo('ma_x2',113.21,114.65,CM,0,0.93),(114.65,luzes(12,[(114.65,.5,.75,1.3),(116.8,.5,.5,1.0),(119.2,.66,.24,1.4)])),
+ mo('ma_ele',107.65,111.2,CM),mo('ma_elas',111.2,114.65,CM),(114.65,luzes(12,[(114.65,.5,.75,1.3),(116.8,.5,.5,1.0),(119.2,.66,.24,1.4)])),
  mo('on_corredor',119.2,121.5,CO,.03,.42),mo('on_patio',121.5,122.65,CO,0,.42),mo('on_loiro',122.65,123.5,CO,0,.8),mo('on_menino',123.5,124.6,CO,0,.5),mo('on_trio',124.6,126.05,CO,0,.47),mo('on_karo',126.05,127.35,CO,0,.85),
  mo('on_prof',127.35,128.4,CO,0,.68),mo('on_vira',128.4,129.2,CO,.12),mo('on_depe',129.2,131.2,CO,0,.6),mo('on_turma',131.2,132.1,CO,0,.65),mo('sa_marco',132.1,133.35,CO),mo('sa_branco',133.35,134.58,CO),
  mo('sa_entra',134.58,136.5,CO),mo('sa_geral',136.5,138.5,CO,.6),mo('sa_meio',138.5,N_CARD,CO),(N_CARD,cena_card),
