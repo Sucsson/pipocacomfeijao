@@ -85,3 +85,6 @@ Três propostas em `tools/videos/video10/trilha10.py` (instrumentos VSCO 2 CE, c
 
 ## 10. Versão v2 (31/12/2026)
 Trilha A, correções dos Agentes 09 e 10. Pareceres em `docs/auditorias/2026-12-31-agente*-video10-*.md`. Portão LIBERADO para o sha `2f5c924520c7`. Na página Vídeos prontos.
+
+## 11. Versão v3 (31/12/2026)
+Imagens 17 (farda suja de sopa, 0:57,6) e 18 (corredor dos camarins, 2:26), sem a borda de papel. Som igual ao da v2. Agente 10 APROVADO, sha `981c312d55f1`. Exportação em duas passadas a 1400 kb/s, para caber no limite de 32 MB da página.
