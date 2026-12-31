@@ -24,14 +24,16 @@ def c1(i):          # a orquestra calada: só a gota cai, e o maestro pede silê
         return X, Y
     return filma(luz(im, L, .05 + .06 * math.sin(t * 1.6)), p, ks([(1101, .5, .44, 1.0), (1136, .52, .3, 1.35), (1158, .52, .27, 1.5), (1180, .6, .5, 1.35), (1210, .66, .62, 1.75)], i), onda=o, amp=36)
 BOW = ((320, 730), (600, 285))
-def c2(i):          # o arco vira faca: em "violinos agudos" ele dispara
-    im = arte('2-violino'); s = im.shape; t = i / 30; f = P.sm((i - 1397) / 6); fase = (i - 1286) / 30 * 2 * math.pi * .55 if i < 1397 else 2.03 * math.pi * 2 + (i - 1397) / 30 * 2 * math.pi * 2.7; golpe = math.sin(fase) * (24 + 22 * f); dx, dy = .533, -.846
+GOLPES = [48.44 - .61 * k for k in range(9, -1, -1)]      # v15: um golpe de arco para cada golpe das cordas no som (trilha_miolo.py); o último já é o do filme
+def c2(i):          # o arco vira faca: o som de Psicose nasce com o desenho e segue até o grito
+    im = arte('2-violino'); s = im.shape; t = i / 30; n = max([k for k, g in enumerate(GOLPES) if t >= g - .02] or [-1]); f = P.sm((i - 1290) / 150); dt = t - GOLPES[n] if n >= 0 else 9; q = 1 - (1 - np.clip((dt + .02) / .4, 0, 1)) ** 3; lado = 1 if n % 2 else -1
+    golpe = float((lado * (2 * q - 1) if n > 0 else lado * q) * (27 + 17 * f)); hit = math.exp(-max(0, dt) * 6) if n >= 0 else 0; dx, dy = .533, -.846
     L = brilho('2', s, (.42, .3, .3, .16, 1), (.65, .4, .2, .2, .6)); V = brilho('2v', s, (.57, .235, .05, .05, 1), (.53, .27, .05, .04, 1), b=4)
     def o(u, v, X, Y):
         px, py = u * NW - BOW[0][0], v * 1672 - BOW[0][1]; al = px * dx + py * dy; pe = px * -dy + py * dx; m = np.exp(-(pe / 34) ** 2) * np.clip((al + 40) / 40, 0, 1) * np.clip((590 - al) / 60, 0, 1); m = np.maximum(m, g2(u, v, .36, .395, .07, .04)); m = np.maximum(m, .55 * g2(u, v, .22, .385, .13, .045))
-        X = X - m * golpe * 2 * dx * .8; Y = Y - m * golpe * 2 * dy * .8; c = np.clip((v - .08) * 6, 0, 1) * np.clip((.93 - u) * 12, 0, 1); return X + c * (4 + 4 * f) * np.sin(u * 40 - t * (1.6 + 3 * f) + v * 5), Y
-    r = np.random.default_rng(i); tr = tuple(float(x) for x in r.uniform(-4, 4, 2) * f); p = prof('2', s, (.9, .85, .2, .2, 1), (.95, .5, .08, .16, .8), (.82, .1, .12, .06, .9), (.4, .4, .4, .35, .4))
-    return filma(luz(im, L * (.05 + .08 * pisca(t) + .12 * f * math.sin(fase)) + V * (.1 + .5 * f * abs(math.sin(fase))), 1), p, ks([(1286, .62, .2, 1.45), (1340, .5, .34, 1.0), (1388, .47, .31, 1.12), (1401, .44, .28, 1.55), (1462, .46, .26, 1.8)], i), tremor=tr, onda=o, amp=34)
+        X = X - m * golpe * 2 * dx * .8; Y = Y - m * golpe * 2 * dy * .8; c = np.clip((v - .08) * 6, 0, 1) * np.clip((.93 - u) * 12, 0, 1); return X + c * (3 + 6 * hit) * np.sin(u * 40 - t * 3 + v * 5), Y
+    r = np.random.default_rng(i); tr = tuple(float(x) for x in r.uniform(-6, 6, 2) * hit * (.4 + .6 * f)); p = prof('2', s, (.9, .85, .2, .2, 1), (.95, .5, .08, .16, .8), (.82, .1, .12, .06, .9), (.4, .4, .4, .35, .4))
+    return filma(luz(im, L * (.03 + .05 * pisca(t) + (.14 + .1 * f) * hit) + V * (.08 + (.35 + .3 * f) * hit), 1), p, ks([(1286, .62, .2, 1.45), (1340, .5, .34, 1.0), (1388, .47, .31, 1.12), (1401, .45, .29, 1.4), (1462, .46, .26, 1.85)], i), tremor=tr, onda=o, amp=34)
 def c3(i):          # a sombra na parede é um crime; a mesa mostra o melão
     im = arte('3-fundo').copy(); s = im.shape; t = i / 30; e = 88 * (1 - P.sm((i - 1722) / 21)) + 3 * math.sin(t * 5) * (i < 1722)
     # sombra da faca, no próprio eixo, entrando na sombra do melão
