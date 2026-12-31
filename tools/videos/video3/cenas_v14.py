@@ -1,11 +1,11 @@
-"""Vídeo 3 · v13 (31/12/2026; a v12 é a mesma sem a cena c11): as animações desenhadas por código dão lugar às ilustrações do André (ChatGPT), animadas com câmera, profundidade e luz.
-Mesmo método da v27 do vídeo 2 (../video2/cenas_v27.py). Falta a imagem 11 (mesa dos bilhetes, 2:18 a 2:24).
-uso: python3 cenas_v13.py entrada.mp4 saida.mp4 [teto]      (TESTE=q1,q2,... gera folha em /tmp/v3.jpg)"""
+"""Vídeo 3 · v14 (31/12/2026; a v12 é a mesma sem as cenas c11 e c12, a v13 sem a c12): as animações desenhadas por código dão lugar às ilustrações do André (ChatGPT), animadas com câmera, profundidade e luz.
+Mesmo método da v27 do vídeo 2 (../video2/cenas_v27.py). As onze imagens entraram.
+uso: python3 cenas_v14.py entrada.mp4 saida.mp4 [teto]      (TESTE=q1,q2,... gera folha em /tmp/v3.jpg)"""
 import os, sys, math, json, cv2, numpy as np
 AQ = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [AQ + '/..', AQ + '/../lib', AQ + '/../video2']
 import cenas_v27 as C
 from cenas_v27 import P, W, H, FH, D, oval, suave, ks, filma, luz, masc, pisca, cheia, grao
-C.LEG = json.load(open(AQ + '/cenas_v13_legendas.json')); _I = {}
+C.LEG = json.load(open(AQ + '/cenas_v14_legendas.json')); _I = {}
 def arte(n):
     if n not in _I:
         im = cv2.imread(f'{AQ}/arte/{n}.jpg'); k = 1882 / im.shape[1] if im.shape[0] > im.shape[1] * 1.5 else 3000 / im.shape[0]; im = cv2.resize(im, None, fx=k, fy=k, interpolation=cv2.INTER_LANCZOS4); b = cv2.GaussianBlur(im, (0, 0), 1.6); _I[n] = cv2.addWeighted(im, 1.4, b, -.4, 0)
@@ -85,7 +85,23 @@ def c11(i):         # v13: a estrada é um rolo de filme; a luz corre por ela e,
     def o(u, v, X, Y):
         c_ = np.clip((.26 - v) * 6, 0, 1); X = X - c_ * (i - 3648) * .55 + c_ * 4 * np.sin(v * 40 + t * 1.3); h = g2(u, v, .24, .22, .1, .035); X = X + h * 5 * np.sin(t * 5 + u * 50); m = g2(u, v, .3, .53, .12, .05); return X + m * 4 * np.sin(t * 6 + v * 60), Y
     p = prof('11', s, (.2, .65, .24, .5, 1), (.85, .7, .16, .26, .85), (.5, .98, .7, .08, 1), (.7, .46, .3, .09, .35)); return filma(luz(im, M, 1), p, ks([(3608, .5, .5, 1.0), (3634, .56, .42, 1.18), (3664, .72, .33, 1.55), (3690, .76, .31, 1.68)], i), onda=o, amp=38)
-CEN = [(255, 581, [(255, c1), (374, c2)]), (944, 1099, [(944, c3)]), (1205, 1554, [(1205, c4)]), (2131, 2395, [(2131, c5)]), (2583, 2754, [(2583, c6)]), (3081, 3685, [(3081, c7), (3227, c8), (3392, c9), (3612, c11)]), (3983, 4149, [(3983, c10)])]
+BIL = [(120, 1092), (200, 1054), (282, 991), (385, 1021), (518, 925), (637, 1031), (788, 1042), (869, 1107)]; CHAMA = [(53, 205), (74, 180), (95, 200), (125, 212), (316, 500), (342, 530), (445, 457), (594, 515), (614, 498)]
+def c12(i):         # v14: em cima, um jantar qualquer; embaixo da mesa, cada um com o seu bilhete
+    im = arte('11-bilhetes'); s = im.shape; t = i / 30; n = lambda x, y: (x / 941, y / 1672)
+    yy = np.arange(s[0], dtype=np.float32)[:, None] / s[0]; cima = np.clip((.455 - yy) * 40, 0, 1); des = P.sm((i - 4204) / 22) * (1 - P.sm((i - 4278) / 26)); L = brilho('12', s, (.5, .34, .42, .07, .9), (.09, .125, .08, .035, 1), (.48, .29, .12, .04, 1), b=8); M = L * (.03 + .1 * pisca(t)) * cima - .3 * des * cima + .14 - .8 * np.clip((yy - .462) * 60, 0, 1) * (1 - P.sm((i - 4202) / 16))
+    for k, (x, y) in enumerate(BIL):         # os bilhetes se acendem um a um a partir de "recebiam"
+        u, v = n(x, y); e = P.sm((i - 4206 - (k * 3 if k != 4 else 27)) / 6); G = brilho(f'12b{k}', s, (u, v, .036, .014, 1), b=3); H_ = brilho(f'12h{k}', s, (u, v, .09, .045, 1), b=9); f = .8 + .2 * math.sin(t * 5 + k * 1.9); M = M + G * (-.45 + .95 * e * f) + H_ * .4 * e * f
+    if True: u, v = n(515, 850); M = M + brilho('12r', s, (u, v, .06, .032, 1), b=6) * .3 * P.sm((i - 4236) / 10)
+    vira = P.sm((i - 4262) / 6) * (1 - P.sm((i - 4280) / 5)) - P.sm((i - 4286) / 6)
+    def o(u, v, X, Y):
+        for k, (x, y) in enumerate(CHAMA): a, b = n(x, y); g = g2(u, v, a, b - .004, .009, .011); X = X + g * np.clip((b + .008 - v) * 90, 0, 1.4) * 5 * math.sin(t * (7 + k % 3) + k * 2); Y = Y + g * 3 * math.sin(t * 11 + k)
+        for a, b, rx, ry, f, dx, dy in ((.12, .31, .07, .03, 2.1, 10, 7), (.55, .29, .055, .03, 2.7, 9, 9), (.27, .275, .05, .035, 1.5, 3, 9), (.66, .28, .05, .025, 2.3, 5, 6), (.82, .315, .05, .03, 1.9, 6, 5)): g = g2(u, v, a, b, rx, ry); X = X + g * dx * math.sin(t * f + a * 9); Y = Y + g * dy * math.sin(t * f * 1.3 + a * 5)
+        for a, b, f in ((.07, .2, 3.1), (.16, .22, 3.6), (.59, .235, 2.8), (.39, .235, 2.2), (.69, .225, 2.5), (.95, .21, 1.7)): g = g2(u, v, a, b, .07, .045); Y = Y + g * 5 * math.sin(t * f + a * 20); X = X + g * 3 * math.sin(t * f * .7 + a * 11)
+        p_ = np.clip((v - .4) * 22, 0, 1) * np.clip((.475 - v) * 60, 0, 1); X = X + p_ * 5 * np.sin(u * 22 + t * 1.7); Y = Y + p_ * 4 * np.sin(u * 30 - t * 1.4)
+        for k, (x, y) in enumerate(BIL): a, b = n(x, y); g = g2(u, v, a, b, .05, .022); Y = Y + g * 5 * math.sin(t * 3.1 + k * 1.7); X = X + g * 3 * math.sin(t * 2.3 + k)
+        g = g2(u, v, .547, .502, .075, .036); return X - g * 9 * vira, Y + g * 3 * math.sin(t * 1.8)
+    p = prof('12', s, (.03, .27, .12, .12, 1), (.97, .27, .12, .13, 1), (.5, .35, .6, .045, .9), (.5, .425, .7, .05, 1), (.5, .62, .7, .14, .65), (.55, .51, .12, .06, .45)); return filma(luz(im, M, 1), p, ks([(4140, .5, .25, 1.35), (4176, .5, .29, 1.18), (4203, .5, .33, 1.22), (4228, .4, .6, 1.42), (4246, .54, .55, 1.95), (4264, .55, .54, 2.1), (4300, .5, .42, 1.05), (4340, .5, .42, 1.0)], i), onda=o, amp=36)
+CEN = [(255, 581, [(255, c1), (374, c2)]), (944, 1099, [(944, c3)]), (1205, 1554, [(1205, c4)]), (2131, 2395, [(2131, c5)]), (2583, 2754, [(2583, c6)]), (3081, 3685, [(3081, c7), (3227, c8), (3392, c9), (3612, c11)]), (3983, 4334, [(3983, c10), (4141, c12)])]
 SECO = {2583}       # aqui o vídeo já tinha corte seco
 def monta(ent):
     c = cv2.VideoCapture(ent); g = lambda n: (c.set(1, n), c.read()[1])[1]; TR = []
