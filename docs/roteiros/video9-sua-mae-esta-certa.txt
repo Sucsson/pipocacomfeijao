@@ -1,46 +1,65 @@
-VÍDEO 9 (sessão 009) — "PRA VARIAR, SUA MÃE ESTÁ CERTA" · estrutura e título do André, 27/12/2026
-RASCUNHO: o André ainda vai desenvolver o texto. Não gravar.
-Ponto de vista: ninguém pula por convicção; a convicção chega depois do pulo. Do conformismo ao fanatismo.
-Gradação das viradas (decisão do André): PERTENCER → OBEDECER → ACREDITAR. A janela e a pergunta da mãe atravessam o vídeo.
-Referências: Asch · Milgram (trecho de Experimenter, 2015) · Nascido para Matar (1987), o centro do vídeo · Manson (caso real, sem dizer o nome) · A Onda (2008), do acervo, REVELADO · Amós Oz, Como Curar um Fanático.
-Cuidados: a janela nunca mostra queda nem alguém prestes a pular; não contar o desfecho de Pyle nem o fim de A Onda; não tratar quartel e seita como a mesma coisa.
+VÍDEO 9 (sessão 009) — "PRA VARIAR, SUA MÃE ESTÁ CERTA" · texto escrito com o André em 30/12/2026
+RASCUNHO AVANÇADO: falta o André dar o texto por final. Não gravar.
+Ponto de vista: ninguém começa pela janela. Uma jornada de pertencimento, obediência e crença que volta à pergunta da mãe.
+Referências, sem nome na narração: Asch · Milgram · Nascido para Matar (1987, nome só no crédito do trecho) · caso Manson.
+Filme do acervo: A Onda (2008), EM MISTÉRIO (decisão do André, 30/12): não dizer nem mostrar o nome; quem comenta JANELA recebe o link por direct. Atenção: o nome do filme é também o do grupo dentro dele (cartazes, símbolo, pichações): escolher trechos sem isso.
+Amós Oz saiu do texto (André, 30/12).
+Proposta visual aguardando o André: um casaco vermelho como fio, em primeira pessoa (a mãe entrega no gancho e devolve no fecho).
+Cuidados: a janela nunca mostra alguém caindo ou prestes a pular; não contar o desfecho do recruta nem o fim do filme.
 
 [GANCHO — estabilidade 0.4]
-"Se o seu amigo se jogar da janela, você se joga também?"
-Sua mãe já te perguntou isso. E você respondeu que não, com toda a certeza do mundo.
-Só que ninguém começa pela janela.
+"Mãe, mas todo mundo vai!"
+"Você não é todo mundo."
+"Mas, mãe..."
+"E se todo mundo se jogar da janela, você se joga também?"
+Você revirou os olhos. Mas repara: você nunca respondeu.
+Porque ninguém começa pela janela.
 
 [RESTO — estabilidade 0.6]
-[VIRADA 1 · PERTENCER · Asch]
-Começa com uma pergunta boba: qual dessas linhas é igual àquela ali?
-Você sabe a resposta. Só que o primeiro da sala fala outra. O segundo também. O terceiro, o quarto...
-Chegou a sua vez.
-Nesse teste, nos anos cinquenta, a maioria acompanhou o erro pelo menos uma vez. Quem é que quer ser o chato da sala por causa de uma linha?
+[VIRADA 1 · PERTENCER]
+Começa com uma linha. Do lado dela, outras três. Qual é do mesmo tamanho?
+A do meio. Fácil.
+Só que tem gente respondendo antes de você.
+"Esquerda."
+"Esquerda."
+"Esquerda."
+"Esquerda."
+E agora todo mundo olha pra você.
+Nos anos cinquenta, fizeram esse teste de verdade. Os outros eram atores, combinados pra errar. E a maioria das pessoas, uma hora ou outra, preferiu errar acompanhada a acertar sozinha.
+Tudo bem. Era só uma linha.
 
-[VIRADA 2 · OBEDECER · Milgram e Nascido para Matar]
-Aí entra um homem de jaleco e pede pra você dar choques num desconhecido. Você ouve ele bater na parede. Depois, não ouve mais nada. "Por favor, continue."
-E a maioria continuou, até o último botão. O choque era falso, mas ninguém avisou.
-Pelo menos, dali, cada um voltou pra casa com o próprio nome.
-Em Nascido para Matar, nem isso.
-Cada recruta chega com um rosto, um sotaque, uma história. Primeiro vai o cabelo. Depois, o nome: o sargento escolhe outro, aos berros. Em poucas semanas, todos marcham igual, respondem igual e rezam pro mesmo fuzil.
-Menos um. O recruta que ele batizou de Pyle erra tudo. Então o sargento muda a regra: quando Pyle erra, quem paga são os outros.
-Até que uma noite, com ele dormindo, os colegas fazem fila pra bater nele. Inclusive o único que era seu amigo.
-E, naquela noite, ninguém tinha dado ordem nenhuma.
+[VIRADA 2 · OBEDECER]
+Então troca a linha por um botão.
+Um desconhecido erra a resposta, você aperta, ele leva um choque. Errou de novo? Mais forte. Ele grita. Você aperta. Ele para de gritar.
+Você olha pro homem de jaleco.
+"Por favor, continue."
+A maioria continuou, até o último botão. O choque era falso. A obediência, não.
+E olha que ali pediram por favor.
+No quartel, é no berro. Some o cabelo. Some o nome. Os recrutas marcham igual, respondem igual, rezam pro mesmo fuzil.
+Menos um. E, quando ele erra, os outros pagam.
+Até que, uma noite, o pelotão faz fila pra bater nele. Até o único amigo.
+Ninguém precisou mandar.
 
-[VIRADA 3 · ACREDITAR · Manson, sem nome na narração]
-Agora imagina um lugar que, em vez de gritar, te abraça.
-Finalmente, alguém te entende. Aos poucos, os amigos de antes já não te fazem bem. E quem duvida é traidor.
-Califórnia, 1970. O líder de um grupo assim chega ao tribunal, acusado de assassinato, com um X riscado na testa. Dias depois, as seguidoras aparecem com o mesmo X.
-O problema começa quando você deixa de pular porque os outros pularam e passa a acreditar que quem não pula merece ser empurrado.
+[VIRADA 3 · ACREDITAR]
+Se no berro funciona, imagina com carinho.
+Você chega sozinho, numa fase ruim, e alguém guarda um lugar pra você na mesa. Perguntam da sua vida, escutam a resposta, riem das suas histórias. Fazia tempo que ninguém te ouvia assim.
+Aí sua irmã liga, preocupada.
+"Ela não entende a gente", alguém comenta.
+Percebeu? Não é mais todo mundo. É a gente.
+Em 1970, o líder de uma "família" assim foi a julgamento, por assassinato, com um X riscado na testa. Dias depois, as seguidoras apareceram com o mesmo X.
+A essa altura, pular virou o certo. E quem ficou na janela virou o problema.
 
-[INDICAÇÃO · A Onda]
-Parece distante? Então entra nessa escola, na Alemanha. Os alunos garantem: aqui, isso nunca mais. O professor propõe uma experiência de uma semana.
-Primeiro, levantar pra falar. Depois, camisa branca pra todo mundo. No dia seguinte, uma aluna aparece de vermelho. E a turma inteira olha pra ela.
-O filme é A Onda, inspirado numa turma de verdade.
+[INDICAÇÃO · filme em mistério]
+E quanto tempo leva pra fazer esse caminho inteiro? Tem um filme em que levou uma semana. Numa sala de aula.
+Os alunos juram que uma ditadura nunca mais aconteceria ali. O professor resolve tirar a prova.
+Segunda, uma regra boba: levantar pra falar. Terça, camisa branca pra turma inteira. Quarta, uma aluna chega de vermelho. E ninguém estranha as camisas brancas. Estranham ela.
+O professor só queria mostrar que era possível. Não contava que fosse dar tão certo.
+Quer saber que filme é esse? Comenta "janela" que eu te mando o link.
 
-[FECHO · Amós Oz]
-O escritor Amós Oz tem um livro chamado Como Curar um Fanático. E o remédio dele cabe num bilhete: se imaginar no lugar do outro. E saber rir de si mesmo.
-Pra variar, sua mãe tava certa em perguntar. Só que agora a pergunta é outra: se todo mundo na sala jurar que pular é o certo, você fica do lado de quem não pulou ou ajuda a empurrar?
-Me conta aqui nos comentários.
+[FECHO]
+E por falar em janela...
+Primeiro, você só não quis ser o único. Depois, só fez o que mandaram. Quando viu, já tinha certeza.
+Pra variar, sua mãe tava certa em perguntar.
+Então responde pra ela: se todo mundo se jogar da janela, você se joga também?
 Pra descobrir mais histórias assim, conheça o acervo do Pipoca com Feijão, link na bio.
 E já me segue aqui, porque eu sigo com critério na curadoria e caos na combinação.
