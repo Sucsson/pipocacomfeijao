@@ -25,6 +25,8 @@ def voz_pronta():
     v = np.frombuffer(raw, np.float32).astype(float); out = np.zeros(N); c = [0, int(P_ABRE * SR), len(v)]
     for a, b in zip(c, c[1:]):
         x = v[a:b].copy(); f = int(.01 * SR); x[:f] *= np.linspace(0, 1, f); x[-f:] *= np.linspace(1, 0, f); i = int(round(T(a / SR) * SR)); out[i:i + len(x)] += x
+    corta = lambda i: np.sqrt((v[max(0, i - 960):i + 960] ** 2).mean())                 # TRAVA: a abertura nunca entra em cima de uma palavra
+    assert corta(c[1]) < 10 ** (-48 / 20), ('PALAVRA CORTADA na abertura', P_ABRE)
     return out
 def main():
     voz = voz_pronta(); mu, _ = sf.read(f'{PASTA}/trilha-{op}.wav'); mu = mu[:N]
@@ -70,7 +72,8 @@ def main():
         voz = voz * janela(113.55, 120.35, 2.5)                                                        # a voz caía no trecho da flor
     cl, _ = sf.read(AQ + '/../assets/tela_final_clique_audio.flac'); cl = np.stack([cl, cl], 1) if cl.ndim == 1 else cl; cl = cl[:int(3.1 * SR)] * np.clip((3.1 - np.arange(min(len(cl), int(3.1 * SR))) / SR) / .3, 0, 1)[:, None]; ck = np.zeros_like(mu); i = int((FIM - 3.45) * SR); L = min(len(cl), N - i); ck[i:i + L] = cl[:L]
     ck -= 0; ck *= .5 * np.abs(voz).max() / (np.abs(ck).max() + 1e-9)
-    for x0, x1, g in [(TP.novo(a), TP.novo(b), g) for a, b, g in ((6.83, 7.32, -2), (29.68, 30.43, -3), (129.17, 129.87, -2), (151.32, 151.94, -2), (155.64, 156.85, -2))]:      # retoques do Agente 09 (31/12)
+    z = np.arange(N) / SR; voz = voz * 10 ** (2.5 * np.clip(np.minimum((z - P_ABRE + .75) / .1, (P_ABRE - .1 - z) / .1), 0, 1) / 20)      # "janela": o fim da palavra é suave e precisa se ouvir antes da abertura
+    for x0, x1, g in [(P_ABRE - .75, P_ABRE - .32, -5)] + [(TP.novo(a), TP.novo(b), g) for a, b, g in ((6.83, 7.32, -2), (29.68, 30.43, -3), (129.17, 129.87, -2), (151.32, 151.94, -2), (155.64, 156.85, -2))]:      # retoques do Agente 09 (31/12)
         z = np.arange(N) / SR; mu *= (10 ** (g * np.clip(np.minimum(z - x0 + .15, x1 + .15 - z) / .15, 0, 1) / 20))[:, None]
     mix = mu + voz[:, None] + ck; tmp = f'{FAIXAS}/cru-{op}.wav'; saida = f'{PASTA}/video9-trilha-{op}.mp3'
     ganho, lim = 6.0, .80                                             # acerta ganho e teto medindo o próprio mp3

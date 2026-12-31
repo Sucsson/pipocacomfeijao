@@ -1,7 +1,7 @@
 # Vídeo 9 · as cenas e a trilha foram desenhadas nos tempos da 2ª gravação; aqui os tempos passam para a 3ª (tom sério), frase por frase.
 import json,os,re,difflib,unicodedata,numpy as np
 AQ=os.path.dirname(os.path.abspath(__file__)); AB=2.4; N1V=14.62; DQ=5.0; Q0=154.45; FALAV=164.577+DQ; TELA=3.45      # DQ: tempo aberto na partitura para a pergunta final, em Q0
-B_=json.load(open(AQ+'/narracao/final/blocos.json')); FALA=B_['fim']; N1=round(B_['resto']-.47,3)
+B_=json.load(open(AQ+'/narracao/final/blocos.json')); FALA=B_['fim']; N1=round(B_['abre'],3)
 def _n(w): return re.sub(r'[^a-z0-9]','',unicodedata.normalize('NFD',w.lower()).encode('ascii','ignore').decode())
 def tokens(arq,rot=AQ+'/../../../docs/roteiros/video9-sua-mae-esta-certa.txt'):
     W=[(max(0,w[1]),w[2],w[0]) for w in json.load(open(arq))]; T=open(rot,encoding='utf8').read()

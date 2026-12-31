@@ -11,7 +11,7 @@ corte=quieto(B,P[i-1][2]-.05,P[i][1]+.05); s=np.where(np.abs(F)>.006)[0]; f0_=ma
 v_=[k for k,w in enumerate(Q) if w[0].lower().startswith('certa')][-1]; e=quieto(F,Q[v_][2]-f0_/sr-.02,Q[v_+1][1]-f0_/sr+.03); G=np.ones(len(F),np.float32); G[e:]=1.; F=F*G; F=np.tanh(F/.9)*.9; x=np.concatenate([B[:corte],F]); d=(corte-f0_)/sr; P=P[:i]+[[w,a+d,b+d] for w,a,b in Q]
 # pausas (André, 31/12): sem respiração audível e sem pausa de enfeite. Cada pausa vira silêncio limpo com a medida abaixo (s); só as que dão peso passam de 0,4.
 VIRG,FRASE=.27,.38
-PESO={'três.':.48,'primeira?':.65,'você.':.42,'linha.':.5,'gritar.':.52,'continue.':.5,'amigo.':.48,'mandar.':.52,'carinho.':.42,'duvida.':.42,'matar.':.45,'vão.':.58,'sentido.':.46,'escolas?':.45,'prova.':.45,'ela.':.5,'onda.':.56,'pular.':.52,'certa.':.58,'depois?':.58,'bio.':.45}
+PESO={'janela.':.88,'três.':.48,'primeira?':.65,'você.':.42,'linha.':.5,'gritar.':.52,'continue.':.5,'amigo.':.48,'mandar.':.52,'carinho.':.42,'duvida.':.42,'matar.':.45,'vão.':.58,'sentido.':.46,'escolas?':.45,'prova.':.45,'ela.':.5,'onda.':.56,'pular.':.52,'certa.':.58,'depois?':.58,'bio.':.45}
 kE=max(k for k,w in enumerate(P) if w[0]=='E' and P[k+1][0].lower().startswith('já')); x=x.copy()      # a transcrição marca este "E" em cima de uma respiração
 if P[kE][1]<159.8: x[int(159.62*sr):int(159.875*sr)]=0; P[kE][1]=159.88; P[kE][2]=max(P[kE][2],159.95)
 kR=[k for k,w in enumerate(P) if w[0].lower().startswith('recrutas')][0]-1      # outra respiração marcada como palavra, antes de "Os recrutas"
@@ -39,7 +39,7 @@ for k in range(len(P)-1):
     if fim-ini<8: continue
     tirados+=[(round(p/100,2),w) for p,q in som if p>=ini and q<=fim and q-p>=8]
     T_=PESO.get(w.lower(),FRASE if w[-1] in '.?!' else VIRG); atual=(fim-ini)/100
-    if w.lower() not in ('bio.','onda.','vão.'): T_=min(T_,atual)
+    if w.lower() not in ('bio.','onda.','vão.','janela.'): T_=min(T_,atual)
     cortes.append((k,ini*h,fim*h,T_))
 # 3 palavras por segundo em qualquer trecho de 8 s: onde passar disso, as pausas do trecho crescem juntas, aos poucos, até um teto que não chama atenção
 C=[list(c) for c in cortes]; teto=[.60 if P[c[0]][0].lower() in PESO else .44 if P[c[0]][0][-1] in '.?!' else .32 for c in C]; ini_=np.array([w[1] for w in P])
@@ -59,7 +59,8 @@ while 1:
 cortes=C
 out=[]; ant=0; sh=0.; N=[[w,a,b] for w,a,b in P]; 
 for k,p,q,T_ in cortes:
-    seg=x[ant:p+int(.03*sr)].copy(); n=int(.03*sr); seg[-n:]*=np.linspace(1,0,n); 
+    livre=[i for i in range(p//h,q//h) if not mudo[i]]; n=int(min(.09*sr,max(.03*sr,((livre[0]*h if livre else q-int(.03*sr))-p)*.8)))      # a cauda da palavra se apaga em até 0,09 s
+    seg=x[ant:p+n].copy(); seg[-n:]*=np.linspace(1,0,n); 
     if ant: seg[:240]*=np.linspace(0,1,240)
     out+=[seg,np.zeros(max(0,int(T_*sr)-n-int(.02*sr)),np.float32)]; ant=q-int(.02*sr); d=T_-(q-p)/sr
     for w in N[k+1:]: w[1]+=d; w[2]+=d
@@ -67,6 +68,23 @@ for k,p,q,T_ in cortes:
 seg=x[ant:].copy(); seg[:240]*=np.linspace(0,1,240); out.append(seg); y=np.concatenate(out); y*=.84/np.abs(y).max(); N=[[w,round(a,3),round(b,3)] for w,a,b in N]
 y.astype(np.float32).tofile('v.raw')
 subprocess.run('ffmpeg -v error -y -f f32le -ar 48000 -ac 1 -i v.raw -c:a libmp3lame -b:a 192k narracao-video9.mp3'.split()); json.dump(N,open('palavras.json','w'),ensure_ascii=False)
-r0=[w for w in N if w[0].lower().startswith('entra')][0]; ini=[w for w in N if w[1]<r0[1]][-1][1]; json.dump({'gancho':0,'resto':round(ini-.08,3),'fim':round(len(y)/sr,3)},open('blocos.json','w'))
+# TRAVA (André, 31/12): nunca cortar palavra. Tudo o que tem voz na gravação tem de estar na narração final; o que saiu só pode ser silêncio ou sopro sem altura de voz.
+def altura(z):
+    o=[]
+    for a in range(0,max(1,len(z)-1920),960):
+        v=z[a:a+1920]-z[a:a+1920].mean(); c=np.correlate(v,v,'full')[len(v)-1:]
+        if len(c)>690: o.append(c[180:690].max()/(c[0]+1e-9))
+    return float(np.median(o)) if o else 0.
+ruim=[]
+for k,p,q,T_ in cortes:
+    for a_,b_ in trechos_som(p//h,q//h):
+        z=x[a_*h:b_*h]; nv=lv[a_:b_].max()
+        if b_-a_>=4 and (nv>-28 or altura(z)>.55 and nv>-42): ruim.append((P[k][0],round(a_/100,2),round((b_-a_)/100,2),round(float(nv)),round(altura(z),2)))
+assert not ruim,('PALAVRA CORTADA',ruim)
+ly=20*np.log10(np.array([np.sqrt((y[a:a+h]**2).mean()) for a in range(0,len(y)-h,h)])+1e-9); g=[k for k,w in enumerate(N) if w[0].lower().startswith('janela')][1]
+f_=int((N[g][1]+.15)*100)
+while ly[f_:f_+6].max()>-55: f_+=1
+ABRE=f_/100+.30; assert ABRE<N[g+1][1]-.05,'a abertura cairia em cima da fala'      # a abertura espera a palavra acabar e assentar
+r0=[w for w in N if w[0].lower().startswith('entra')][0]; ini=[w for w in N if w[1]<r0[1]][-1][1]; json.dump({'gancho':0,'resto':round(ini-.08,3),'fim':round(len(y)/sr,3),'abre':round(ABRE,3)},open('blocos.json','w'))
 print(open('blocos.json').read(),'respirações tiradas:',tirados); print('pausas > 0,5:',[(a[0],round(b[1]-a[2],2)) for a,b in zip(N,N[1:]) if b[1]-a[2]>.5])
 t=np.array([w[1] for w in N]); n_=[(int(((t>=q)&(t<q+8)).sum())/8,round(q,1)) for q in np.arange(0,t[-1]-8,.5)]; print('ritmo geral',round(len(N)/N[-1][2],2),'piores 8 s',sorted(n_)[-6:])

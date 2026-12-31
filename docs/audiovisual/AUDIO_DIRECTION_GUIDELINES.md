@@ -121,3 +121,6 @@ Registrar aqui, por vídeo, a decisão sonora e o que se aprendeu. Preferência 
   - normalizar o nível de cada virada pelo que está acima de 150 Hz (o grave some no celular), não pelo RMS cheio;
   - com narração densa, o retorno do ducking tem de ser mais curto que as pausas (0,3 s), senão a trilha nunca respira;
   - cordas sustentadas disputam a banda da voz (1–4 kHz): sob fala densa, preferir texturas que deixem esse espaço livre.
+
+## Trava: nunca cortar palavras (André, 31/12/2026)
+Na revisão, comparar a voz final com a gravação original palavra por palavra, incluindo o ponto em que a abertura de cinema interrompe a narração (modelo: `tools/videos/video9/confere_palavras.py`). Palavra sem o fim é correção impeditiva. A transcrição automática não prova nada aqui, porque completa a palavra sozinha.
