@@ -53,6 +53,7 @@ Registro do que **vale hoje**. Criado em 20/12/2026 a partir do PLANO.md, dos do
 - **APROVADO** Grau de Feijão: a IA propõe e o André revisa no Painel antes de aparecer.
 
 ## 5. Instagram
+- 30/12/2026 (André) · APROVADO: **identidade textual dos roteiros** registrada em `docs/identidade-textual.md`; ler antes de escrever qualquer roteiro.
 - 30/12/2026 (André) · APROVADO: **moldura e legenda no espaço padrão também nos vídeos 6, 7 e 8**, e **Carminha na sombra** em 1:37 do vídeo 2.
 - 30/12/2026 (André) · APROVADO: **todos os vídeos com a última versão do card do site**; se o card mudar, atualizar os vídeos.
 - 29/12/2026 (André) · APROVADO: **sem etiquetas amarelas nos vídeos** (tarjas com nome de filme, lugar, ano, chamada ou LINK NA BIO). Detalhe em `videos-instagram.md`.

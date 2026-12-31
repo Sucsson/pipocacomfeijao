@@ -40,6 +40,7 @@ Quando dois documentos discordam, vale o de cima:
 | `docs/porta-de-entrada.md` | Conta grátis: 1 ingresso + 9 títulos; filmes já marcados | **Vigente** (28/12) |
 | `docs/historias.md` | Página /historias e "Comece por aqui" | **Vigente**: próximo trabalho do site |
 | `docs/videos-instagram.md` | Regras e status dos vídeos em escala | **Vigente**: ler antes de qualquer vídeo |
+| `docs/identidade-textual.md` | Identidade textual dos roteiros: as seis características e a conferência | **Vigente** (30/12): ler antes de escrever qualquer roteiro |
 | `docs/audiovisual/` | Padrão de qualidade, método, checklist do crítico, briefing, modelo de imagem, **direção de áudio (Agente 09, `AUDIO_DIRECTION_GUIDELINES.md`)** | **Vigente**: ler `padrao-de-qualidade.md` antes de qualquer vídeo |
 | `tools/videos/assets/README.md` | Peças fixas dos vídeos | **Vigente** |
 | `docs/roteiros/` | Roteiros, briefings e pareceres por vídeo (vídeo 4, vídeo 6 Tokyo Sonata) | **Vigente** |
