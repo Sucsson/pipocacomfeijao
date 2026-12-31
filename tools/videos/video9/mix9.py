@@ -20,7 +20,7 @@ if op=='C': ALVO={k:v-1.5 for k,v in ALVO.items()}
 FX=.12
 def liso(x, s): return uniform_filter1d(x, int(s * SR), mode='nearest')
 def voz_pronta():
-    raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', AQ + '/narracao/seria/narracao-video9.mp3', '-af', 'highpass=f=70,acompressor=threshold=-22dB:ratio=2.5:attack=6:release=140:knee=4',
+    raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', AQ + '/narracao/final/narracao-video9.mp3', '-af', 'highpass=f=70,acompressor=threshold=-22dB:ratio=2.5:attack=6:release=140:knee=4',
                           '-ac', '1', '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True, check=True).stdout
     v = np.frombuffer(raw, np.float32).astype(float); out = np.zeros(N); c = [0, int(P_ABRE * SR), len(v)]
     for a, b in zip(c, c[1:]):
@@ -70,7 +70,7 @@ def main():
         voz = voz * janela(113.55, 120.35, 2.5)                                                        # a voz caía no trecho da flor
     cl, _ = sf.read(AQ + '/../assets/tela_final_clique_audio.flac'); cl = np.stack([cl, cl], 1) if cl.ndim == 1 else cl; cl = cl[:int(3.1 * SR)] * np.clip((3.1 - np.arange(min(len(cl), int(3.1 * SR))) / SR) / .3, 0, 1)[:, None]; ck = np.zeros_like(mu); i = int((FIM - 3.45) * SR); L = min(len(cl), N - i); ck[i:i + L] = cl[:L]
     ck -= 0; ck *= .5 * np.abs(voz).max() / (np.abs(ck).max() + 1e-9)
-    for x0, x1, g in ((7.0, 7.6, -2), (30.7, 31.5, -3), (133.8, 134.5, -2), (158.9, 159.6, -2), (163.9, 165.5, -2)):      # retoques do Agente 09 (31/12)
+    for x0, x1, g in [(TP.novo(a), TP.novo(b), g) for a, b, g in ((6.83, 7.32, -2), (29.68, 30.43, -3), (129.17, 129.87, -2), (151.32, 151.94, -2), (155.64, 156.85, -2))]:      # retoques do Agente 09 (31/12)
         z = np.arange(N) / SR; mu *= (10 ** (g * np.clip(np.minimum(z - x0 + .15, x1 + .15 - z) / .15, 0, 1) / 20))[:, None]
     mix = mu + voz[:, None] + ck; tmp = f'{FAIXAS}/cru-{op}.wav'; saida = f'{PASTA}/video9-trilha-{op}.mp3'
     ganho, lim = 6.0, .80                                             # acerta ganho e teto medindo o próprio mp3
