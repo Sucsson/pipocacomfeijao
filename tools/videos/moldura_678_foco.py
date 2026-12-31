@@ -1,0 +1,13 @@
+"""Enquadramento de cada trecho dentro da moldura única (moldura_unica.py). (centro x, centro y, zoom), 'inteiro' = plano largo quase todo,
+{'pan': [(quadro, cx)...]} = o recorte acompanha quem se move; lista = um enquadramento a partir de cada corte."""
+I = lambda z, cx=.5: ('inteiro', z, cx)
+FOCO = {
+ 5: {'neve': (.48, .45, 1), 'rocky': [(0, {'pan': [(2454, .45), (2524, .47), (2559, .5), (2602, .45)], 'z': 1.05, 'cy': .4}), (2603, {'pan': [(2603, .48), (2655, .43), (2690, .33)]})]},
+ 6: {'af_danca': [(0, {'pan': [(387, .4), (420, .42), (445, .55), (459, .64)]}), (460, {'pan': [(460, .5), (570, .5), (600, .57), (690, .58), (723, .64)]})], 'af_filha': {'pan': [(732, .35), (771, .4), (808, .47)]}, 'pr_corre': I(1.25, .56), 'pr_banh': [(0, (.62, .5, 1)), (1205, {'pan': [(1205, .56), (1265, .64)]})],
+     'pr_porta': (.52, .5, 1), 'pr_choro': (.64, .5, 1), 'vb_chega': (.5, .5, 1), 'vb_menino': [(0, (.5, .5, 1)), (2047, (.44, .5, 1)), (2113, (.52, .5, 1))], 'vb_pai': I(1.35, .48), 'vb_sorri': I(1.25, .47), 'tk_escrit': (.52, .5, 1), 'tk_sai': (.36, .5, 1), 'tk_jantar': I(1.45, .47)},
+ 7: {'hv_beco': (.42, .5, 1), 'hv_carro': (.42, .5, 1), 'hb_skate': (.5, .5, 1), 'la_tenis': (.55, .5, 1), 'fi_marty': (.45, .5, 1), 'fi_tv': (.56, .5, 1), 'ela_por': (.36, .5, 1), 'ela_bolso': (.58, .5, 1), 'ela_ri': (.68, .5, 1), 'ela_deita': (.55, .5, 1), 'ela_luz': (.4, .5, 1), 'ela_trem': (.42, .5, 1),
+     'sh_marcha': (.5, .5, 1), 'sh_elev': (.5, .42, 1), 'mad_agua': (.66, .5, 1), 'mad_homem': (.4, .5, 1), 'mad_fim': {'pan': [(2424, .68), (2477, .62), (2530, .36)]}, 'mad_ri': (.42, .5, 1), 'na_cid': (.45, .5, 1), 'na_malk': (.55, .5, 1), 're_malk': (.5, .5, 1), 'na_cofre': (.55, .5, 1), 're_cont': (.53, .5, 1), 're_vulto': (.5, .5, 1)},
+ 1: {'truman': [(0, (.5, .5, 1.06)), (515, (.5, .5, 1)), (565, (.5, .5, 1))], 'nasubi': (.5, .52, 1.06), 'plateia': (.5, .52, 1.06), 'meta': {'pan': [(1967, .5, .52, 1.06), (2000, .5, .52, 1.06), (2033, .5, .55, 1.15), (2060, .5, .55, 1.15), (2230, .5, .545, 1.06), (2300, .5, .545, 1.06)]}, 'titulo': (.5, .6, 1), 'reality': (.5, .4, 1), 'cannes': (.5, .6, 1)}}
+def cenas1():          # vídeo 1: o recorte para antes da antiga etiqueta que ficava no pé da janela
+    a = lambda i: (70, 250, 940, 858); b = lambda i: (30, 241, 1020, 829); T, N, R = 'Imagens: O Show de Truman · Paramount Pictures', 'Imagens: The Contestant · Hulu', 'Imagens: Reality · Oscilloscope Laboratories'
+    return [(485, 641, a, T, 'truman'), (918, 1169, a, N, 'nasubi'), (1513, 1886, a, N, 'plateia'), (1967, 2288, a, N, 'meta'), (2430, 2588, a, N, 'titulo'), (3167, 3388, b, R, 'reality'), (3407, 3554, a, R, 'cannes')]
