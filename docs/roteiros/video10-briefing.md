@@ -70,5 +70,5 @@ Glamour de estreia → jazz dos anos 30 brincalhão → castelo sombrio que amol
 - Homem do livro: escovadas, ônibus, voz, romance inacabado (PopMatters, GradeSaver).
 
 ## 6. Narração (31/12/2026, aguardando o André ouvir)
-Rafael, eleven_v4, pt-BR, similaridade 0,75, fluxo `hp2Zepgfabk3xWLnbHM8`: gancho `JQTHhwuZG292z2xsmWpf` (0,4) e resto `HzaqqthPwGnTghKm9rui` (0,6). 1.291 créditos.
+Rafael, eleven_v4, pt-BR, similaridade 0,75, fluxo `hp2Zepgfabk3xWLnbHM8`: gancho `wTv66cXQwT3ANNbjmyQG` (0,4; 2ª direção: animado, falando sério, sem riso. O André recusou a 1ª, `JQTHhwuZG292z2xsmWpf`, porque os parabéns sorrindo soavam como deboche; `D7G4oW8LaGflceNRDRlc`, só séria, não usada) e resto `HzaqqthPwGnTghKm9rui` (0,6). 1.291 créditos.
 Com respiro entre as frases (`tools/videos/video10/narracao/respiro10.py`, sem esticar a voz): `narracao-video10.mp3`, 2:34, média de 3,1 palavras por segundo. Texto conferido por transcrição automática; "ir embora" é dito, mas rápido.
