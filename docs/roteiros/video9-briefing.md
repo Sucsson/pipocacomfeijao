@@ -1,81 +1,59 @@
-# Vídeo 9 · Sessão 009 · "Pra variar, sua mãe está certa" · briefing (27/12/2026)
+# Vídeo 9 · Sessão 009 · "Pra variar, sua mãe está certa" · briefing (31/12/2026)
 
-Roteiro: `video9-sua-mae-esta-certa.txt`. Imagens: `video9-imagens-chatgpt.txt`. **DESATUALIZADO: feito para o texto de 27/12; refazer para o texto de 30/12.** **RASCUNHO: o André ainda vai desenvolver o roteiro (27/12/2026). Revisar tudo quando o texto fechar; não gravar narração nem gerar imagens antes disso.**
+Substitui o briefing de 27/12. Roteiro final: `video9-sua-mae-esta-certa.txt`. Imagens: `video9-imagens-chatgpt.txt`. Narração aprovada pelo André em 31/12 ("está ótimo"): `tools/videos/video9/narracao/` (2:45; tempos em `palavras.json`). **Aguardando o André aprovar este briefing.**
 
 ## 1. Ideia
-- **Ponto de vista:** ninguém pula por convicção; a convicção chega depois do pulo.
-- **Gradação:** pertencer → obedecer → acreditar (André).
-- **Filme do acervo:** A Onda (2008), revelado, Grau de Feijão 4. Sem plataforma confirmada no Brasil em 10/12/2026: conferir antes de publicar.
-- **Pergunta final:** você fica do lado de quem não pulou ou ajuda a empurrar?
+- **Ponto de vista:** ninguém começa pela janela. A pergunta parece absurda, mas muita gente chega a um estágio em que ela passa a ser razoável.
+- **Filme do acervo:** A Onda (2008), **em mistério**. Quem comenta JANELA recebe o link por direct, nunca na resposta pública.
+- **Capa:** PRA VARIAR, / SUA MÃE ESTÁ CERTA.
 
 ## 1b. Direção de arte
-**Regra do vídeo:** toda ilustração tem uma janela; ela começa pequena e longe e vai chegando perto. **O vermelho é sempre a pessoa que não acompanhou** (casa com a blusa vermelha de Karo em A Onda). Os outros vão ficando iguais e sem cor.
-**Segurança:** nunca queda, parapeito ocupado, sapatos na janela ou alguém prestes a pular. Janela térrea ou vista de dentro.
+- **Fio 1 · a rampa dos verbos** (ideia do André): da janela à rua, um trecho por virada: PERTENCER (madeira feita à mão), OBEDECER (aço militar), ACREDITAR (tapete e lâmpadas). Cada trecho aparece no **fim** da sua virada: o degrau só fica pronto depois que a pessoa o desceu. O absurdo vira saída normal.
+- **Fio 2 · o casaco vermelho:** quem você era. A mãe oferece, ele vai ficando para trás, reaparece na aluna de vermelho do filme, e a mãe devolve.
+- **Virada final da imagem:** havia uma porta o tempo todo, e é nela que a mãe espera.
+- **Segurança:** rampa firme, com corrimão e sem ninguém nela; ninguém no parapeito, caindo ou se debruçando. Só na capa há gente na rampa, andando em fila até a calçada.
+- Os verbos fazem parte da ilustração, não são etiqueta, e a voz nunca os diz. Sem som próprio.
 
-| Parte | Estética | Paleta | Imagens |
-|---|---|---|---|
-| Gancho | cozinha de casa brasileira, anos 90 | amarelo quente | 1, 2 |
-| Pertencer | sala de aula dos anos 50 | madeira, cinza, uma gola vermelha | 3, 4 |
-| Obedecer | laboratório anos 60; quartel | verde frio; verde-oliva sem cor | 5, 6, 7 |
-| Acreditar | casa de campo ao entardecer; calçada do tribunal, 1970 | dourado que vira âmbar escuro | 8, 9, 10, 11 |
-| Fecho | dois prédios à noite | azul com duas luzes quentes | 12 |
-| Capa | a mãe na janela | amarelo contra multidão cinza | 13 |
-
-## 2. Viradas e intenção sonora (o mapa do Agente 09 entra depois da aprovação)
-| Parte | Sentir |
-|---|---|
-| Gancho | sorriso de reconhecimento, com uma nota fora do lugar |
-| Pertencer | constrangimento engraçado |
-| Milgram | desconforto educado |
-| Nascido para Matar | rigidez que esmaga; no dormitório, quase só ambiente |
-| A casa que abraça | aconchego bonito demais |
-| Tribunal | frio na espinha |
-| A Onda | energia de turma que vira ameaça |
-| Amós Oz e mãe | alívio, humor, calor |
-3 opções por trilha nova, para o André escolher. Não usar "Hello Vietnam" nem outra música dos filmes.
-
-## 3. Cenas
-| Frase | Ideia | Tipo |
+## 2. Cenas (tempo da narração; no vídeo, somar 2,4 s depois de 14,5 s, pela abertura de cinema)
+| Tempo | Frase | Tipo |
 |---|---|---|
-| Se o seu amigo… certeza do mundo | a bronca vista do tamanho de uma criança | IMAGEM 1 |
-| Só que ninguém começa pela janela | a janela é o fim de um corredor | IMAGEM 2 |
-| abertura | — | sala de cinema (peça fixa) |
-| Começa com uma pergunta boba… chegou a sua vez | o peso de todos olhando | IMAGEM 3 |
-| Nesse teste… chato da sala | as sombras concordam antes da pessoa | IMAGEM 4 |
-| homem de jaleco… choques… bater na parede | — | TRECHO Experimenter |
-| "Por favor, continue"… ninguém avisou | a autoridade é só a roupa | IMAGEM 5 |
-| voltou pra casa com o próprio nome / nem isso | um guarda-volumes de rostos | IMAGEM 6 |
-| rosto, cabelo, nome, marcham, rezam | — | TRECHOS Nascido para Matar, um por ação |
-| Pyle erra… quem paga são os outros | — | TRECHO flexões e rosquinha |
-| Até que uma noite… amigo | — | TRECHO dormitório, só a aproximação; sem golpes |
-| ninguém tinha dado ordem nenhuma | a ordem já mora no quarto | IMAGEM 7 |
-| um lugar que te abraça… te entende | a mesa posta para você | IMAGEM 8 |
-| os amigos de antes… traidor | a mesma casa, sem maçaneta | IMAGEM 9 (fusão a partir da 8) |
-| Califórnia… mesmo X | a sombra da janela marca todos | IMAGEM 10 |
-| O problema começa… empurrado | mãos gentis que não deixam escolha | IMAGEM 11 |
-| escola na Alemanha… A Onda | — | TRECHOS A Onda e CARD do acervo |
-| Amós Oz… rir de si mesmo | cada um vê o outro na própria vidraça | IMAGEM 12 |
-| Pra variar… comentários | — | PERGUNTA (fundo fixo) |
-| acervo, link na bio, bordão | — | TELA FINAL com clique |
+| 0:00–0:10 | Mãe, mas todo mundo vai… revirou os olhos | IMAGEM 1, câmera alternando mãe e casaco |
+| 0:10–0:14 | Que pergunta absurda… pela janela | IMAGEM 2, aproximação da janela |
+| 0:14 | abertura de cinema | peça fixa |
+| 0:15–0:34 | Você entra numa sala… todo mundo olha pra você | IMAGEM 3; a luz passa de rosto em rosto a cada "Esquerda" |
+| 0:34–0:44 | fizeram esse teste… acertar sozinha | IMAGEM 4, a sombra vai se inclinando pela luz |
+| 0:44–0:47 | Tudo bem. Era só uma linha | IMAGEM 5 · **PERTENCER** |
+| 0:47–0:58 | botão, choque, para de gritar | TRECHO Experimenter |
+| 0:58–1:09 | jaleco… pediram por favor | IMAGEM 6 |
+| 1:09–1:24 | quartel… até o único amigo | TRECHOS Nascido para Matar, um por ação |
+| 1:24–1:26 | Ninguém precisou mandar | IMAGEM 7 |
+| 1:26–1:30 | Se no berro funciona… | IMAGEM 8 · **OBEDECER** (entra na pausa) |
+| 1:30–1:44 | Califórnia… não duvida | IMAGEM 9 |
+| 1:44–1:47 | manda matar. E eles vão | IMAGEM 10 |
+| 1:47–1:54 | X na testa | IMAGEM 11 |
+| 1:54–1:59 | Visto de fora… todo sentido | IMAGEM 12 · **ACREDITAR** |
+| 1:59–2:19 | escolas… o problema da sala é ela | TRECHOS A Onda |
+| 2:19–2:23 | Quer descobrir… janela | CARD do acervo com o título coberto |
+| 2:23–2:32 | Primeiro… Depois… Quando viu | IMAGEM 13; a câmera desce um trecho por frase |
+| 2:32–2:34 | sua mãe tava certa | IMAGEM 14 |
+| 2:34–2:45 | acervo, link na bio, bordão | TELA FINAL com clique |
 
-## 4. Trechos (gravar a tela, 5 a 15 s cada)
-- **Experimenter**, a máquina e o homem de jaleco: https://www.youtube.com/watch?v=83MuxHAKfEg (trailer; reserva: https://www.dailymotion.com/video/x70vkui)
-- **Nascido para Matar**, corte de cabelo (abertura do filme): https://www.youtube.com/results?search_query=full+metal+jacket+opening+haircut+scene
-- sargento dando os apelidos: https://www.youtube.com/results?search_query=full+metal+jacket+hartman+opening+speech+joker+cowboy+pyle
+## 3. Trechos para o André gravar (tela, 5 a 15 s cada)
+- **Experimenter** (máquina, botão, homem de jaleco): https://www.youtube.com/watch?v=83MuxHAKfEg · reserva https://www.dailymotion.com/video/x70vkui
+- **Nascido para Matar**, corte de cabelo: https://www.youtube.com/results?search_query=full+metal+jacket+opening+haircut+scene
 - marcha e oração do fuzil: https://www.youtube.com/results?search_query=full+metal+jacket+this+is+my+rifle+prayer+scene
-- rosquinha e flexões: https://www.youtube.com/results?search_query=full+metal+jacket+jelly+doughnut+scene
-- dormitório à noite: https://www.youtube.com/results?search_query=full+metal+jacket+blanket+party+scene
-- **A Onda**, no filme: compra das camisas 34:07 a 35:41; Karo de vermelho 35:42 a 39:23 (tempos do protocolo do Goethe-Institut). Trailer: https://www.youtube.com/results?search_query=die+welle+2008+trailer · cena: https://www.youtube.com/results?search_query=die+welle+2008+karo+wei%C3%9Fes+hemd+szene
-- Não usar: o banheiro de Nascido para Matar, golpes, a pistola e o auditório de A Onda.
+- flexões por causa da rosquinha: https://www.youtube.com/results?search_query=full+metal+jacket+jelly+doughnut+scene
+- dormitório, só a aproximação: https://www.youtube.com/results?search_query=full+metal+jacket+blanket+party+scene
+- **A Onda**: turma em pé, camisas brancas, aluna de vermelho. No filme: 34:07 a 35:41 e 35:42 a 39:23. Trailer: https://www.youtube.com/results?search_query=die+welle+2008+trailer · cena: https://www.youtube.com/results?search_query=die+welle+2008+karo+rotes+shirt+szene
+- **Não usar:** golpes e o banheiro de Nascido para Matar; em A Onda, qualquer plano com o nome, o símbolo, a pichação ou o cartaz do grupo (é o nome do filme), a arma e o auditório.
+- Crédito do trecho: Nascido para Matar e Experimenter com nome; A Onda sem nome.
+
+## 4. Intenção sonora (mapa do Agente 09 depois da aprovação; 3 opções por trilha nova; sem música dos filmes)
+Bronca divertida → constrangimento cômico → desconforto educado → rigidez → dormitório quase só ambiente → aconchego bonito demais → frio na espinha → energia de turma que vira ameaça → a rampa inteira → calor da mãe.
 
 ## 5. Fatos
 - Asch: cerca de 75% cederam ao menos uma vez (simplypsychology.org/asch-conformity.html).
-- Milgram, versão básica: 26 de 40 até 450 V; batidas na parede e depois silêncio (Scientific American; Milgram, 1963).
-- Nascido para Matar: punição coletiva por causa da rosquinha; a surra com participação relutante de Joker (Wikipedia, GradeSaver).
-- Tribunal: X na testa em julho de 1970; as três rés repetiram dias depois (aetv.com, encyclopedia.com). As fontes variam entre "no dia seguinte" e "na segunda-feira"; por isso "dias depois".
-- A Onda: Karo é a única de vermelho, no dia seguinte à decisão das camisas (Goethe-Institut). Corrigido no roteiro: o nome do grupo e a saudação vêm depois dela, então saíram da frase.
-- Amós Oz: imaginação e humor como remédios (complete-review.com; Publishers Weekly).
-- **A confirmar vendo a cena (34:07):** o TV Tropes diz que Karo deixa de usar a camisa por causa de um comentário da mãe. Fonte única.
-
-## 6. Créditos ElevenLabs
-Só a narração (roteiro com cerca de 2.700 caracteres).
+- Milgram, versão básica: 26 de 40 até o fim (Scientific American).
+- Nascido para Matar: punição coletiva e surra com o amigo participando, relutante (Wikipedia, GradeSaver).
+- X na testa, 1970: as três rés repetiram dias depois (aetv.com, encyclopedia.com).
+- A Onda: segunda, levantar para falar; terça, camisa branca; quarta, só ela de vermelho (bdrp.ch, Goethe-Institut).
