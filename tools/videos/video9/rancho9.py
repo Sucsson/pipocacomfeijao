@@ -1,4 +1,4 @@
-# Vídeo 9 · opção para dividir o tempo com a mesa: chegada ao rancho e o homem ao violão (trailer de Charlie Says, 2018).
+# Vídeo 9 · abertura da história da Califórnia (aprovada pelo André, 31/12): chegada ao rancho e o homem ao violão (trailer de Charlie Says, 2018).
 import subprocess,cv2,numpy as np
 D='/home/claude/v9/manson/cs.mp4'; S='/home/claude/v9/seg/'; T='/home/claude/v9/manson/'
 def faz(n,ini,dur,sai,x):
