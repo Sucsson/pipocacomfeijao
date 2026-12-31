@@ -99,7 +99,7 @@ def passo(P,a,b,be,cam,f=.5):                            # B: quem anda no compa
     for ins,nt,des,g,p in cam: anda(P,ins,a+.03,b-.03,be,nt,f*g,p,des)
 class B_:
     be=.25
-    def casa(P,a,b): passo(P,.02,9.9,.25,[('madeira_','','',1,0)] if False else [('viola_pizz','D4 - A3 - D4 F4 A3 -','90609360',1,.2),('baixo','D2 - - - A1 - - -','90006000',1,-.1)]); [madeira(P,t,.45) for t in np.arange(.02,9.9,.5)]; P.n('cello_trem',5.02,'D3',4.7,.34,-.1,1200,.5)
+    def casa(P,a,b): passo(P,.02,9.9,.25,[('madeira_','','',1,0)] if False else [('viola_pizz','D4 - A3 - D4 F4 A3 -','90609360',1,.2),('baixo','D2 - - - A1 - - -','90006000',1,-.1)]); [madeira(P,t,.45) for t in np.arange(.02,9.9,.5)]; P.n('cello_trem',5.02,'D3',5.15,.34,-.1,1200,.5)
     def janela(P,a,b): P.n('cello_trem',a,'D3',4.4,.36,-.1,1200,.4); [madeira(P,t,.4) for t in np.arange(a+.1,14.3,.5)]; P.n('piano',12.4,'D2',2.4,.6); P.n('viola',12.5,'D#4',2.0,.3,.2,1500,.6)
     def sala(P,a,b): passo(P,a,b,.25,[('marimba','D3 - F3 - D3 A3 - -','90609350',1,-.2),('baixo','D2 - - - - - A1 -','90000060',1,0)]); [madeira(P,t,.35) for t in np.arange(a+.03,b,.5)]; anda(P,'viola_pizz',23.0,b,.25,'- F4 - A4 - - E4 -',.4,.25)
     def esquerda(P,a,b): [(P.n('piano',t,'D3',.3,.7),P.n('viola_pizz',t,'D4',.3,.65),bumbo(P,t,.4+.12*i)) for i,t in enumerate(ESQ)]; P.n('cello_trem',33.8,'D3',2.3,.36,-.1,1200,.5); [madeira(P,t,.45) for t in (34.5,35.0,35.5)]
@@ -123,7 +123,7 @@ class B_:
     def xis(P,a,b): passo(P,a,b,.25,[('glock','D5 - - - F5 - - -','70006000',.75,.3),('cello_spic','D3 - D3 -','6040',.8,-.2)]); [madeira(P,t,.35) for t in np.arange(a+.03,b,.5)]; ac(P,'cello_trem/D3 viola/F3',a,b-a,.34,1200,.2)
     def acreditar(P,a,b):
         passo(P,a,b,.25,[('viola_spic','D4 A3 F#4 A3','9565',1,.2),('cello_spic','D3','9595',1,-.2),('trompa_st','D4 - - -','9000',1,0)]); [(bumbo(P,t,.8),timpano(P,t,'D2',.7),caixa(P,t+.5,.5)) for t in np.arange(a+.03,b-.2,1.)]; ac(P,'violino/F#5 violino/A4 viola/D4 cello/D3 baixo_arco/D2',a,4.6,.5,3200,.3)
-    def escola(P,a,b): passo(P,a,b,.25,[('marimba','D3 - F3 - D3 A3 - -','90609350',1,-.2),('baixo','D2 - - - - - A#1 -','90000060',1,0)]); [madeira(P,t,.35) for t in np.arange(a+.03,b,.5)]; ac(P,'cello/D3 viola/F3',a,5,.26,1100); ac(P,'cello/A#2 viola/F3',126.5,5,.28,1100)
+    def escola(P,a,b): passo(P,a,b,.25,[('marimba','D3 - F3 - D3 A3 - -','90609350',1,-.2),('baixo','D2 - - - - - A#1 -','90000060',1,0)]); [madeira(P,t,.35) for t in np.arange(a+.03,b,.5)]; ac(P,'cello/D3 viola/F3',a,5,.26,1100); ac(P,'cello/A#2 viola/F3',126.5,5.6,.28,1100)
     semana=A_.semana; ela=A_.ela
     def card(P,a,b): [madeira(P,t,.42) for t in np.arange(a+.05,b,.5)]; anda(P,'viola_pizz',a+.05,b-.2,.25,'D4 - G#4 - F4 - G#4 -',.45,.2); P.n('piano',a+.05,'D2',2.5,.55); P.n('glock',143.1,'G#5',1.3,.38,.3)
     def rampa(P,a,b):
