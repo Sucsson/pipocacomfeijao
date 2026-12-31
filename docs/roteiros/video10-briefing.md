@@ -55,8 +55,8 @@ IMAGEM 15 = capa.
 - **Branca de Neve, cena da canção do príncipe:** https://www.youtube.com/watch?v=uR08t3yleYs
 **Recebidos em 31/12 (2560×1072, sem áudio aproveitado), conferidos por folha de contato. Tempos da gravação:**
 - **Branca de Neve (completo):** príncipe de costas 0:25 a 0:29; cantando na escada 0:47 a 0:51 e 1:08 a 1:13; de perto 1:30 a 1:33.
-- **A Bela e a Fera (faltam colher e biblioteca):** Fera na chuva perto de 0:48; dança 0:31, 0:55 e 1:02. A estante de 0:15 é a livraria da aldeia, não o presente. Pedir "Something There" (link acima).
-- **Barbie, trailer:** Ken olhando para a Barbie 0:07 a 0:12; patins em Venice 1:27 a 1:32; Ken de casaco de pele 2:05. Falta ele na praia da Barbielândia: https://www.youtube.com/watch?v=iGZSC2NxQhk
+- **A Bela e a Fera (faltam colher e biblioteca):** Fera na chuva perto de 0:48; dança 0:31, 0:55 e 1:02. A estante de 0:15 é a livraria da aldeia, não o presente. Something There (recebido): começa depois da colher e não mostra a biblioteca. Serve: passarinhos comendo na mão dele 0:20 a 0:30 (segurar o gênio), neve na cara 1:14 (a maior sujeira), ela com um livro e os dois lendo na lareira 1:29 a 1:34 (gosta de ler). **Falta só a biblioteca:** https://www.youtube.com/watch?v=_N2wig2qOIA
+- **Barbie, trailer:** Ken olhando para a Barbie 0:07 a 0:12; patins em Venice 1:27 a 1:32; Ken de casaco de pele 2:05. Ken na praia (recebido, completo): gravação Beach You Off, 0:02 a 0:21 e 0:31 a 0:38; não usar 0:22 a 0:28 (tela final do canal).
 - **Barbie, casa do Ken (completo):** montanha com cabeças de cavalo 0:04 a 0:07; Ken de casaco 0:24 a 0:31; portas da casa 1:16 a 1:20.
 Sem música dos filmes no vídeo.
 
@@ -71,3 +71,4 @@ Glamour de estreia → jazz dos anos 30 brincalhão → castelo sombrio que amol
 
 ## 6. Narração (31/12/2026, aguardando o André ouvir)
 Rafael, eleven_v4, pt-BR, similaridade 0,75, fluxo `hp2Zepgfabk3xWLnbHM8`: gancho `JQTHhwuZG292z2xsmWpf` (0,4) e resto `HzaqqthPwGnTghKm9rui` (0,6). 1.291 créditos.
+Com respiro entre as frases (`tools/videos/video10/narracao/respiro10.py`, sem esticar a voz): `narracao-video10.mp3`, 2:34, média de 3,1 palavras por segundo. Texto conferido por transcrição automática; "ir embora" é dito, mas rápido.
