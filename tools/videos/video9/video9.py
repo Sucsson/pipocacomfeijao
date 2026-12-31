@@ -54,12 +54,16 @@ CLARO={**{n:_lut(.78,1.12) for n in('ex_mao','ex_1234','ex_amarra','ex_nervoso',
 def lento(n,tl,rate,ini):
     fr_=clip(M+'seg/'+n+'.mp4'); x=min(len(fr_)-1.001,max(0,(ini+tl*rate)*30)); i=int(x); k=x-i; d=lambda j:cv2.imdecode(fr_[min(j,len(fr_)-1)],cv2.IMREAD_COLOR)
     return d(i) if k<.12 or rate>.95 else cv2.addWeighted(d(i),1-k,d(i+1),k,0)
+MW,MH=1056,880; CX={}; INTEIRO=('ex_1234',)
 def moldura(n,tl,dur,cred,ini=0,rate=1.0,perto=1.0):
     f=lento(n,tl,rate,ini)
     if perto>1: h,w=f.shape[:2]; a,b=int(h/perto),int(w/perto); y=int((h-a)*.38); f=f[y:y+a,(w-b)//2:(w-b)//2+b]
     if n in CLARO: f=cv2.LUT(f,CLARO[n])
+    if n in INTEIRO:                    # o plano largo entra inteiro: a parede de cima e a base continuam até completar a moldura
+        h,w=f.shape[:2]; p=int(w*MH/MW)-h; c=int(p*.55); o=cv2.copyMakeBorder(f,c,p-c,0,0,cv2.BORDER_REPLICATE); g=cv2.GaussianBlur(o,(0,0),18); m=np.zeros(o.shape[:2],np.float32); m[c+14:c+h-14]=1; m=cv2.GaussianBlur(m,(0,0),7)[...,None]; f=(o*m+g*(1-m)).astype(np.uint8)
+    h,w=f.shape[:2]; cw=min(w,int(round(h*MW/MH))); ch=min(h,int(round(w*MH/MW))); x=int((w-cw)*CX.get(n,.5)); y=int((h-ch)*.4); f=f[y:y+ch,x:x+cw]
     bg=cv2.resize(cv2.GaussianBlur(cover(f,270,480),(0,0),10),(W,H)); bg=cv2.convertScaleAbs(bg,alpha=.38)
-    z=lerp(1.0,1.035,sm(tl/max(dur,.01))); fw_=int(1020*z)//2*2; fh_=int(fw_*f.shape[0]/f.shape[1])//2*2; x0=(W-fw_)//2; y0=1190-fh_
+    fw_,fh_=MW,MH; x0=(W-fw_)//2; y0=1190-fh_                 # medida única e parada (André, 31/12): a moldura não cresce no trecho nem muda de um para outro
     sh=np.zeros((H//4,W//4),np.uint8); cv2.rectangle(sh,(x0//4,y0//4+3),((x0+fw_)//4,(y0+fh_)//4+4),165,-1); bg=cv2.multiply(bg,cv2.merge([255-cv2.resize(cv2.GaussianBlur(sh,(0,0),5),(W,H))]*3),scale=1/255)
     bg[y0:y0+fh_,x0:x0+fw_]=cv2.resize(f,(fw_,fh_),interpolation=cv2.INTER_AREA); cv2.rectangle(bg,(x0-2,y0-2),(x0+fw_+1,y0+fh_+1),(60,170,225),3,cv2.LINE_AA)
     if cred:
