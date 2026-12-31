@@ -86,14 +86,19 @@ def cena_cine(t):
     tl=t-N1; fr=cv2.addWeighted(_AB['a'],1-sm((tl-.15)/.35),_AB['b'],sm((tl-.15)/.35),0); k=eo((tl-.6)/.35); fr=cv2.addWeighted(fr,1-k,_AB['c'],k,0)
     z=1+.05*sm(tl/AB); return cv2.warpAffine(fr,np.float32([[z,0,540*(1-z)],[0,z,900*(1-z)]]),(W,H),flags=cv2.INTER_LINEAR)
 ROST=[(.955,.27),(.75,.27),(.505,.27),(.32,.27),(.11,.28)]; ESQ=(28.42,29.16,29.86,30.54)      # rostos da mesa, da direita para a esquerda, e o instante de cada "Esquerda"
-def cena_sala(t):                       # quem responde fica na luz; no fim, a luz volta para todos, que olham para você
-    if 'sala' not in _AC: im=arte(3); _AC['sala']=(im,cv2.convertScaleAbs(im,alpha=.42),[oval(im,(x,y+.05,.13,.13)) for x,y in ROST[:4]])
-    im,esc,ms=_AC['sala']; k=sm((t-28.1)/.25)*(1-sm((t-31.35)/.35)); a=im
+def cena_sala(t):                       # o espectador faz o teste: vê as linhas, acerta, e assiste a cada um apontar a errada
+    if 'sala' not in _AC:
+        from linhas9 import L as LI,BASE as BL
+        im=cv2.imread(AQ+'/img/03-linhas.jpg'); li={n:oval(im,(x/941,(BL-c/2)/1672,.034,c/1672*.62)) for n,(x,c) in LI.items()}; card=oval(im,(518/941,292/1672,.16,.075),(326/941,292/1672,.07,.075))
+        _AC['sala']=(im,cv2.convertScaleAbs(im,alpha=.42),[oval(im,(x,y+.05,.13,.13)) for x,y in ROST[:4]],li,cv2.convertScaleAbs(card,alpha=.62))
+    im,esc,ms,li,card=_AC['sala']; k=sm((t-28.1)/.25)*(1-sm((t-31.35)/.35)); a=im
+    certo=sm((t-24.2)/.3)*(1-sm((t-25.7)/.5))                 # "A do meio. Fácil.": as duas iguais ganham luz juntas
+    if certo>0: a=brilho(brilho(a,li['ref'],.3*certo),li['meio'],.3*certo)
     if k>0:
-        m=np.zeros_like(im)
-        for i,z in enumerate(ESQ): m=cv2.add(m,cv2.convertScaleAbs(ms[i],alpha=sm((t-z)/.12)*(1-.6*sm((t-z-.6)/.3))))
-        a=cv2.add(cv2.multiply(im,m,scale=1/255),cv2.multiply(esc,255-m,scale=1/255)); a=cv2.addWeighted(im,1-k,a,k,0)
-    return grao(cheia(cam_k(a,[(14.6,.16,.12,1.7),(17.3,.5,.5,1.0),(20.3,.5,.55,1.1),(25.7,.5,.3,1.45),(28.2,.76,.28,1.62),(29.0,.74,.28,1.62),(30.9,.38,.28,1.62),(31.7,.5,.4,1.12),(33.8,.5,.32,1.5)],t)),t)
+        m=card.copy()
+        for i,z in enumerate(ESQ): p=sm((t-z)/.12); m=cv2.max(m,cv2.convertScaleAbs(ms[i],alpha=p*(1-.6*sm((t-z-.6)/.3)))); m=cv2.max(m,cv2.convertScaleAbs(li['esq'],alpha=p*(1-sm((t-z-.25)/.35))))
+        b=cv2.add(cv2.multiply(im,m,scale=1/255),cv2.multiply(esc,255-m,scale=1/255)); a=cv2.addWeighted(im,1-k,b,k,0)
+    return grao(cheia(cam_k(a,[(14.6,.16,.12,1.7),(16.0,.3,.17,2.0),(17.3,.29,.175,3.0),(18.2,.29,.175,3.08),(19.3,.49,.18,2.05),(23.4,.49,.185,2.2),(25.5,.5,.185,2.25),(27.6,.56,.25,1.55),(28.3,.70,.26,1.62),(29.1,.66,.26,1.62),(30.9,.46,.26,1.62),(31.7,.5,.4,1.12),(33.8,.5,.32,1.5)],t)),t)
 def cena_sombra(t):                     # a sombra de quem está de vermelho cede aos poucos
     if 'somb' not in _AC:
         im=arte(4); h,w=im.shape[:2]; r=im[:int(h*.30),:int(w*.42)]; H2,W2=r.shape[:2]; yy,xx=np.mgrid[0:H2,0:W2].astype(np.float32)
