@@ -11,7 +11,11 @@ corte=quieto(B,P[i-1][2]-.05,P[i][1]+.05); s=np.where(np.abs(F)>.006)[0]; f0_=ma
 v_=[k for k,w in enumerate(Q) if w[0].lower().startswith('certa')][-1]; e=quieto(F,Q[v_][2]-f0_/sr-.02,Q[v_+1][1]-f0_/sr+.03); G=np.ones(len(F),np.float32); G[e:]=1.; F=F*G; F=np.tanh(F/.9)*.9; x=np.concatenate([B[:corte],F]); d=(corte-f0_)/sr; P=P[:i]+[[w,a+d,b+d] for w,a,b in Q]
 # pausas (André, 31/12): sem respiração audível e sem pausa de enfeite. Cada pausa vira silêncio limpo com a medida abaixo (s); só as que dão peso passam de 0,4.
 VIRG,FRASE=.27,.38
-PESO={'três.':.48,'primeira?':.65,'você.':.42,'linha.':.5,'gritar.':.52,'continue.':.5,'amigo.':.48,'mandar.':.52,'carinho.':.42,'duvida.':.42,'matar.':.45,'vão.':.68,'sentido.':.46,'escolas?':.45,'prova.':.45,'ela.':.5,'onda.':.62,'pular.':.52,'certa.':.58,'depois?':.58,'bio.':.42}
+PESO={'três.':.48,'primeira?':.65,'você.':.42,'linha.':.5,'gritar.':.52,'continue.':.5,'amigo.':.48,'mandar.':.52,'carinho.':.42,'duvida.':.42,'matar.':.45,'vão.':.58,'sentido.':.46,'escolas?':.45,'prova.':.45,'ela.':.5,'onda.':.56,'pular.':.52,'certa.':.58,'depois?':.58,'bio.':.45}
+kE=max(k for k,w in enumerate(P) if w[0]=='E' and P[k+1][0].lower().startswith('já')); x=x.copy()      # a transcrição marca este "E" em cima de uma respiração
+if P[kE][1]<159.8: x[int(159.62*sr):int(159.875*sr)]=0; P[kE][1]=159.88; P[kE][2]=max(P[kE][2],159.95)
+kR=[k for k,w in enumerate(P) if w[0].lower().startswith('recrutas')][0]-1      # outra respiração marcada como palavra, antes de "Os recrutas"
+if P[kR][1]<70.6: x[int(70.60*sr):int(70.80*sr)]=0; P[kR][1]=70.81
 h=480; lv=20*np.log10(np.array([np.sqrt((x[a:a+h]**2).mean()) for a in range(0,len(x)-h,h)])+1e-9); mudo=lv<-50      # quadros de 10 ms
 def trechos_som(a,b):                 # pedaços com som entre dois quadros
     o=[];i=a
@@ -31,6 +35,7 @@ for k in range(len(P)-1):
         if p<=ini+1 or (lv[p:q].max()>-40 and p<(a+.25)*100 and q<i1): ini=q
     for p,q in som[::-1]:
         if q>=fim-1 and p>ini: fim=p
+    if w.lower().startswith('único') : ini=min(fim-8,ini+10)      # o "o" final é sussurrado: não cortar
     if fim-ini<8: continue
     tirados+=[(round(p/100,2),w) for p,q in som if p>=ini and q<=fim and q-p>=8]
     T_=PESO.get(w.lower(),FRASE if w[-1] in '.?!' else VIRG); atual=(fim-ini)/100
