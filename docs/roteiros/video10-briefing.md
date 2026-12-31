@@ -1,6 +1,6 @@
 # Vídeo 10 · Sessão 010 · "Todo mundo quer ser galã" · briefing (31/12/2026)
 
-Roteiro aprovado: `video10-todo-mundo-quer-ser-gala.txt`. Imagens: `video10-imagens-chatgpt.txt`. **Aguardando o André aprovar este briefing**; só depois a narração é gravada.
+Roteiro aprovado: `video10-todo-mundo-quer-ser-gala.txt`. Imagens: `video10-imagens-chatgpt.txt`. Aprovado na prática em 31/12: o André gravou os trechos pedidos.
 
 ## 1. Ideia
 - **Ponto de vista:** todo mundo quer ser o galã, mas o galã é o único da história que não sabe quem é.
@@ -9,7 +9,7 @@ Roteiro aprovado: `video10-todo-mundo-quer-ser-gala.txt`. Imagens: `video10-imag
 - **Tom:** leve e cúmplice, com humor; a partir do "Nem ele mesmo", mais íntimo.
 
 ## 1b. Direção de arte
-- **Fio 1 · o figurino:** casaca azul-marinho, dourado e capa vermelha. É o papel de galã: pendurado, de papelão, na vitrine, rasgado, remendado, grande demais, e devolvido ao cabide.
+- **Fio 1 · o figurino:** casaca vermelho-vinho, bordados dourados e faixa branca, sem capa (a versão azul com capa vermelha ficava parecida com o príncipe do trecho de 1937). É o papel de galã: pendurado, de papelão, na vitrine, rasgado, remendado, grande demais, e devolvido ao cabide.
 - **Fio 2 · o rosto:** o homem não tem rosto o vídeo inteiro. Só aparece no fim, quando ele tira o figurino.
 - **Fio 3 · a plaquinha da estrela:** lisa no começo e no fim. No começo é descaso; no fim é escolha.
 
@@ -38,7 +38,8 @@ Roteiro aprovado: `video10-todo-mundo-quer-ser-gala.txt`. Imagens: `video10-imag
 | pra ser amado… não te amar? | IMAGEM 9 |
 | Pergunta pro Ken… praia mesmo | TRECHOS Barbie |
 | se revolta, toma tudo | TRECHO Barbie, a casa do Ken |
-| reino inteiro… cavalo | IMAGEM 10 |
+| reino inteiro na mão… | IMAGEM 10 |
+| Enche de cavalo | TRECHO Barbie, a montanha com cabeças de cavalo |
 | ninguém tinha perguntado… Nem ele mesmo | IMAGEM 11 |
 | Todo dia ele acorda… ônibus | IMAGEM 12 |
 | uma voz… escrevendo | IMAGEM 13 |
@@ -52,7 +53,12 @@ IMAGEM 15 = capa.
 - **A Bela e a Fera, trailer:** https://www.youtube.com/watch?v=iurbZwxKFUE · se faltar colher ou biblioteca: https://www.youtube.com/watch?v=yMgNTmowGR4
 - **Barbie, trailer principal:** https://www.youtube.com/watch?v=mmd4O9qgcNE · casa do Ken: https://www.youtube.com/watch?v=pHPogYMl_FA
 - **Branca de Neve, cena da canção do príncipe:** https://www.youtube.com/watch?v=uR08t3yleYs
-Conteúdo dos vídeos ainda não conferido quadro a quadro. Sem música dos filmes no vídeo.
+**Recebidos em 31/12 (2560×1072, sem áudio aproveitado), conferidos por folha de contato. Tempos da gravação:**
+- **Branca de Neve (completo):** príncipe de costas 0:25 a 0:29; cantando na escada 0:47 a 0:51 e 1:08 a 1:13; de perto 1:30 a 1:33.
+- **A Bela e a Fera (faltam colher e biblioteca):** Fera na chuva perto de 0:48; dança 0:31, 0:55 e 1:02. A estante de 0:15 é a livraria da aldeia, não o presente. Pedir "Something There" (link acima).
+- **Barbie, trailer:** Ken olhando para a Barbie 0:07 a 0:12; patins em Venice 1:27 a 1:32; Ken de casaco de pele 2:05. Falta ele na praia da Barbielândia: https://www.youtube.com/watch?v=iGZSC2NxQhk
+- **Barbie, casa do Ken (completo):** montanha com cabeças de cavalo 0:04 a 0:07; Ken de casaco 0:24 a 0:31; portas da casa 1:16 a 1:20.
+Sem música dos filmes no vídeo.
 
 ## 4. Intenção sonora (depois: Agente 09 e 3 opções por trilha nova)
 Glamour de estreia → jazz dos anos 30 brincalhão → castelo sombrio que amolece em valsa → pop de praia que vira marcha pomposa → quase só ambiente em "Nem ele mesmo" → tique-taque curioso → calor e recomeço.
@@ -62,3 +68,6 @@ Glamour de estreia → jazz dos anos 30 brincalhão → castelo sombrio que amol
 - A Fera: gênio, colher, biblioteca, deixa Bela partir (IMDb, TV Tropes, D23).
 - Ken: "só praia", a casa e os cavalos (Time, Yahoo, roteiro transcrito).
 - Homem do livro: escovadas, ônibus, voz, romance inacabado (PopMatters, GradeSaver).
+
+## 6. Narração (31/12/2026, aguardando o André ouvir)
+Rafael, eleven_v4, pt-BR, similaridade 0,75, fluxo `hp2Zepgfabk3xWLnbHM8`: gancho `JQTHhwuZG292z2xsmWpf` (0,4) e resto `HzaqqthPwGnTghKm9rui` (0,6). 1.291 créditos.
