@@ -39,7 +39,7 @@ Página com os vídeos finais (privada do André, uma versão por vídeo): artef
 | 10 · Todo mundo quer ser galã | PRÍNCIPE | Mais Estranho que a Ficção (2006), mistério | Falta criar |
 | 11 · em produção | PALHAÇO | Toni Erdmann (2016), mistério | Falta criar |
 
-(Levantado pelos roteiros em `docs/roteiros/`. Vídeo novo com palavra-chave entra nesta tabela quando o roteiro é aprovado.)
+O cartão do vídeo na página Vídeos prontos leva o aviso "Antes de postar" (classe `lembrete`) com a palavra; pôr em todo vídeo novo que peça palavra e tirar só quando a resposta estiver testada. (Levantado pelos roteiros em `docs/roteiros/`. Vídeo novo com palavra-chave entra nesta tabela quando o roteiro é aprovado.)
 
 **Música com direitos (Instagram):** nunca usar música comercial original (canção de trailer, trilha conhecida) nem baixinha: o reconhecimento pega mesmo em volume baixo. Usar só trilhas sintetizadas nossas ou faixas da Meta Sound Collection (Eleven Music só com OK explícito do André: os créditos do ElevenLabs são da narração) (`tools/videos/assets/musicas/`).
 

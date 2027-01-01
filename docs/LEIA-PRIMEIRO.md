@@ -77,6 +77,9 @@ Quando dois documentos discordam, vale o de cima:
 ### Na memória do Claude
 Preferências de trabalho do André (vídeos, links diretos, publicar PRs testados etc.) e um resumo do projeto. A memória é um complemento: **a fonte oficial é o repositório**.
 
+## Quando o André for postar um vídeo (pedido dele, 31/12/2026)
+Lembrar, antes de qualquer outra coisa: se o vídeo pede palavra-chave, a resposta automática tem de estar ligada e testada. Lista em `docs/videos-instagram.md` (Palavra-chave = resposta automática).
+
 ## Rotina de fechamento (todo trabalho relevante)
 
 Antes de dar um trabalho por concluído:
