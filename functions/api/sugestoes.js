@@ -1,6 +1,6 @@
 import { json, getUser, db, notify } from '../_lib.js';
 import { SUG, validarSugestao, noCatalogo } from '../_sugestoes.js';
-// "Sugerir um filme" (quem está logado). POST { title, year, onde?, motivo?, grau? (1-10, só o Painel vê) } · GET: as últimas sugestões da própria pessoa.
+// "Sugerir um filme" (quem está logado). POST { title, year, motivo }. 01/01/2027 (André): a pessoa não dá mais o Grau de Feijão (quem define é a curadoria), e o que vier é ignorado · GET: as últimas sugestões da própria pessoa.
 const enc = encodeURIComponent;
 
 export const onRequestGet = async ({ request, env }) => {
@@ -27,11 +27,11 @@ export const onRequestPost = async ({ request, env }) => {
     if (mine.some((r) => r.title.toLowerCase() === v.title.toLowerCase() && r.year === v.year)) return json({ ok: true, repetida: true });
     if (mine.length >= SUG.LIMITE_DIA) return json({ error: 'limite', limite: SUG.LIMITE_DIA }, 429);
     const base = { email: user.email, title: v.title, year: v.year, onde: v.onde };
-    // motivo e grau precisam do supabase/etapa6.sql; antes dele, grava só o básico.
+    // motivo precisa do supabase/etapa6.sql; antes dele, grava só o básico.
     // Sem ano: precisa do supabase/etapa12.sql (ano opcional). Antes dele o banco recusa, e o site pede o ano.
-    try { await db(env, 'suggestions', { method: 'POST', body: [{ ...base, motivo: v.motivo || null, grau: v.grau }] }); }
+    try { await db(env, 'suggestions', { method: 'POST', body: [{ ...base, motivo: v.motivo || null }] }); }
     catch (e) { try { await db(env, 'suggestions', { method: 'POST', body: [base] }); } catch (e2) { if (v.year === null) return json({ error: 'ano_obrigatorio' }, 400); throw e2; } }
   } catch (e) { return json({ error: 'indisponivel' }, 503); }
-  await notify(env, 'sugestao', 'Nova sugestão de filme', [`${v.title}${v.year ? ` (${v.year})` : ' (ano não informado)'}`, v.onde ? 'Onde assistir: ' + v.onde : 'Onde assistir: não informado', ...(v.motivo ? ['Por que sugere: ' + v.motivo] : []), ...(v.grau ? [`Grau de Feijão sugerido: ${v.grau}/10`] : []), 'De: ' + user.email]);
+  await notify(env, 'sugestao', 'Nova sugestão de filme', [`${v.title}${v.year ? ` (${v.year})` : ' (ano não informado)'}`, ...(v.onde ? ['Onde assistir: ' + v.onde] : []), ...(v.motivo ? ['Por que sugere: ' + v.motivo] : []), 'De: ' + user.email]);
   return json({ ok: true });
 };

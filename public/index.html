@@ -2773,7 +2773,7 @@ dialog.md#dPerf::before,dialog.md#dSug::before,dialog.md#dCorr::before{display:n
 #dPerf .pfind{margin:12px 0 0!important;padding:12px 14px!important;border-radius:16px!important;background:var(--pc)!important;border:1px solid var(--pl)!important}
 #dPerf .pfind h4{margin:0 0 4px!important;font-size:14px!important;color:var(--pi)!important}#dPerf .pfind p{font-size:13px!important;color:var(--ps)!important;margin:0 0 8px!important}
 #dPerf .pfind input{background:light-dark(#fff,#221e1b)!important;color:var(--pi)!important;border-color:var(--pl)!important;color-scheme:inherit}
-/* Sugerir um filme (e Sugerir correção): campos compactos; ano e Grau de Feijão lado a lado */
+/* Sugerir um filme (e Sugerir correção): campos compactos */
 #dSug form,#dCorr form{display:grid;grid-template-columns:1fr 1fr;column-gap:10px;background:var(--pc);border:1px solid var(--pl);border-radius:16px;padding:12px 12px 10px}
 #dSug form>*,#dCorr form>*{grid-column:1/-1}
 #dSug .lb,#dCorr .lb{margin:8px 0 4px!important;font:700 12.5px/1.2 Inter,sans-serif!important;color:var(--pi)!important}
@@ -2783,9 +2783,6 @@ dialog.md#dPerf::before,dialog.md#dSug::before,dialog.md#dCorr::before{display:n
   background:light-dark(#fff,#221e1b)!important;color:var(--pi)!important;border:1.5px solid var(--pl)!important;color-scheme:inherit!important;box-sizing:border-box;width:100%}
 #dSug textarea,#dCorr textarea{padding:10px 12px!important;min-height:64px!important;resize:vertical}
 #dSug input:focus,#dSug select:focus,#dSug textarea:focus,#dCorr input:focus,#dCorr select:focus,#dCorr textarea:focus{outline:none;border-color:#e0a526!important;box-shadow:0 0 0 3px rgba(224,165,38,.22)}
-#dSug label[for=sgY]{grid-column:1;grid-row:3}#dSug #sgY{grid-column:1;grid-row:4}
-#dSug label[for=sgG]{grid-column:2;grid-row:3}#dSug #sgG{grid-column:2;grid-row:4}
-#dSug .gfh{margin:6px 0 0!important;font-size:11.5px!important;line-height:1.4;color:var(--ps)!important}
 #dSug .bt,#dCorr .bt{margin:10px 0 0!important}
 #dSug .bt .ok,#dCorr .bt .ok{width:100%;min-height:46px!important;border-radius:999px!important;background:#9c0f27!important;color:#fff!important;font:700 15px Inter,sans-serif!important}
 #dSug .msg,#dCorr .msg{color:var(--ps)!important}
@@ -2793,7 +2790,6 @@ dialog.md#dPerf::before,dialog.md#dSug::before,dialog.md#dCorr::before{display:n
 dialog.md#dPerf,dialog.md#dSug,dialog.md#dCorr{box-shadow:inset 0 0 0 1px var(--pl),0 24px 60px rgba(0,0,0,.45)!important;border:0!important;outline:0!important}
 #dSug h3,#dCorr h3{font-size:20px!important;line-height:1.15!important}
 #dSug .msg:empty,#dCorr .msg:empty{display:none}
-#dSug .gfh{grid-row:5}
 #dPerf .pfa button{flex:0 1 auto!important}
 #dSug #sgMine{display:none!important}
 /* 14/12/2026 (André, 2º ajuste): "Sortear um filme" com um dado mais bonito ao lado; "Sortear pelo meu gosto" maior e em
@@ -3452,10 +3448,7 @@ body:not(.guest) .acctbar.on :is(#pfBtn,#walBtn){gap:5px!important}
 <p>A curadoria confere cada sugestão e, se o filme for feijudo, ele entra no acervo.</p>
 <form id="sgForm" novalidate><label class="lb" for="sgT">Nome do filme</label><input id="sgT" maxlength="120" autocomplete="off" placeholder="Ex.: Borgman" required>
 <label class="lb" for="sgY">Ano de lançamento <small>(opcional)</small></label><input id="sgY" type="number" inputmode="numeric" min="1888" max="2100" placeholder="Ex.: 2013">
-<label class="lb" for="sgO">Onde você encontrou o filme?</label><input id="sgO" maxlength="160" autocomplete="off" placeholder="Ex.: num festival" required>
 <label class="lb" for="sgW">Por que você está sugerindo?</label><textarea id="sgW" maxlength="400" rows="3" placeholder="O que esse filme tem de inesperado?" required></textarea>
-<label class="lb" for="sgG">Que Grau de Feijão você daria? <small>(opcional)</small></label><select id="sgG"><option value="">Não sei dizer</option><option value="1">1/10 · mais perto do convencional</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option value="10">10/10 · extremamente inesperado</option></select>
-<p class="gfh">O Grau de Feijão mede o quanto o filme foge do convencional, não se ele é bom. Sua nota fica só com a curadoria.</p>
 <p class="msg" id="sgMsg" role="status"></p><div class="bt"><button type="submit" class="ok" id="sgBtn">Enviar sugestão</button></div></form>
 <div id="sgMine"></div></dialog>
 <dialog class="md faled" id="dFale" aria-labelledby="flTit"><button type="button" class="mdx" data-close aria-label="Fechar">×</button>
@@ -3488,5 +3481,5 @@ body:not(.guest) .acctbar.on :is(#pfBtn,#walBtn){gap:5px!important}
 <p class="legal">Ao entrar, você concorda com os <a href="/termos.html" target="_blank">Termos de Uso e a Política de Privacidade</a>.</p>
 <p class="msg" id="lgMsg" role="status"></p>
 <div class="mdsp" aria-hidden="true"></div></dialog>
-<script type="module" src="/app.js?v=20270101c"></script>
+<script type="module" src="/app.js?v=20270101d"></script>
 </body></html>
