@@ -33,11 +33,13 @@ Página com os vídeos finais (privada do André, uma versão por vídeo): artef
 
 | Vídeo | Palavra | Filme do link | Resposta automática |
 |---|---|---|---|
-| 3 · Essa frase nunca foi dita | FEIJÃO | Coherence (2013) | Falta criar |
-| 5 · A mesa do all in | FICHA | Vidas em Jogo (1997), mistério | Falta criar |
-| 8 · O mundo está ficando cinza | COR | A Vida em Preto e Branco (1998), mistério | Falta criar |
-| 10 · Todo mundo quer ser galã | PRÍNCIPE | Mais Estranho que a Ficção (2006), mistério | Falta criar |
-| 11 · em produção | PALHAÇO | Toni Erdmann (2016), mistério | Falta criar |
+| 3 · Essa frase nunca foi dita | FEIJÃO | Coherence (2013) | Link no ar e texto pronto; falta ligar e testar a automação |
+| 5 · A mesa do all in | FICHA | Vidas em Jogo (1997), mistério | Link no ar e texto pronto; falta ligar e testar a automação |
+| 8 · O mundo está ficando cinza | COR | A Vida em Preto e Branco (1998), mistério | Link no ar e texto pronto; falta ligar e testar a automação |
+| 10 · Todo mundo quer ser galã | PRÍNCIPE | Mais Estranho que a Ficção (2006), mistério | Link no ar e texto pronto; falta ligar e testar a automação |
+| 11 · Sua segunda-feira começa na sexta | PALHAÇO | Toni Erdmann (2016), mistério | Link no ar e texto pronto; falta ligar e testar a automação |
+
+Textos, palavras e passo a passo: `docs/respostas-automaticas.md` (Meta Business Suite, grátis). **Quando o André disser que vai postar, lembrar disso primeiro.**
 
 O cartão do vídeo na página Vídeos prontos leva o aviso "Antes de postar" (classe `lembrete`) com a palavra; pôr em todo vídeo novo que peça palavra e tirar só quando a resposta estiver testada. (Levantado pelos roteiros em `docs/roteiros/`. Vídeo novo com palavra-chave entra nesta tabela quando o roteiro é aprovado.)
 
