@@ -79,6 +79,9 @@ def sem_credito(n):
                 k = P.sm((i - a + 1) / (i0 - a + 1)) if i < i0 else P.sm((b + 1 - i) / (b + 1 - i1)) if i > i1 else 1.; g = q[w].astype(np.float32); g *= 1 - k * np.clip(cv2.GaussianBlur(s[..., 0], (0, 0), 1.6)[..., None] * .9 + s * .5, 0, .92); q[w] = np.clip(g * (1 - m * k) + np.float32((175, 194, 204)) * m * k, 0, 255).astype(np.uint8)
         return q
     return [(g[3], g[6] + 1, fn) for g in G]
+def sem_barra(i, f):          # vídeo 4, tela dividida de O Iluminado: a linha de progresso do player (y=833) e a setinha saem
+    a, b = f[824:828].mean(0), f[839:843].mean(0); t = np.linspace(0, 1, 11)[:, None, None]; f[828:839] = (a * (1 - t) + b * t).astype(np.uint8)
+    m = np.zeros((28, 44), np.uint8); m[5:23, 6:38] = 1; f[836:864 - 4, 458:502] = cv2.inpaint(f[836:860, 458:502].copy(), m[:24], 4, cv2.INPAINT_TELEA); return f
 def le(ent, quadros, fx=None):
     c = cv2.VideoCapture(ent); r = {}
     p = -2
@@ -167,7 +170,7 @@ def monta(n, ent):
     T, _ = creditos(n, ent)
     if n == 1: T += pergunta1(ent)[0]
     elif n in PG: T += pergunta(n, ent)[0]
-    return T + sem_credito(n)
+    return T + sem_credito(n) + ([(2787, 2860, sem_barra)] if n == 4 else [])
 if __name__ == '__main__':
     n, ent = int(sys.argv[1]), sys.argv[2]
     if os.environ.get('MAPA'):
@@ -179,6 +182,7 @@ if __name__ == '__main__':
         sys.path.insert(0, AQ + '/truman'); import legenda_padrao_v69 as LG, subprocess
         def disco(ent, y, h): q = f'/tmp/_leg{y}.raw'; subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', ent, '-an', '-vf', f'crop={W}:{h}:0:{y}', '-f', 'rawvideo', '-pix_fmt', 'bgr24', q], check=True); return np.memmap(q, np.uint8, 'r').reshape(-1, h, W, 3)
         LG.le = disco; TR = LG.trechos(ent)[0] + TR
+    if os.environ.get('PRONTO'): sys.path.insert(0, AQ + '/truman'); import conserta_v70 as CT; TR += CT.consertos(os.environ['PRONTO'])
     if os.environ.get('TESTE'):
         y = [int(v) for v in os.environ.get('FAIXA', '0,1920').split(',')]; r = []; qs = [int(v) for v in os.environ['TESTE'].split(',')]; q = le(ent, qs); C_ = int(os.environ.get('COL', 1)); z = float(os.environ.get('ZOOM', 1))
         for i in qs:
