@@ -2,7 +2,7 @@
 
 01/01/2027. Ferramenta sugerida: **Meta Business Suite** (grátis, só no computador): Caixa de Entrada → Automações → Criar automação → "Comentar para enviar mensagem". Uma automação por palavra.
 
-Os endereços curtos são do próprio site (`functions/_palavras.js`) e só funcionam depois que este PR for mesclado. Valem com ou sem acento, abrem o card do filme e marcam a origem. Palavra nova: uma linha nesse arquivo + uma aqui.
+Os endereços curtos são do próprio site (`functions/_palavras.js`); no ar e testados um a um em 01/01/2027. Valem com ou sem acento, abrem o card do filme e marcam a origem. Palavra nova: uma linha nesse arquivo + uma aqui.
 
 **Resposta pública (igual em todas, sem o nome do filme):** Te mandei no direct! 🍿 Se não chegou, olha em "Solicitações".
 
