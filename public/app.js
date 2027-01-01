@@ -476,6 +476,49 @@ function stats() {
   avf.innerHTML = `<button type="button" data-avf="" aria-pressed="${AVF === ''}">Todos <b>${n}</b></button><button type="button" data-avf="bom" aria-pressed="${AVF === 'bom'}">👍 Gostei <b>${nb}</b></button><button type="button" data-avf="ruim" aria-pressed="${AVF === 'ruim'}">👎 Não gostei <b>${nr}</b></button>`;
 }
 
+// 01/01/2027 (André): "🎥 Instagram › Nos vídeos" mostra TODOS os filmes citados nos vídeos. Os do acervo vêm com o card (functions/_insta.js);
+// os que não estão no acervo ficam aqui, só com a ficha simples: não entram em sorteio, chat, Grau de Feijão nem contagem do acervo.
+// Vídeo novo: uma linha por filme [título, ano, título original, direção, país, sinopse curta]. Passou a fazer parte do acervo? Sai daqui e vai para o _insta.js.
+const CITADOS = [
+  ['100 Years', 2115, '', 'Robert Rodriguez', 'EUA', 'Um filme com John Malkovich trancado num cofre até 2115. Quase ninguém vivo hoje vai poder assistir.'],
+  ['À Procura da Felicidade', 2006, 'The Pursuit of Happyness', 'Gabriele Muccino', 'EUA', 'Sem dinheiro e sem casa, um pai disputa uma vaga de trabalho enquanto cuida do filho pequeno.'],
+  ['A Bela e a Fera', 1991, 'Beauty and the Beast', 'Gary Trousdale e Kirk Wise', 'EUA', 'Uma jovem toma o lugar do pai como prisioneira de uma fera que precisa aprender a amar.'],
+  ['A Vida é Bela', 1997, 'La vita è bella', 'Roberto Benigni', 'Itália', 'Num campo de concentração, um pai faz o filho acreditar que tudo não passa de um jogo.'],
+  ['Aftersun', 2022, '', 'Charlotte Wells', 'Reino Unido', 'Já adulta, uma mulher revê as férias que passou com o pai e o que não percebeu naqueles dias.'],
+  ['Apollo 13', 1995, '', 'Ron Howard', 'EUA', 'Uma explosão a caminho da Lua transforma a missão numa corrida para trazer três astronautas de volta.'],
+  ['Barbie', 2023, '', 'Greta Gerwig', 'EUA', 'Barbie sai do seu mundo perfeito para conhecer o nosso, e Ken vai junto sem saber quem é sem ela.'],
+  ['Branca de Neve e os Sete Anões', 1937, 'Snow White and the Seven Dwarfs', 'David Hand', 'EUA', 'Perseguida pela rainha, uma princesa se esconde na casa de sete anões.'],
+  ['Casablanca', 1942, '', 'Michael Curtiz', 'EUA', 'Na guerra, o dono de um bar reencontra o grande amor, que agora precisa da ajuda dele para fugir.'],
+  ['Charlie Says', 2018, '', 'Mary Harron', 'EUA', 'Presas, três seguidoras de Charles Manson começam a encarar o que fizeram em nome dele.'],
+  ['Curtindo a Vida Adoidado', 1986, "Ferris Bueller's Day Off", 'John Hughes', 'EUA', 'Um estudante finge estar doente para viver, com os amigos, o melhor dia possível em Chicago.'],
+  ['De Volta para o Futuro 2', 1989, 'Back to the Future Part II', 'Robert Zemeckis', 'EUA', 'Marty viaja a 2015, e um almanaque de resultados esportivos bagunça o passado e o presente.'],
+  ['Debi & Lóide', 1994, 'Dumb and Dumber', 'Peter Farrelly', 'EUA', 'Dois amigos sem noção cruzam o país para devolver uma maleta a uma desconhecida.'],
+  ['Experimenter', 2015, '', 'Michael Almereyda', 'EUA', 'O psicólogo Stanley Milgram testa até onde pessoas comuns vão só porque alguém mandou.'],
+  ['Forrest Gump', 1994, '', 'Robert Zemeckis', 'EUA', 'Num banco de praça, um homem simples conta como atravessou décadas da história americana.'],
+  ['Jurassic Park', 1993, '', 'Steven Spielberg', 'EUA', 'Um parque com dinossauros de verdade recebe os primeiros convidados, e a segurança falha.'],
+  ['Megalópolis', 2024, 'Megalopolis', 'Francis Ford Coppola', 'EUA', 'Um arquiteto quer erguer uma cidade utópica e enfrenta o prefeito que defende tudo como está.'],
+  ['Metrópolis', 1927, 'Metropolis', 'Fritz Lang', 'Alemanha', 'Numa cidade do futuro, a elite vive no alto, e os operários que a sustentam, no subsolo.'],
+  ['Não Olhe para Cima', 2021, "Don't Look Up", 'Adam McKay', 'EUA', 'Dois cientistas tentam avisar que um cometa vai destruir a Terra. Ninguém leva a sério.'],
+  ['Nascido para Matar', 1987, 'Full Metal Jacket', 'Stanley Kubrick', 'EUA · Reino Unido', 'Do treinamento brutal ao Vietnã, o que a guerra faz com um grupo de jovens recrutas.'],
+  ['O Iluminado', 1980, 'The Shining', 'Stanley Kubrick', 'EUA · Reino Unido', 'Um escritor aceita cuidar de um hotel isolado no inverno e aos poucos ameaça a própria família.'],
+  ['O Império Contra-Ataca', 1980, 'The Empire Strikes Back', 'Irvin Kershner', 'EUA', 'Enquanto a Aliança foge do Império, Luke treina com Yoda e vai ao encontro de Darth Vader.'],
+  ['O Palhaço', 2011, '', 'Selton Mello', 'Brasil', 'Um palhaço acha que perdeu a graça e deixa o circo do pai para descobrir quem é.'],
+  ['O Planeta dos Macacos', 1968, 'Planet of the Apes', 'Franklin J. Schaffner', 'EUA', 'Astronautas caem num planeta em que os macacos mandam e os humanos vivem caçados.'],
+  ['O Poderoso Chefão', 1972, 'The Godfather', 'Francis Ford Coppola', 'EUA', 'O filho que queria distância dos negócios da família acaba no comando da máfia.'],
+  ['Os Vingadores', 2012, 'The Avengers', 'Joss Whedon', 'EUA', 'Heróis que mal se suportam precisam agir juntos para deter a invasão trazida por Loki.'],
+  ['Patch Adams: O Amor É Contagioso', 1998, 'Patch Adams', 'Tom Shadyac', 'EUA', 'Um estudante de medicina leva humor aos pacientes e compra briga com a direção.'],
+  ['Psicose', 1960, 'Psycho', 'Alfred Hitchcock', 'EUA', 'Em fuga com dinheiro roubado, uma mulher para num motel à beira da estrada.'],
+  ['Rocky: Um Lutador', 1976, 'Rocky', 'John G. Avildsen', 'EUA', 'Um boxeador de bairro recebe a chance improvável de enfrentar o campeão mundial.'],
+  ['The Contestant', 2023, '', 'Clair Titley', 'Reino Unido', 'Documentário sobre Nasubi, o japonês que viveu nu num quarto sem saber que o país o assistia.'],
+  ['Tubarão', 1975, 'Jaws', 'Steven Spielberg', 'EUA', 'Um tubarão aterroriza uma cidade de praia que não quer fechar o mar no verão.'],
+];
+// Só com o filtro do Instagram e, no máximo, a busca: os outros filtros são da curadoria do acervo.
+function citadosHTML(t) {
+  if (!selIg.value || (FULL() && tab !== 'all') || FILT.some((x) => x !== selIg && x.value)) return '';
+  const L = CITADOS.filter((c) => !t || norm(c.join(' ')).includes(t)).sort((a, b) => a[0].localeCompare(b[0], 'pt', { sensitivity: 'base', numeric: true })); if (!L.length) return '';
+  return `<section class="cits" aria-labelledby="citT"><h2 id="citT">🎥 Também citados nos vídeos</h2><p class="cith">Estes não fazem parte do nosso acervo.</p><div class="citg" role="list">${L.map((c) => `<article class="cit" role="listitem"><h3>${esc(c[0])} <span>(${c[1]})</span></h3>${c[2] ? `<i>${esc(c[2])}</i>` : ''}<p class="citm">${esc(c[3])} · ${esc(c[4])}</p><p>${esc(c[5])}</p></article>`).join('')}</div></section>`;
+}
+
 function render() {
   stats(); showClr();
   if (!FULL()) { list.innerHTML = ''; if (gratOn()) gratRes(); return; }
@@ -500,7 +543,8 @@ function render() {
   }
   html = mural + html;
   for (const [name, rs] of groups) { if (!rs.length) continue; html += (name ? `<h2>${esc(name)}${ME.admin ? ` <span class="note">· ${rs.length}</span>` : ''}</h2>` : '') + `<ul style="margin-top:${name ? 0 : 14}px">` + rs.map(item).join('') + '</ul>'; }
-  list.innerHTML = rows.length ? html : tab === 'lista' && !SV.size ? '<p class="empty">Sua lista está vazia. Toque em Salvar num filme para guardá-lo aqui.</p>' : tab === 'aval' && !nv ? '<p class="empty">Você ainda não avaliou nenhum filme.</p>' : tab === 'desc' && !DESC.size ? '<p class="empty">Suas descobertas aparecem aqui: os filmes que o curador te indicar, os do sorteio e o do seu ingresso da trilha.</p>' : '<p class="empty">Nenhum título com esses filtros. <button type="button" class="clr2" data-clear>Limpar filtros</button>' + (q.value.trim() ? ` <button type="button" class="sgb2" data-sugerir="${esc(q.value.trim())}">Não está no acervo? Sugira</button>` : '') + '</p>';
+  const cits = citadosHTML(t); if (cits) html += cits;
+  list.innerHTML = rows.length ? html : cits ? cits : tab === 'lista' && !SV.size ? '<p class="empty">Sua lista está vazia. Toque em Salvar num filme para guardá-lo aqui.</p>' : tab === 'aval' && !nv ? '<p class="empty">Você ainda não avaliou nenhum filme.</p>' : tab === 'desc' && !DESC.size ? '<p class="empty">Suas descobertas aparecem aqui: os filmes que o curador te indicar, os do sorteio e o do seu ingresso da trilha.</p>' : '<p class="empty">Nenhum título com esses filtros. <button type="button" class="clr2" data-clear>Limpar filtros</button>' + (q.value.trim() ? ` <button type="button" class="sgb2" data-sugerir="${esc(q.value.trim())}">Não está no acervo? Sugira</button>` : '') + '</p>';
   acervoAltura();
 }
 
@@ -656,6 +700,7 @@ function gratRes() {
   $('grres').innerHTML = L.length ? `<p class="grsel">${L.length === 1 ? 'Este é o filme' : `Estes são os ${L.length} filmes`} da sua escolha</p><ul class="qcards grdoze${L.length < 3 ? ' poucos' : ''}">${L.map(gratCard).join('')}</ul>${gratProxHTML(px)}`
     : ativo ? '<div class="grvazio"><p>Nenhum dos seus 9 títulos tem essa combinação. Tente tirar um filtro, ou explore o acervo completo.</p><button type="button" class="grilim" data-paywall>✨ Descobertas ilimitadas</button></div>'
       : `<div class="grvazio"><p>${fim ? 'Use os filtros para rever qualquer um dos seus 9 filmes.' : 'Use os filtros acima ou vá direto ao próximo filme.'}</p><button type="button" class="grgo2" data-gprox>${fim ? '↻ Rever os 9 filmes' : `▶ ${n ? 'Próximo' : 'Primeiro'}: ${esc(PREM[px][1])}`}</button></div>`;
+  $('grres').insertAdjacentHTML('beforeend', citadosHTML(t));
   gratAltura();
   const chave = L.length && !px ? selPr.value || '*' : ''; if (!chave) GRT.fimP = ''; else if (GRT.fimP !== chave) { GRT.fimP = chave; gratDesce(); }
 }
