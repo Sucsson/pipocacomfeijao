@@ -29,7 +29,7 @@ Página com os vídeos finais (privada do André, uma versão por vídeo): artef
 
 **Trechos de filme e crédito (André, 31/12/2026):** só usar imagens de um filme quando ele é revelado, sempre com o crédito "Título (ano)" sob a moldura. Filme em mistério não aparece em trecho nenhum: a indicação dele é feita com ilustração nossa, sem copiar cena, ator ou cartaz. Primeira aplicação: o vídeo 9, em que ele decidiu revelar A Onda. O crédito não é autorização; só diminui o risco. **Tamanho padrão do crédito (André, 31/12/2026):** Inter 29 px, bege claro (RGB 204, 194, 175; código em `video9.py` e `video10.py`), sombra suave, à direita sob a moldura; vale para os vídeos novos.
 
-**Filtro do site (André, 01/01/2027):** quando um vídeo fica pronto, acrescentar em `functions/_insta.js` os filmes do acervo citados nele (o indicado e os outros). É o que alimenta "🎥 Instagram › Nos vídeos".
+**Filtro do site (André, 01/01/2027):** quando um vídeo fica pronto, acrescentar em `functions/_insta.js` os filmes do acervo citados nele (o indicado e os outros). Os citados que **não** estão no acervo vão na lista `CITADOS` de `public/app.js` (subir o `?v=` do app.js no index.html). É o que alimenta "🎥 Instagram › Nos vídeos".
 
 **Palavra-chave = resposta automática (André, 31/12/2026, trava antes de publicar):** nenhum vídeo que pede uma palavra nos comentários é divulgado sem a resposta automática pronta. Antes de postar: 1) a automação existe para aquela palavra (com e sem acento, maiúscula ou minúscula); 2) o link vai por direct, e em vídeo com filme em mistério o nome não aparece na resposta pública; 3) o link abre a página certa; 4) foi testada com um comentário de outra conta. A ferramenta ainda não foi escolhida; custo novo só com OK do André.
 
