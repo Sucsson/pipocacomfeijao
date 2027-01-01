@@ -516,8 +516,8 @@ export default {
   "Alquimia das Almas (2022)": [7,6],
   "Toni Erdmann (2016)": [6,6],
   "Contrastes Humanos (1941)": [6,6],
-  "The Contestant (2023)": [6,0],
-  "Experimenter (2015)": [6,0],
-  "Metrópolis (1927)": [7,0],
-  "Megalópolis (2024)": [8,0]
+  "The Contestant (2023)": [6,6],
+  "Experimenter (2015)": [6,6],
+  "Metrópolis (1927)": [7,7],
+  "Megalópolis (2024)": [8,8]
 };
