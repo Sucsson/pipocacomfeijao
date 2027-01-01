@@ -19,7 +19,7 @@ def palavras():                     # texto do roteiro com o tempo da voz
             t0=W_[j0][0] if j1>j0 else out[-1][2]; t1=max(W_[j1-1][1] if j1>j0 else t0+.3,t0+.1*(i1-i0)); L=[len(x)+1 for x in S[i0:i1]]; c=t0
             for x,l in zip(S[i0:i1],L): d=(t1-t0)*l/sum(L); out.append([x,c,c+d]); c+=d
     return out
-PAL=palavras(); FALA=147.0; T_FIN=v(FALA)+.05; FIM=T_FIN+3.45; XF=.2
+PAL=palavras(); FALA=148.23; T_FIN=v(FALA)+.05; FIM=T_FIN+3.45; XF=.2
 def tokens(): return [[re.sub(r'^"','“',w).replace('"','”').upper(),novo(v(x)),novo(v(y))] for w,x,y in PAL]
 def blocos(tk):                      # quebra no fim da frase mesmo com aspas de fechamento
     o,c=[],[]
@@ -106,12 +106,12 @@ def neve(n,ks):                         # a neve da ilustração ganha queda: fl
         for x,y,vel,ra,fa,k in F: cv2.circle(m,(int(((x+.018*math.sin(t*.9+fa)-t*.012*(k+1))%1)*w*16),int(((y+t*vel)%1)*h*16)),int(ra*16),150+25*k,-1,cv2.LINE_AA,4)
         m=cv2.GaussianBlur(m,(0,0),1.3); return grao(cheia(cam_k(cv2.add(im,cv2.merge([m]*3)),ks,t)),t)
     return f
-PERG=[['Na','sua','casa,'],['quem','é','a','segunda'],['e','quem','é','a','sexta?']]; PERG_HL=(1,2)     # em amarelo, o bloco inteiro da pergunta
-N_P0,N_P1=134.5,137.62; _i=max(i for i,w in enumerate(PAL) if w[0]=='casa,')-2; _PT=[w[1] for w in PAL[_i:_i+12]]
+PERG=[['Na','sua','casa,'],['quem','é','a'],['segunda-feira'],['e','quem','é','a'],['sexta-feira?']]; PERG_HL=(1,2,3,4)     # em amarelo, o bloco inteiro da pergunta
+N_P0,N_P1=134.4,138.8; _i=max(i for i,w in enumerate(PAL) if w[0]=='casa,')-2; _PT=[w[1] for w in PAL[_i:_i+12]]
 def cena_perg(n):
     fr=cover(fundo_pergunta(),W,H,.5,.5,1+.05*sm((n-N_P0)/5))
     def dr(d,im):
-        f=fw(FRA,112,700); y=560; k=0
+        f=fw(FRA,112,700); y=430; k=0
         for i,ln in enumerate(PERG):
             x=540-d.textlength(' '.join(ln),font=f)/2
             for w_ in ln:
@@ -148,8 +148,8 @@ L2=[(N1+.001,ilus('03b',[(N1,.5,.18,1.0),(13.1,.5,.30,1.05),(14.6,.5,.33,1.2),(1
  (121.72,luzes('extra-palhaco',[(121.72,.48,.20,1.9),(122.5,.48,.22,1.7),(124.3,.5,.40,1.0)])),
  (124.2,ilus('13',[(124.2,.20,.30,1.5),(125.6,.72,.30,1.4),(126.5,.5,.50,1.35),(127.3,.5,.51,1.9),(129.1,.5,.51,2.15)],([(.51,.12,.25,.04),(.51,.37,.04,.05)],lambda t:.08+.06*math.sin(t*1.7)))),
  (N_CARD,cena_card),(N_P0,cena_perg),
- (N_P1,ilus('extra-cinema',[(N_P1,.60,.16,1.6),(139.4,.55,.22,1.3),(140.8,.5,.36,1.0),(142.9,.5,.37,1.08)],([(.62,.13,.34,.10)],lambda t:.07+.06*math.sin(t*7.1)+.03*math.sin(t*11.3)))),
- (142.72,ilus('03',[(142.72,.5,.36,1.0),(144.2,.5,.33,1.25),(147.2,.5,.30,1.85)],([(.5,.03,.3,.02)],lambda t:.06+.04*math.sin(t*2.))))]
+ (N_P1,ilus('extra-cinema',[(N_P1,.60,.16,1.6),(140.6,.55,.22,1.3),(142.0,.5,.36,1.0),(144.1,.5,.37,1.08)],([(.62,.13,.34,.10)],lambda t:.07+.06*math.sin(t*7.1)+.03*math.sin(t*11.3)))),
+ (143.95,ilus('03',[(143.95,.5,.36,1.0),(145.4,.5,.33,1.25),(148.4,.5,.30,1.85)],([(.5,.03,.3,.02)],lambda t:.06+.04*math.sin(t*2.))))]
 CEN=[(a,f,0) for a,f in LN]+[(N1,cena_cine,1)]+[(v(a) if a>N1+.01 else N1+AB,f,2) for a,f in L2]+[(T_FIN,None,3)]
 INI=[c[0] for c in CEN]
 def roda(i,t):

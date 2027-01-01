@@ -5,7 +5,7 @@ Roteiro aprovado: `video11-segunda-comeca-na-sexta.txt`. Imagens: `video11-image
 ## 1. Ideia
 - **Ponto de vista:** o palhaço é a sexta-feira e a gente vive de segunda.
 - **Filme do acervo:** Toni Erdmann (2016), **em mistério**, sem imagens do filme. Palavra: PALHAÇO.
-- **Pergunta:** na sua casa, quem é a segunda e quem é a sexta? Amarelo em blocos: "quem é a segunda" / "quem é a sexta?".
+- **Pergunta:** na sua casa, quem é a segunda-feira e quem é a sexta-feira? Amarelo em blocos: "quem é a segunda" / "quem é a sexta?".
 - **Tom:** cúmplice e debochado, sem pesar e sem lição de moral.
 - **Escada das viradas:** você só se permite na sexta → ele dá sexta a todos e fica sem a dele, até voltar com vontade → alguém leva para desconhecidos → a sexta vai atrás da própria filha.
 

@@ -7,7 +7,7 @@ import sys, os, numpy as np, soundfile as sf
 AQ=os.path.dirname(os.path.abspath(__file__)); sys.path[:0]=[AQ,AQ+'/../video8',AQ+'/../video7',AQ+'/../lib']
 from trilha_sensacoes import ac, anda, sala
 from trilha_tema import Pista, SR, m, filt, bumbo, timpano, caixa, pand, chocalho, madeira
-AB,N1=2.4,11.42; FALA=147.0; FIM=FALA+AB+.05+3.45; N=int(FIM*SR); V=lambda t:t+(AB if t>=N1 else 0)
+AB,N1=2.4,11.42; FALA=148.23; FIM=FALA+AB+.05+3.45; N=int(FIM*SR); V=lambda t:t+(AB if t>=N1 else 0)
 DG=0.
 CAT=[ # (início, nome, sensação, nível em relação à voz (dB), quanto a voz abaixa a música (dB), fusão de entrada)
  (0.,'encarada','duelo cômico: quem é o palhaço aqui?',-6.5,7,0),(N1,'abertura','convite: a casa do canal',-3.5,7,.2),
@@ -16,7 +16,7 @@ CAT=[ # (início, nome, sensação, nível em relação à voz (dB), quanto a vo
  (V(62.),'volta','o circo de novo, com vontade',-5.5,7,.2),(V(66.7),'ponte','a alegria atravessa a noite',-7,8,.3),(V(69.6),'ala','hospital quieto',-8.5,8,.4),
  (V(76.0),'nariz','travessura que pega a ala inteira',-6.5,7,.15),(V(83.84),'diretor','cara séria',-7.5,7,.05),(V(90.88),'nome','ternura',-7,8,.4),
  (V(95.9),'familia','dois instrumentos que não combinam',-6.5,7,.3),(V(104.6),'feliz','a pergunta fica no ar',-9,7,.4),(V(110.48),'peruca','plano bobo em andamento',-6.5,7,.2),
- (V(121.7),'vai','ele vai mesmo assim',-5.5,7,.2),(V(124.2),'algema','passo em falso',-7.5,7,.1),(V(128.98),'card','mistério',-7,8,.3),(V(134.5),'pergunta','convite quente',-7,7,.3),(V(137.6),'fecho','a melodia enfim termina',-6,7,.3)]
+ (V(121.7),'vai','ele vai mesmo assim',-5.5,7,.2),(V(124.2),'algema','passo em falso',-7.5,7,.1),(V(128.98),'card','mistério',-7,8,.3),(V(134.4),'pergunta','convite quente',-7,7,.3),(V(138.8),'fecho','a melodia enfim termina',-6,7,.3)]
 VIR=[(c[0],c[1]) for c in CAT]; ALVO={c[1]:c[3] for c in CAT}; CEDE={c[1]:c[4] for c in CAT}
 # a melodia da semana, em ré: T1 para no mi (fica esperando a sexta); só T2 chega em casa
 T1='D4:1 F#4:1 A4:1 B4:1 A4:2 F#4:2 G4:1 E4:1 F#4:1 D4:1 E4:4'; T2='D4:1 F#4:1 A4:1 B4:1 A4:2 F#4:2 G4:1 F#4:1 E4:1 C#4:1 D4:4'; HAR='D Bm G A'; HAR2='D Bm G A D'
@@ -76,7 +76,7 @@ class A_:
     def nome(P,a,b): P.frase('violino',a+.1,'D4:1 F#4:1 A4:1 B4:1 A4:3',.56,.42,.1,abafa=2600); ac(P,'cello/D3 viola/A3',a,2.5,.34,1700,.4); ac(P,'cello/G2 viola/B3 viola/D4',a+2.4,2.7,.34,1700,.4); [P.n('harpa',a+2.5+j*.09,x,1.5,.4,.2) for j,x in enumerate('G3 D4 G4 B4'.split())]
     def familia(P,a,b):
         be=.34; loop(P,a+.05,b-.15,be/2,[('violino_pizz','D5 - A4 - D5 - A4 - B4 - F#4 - B4 - F#4 -','70507050705070507',.9,.35)]); anda(P,'baixo',a+.05,b-.1,be*2,'D2 A1 B1 F#2 G2 D2 A1 E2',.5); q=V(100.65); P.frase('fag_st',q,'D4:1 F#4:1 A4:1.5 B4:.5 A4:1 - :0'.replace(' - :0','')+' F#4:1 G4:1 E4:1 F#4:1 D4:1 E4:1',be*.95,.68,-.35,-12); P.frase('violino',a+.1,'A4:3 B4:1 A4:3 F#4:1 G4:4',be,.38,.35,abafa=3000); P.n('tuba',q+.1,'D2',.4,.5,-.3); P.n('xilo',V(103.2),'D5',.2,.5,.1); [P.n('xilo',V(103.2)+k*.11,x,.15,.46,.1) for k,x in enumerate(('D5','D5','D5','D5'))]
-    def feliz(P,a,b): P.frase('piano',a+.2,'D4:1 F#4:1 A4:1 B4:1',.56,.42); ac(P,'cello/G2 viola/D4',a+1.,5.2,.24,1200,.5); P.n('violino',V(108.95),'E5',1.9,.3,.3,2600,.5); P.n('harpa',V(108.95),'E4',1.6,.42,.2); P.n('viola_pizz',V(110.15),'A3',.3,.4,.2)
+    def feliz(P,a,b): ac(P,'cello/D3 viola/A3',a-.35,1.7,.24,1200,.4); P.frase('piano',a+.2,'D4:1 F#4:1 A4:1 B4:1',.56,.42); ac(P,'cello/G2 viola/D4',a+1.,5.2,.24,1200,.5); P.n('violino',V(108.95),'E5',1.9,.3,.3,2600,.5); P.n('harpa',V(108.95),'E4',1.6,.42,.2); P.n('viola_pizz',V(110.15),'A3',.3,.4,.2)
     def peruca(P,a,b):
         be=.27; q=V(113.95); loop(P,a+.05,q-.1,be,[('baixo','D2 - A1 - D2 - C#2 -','80708070',1,0),('viola_pizz','- D4 - F4 - D4 - E4','07070707',.9,.2)]); P.frase('fag_st',a+.3,men('D4:1 F#4:1 A4:1 B4:1 A4:2 F#4:2'),be,.6,-.3,-12); P.n('glock',V(112.9),'D6',1.,.4,.3)
         for k,(t,i,tr) in enumerate(((114.95,'clar_st',12),(115.75,'flauta_st',12),(116.45,'trp_st',12))): P.frase(i,V(t),'D4:1 F#4:1 A4:1',.15,.55,(-.3,.3,0)[k],tr)
@@ -85,7 +85,7 @@ class A_:
     def algema(P,a,b):
         be=.3; loop(P,a+.05,V(126.9),be/2,[('viola_pizz','D4 - E4 - F#4 - G4 -','70707070',1,.2)]); P.frase('fag_st',a+.35,'D3:1 E3:1 F#3:1 G3:1 A3:1 B3:1 C#4:2',be,.6,-.3); q=V(126.95); P.n('glock',q,'G#5',.8,.42,.3); P.n('glock',q+.12,'D6',.8,.42,-.2); P.n('violino_pizz',q,'D5',.3,.55,.3); P.n('fag_st',q,'D3',.3,.62,-.3); q=V(127.5); P.n('cello_trem',q-.45,'G#2',2.,.3,0,1100,.5); P.n('tuba',V(128.72),'D2',.4,.6); P.n('trb_surd' if 0 else 'trp_surd',V(128.72),'G#4',.35,.45,.2)
     def card(P,a,b): anda(P,'viola_pizz',a+.05,b-.2,.3,'D4 F#4 G#4 F#4',.42,.2); anda(P,'baixo',a+.05,b-.2,1.2,'D2 E2',.45); P.n('glock',a+1.5,'G#5',1.3,.36,.3); P.frase('harpa',a+2.7,'A4:.5 B4:.5 C#5:2',.3,.48,.2); P.frase('clar_st',a+3.9,'D4:1 F#4:1 A4:1 B4:1',.3,.42,-.2)
-    def pergunta(P,a,b): P.frase('piano',a+.1,'D4:1 F#4:1 A4:1 B4:1 A4:3',.42,.46); ac(P,'cello/D3 viola/A3',a,1.7,.32,1600,.4); ac(P,'cello/A2 viola/E3 viola/C#4',a+1.65,1.6,.34,1600,.4)
+    def pergunta(P,a,b): P.frase('piano',a+.1,'D4:1 F#4:1 A4:1 B4:1 A4:3',.42,.46); ac(P,'cello/D3 viola/A3',a,2.2,.32,1600,.4); ac(P,'cello/A2 viola/E3 viola/C#4',a+2.1,2.3,.34,1600,.4); P.frase('harpa',a+3.1,'E4:1 A4:1 C#5:1',.38,.4,.2)
     def fecho(P,a,b):
         fim=FIM-3.45+.15; be=(fim-a-.05)/44; u=a+.05; dois(P,u,fim-.05,be,('baixo','clar_st'),.5,HAR); [pand(P,t,.35) for t in np.arange(u+be,fim-.2,be*2)]; P.frase('violino',u,T1,be,.5,.25,12); P.frase('fag_st',u,T1,be,.55,-.3); P.frase('clar',u+16*be,T1,be,.48,.2,12); P.frase('fag_st',u+16*be,T1,be,.55,-.3); [caixa(P,t,.35) for t in np.arange(u+33*be,fim-.1,be*2)]
         P.frase('trp_st',u+32*be,'D4:1 F#4:1 A4:1 B4:1 A4:2 F#4:2 G4:1 F#4:1 E4:1 C#4:1',be,.55,.1,12); P.frase('violino',u+32*be,'D4:1 F#4:1 A4:1 B4:1 A4:2 F#4:2 G4:1 F#4:1 E4:1 C#4:1',be,.55,.2,12); P.frase('fag_st',u+32*be,'D4:1 F#4:1 A4:1 B4:1 A4:2 F#4:2 G4:1 F#4:1 E4:1 C#4:1',be,.55,-.3)
