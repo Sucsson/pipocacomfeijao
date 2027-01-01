@@ -254,7 +254,7 @@ async function loadFavs() {
 }
 
 // ---------- catálogo: filtros ----------
-const list = $('list'), q = $('q'), selP = $('pais'), selA = $('ano'), selG = $('grp'), selV = $('vis'), selGe = $('gen'), selN = $('nota'), selC = $('cont'), selDu = $('dur'), selS = $('sent'), selPr = $('prem'), selGf = $('feij'), selO = $('orig'), selCi = $('cind'), selOs = $('osc');
+const list = $('list'), q = $('q'), selP = $('pais'), selA = $('ano'), selG = $('grp'), selV = $('vis'), selGe = $('gen'), selN = $('nota'), selC = $('cont'), selDu = $('dur'), selS = $('sent'), selPr = $('prem'), selGf = $('feij'), selO = $('orig'), selCi = $('cind'), selOs = $('osc'), selIg = $('insta');
 // 14/12/2026 (André): filtro avançado "Baseados em fatos reais" (casos, experimentos e histórias reais que inspiraram o filme).
 // Ao incluir um filme baseado em fatos reais no acervo, acrescente o título aqui.
 const FATOS = new Set(['Close-Up (1990)', 'A Experiência (2001)', 'A Onda (2008)', 'Gêmeos – Mórbida Semelhança (1988)', 'Te Peguei! (2018)',
@@ -378,6 +378,7 @@ function initFilters() {
   for (const o of selPr.options) { if (!o.dataset.l) o.dataset.l = o.textContent; o.textContent = o.dataset.l + (o.value ? NC(D.filter((d) => (d[13] || '').includes(o.value)).length) : ''); }
   for (const o of selO.options) { if (!o.dataset.l) o.dataset.l = o.textContent; o.textContent = o.dataset.l + (o.value ? NC(D.filter((d) => (o.value === 'real' ? FATOS.has(d[0]) : d[18])).length) : ''); }
   for (const o of selOs.options) { if (!o.dataset.l) o.dataset.l = o.textContent; o.textContent = o.dataset.l + (o.value ? NC(D.filter((d) => premOk(d, o.value)).length) : ''); }
+  for (const o of selIg.options) { if (!o.dataset.l) o.dataset.l = o.textContent; o.textContent = o.dataset.l + (o.value ? NC(D.filter((d) => d[29]).length) : ''); }
   for (const o of selV.options) if (o.value === 'novo') { if (!o.dataset.l) o.dataset.l = o.textContent; o.textContent = o.dataset.l + NC(D.filter(isNew).length); }
   { const L = { '': 'Com e sem 18+', sem18: 'Sem filmes 18+', '18': 'Só filmes 18+' };
     for (const o of selCi.options) o.textContent = L[o.value] + NC(D.filter((d) => ciOk(d, o.value)).length);
@@ -394,6 +395,7 @@ function ok(d, t) {
   // 14/12/2026 (André): país, anos, gêneros, durações, notas IMDb e origens aceitam mais de uma escolha (vale qualquer uma delas)
   if (selO.value && !MV(selO).some((o) => (o === 'lit' ? d[18] : o === 'real' ? FATOS.has(d[0]) : true))) return false;
   if (selOs.value && !MV(selOs).some((o) => premOk(d, o))) return false; // 14/12/2026 (André): Oscar; 18/12/2026: virou "Premiados", com Cannes
+  if (selIg.value && !d[29]) return false; // 01/01/2027 (André): filmes citados nos vídeos do Instagram
   if (tab === 'aval' && !x && !KEEP.has(d[0])) return false;
   if (tab === 'aval' && AVF && x !== AVF && !KEEP.has(d[0])) return false;
   if (tab === 'fav' && !FAV.has(d[0])) return false;
@@ -799,7 +801,7 @@ const onTab = (e) => { const b = e.target.closest('[data-tab]'); if (!b) return;
 $('stats').addEventListener('click', onTab); $('sstats').addEventListener('click', onTab);
 $('avf').addEventListener('click', (e) => { const b = e.target.closest('[data-avf]'); if (!b) return; AVF = b.dataset.avf; KEEP.clear(); render(); });
 // Filtros avançados: abre e fecha; mostra quantos estão em uso
-const MORE = [selC, selP, selA, selGe, selDu, selCi, selN, selV, selO, selOs, selG];
+const MORE = [selC, selP, selA, selGe, selDu, selCi, selN, selV, selO, selOs, selIg, selG];
 function moreCount() { const n = MORE.filter((x) => x !== selG && x.value).length + (selG.value && selG.value !== 'fonte' ? 1 : 0); $('moreN').textContent = n ? n : ''; $('moreN').hidden = !n; }
 // 29/12/2026 (André, vídeo): com o painel aberto, rolar para baixo para ver os cards recolhe os filtros para dentro do botão (o número de
 // filtros em uso continua nele). Só depois de 48 px de rolagem com a barra já presa no topo, e nunca com um menu de opções aberto.
@@ -817,13 +819,13 @@ addEventListener('scroll', () => { if (FMY === null || $('fmore').hidden) return
     const nv = stuck ? fundo < FOLGA : fundo < -FOLGA; // só gruda depois de passar FOLGA px; só solta ao voltar FOLGA px além
     if (nv !== stuck) { stuck = nv; document.body.classList.toggle('stuck', stuck); } };
   addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(check); }, { passive: true }); addEventListener('resize', check); check(); }
-const FILT = [selPr, selS, selGf, selP, selA, selV, selGe, selN, selC, selDu, selCi, selO, selOs];
+const FILT = [selPr, selS, selGf, selP, selA, selV, selGe, selN, selC, selDu, selCi, selO, selOs, selIg];
 function showClr() { $('clr').hidden = !(q.value.trim() || FILT.some((x) => x.value)); moreCount(); }
 function clearFilters() { KEEP.clear(); q.value = ''; FILT.forEach((x) => { x.value = ''; if (x._mv) mvSync(x); }); paisOpts(); render(); }
 // Busca e filtros (Fase 2 do painel): a busca conta quando a pessoa para de digitar; o filtro, quando escolhe um valor.
 let QT = 0;
 q.addEventListener('input', () => { KEEP.clear(); render(); clearTimeout(QT); QT = setTimeout(() => { const v = q.value.trim(); if (v.length >= 2) track('busca', 0, v); }, 1500); });
-[selPr, selS, selGf, selP, selA, selG, selV, selGe, selN, selC, selDu, selCi, selO, selOs].forEach((x) => x.addEventListener('change', () => { KEEP.clear(); render(); if (x.value) track('filtro', 0, (x.id || 'filtro') + '=' + x.value); }));
+[selPr, selS, selGf, selP, selA, selG, selV, selGe, selN, selC, selDu, selCi, selO, selOs, selIg].forEach((x) => x.addEventListener('change', () => { KEEP.clear(); render(); if (x.value) track('filtro', 0, (x.id || 'filtro') + '=' + x.value); }));
 $('clr').addEventListener('click', clearFilters);
 list.addEventListener('click', (e) => { if (e.target.closest('[data-clear]')) clearFilters(); if (e.target.closest('[data-novos]')) { selV.value = 'novo'; KEEP.clear(); render(); list.scrollIntoView({ block: 'start' }); } });
 // botão de voltar ao topo
@@ -3781,7 +3783,7 @@ let READY_OK; const READY = new Promise((r) => (READY_OK = r));
   ME = me; SESSION = { access_token: '', user: { id: uid, email: me.email } };
   // Cópia do catálogo guardada no aparelho: só serve se já tiver todos os campos atuais (27, com o Oscar e Cannes; 18/12/2026);
   // cópia antiga é descartada e o catálogo vem do servidor (10/12/2026).
-  if (FULL()) { const cat = LS.get('fdc:cat', null); if (Array.isArray(cat) && cat.length && !(Array.isArray(cat[0]) && cat[0].length >= 29)) { try { localStorage.removeItem('fdc:cat'); } catch (e) {} } else if (Array.isArray(cat) && cat.length) { D = cat; CACHED_CAT = true; try { initFilters(); } catch (e) {} } }
+  if (FULL()) { const cat = LS.get('fdc:cat', null); if (Array.isArray(cat) && cat.length && !(Array.isArray(cat[0]) && cat[0].length >= 30)) { try { localStorage.removeItem('fdc:cat'); } catch (e) {} } else if (Array.isArray(cat) && cat.length) { D = cat; CACHED_CAT = true; try { initFilters(); } catch (e) {} } }
 })();
 (async () => {
   setMode();
