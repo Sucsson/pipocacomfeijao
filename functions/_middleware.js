@@ -1,5 +1,6 @@
 import { PLANOS } from './_lib.js';
-import { leCodigo, paginaFilme, ogImagem } from './_filme_link.js';
+import { codigoFilme, leCodigo, paginaFilme, ogImagem } from './_filme_link.js';
+import { leiaPalavra } from './_palavras.js';
 // Troca de domínio (Filmes Fora da Caixa → Pipoca com Feijão).
 // Quem abrir o endereço antigo vai para o novo, no mesmo caminho (links antigos continuam funcionando).
 // As rotas /api/* do endereço antigo continuam respondendo normalmente, para não quebrar o aviso de
@@ -27,6 +28,12 @@ export const onRequest = async ({ request, next, env }) => {
     if (!r.ok || request.method === 'HEAD' || !/text\/html/.test(r.headers.get('content-type') || '')) return new Response(r.body, { status: r.status, headers: r.headers });
     const h = new Headers(r.headers); h.delete('content-length'); h.delete('etag');
     return new Response(paginaAssinatura(await r.text()), { status: r.status, headers: h });
+  }
+  // 01/01/2027: /palhaco, /cor… = palavra comentada num vídeo do Instagram; leva à página do filme, com a origem marcada.
+  const pv = (request.method === 'GET' || request.method === 'HEAD') && !OLD.test(u.hostname) ? leiaPalavra(u.pathname) : null;
+  if (pv) {
+    const c = await codigoFilme(env, pv.t);
+    return new Response(null, { status: 302, headers: { location: c ? `/f/${c}?utm_source=instagram&utm_medium=direct&utm_campaign=video${pv.v}` : '/', 'cache-control': 'no-store' } });
   }
   // 11/12/2026: /f/<código> = filme compartilhado por um assinante (código assinado; inválido vai para a página inicial).
   const fm = /^\/f\/([0-9a-z-]{6,30})\/?$/.exec(u.pathname);
