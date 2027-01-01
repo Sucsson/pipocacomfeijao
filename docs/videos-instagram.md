@@ -92,6 +92,7 @@ O André vai continuar o vídeo 4 numa conversa nova (lá o Pexels/Pixabay deve 
 3. Como essa cultura levou a **um filme que está no acervo** do site.
 - A plataforma entra de forma natural, fazendo contexto com o vídeo inteiro, sem autopromoção gratuita.
 - O filme do acervo pode ser **revelado** (nome falado e card completo, quando o filme faz parte da história) ou ficar em **mistério** (título coberto por um ingresso "???", para levar ao link). O André decide caso a caso.
+- **Card em mistério não é desfocado (decisão do André, 01/01/2027):** cobre-se só o título, com o ingresso "???"; sinopse, país, duração, selos e curiosidade ficam visíveis. Comentar uma palavra e receber o link é mais prático do que pesquisar por conta própria. Vale para todos os vídeos em mistério.
 - Sem duração fixa: narração a **3 palavras por segundo**; o tempo sai do roteiro.
 - **Várias histórias por vídeo** (dá dinamicidade), reaproveitando os encaixes dos anteriores: gatilho sem narração ou frase de choque → o espectador participa → algo familiar → a curiosidade → escalada ("E esse nem é o único / o maior… Vem comigo!") → o caso mais inacreditável ou o contrário → pista guardada ("Repara nas datas", "Guarda esse número") → "Ou seja" → filme do acervo ligado ao que veio antes → pergunta que volta ao começo.
 - Fecho: pergunta para comentar + link na bio + bordão "Já me segue aqui, porque eu sigo com critério na curadoria e caos na combinação" (ou variação aprovada).
