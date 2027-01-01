@@ -478,7 +478,7 @@ function stats() {
 
 // 01/01/2027 (André): "🎥 Instagram › Nos vídeos" mostra TODOS os filmes citados nos vídeos. Os do acervo vêm com o card (functions/_insta.js);
 // os que não estão no acervo ficam aqui, só com a ficha simples: não entram em sorteio, chat, Grau de Feijão nem contagem do acervo.
-// Vídeo novo: uma linha por filme [título, ano, título original, direção, país, sinopse curta]. Entrou no acervo? Sai daqui e vai para o _insta.js.
+// Vídeo novo: uma linha por filme [título, ano, título original, direção, país, sinopse curta]. Passou a fazer parte do acervo? Sai daqui e vai para o _insta.js.
 const CITADOS = [
   ['100 Years', 2115, '', 'Robert Rodriguez', 'EUA', 'Um filme com John Malkovich trancado num cofre até 2115. Quase ninguém vivo hoje vai poder assistir.'],
   ['À Procura da Felicidade', 2006, 'The Pursuit of Happyness', 'Gabriele Muccino', 'EUA', 'Sem dinheiro e sem casa, um pai disputa uma vaga de trabalho enquanto cuida do filho pequeno.'],
