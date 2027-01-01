@@ -69,7 +69,8 @@ class Faixa:          # guarda só as linhas que interessam e responde a [y0:y1]
 # trechos que estavam sem crédito (31/12): (texto, borda direita, y, 1º quadro, 1º cheio, último cheio, último)
 GL, PO = 'abertura de Avenida Brasil · TV Globo', 'Pousando no Amor · tvN / Netflix'
 SEM = {2: [(I_ + PO, 1010, 1010, 316, 325, 416, 425), (I_ + PO + ' · Avenida Brasil · TV Globo', 1040, 1566, 2906, 2914, 3033, 3041), (I_ + 'Avenida Brasil · TV Globo · Pousando no Amor · tvN / Netflix', 1056, 1256, 3576, 3586, 3734, 3736)],
-       4: [(I_ + 'Curtindo a Vida Adoidado · Paramount Pictures', 1010, 1203, 456, 464, 572, 572), (I_ + 'Curtindo a Vida Adoidado · Paramount Pictures', 1010, 1566, 573, 573, 665, 665)]}          # no 4, só depois da virada, para não entregar a brincadeira da abertura
+       8: [('Trechos de filme', 1062, 1203, 3114, 3122, 3626, 3634)],          # filme em mistério: crédito sem o nome
+       4: [(I_ + 'O Iluminado · Warner Bros.', 1010, 1006, 884, 896, 1026, 1031), (I_ + 'Curtindo a Vida Adoidado · Paramount Pictures', 1010, 1203, 456, 464, 572, 572), (I_ + 'Curtindo a Vida Adoidado · Paramount Pictures', 1010, 1566, 573, 573, 665, 665)]}          # no 4, só depois da virada, para não entregar a brincadeira da abertura
 def sem_credito(n):
     G = []; f = P.font(P.INTR, 29)
     for t, r, y, a, i0, i1, b in SEM.get(n, []): x = r - f.getlength(t); w = slice(y - 4, y + 44); G.append((w, mascara(t, f, x, y)[w][..., None], mascara(t, f, x + 1, y + 2)[w][..., None], a, i0, i1, b))
@@ -170,6 +171,7 @@ def monta(n, ent):
     T, _ = creditos(n, ent)
     if n == 1: T += pergunta1(ent)[0]
     elif n in PG: T += pergunta(n, ent)[0]
+    if n == 8: sys.path.insert(0, AQ + '/truman'); import acabamento_v70 as AC; T.append(AC.nota(8, ent, None, AQ + '/assets/cards_padrao/video8.png'))          # IMDb 7,5
     return T + sem_credito(n) + ([(2787, 2860, sem_barra)] if n == 4 else [])
 if __name__ == '__main__':
     n, ent = int(sys.argv[1]), sys.argv[2]

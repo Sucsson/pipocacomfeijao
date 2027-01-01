@@ -1,4 +1,4 @@
-"""Vídeo 1, v70 (31/12/2026): defeitos de montagem apontados pelo Agente 10, que já vinham de antes. Não mexe em som, moldura nem legenda.
+"""Vídeo 1, v71 (31/12/2026): defeitos de montagem apontados pelo Agente 10, que já vinham de antes. Não mexe em som, moldura nem legenda.
 1) o chiado da TV do gancho só dentro da tela; 2) janela das estações na mesma escala, com a neve inteira; 3) topo do consultório sem a faixa de outro plano;
 4) fusões refeitas (Reality, Cannes, palco) entre dois quadros limpos; 5) mancha acima da moldura e contorno dos botões da pergunta.
 Usado por creditos_pergunta.py quando PRONTO=<exportação anterior, só como fonte de quadros limpos>."""
@@ -48,9 +48,14 @@ def consertos(pronto):
     def fusao(a, b, A, B, t0, t1):
         A, B = A.astype(np.float32), B.astype(np.float32); T.append((a, b, lambda i, f: mistura(f, A + (B - A) * sm((i - t0) / (t1 - t0)))))
     fusao(3153, 3167, c56, g(3167), 3153, 3164); fusao(3390, 3409, g(3389), g(3410), 3390, 3402); fusao(2289, 2304, g(2288), g(2304), 2289, 2301)
+    fusao(470, 486, g(469), g(486), 470, 482); fusao(1170, 1186, g(1169), g(1186), 1170, 1182); fusao(1496, 1512, g(1495), g(1512), 1496, 1508); fusao(2033, 2048, g(2032), g(2048), 2033, 2045); fusao(3554, 3566, g(3553), g(3565), 3554, 3565)          # entradas com etiqueta fantasma
+    def inteira(a, b, A, B): A, B = A.copy(), B.copy(); T.append((a, b, lambda i, f: cv2.addWeighted(A, 1 - sm((i - a + 1) / (b - a + 1)), B, sm((i - a + 1) / (b - a + 1)), 0)))
+    inteira(3566, 3580, g(3565), g(3580)); inteira(3960, 3978, g(3959), g(3978))          # entrada do card e fim da pergunta (como na v70)
+    import acabamento_v70 as AC; T.append(AC.nota(1, None, None, AQ + '/../assets/cards_padrao/video1.png'))          # IMDb 6,8
+    import legenda_padrao_v69 as LG; T.append((3692, 3715, lambda i, f: LG.nova(f, 'AGORA ME DIZ', 0 if i < 3702 else 1 if i < 3706 else 2, 1600, min(1., (i - 3691) / 3, (3715 - i) / 3))))
     # ---- mancha acima da moldura e contorno dos botões
     L6 = g(610)[150:300].copy()
     def mancha(i, f): f[150:300] = L6; return f
-    T.append((486, 642, mancha)); PB = g(3812)[900:1160].astype(np.float32)
+    T += [(a, b, mancha) for a, b in ((486, 642), (918, 1169), (1512, 1887), (1968, 2032), (2048, 2288), (2428, 2588))]; PB = g(3812)[900:1160].astype(np.float32)
     def botoes(i, f): r = f[900:1160].astype(np.float32); d = cv2.GaussianBlur(np.abs(r - PB).max(2), (0, 0), 1.2); k = np.clip((d - 14) / 14, 0, 1); k = cv2.dilate(k, np.ones((5, 5)))[..., None]; f[900:1160] = np.clip(PB * (1 - k) + r * k, 0, 255).astype(np.uint8); return f
     T.append((3813, 3953, botoes)); return T
