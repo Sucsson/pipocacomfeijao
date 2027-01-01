@@ -61,7 +61,7 @@ def ilus(n,ks,luz=None):          # ilustração com câmera por keyframes e, se
         im,m=_AC[n]; return grao(cheia(cam_k(brilho(im,m,luz[1](t)) if luz else im,ks,t)),t)
     return f
 _lut=lambda g,k:np.clip(255*(np.arange(256)/255)**g*k,0,255).astype(np.uint8)
-CLARO={**{n:_lut(.72,1.15) for n in('pa_ri','pa_plateia','pa_limpo','pa_costas')},**{n:_lut(.86,1.06) for n in('pt_osso','pt_diretor')}}
+CLARO={**{n:_lut(.72,1.15) for n in('pa_ri','pa_plateia','pa_limpo','pa_costas')},**{n:_lut(.86,1.06) for n in('pt_osso','pt_diretor','pa_festa')}}
 def lento(n,tl,rate,ini):
     fr_=clip(M+'seg/'+n+'.mp4'); x=min(len(fr_)-1.001,max(0,(ini+tl*rate)*30)); i=int(x); k=x-i; d=lambda j:cv2.imdecode(fr_[min(j,len(fr_)-1)],cv2.IMREAD_COLOR)
     return d(int(round(x))) if k<.12 or rate>.95 else cv2.addWeighted(d(i),1-k,d(i+1),k,0)
@@ -126,6 +126,12 @@ def cena_card(n): return CP.quadro(11,int(round((n-N_CARD)*30)))
 CP_,CT='O Palhaço (2011)','Patch Adams: O Amor É Contagioso (1998)'
 def mo(n,a,b,ini=0,rate=1.0,perto=1.0):
     cred=CP_ if n[:2]=='pa' else CT; f=lambda t:moldura(n,t-a,b-a,cred,ini,rate,perto); f.mol=True; f.gr=cred; return (a,f)
+_so=mo('pa_so',44.08,47.38,rate=.53)[1]; _xx,_yy=np.meshgrid(np.linspace(-1,1,W),np.linspace(0,1,H))
+def apaga(t):                      # "aí apaga a luz": o palco do próprio trecho escurece e sobra um resto de luz nele; moldura e crédito não escurecem (Agente 10, aprovado pelo André)
+    f=_so(t); k=sm((t-44.62)/.35); m=1-k*(1-(.10+.62*np.exp(-((_xx+.02)/.26)**2-((_yy-.47)/.15)**2)))
+    x0,y0=(W-MW)//2,1190-MH; B=np.zeros((H,W),np.uint8); cv2.rectangle(B,(x0-2,y0-2),(x0+MW+1,1191),255,3); m=np.where(B>0,1.,m)
+    q=slice(1196,1250); m[q]=np.maximum(m[q],np.clip((f[q].max(2)-120.)/60,0,1)); return (f*m[...,None]).astype(np.uint8)
+apaga.mol=True; apaga.gr=CP_
 pisca=lambda t:.10+.07*math.sin(t*5.2)+.05*math.sin(t*8.7+1)
 LN=[(0,ilus('01',[(0,.5,.40,1.95),(1.9,.5,.395,2.15),(2.7,.5,.40,1.5),(5.7,.5,.42,1.0)],([(.5,.392,.055,.032),(.5,.392,.11,.065)],lambda t:.20+.20*math.sin(t*4.4)))),
     (5.72,ilus('02',[(5.72,.5,.30,1.0),(7.4,.53,.48,1.3),(9.0,.56,.50,1.75),(11.5,.56,.50,1.95)],([(.57,.50,.10,.05)],lambda t:.06+.06*math.sin(t*2.1))))]
@@ -133,11 +139,11 @@ L2=[(N1+.001,ilus('03b',[(N1,.5,.18,1.0),(13.1,.5,.30,1.05),(14.6,.5,.33,1.2),(1
  (18.92,luzes('04',[(18.92,.44,.16,1.0),(20.3,.42,.28,1.1),(21.6,.37,.24,1.7),(22.6,.45,.30,1.5),(24.0,.66,.33,1.6),(25.1,.5,.32,1.1)])),
  (24.98,luzes('05',[(24.98,.5,.5,1.0),(26.8,.48,.36,1.25),(28.0,.46,.30,1.8),(28.6,.2,.27,1.55),(30.3,.84,.34,1.5)])),
  (30.22,ilus('06',[(30.22,.5,.60,1.0),(32.3,.56,.30,1.5),(33.6,.57,.235,2.5),(34.7,.57,.232,2.9)],([(.57,.23,.05,.05),(.57,.33,.06,.12)],lambda t:.14+.12*math.sin(t*2.4)))),
- mo('pa_dupla',34.55,37.22,rate=.87),mo('pa_zaira',37.22,39.82,rate=.84),mo('pa_cara',39.82,42.0,rate=.84),mo('pa_ri',42.0,43.2,rate=.88),mo('pa_plateia',43.2,44.08,rate=.64),mo('pa_so',44.08,47.38,rate=.53),
+ mo('pa_dupla',34.55,37.22,rate=.87),mo('pa_zaira',37.22,39.82,rate=.84),mo('pa_cara',39.82,42.0,rate=.84),mo('pa_ri',42.0,43.2,rate=.88),mo('pa_plateia',43.2,44.08,rate=.64),(44.08,apaga),
  mo('pa_triste',47.38,50.58,ini=.2),mo('pa_limpo',50.58,51.62,rate=.78),
  (51.62,ilus('07',[(51.62,.70,.30,1.35),(53.1,.62,.32,1.3),(53.9,.26,.32,1.8),(54.9,.25,.325,1.95)],([(.1,.03,.2,.05)],lambda t:.05+.04*math.sin(t*1.8)))),
  mo('pa_onibus',54.78,57.02,rate=.85),mo('pa_moto',57.02,58.12,rate=.68),mo('pa_papel',58.12,59.5,rate=.92),mo('pa_balcao',59.5,61.05),mo('pa_vento',61.05,62.02),
- mo('pa_ring',62.02,63.05,rate=.74),mo('pa_cara2',63.05,64.5),mo('pa_costas',64.5,66.72,rate=.62),
+ mo('pa_festa',62.02,63.05,rate=.76),mo('pa_ring',63.05,64.5,rate=.54),mo('pa_costas',64.5,66.72,rate=.62),
  (66.72,ilus('08',[(66.72,.30,.66,1.45),(68.0,.38,.42,1.3),(69.7,.72,.42,1.6)],([(.27,.64,.2,.07),(.8,.45,.16,.05)],pisca))),
  mo('pt_ala',69.62,71.92,ini=.5),mo('pt_entra',71.92,75.22,ini=.3),mo('pt_olha',75.22,76.02,ini=.2),mo('pt_bandeja',76.02,77.55),mo('pt_mao',77.55,78.75,ini=.35),mo('pt_vira',78.75,80.12,ini=.08),mo('pt_nariz',80.12,81.62,ini=.3),
  mo('pt_menina',81.62,82.95),mo('pt_riem',82.95,83.86),mo('pt_diretor',83.86,87.12,rate=.66),mo('pt_corredor',87.12,88.42,rate=.85),mo('pt_osso',88.42,90.88,rate=.65),mo('pt_nome',90.88,93.2,ini=1.95),mo('pt_mao_menina',93.2,95.92,ini=.35),
