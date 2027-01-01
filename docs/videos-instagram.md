@@ -29,7 +29,10 @@ Página com os vídeos finais (privada do André, uma versão por vídeo): artef
 
 **Trechos de filme e crédito (André, 31/12/2026):** só usar imagens de um filme quando ele é revelado, sempre com o crédito "Título (ano)" sob a moldura. Filme em mistério não aparece em trecho nenhum: a indicação dele é feita com ilustração nossa, sem copiar cena, ator ou cartaz. Primeira aplicação: o vídeo 9, em que ele decidiu revelar A Onda. O crédito não é autorização; só diminui o risco. **Tamanho padrão do crédito (André, 31/12/2026):** Inter 29 px, bege claro (RGB 204, 194, 175; código em `video9.py` e `video10.py`), sombra suave, à direita sob a moldura; vale para os vídeos novos.
 
-**Filtro do site (André, 01/01/2027):** quando um vídeo fica pronto, acrescentar em `functions/_insta.js` os filmes do acervo citados nele (o indicado e os outros). Os citados que **não** estão no acervo vão na lista `CITADOS` de `public/app.js` (subir o `?v=` do app.js no index.html). É o que alimenta "🎥 Instagram › Nos vídeos".
+**Filmes de cada vídeo vão para o site, sem perguntar (André, 01/01/2027; faz parte do fechamento de todo vídeo):** quando o vídeo fica pronto, todos os filmes citados nele entram em "🎥 Instagram › Nos vídeos".
+1. **Foge do óbvio** (critérios do acervo em `DECISOES.md` §4)? O Claude decide e inclui direto no acervo, com card completo, e acrescenta em `functions/_insta.js`. O Grau de Feijão entra só como proposta, e o André revisa no Painel.
+2. **É só referência** (clássico ou sucesso que ajudou a contar a história)? Entra na lista `CITADOS` de `public/app.js`, com ficha simples (subir o `?v=` do app.js no index.html).
+3. Na entrega, dizer ao André em uma linha o que entrou em cada lugar. Roteiro em rascunho não conta. Arquivos de um filme novo: ver o registro de 01/01/2027 no fim do `PLANO.md`.
 
 **Palavra-chave = resposta automática (André, 31/12/2026, trava antes de publicar):** nenhum vídeo que pede uma palavra nos comentários é divulgado sem a resposta automática pronta. Antes de postar: 1) a automação existe para aquela palavra (com e sem acento, maiúscula ou minúscula); 2) o link vai por direct, e em vídeo com filme em mistério o nome não aparece na resposta pública; 3) o link abre a página certa; 4) foi testada com um comentário de outra conta. A ferramenta ainda não foi escolhida; custo novo só com OK do André.
 
