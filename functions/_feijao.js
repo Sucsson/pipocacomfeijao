@@ -515,5 +515,9 @@ export default {
   "Interestelar (2014)": [7,8],
   "Alquimia das Almas (2022)": [7,6],
   "Toni Erdmann (2016)": [6,6],
-  "Contrastes Humanos (1941)": [6,6]
+  "Contrastes Humanos (1941)": [6,6],
+  "The Contestant (2023)": [6,0],
+  "Experimenter (2015)": [6,0],
+  "Metrópolis (1927)": [7,0],
+  "Megalópolis (2024)": [8,0]
 };

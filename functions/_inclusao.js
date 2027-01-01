@@ -12,4 +12,8 @@ export default {
   "Alquimia das Almas (2022)": "2026-12-15",
   "Toni Erdmann (2016)": "2026-12-16",
   "Contrastes Humanos (1941)": "2026-12-22",
+  "The Contestant (2023)": "2027-01-01",
+  "Experimenter (2015)": "2027-01-01",
+  "Metrópolis (1927)": "2027-01-01",
+  "Megalópolis (2024)": "2027-01-01",
 };

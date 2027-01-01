@@ -385,5 +385,10 @@ export default {
 "romance",
 "A Scanner Darkly",
 "Philip K. Dick"
+],
+"Metrópolis (1927)": [
+"romance",
+"Metrópolis",
+"Thea von Harbou"
 ]
 };

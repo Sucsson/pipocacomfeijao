@@ -257,7 +257,7 @@ async function loadFavs() {
 const list = $('list'), q = $('q'), selP = $('pais'), selA = $('ano'), selG = $('grp'), selV = $('vis'), selGe = $('gen'), selN = $('nota'), selC = $('cont'), selDu = $('dur'), selS = $('sent'), selPr = $('prem'), selGf = $('feij'), selO = $('orig'), selCi = $('cind'), selOs = $('osc'), selIg = $('insta');
 // 14/12/2026 (André): filtro avançado "Baseados em fatos reais" (casos, experimentos e histórias reais que inspiraram o filme).
 // Ao incluir um filme baseado em fatos reais no acervo, acrescente o título aqui.
-const FATOS = new Set(['Close-Up (1990)', 'A Experiência (2001)', 'A Onda (2008)', 'Gêmeos – Mórbida Semelhança (1988)', 'Te Peguei! (2018)',
+const FATOS = new Set(['The Contestant (2023)', 'Experimenter (2015)', 'Close-Up (1990)', 'A Experiência (2001)', 'A Onda (2008)', 'Gêmeos – Mórbida Semelhança (1988)', 'Te Peguei! (2018)',
   'Valsa com Bashir (2008)', 'Branco Sai, Preto Fica (2014)', 'Os Homens que Encaravam Cabras (2009)', 'Ilha das Flores (1989)',
   'Kumiko, a Caçadora de Tesouros (2014)', 'Histórias de Cozinha (2003)', 'Mary e Max: Uma Amizade Diferente (2009)']);
 const CONT = { 'EUA': 'América do Norte', 'Canadá': 'América do Norte', 'México': 'América do Norte', 'Brasil': 'América do Sul', 'Argentina': 'América do Sul', 'Chile': 'América do Sul', 'Uruguai': 'América do Sul', 'Paraguai': 'América do Sul', 'Colômbia': 'América do Sul', 'Peru': 'América do Sul', 'Japão': 'Ásia', 'Coreia do Sul': 'Ásia', 'Hong Kong': 'Ásia', 'China': 'Ásia', 'Índia': 'Ásia', 'Taiwan': 'Ásia', 'Tailândia': 'Ásia', 'Irã': 'Ásia', 'Austrália': 'Oceania', 'Israel': 'Ásia', 'Nova Zelândia': 'Oceania' };
@@ -493,11 +493,8 @@ const CITADOS = [
   ['Curtindo a Vida Adoidado', 1986, "Ferris Bueller's Day Off", 'John Hughes', 'EUA', 'Um estudante finge estar doente para viver, com os amigos, o melhor dia possível em Chicago.'],
   ['De Volta para o Futuro 2', 1989, 'Back to the Future Part II', 'Robert Zemeckis', 'EUA', 'Marty viaja a 2015, e um almanaque de resultados esportivos bagunça o passado e o presente.'],
   ['Debi & Lóide', 1994, 'Dumb and Dumber', 'Peter Farrelly', 'EUA', 'Dois amigos sem noção cruzam o país para devolver uma maleta a uma desconhecida.'],
-  ['Experimenter', 2015, '', 'Michael Almereyda', 'EUA', 'O psicólogo Stanley Milgram testa até onde pessoas comuns vão só porque alguém mandou.'],
   ['Forrest Gump', 1994, '', 'Robert Zemeckis', 'EUA', 'Num banco de praça, um homem simples conta como atravessou décadas da história americana.'],
   ['Jurassic Park', 1993, '', 'Steven Spielberg', 'EUA', 'Um parque com dinossauros de verdade recebe os primeiros convidados, e a segurança falha.'],
-  ['Megalópolis', 2024, 'Megalopolis', 'Francis Ford Coppola', 'EUA', 'Um arquiteto quer erguer uma cidade utópica e enfrenta o prefeito que defende tudo como está.'],
-  ['Metrópolis', 1927, 'Metropolis', 'Fritz Lang', 'Alemanha', 'Numa cidade do futuro, a elite vive no alto, e os operários que a sustentam, no subsolo.'],
   ['Não Olhe para Cima', 2021, "Don't Look Up", 'Adam McKay', 'EUA', 'Dois cientistas tentam avisar que um cometa vai destruir a Terra. Ninguém leva a sério.'],
   ['Nascido para Matar', 1987, 'Full Metal Jacket', 'Stanley Kubrick', 'EUA · Reino Unido', 'Do treinamento brutal ao Vietnã, o que a guerra faz com um grupo de jovens recrutas.'],
   ['O Iluminado', 1980, 'The Shining', 'Stanley Kubrick', 'EUA · Reino Unido', 'Um escritor aceita cuidar de um hotel isolado no inverno e aos poucos ameaça a própria família.'],
@@ -509,14 +506,13 @@ const CITADOS = [
   ['Patch Adams: O Amor É Contagioso', 1998, 'Patch Adams', 'Tom Shadyac', 'EUA', 'Um estudante de medicina leva humor aos pacientes e compra briga com a direção.'],
   ['Psicose', 1960, 'Psycho', 'Alfred Hitchcock', 'EUA', 'Em fuga com dinheiro roubado, uma mulher para num motel à beira da estrada.'],
   ['Rocky: Um Lutador', 1976, 'Rocky', 'John G. Avildsen', 'EUA', 'Um boxeador de bairro recebe a chance improvável de enfrentar o campeão mundial.'],
-  ['The Contestant', 2023, '', 'Clair Titley', 'Reino Unido', 'Documentário sobre Nasubi, o japonês que viveu nu num quarto sem saber que o país o assistia.'],
   ['Tubarão', 1975, 'Jaws', 'Steven Spielberg', 'EUA', 'Um tubarão aterroriza uma cidade de praia que não quer fechar o mar no verão.'],
 ];
 // Só com o filtro do Instagram e, no máximo, a busca: os outros filtros são da curadoria do acervo.
 function citadosHTML(t) {
   if (!selIg.value || (FULL() && tab !== 'all') || FILT.some((x) => x !== selIg && x.value)) return '';
   const L = CITADOS.filter((c) => !t || norm(c.join(' ')).includes(t)).sort((a, b) => a[0].localeCompare(b[0], 'pt', { sensitivity: 'base', numeric: true })); if (!L.length) return '';
-  return `<section class="cits" aria-labelledby="citT"><h2 id="citT">🎥 Também citados nos vídeos</h2><p class="cith">Estes não fazem parte do nosso acervo.</p><div class="citg" role="list">${L.map((c) => `<article class="cit" role="listitem"><h3>${esc(c[0])} <span>(${c[1]})</span></h3>${c[2] ? `<i>${esc(c[2])}</i>` : ''}<p class="citm">${esc(c[3])} · ${esc(c[4])}</p><p>${esc(c[5])}</p></article>`).join('')}</div></section>`;
+  return `<section class="cits" aria-labelledby="citT"><h2 id="citT">🎥 Também citados nos vídeos</h2><p class="cith">Participações especiais que ajudaram a contar as nossas histórias.</p><div class="citg" role="list">${L.map((c) => `<article class="cit" role="listitem"><h3>${esc(c[0])} <span>(${c[1]})</span></h3>${c[2] ? `<i>${esc(c[2])}</i>` : ''}<p class="citm">${esc(c[3])} · ${esc(c[4])}</p><p>${esc(c[5])}</p></article>`).join('')}</div></section>`;
 }
 
 function render() {
