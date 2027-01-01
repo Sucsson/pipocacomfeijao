@@ -12,7 +12,8 @@ def remenda(ent, sai, trechos, teto=33_300_000):
     bl = []      # blocos a refazer
     for a, b, _ in sorted(trechos, key=lambda x: x[0]):
         k1, k2 = max(k for k in K if k <= a), min(k for k in K if k >= b)
-        if bl and k1 <= bl[-1][1]: bl[-1][1] = max(k2, bl[-1][1])
+        if bl and k1 <= bl[-1][1] + 8:          # sobra de poucos quadros entre dois blocos se perde na junção: entra no bloco
+            bl[-1][1] = max(k2, bl[-1][1])
         else: bl.append([k1, k2])
     nivel = int(run('ffprobe', '-v', 'error', '-select_streams', 'v', '-show_entries', 'stream=level', '-of', 'csv=p=0', ent, text=True)) / 10
     cand = [['-crf', '14', '-x264-params', 'stitchable=1'], ['-b:v', '3500k', '-maxrate', '9M', '-bufsize', '18M']]
@@ -40,9 +41,13 @@ def remenda(ent, sai, trechos, teto=33_300_000):
         if '14' in x: x[x.index('14')] = str(round(14 + 6 * (1 / f_ - 1) ** .6))
         for n in range(len(bl)): run('ffmpeg', '-v', 'error', '-y', '-i', T(f'm{n}.mkv'), '-an', *base, *x, '-video_track_timescale', '15360', T(f'm{n}.mp4'))
         return x, resto + sum(os.path.getsize(T(f'm{n}.mp4')) for n in range(len(bl)))
-    lo, hi, ult, k = 0, len(F_) - 1, None, 5          # busca o maior nível que cabe no teto, sem passar por todos
-    while lo < hi: x, z = tenta(k); ult = k; lo, hi = (lo, k) if z <= teto else (k + 1, hi); k = (lo + hi) // 2
-    if ult != lo: x, z = tenta(lo)
+    prev = lambda k: 2 ** (-(6 * (1 / F_[k] - 1) ** .6) / 6) if '14' in cod else F_[k]          # tamanho relativo esperado de cada nível
+    k = 5; x, z = tenta(k); vi = {k: z}
+    while True:          # estima o melhor nível que cabe no teto a partir da última medida; para quando ele já foi medido
+        cabe = [j for j in range(len(F_)) if (vi[j] if j in vi else resto + (z - resto) * prev(j) / prev(k)) <= teto and not any(vi[i] > teto and j < i for i in vi)]; j = min(cabe or [len(F_) - 1])
+        if j in vi: break
+        k = j; x, z = tenta(k); vi[k] = z
+    if k != j: x, z = tenta(j)
     usado = x; partes = []; p = 0
     def copia(x, y):
         n = f'c{x}.mp4'; run('ffmpeg', '-v', 'error', '-y', '-ss', f'{x / FPS + (.001 if x else 0):.5f}', '-i', ent, '-an', '-c', 'copy', '-frames:v', str(y - x), '-video_track_timescale', '15360', T(n)); partes.append([n, y - x, x])

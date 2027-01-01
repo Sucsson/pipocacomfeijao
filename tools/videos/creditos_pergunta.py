@@ -66,6 +66,19 @@ SEG = {1: [(0, 472, 482, 645, 653), (1, 905, 916, 1169, 1174), (1, 1498, 1510, 1
 class Faixa:          # guarda só as linhas que interessam e responde a [y0:y1] do quadro inteiro
     def __init__(s, f, a): s.f, s.a = f.copy(), a
     def __getitem__(s, k): k = k if isinstance(k, tuple) else (k,); return s.f[(slice(k[0].start - s.a, k[0].stop - s.a),) + k[1:]]
+# trechos que estavam sem crédito (31/12): (texto, borda direita, y, 1º quadro, 1º cheio, último cheio, último)
+GL, PO = 'abertura de Avenida Brasil · TV Globo', 'Pousando no Amor · tvN / Netflix'
+SEM = {2: [(I_ + PO, 1010, 1010, 316, 325, 416, 425), (I_ + PO + ' · Avenida Brasil · TV Globo', 1040, 1566, 2906, 2914, 3033, 3041), (I_ + 'Avenida Brasil · TV Globo · Pousando no Amor · tvN / Netflix', 1056, 1256, 3576, 3586, 3734, 3736)],
+       4: [(I_ + 'Curtindo a Vida Adoidado · Paramount Pictures', 1010, 1203, 456, 464, 572, 572), (I_ + 'Curtindo a Vida Adoidado · Paramount Pictures', 1010, 1566, 573, 573, 665, 665)]}          # no 4, só depois da virada, para não entregar a brincadeira da abertura
+def sem_credito(n):
+    G = []; f = P.font(P.INTR, 29)
+    for t, r, y, a, i0, i1, b in SEM.get(n, []): x = r - f.getlength(t); w = slice(y - 4, y + 44); G.append((w, mascara(t, f, x, y)[w][..., None], mascara(t, f, x + 1, y + 2)[w][..., None], a, i0, i1, b))
+    def fn(i, q):
+        for w, m, s, a, i0, i1, b in G:
+            if a <= i <= b:
+                k = P.sm((i - a + 1) / (i0 - a + 1)) if i < i0 else P.sm((b + 1 - i) / (b + 1 - i1)) if i > i1 else 1.; g = q[w].astype(np.float32); g *= 1 - k * np.clip(cv2.GaussianBlur(s[..., 0], (0, 0), 1.6)[..., None] * .9 + s * .5, 0, .92); q[w] = np.clip(g * (1 - m * k) + np.float32((175, 194, 204)) * m * k, 0, 255).astype(np.uint8)
+        return q
+    return [(g[3], g[6] + 1, fn) for g in G]
 def le(ent, quadros, fx=None):
     c = cv2.VideoCapture(ent); r = {}
     p = -2
@@ -154,7 +167,7 @@ def monta(n, ent):
     T, _ = creditos(n, ent)
     if n == 1: T += pergunta1(ent)[0]
     elif n in PG: T += pergunta(n, ent)[0]
-    return T
+    return T + sem_credito(n)
 if __name__ == '__main__':
     n, ent = int(sys.argv[1]), sys.argv[2]
     if os.environ.get('MAPA'):
