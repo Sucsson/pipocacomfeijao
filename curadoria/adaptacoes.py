@@ -84,4 +84,5 @@ A = [
     (471, 'Coraline', 'novela', 'Coraline', 'Neil Gaiman'),
     (479, 'O Congresso Futurista', 'romance', 'Kongres futurologiczny (O Congresso de Futurologia)', 'Stanisław Lem'),
     (485, 'O Homem Duplo', 'romance', 'A Scanner Darkly', 'Philip K. Dick'),
+    (515, 'Metrópolis', 'romance', 'Metrópolis', 'Thea von Harbou'),
 ]

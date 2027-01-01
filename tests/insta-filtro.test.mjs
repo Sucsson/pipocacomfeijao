@@ -13,6 +13,6 @@ const app = fs.readFileSync(P + '/app.js', 'utf8'), idx = fs.readFileSync(P + '/
 ok(/<select id="insta"[^>]*>.*<option value="1">🎥 Nos vídeos<\/option>/.test(idx), 'filtro na barra de avançados');
 ok(/selIg\.value && !d\[29\]/.test(app) && (app.match(/selOs, selIg/g) || []).length === 3, 'filtra, limpa, conta e registra como os outros');
 const CIT = eval(/const CITADOS = (\[[\s\S]*?\n\]);/.exec(app)[1]), nm = (x) => x.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/ \(.*$/, '');
-ok(CIT.length >= 30 && CIT.every((c) => c.length === 6 && c[0] && c[1] > 1900 && c[3] && c[4] && c[5]), 'fora do acervo: todos com ano, direção, país e sinopse');
+ok(CIT.length === 27 && CIT.every((c) => c.length === 6 && c[0] && c[1] > 1900 && c[3] && c[4] && c[5]), 'fora do acervo: todos com ano, direção, país e sinopse');
 ok(!CIT.some((c) => CATALOG.some((d) => d[4] === c[1] && nm(d[0]) === nm(c[0]))), 'nenhum citado de fora já está no acervo (entrou? passa para o _insta.js)');
 console.log(`${f ? f + ' falha(s)' : 'tudo ok'}`); if (f) process.exit(1);

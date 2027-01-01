@@ -18,6 +18,6 @@ const I = ['Enter the Void (2009)', 'Irreversível (2002)', 'Holy Motors (2012)'
   'Violência Gratuita (1997)', 'O Anjo Exterminador (1962)', 'Borgman (2013)', 'Okja (2017)', 'Sinédoque, Nova York (2008)',
   'Dogville (2003)', 'Ensaio sobre a Cegueira (2008)', 'O Buraco (1998)', 'A Pele que Habito (2011)', 'Léolo (1992)',
   'Demônio de Neon (2016)', 'Relatos Selvagens (2014)', 'A Criada (2016)', 'Em Chamas (2018)', 'Valsa com Bashir (2008)',
-  'Toni Erdmann (2016)', 'Muito Além do Jardim (1979)', 'O Segundo Rosto (Seconds, 1966)'];
+  'Megalópolis (2024)', 'Toni Erdmann (2016)', 'Muito Além do Jardim (1979)', 'O Segundo Rosto (Seconds, 1966)'];
 const CANNES = {}; for (const t of I) CANNES[t] = 'i'; for (const t of V) CANNES[t] = 'v';
 export default CANNES;

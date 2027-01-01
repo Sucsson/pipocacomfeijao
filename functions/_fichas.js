@@ -4994,5 +4994,41 @@ export default {
 "nq": "quem não tem paciência para filme em preto e branco",
 "pa": "Aconteceu Naquela Noite, O Galante Mr. Deeds, E Aí, Meu Irmão, Cadê Você?",
 "cf": "alta"
+},
+"The Contestant (2023)": {
+"cl": "documentário perturbador e humano sobre um reality show real, que começa curioso e vai apertando",
+"ri": "direto, com imagens da época e depoimentos",
+"av": "nudez (censurada na própria TV), humilhação, fome, solidão extrema e menção a pensamentos suicidas",
+"co": "a dois ou com quem gosta de debater depois",
+"pq": "quem gosta de histórias reais difíceis de acreditar, de bastidores da TV e de O Show de Truman",
+"nq": "quem quer algo leve ou se incomoda com crueldade tratada como piada",
+"pa": "O Show de Truman, Reality, A Experiência"
+},
+"Experimenter (2015)": {
+"cl": "drama cerebral e irônico, com um narrador que conversa com o espectador",
+"ri": "calmo, movido a conversas e ideias",
+"av": "cenas de tensão com choques elétricos falsos; nada gráfico",
+"co": "sozinho ou com quem gosta de discutir comportamento",
+"pq": "quem gosta de psicologia, de dilemas morais e de filmes que brincam com a própria forma",
+"nq": "quem espera um suspense tradicional ou uma biografia convencional",
+"pa": "A Experiência, A Onda, Dogville"
+},
+"Metrópolis (1927)": {
+"cl": "épico mudo de ficção científica, grandioso e cheio de imagens famosas",
+"ri": "longo e solene, com momentos de multidão e de catástrofe",
+"av": "cenas de explosão, enchente e pânico, sem violência gráfica",
+"co": "com quem tem curiosidade por cinema antigo; de preferência em tela grande",
+"pq": "quem gosta de ficção científica, de arquitetura e de ver de onde vieram imagens que o cinema repete até hoje",
+"nq": "quem não tem paciência para filme mudo e em preto e branco",
+"pa": "Blade Runner, Brazil, Cidade das Sombras"
+},
+"Megalópolis (2024)": {
+"cl": "delírio visual e teatral, entre a fábula política e a ficção científica",
+"ri": "irregular de propósito, com muitos discursos e cenas oníricas",
+"av": "cenas de sexo, drogas e alguma violência",
+"co": "com amigos dispostos a discutir se aquilo é genial ou um desastre",
+"pq": "quem gosta de filmes ambiciosos, exagerados e sem medo do ridículo",
+"nq": "quem precisa de uma história clara e bem amarrada",
+"pa": "Southland Tales, Sinédoque, Nova York, O Mundo Imaginário do Dr. Parnassus"
 }
 };
