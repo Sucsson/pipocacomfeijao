@@ -29,6 +29,18 @@ Página com os vídeos finais (privada do André, uma versão por vídeo): artef
 
 **Trechos de filme e crédito (André, 31/12/2026):** só usar imagens de um filme quando ele é revelado, sempre com o crédito "Título (ano)" sob a moldura. Filme em mistério não aparece em trecho nenhum: a indicação dele é feita com ilustração nossa, sem copiar cena, ator ou cartaz. Primeira aplicação: o vídeo 9, em que ele decidiu revelar A Onda. O crédito não é autorização; só diminui o risco. **Tamanho padrão do crédito (André, 31/12/2026):** Inter 29 px, bege claro (RGB 204, 194, 175; código em `video9.py` e `video10.py`), sombra suave, à direita sob a moldura; vale para os vídeos novos.
 
+**Palavra-chave = resposta automática (André, 31/12/2026, trava antes de publicar):** nenhum vídeo que pede uma palavra nos comentários é divulgado sem a resposta automática pronta. Antes de postar: 1) a automação existe para aquela palavra (com e sem acento, maiúscula ou minúscula); 2) o link vai por direct, e em vídeo com filme em mistério o nome não aparece na resposta pública; 3) o link abre a página certa; 4) foi testada com um comentário de outra conta. A ferramenta ainda não foi escolhida; custo novo só com OK do André.
+
+| Vídeo | Palavra | Filme do link | Resposta automática |
+|---|---|---|---|
+| 3 · Essa frase nunca foi dita | FEIJÃO | Coherence (2013) | Falta criar |
+| 5 · A mesa do all in | FICHA | Vidas em Jogo (1997), mistério | Falta criar |
+| 8 · O mundo está ficando cinza | COR | A Vida em Preto e Branco (1998), mistério | Falta criar |
+| 10 · Todo mundo quer ser galã | PRÍNCIPE | Mais Estranho que a Ficção (2006), mistério | Falta criar |
+| 11 · em produção | PALHAÇO | Toni Erdmann (2016), mistério | Falta criar |
+
+(Levantado pelos roteiros em `docs/roteiros/`. Vídeo novo com palavra-chave entra nesta tabela quando o roteiro é aprovado.)
+
 **Música com direitos (Instagram):** nunca usar música comercial original (canção de trailer, trilha conhecida) nem baixinha: o reconhecimento pega mesmo em volume baixo. Usar só trilhas sintetizadas nossas ou faixas da Meta Sound Collection (Eleven Music só com OK explícito do André: os créditos do ElevenLabs são da narração) (`tools/videos/assets/musicas/`).
 
 **Nudez (Instagram):** nunca mostrar corpo nu, nem coberto por tarja/elemento gráfico (o filtro lê como nudez e limita o alcance para quem não segue). Recortar do peito para cima, mostrar o entorno ou trocar por animação.
