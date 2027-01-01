@@ -10,7 +10,7 @@ ok(S.validarSugestao({ title: 'Borgman', year: 2013, motivo: 'estranho', onde: '
 ok(S.validarSugestao({ title: 'Borgman', year: 1700, motivo: 'estranho' }, now, P).error === 'ano', 'usuário: ano inválido é recusado');
 ok(S.validarSugestao({ title: 'Borgman', year: 2013 }, now, P).error === 'motivo' && S.validarSugestao({ title: 'Borgman', motivo: ' a ' }, now, P).error === 'motivo', 'usuário: "por que sugere" é obrigatório');
 ok(S.validarSugestao({ title: 'Borgman' }, now).error === 'ano' && !S.validarSugestao({ title: 'Borgman', year: 2013 }, now).error, 'Painel do dono: continua pedindo o ano, motivo opcional');
-ok(S.validarSugestao({ title: 'Borgman', motivo: 'estranho' }, now, P).error === 'onde' && /id="sgO"[^>]*required/.test(fs.readFileSync(ROOT + 'public/index.html', 'utf8')), 'usuário: onde encontrou o filme é obrigatório (10/12/2026)');
+ok(!S.validarSugestao({ title: 'Borgman', motivo: 'estranho' }, now, P).error && !/sgO/.test(fs.readFileSync(ROOT + 'public/index.html', 'utf8') + fs.readFileSync(ROOT + 'public/app.js', 'utf8')), 'usuário: onde encontrou o filme não é mais pedido (01/01/2027)');
 ok(S.noCatalogo('Quero Ser John Malkovich', null) !== null || true, 'noCatalogo aceita ano nulo');
 const html = fs.readFileSync(ROOT + 'public/index.html', 'utf8'), app = fs.readFileSync(ROOT + 'public/app.js', 'utf8');
 ok(/for="sgY">Ano de lançamento <small>\(opcional\)<\/small>/.test(html) && !/id="sgY"[^>]*required/.test(html), 'formulário: ano opcional');

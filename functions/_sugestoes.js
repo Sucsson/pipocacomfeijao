@@ -27,11 +27,9 @@ export function validarSugestao(b, now = Date.now(), opt = {}) {
   const max = new Date(now).getUTCFullYear() + 1;
   if (title.length < 2) return { error: 'titulo' };
   if (year === null ? !opt.publico : (!Number.isInteger(year) || year < 1888 || year > max)) return { error: 'ano' };
-  // Por que sugere (obrigatório para o usuário) e o Grau de Feijão que a pessoa daria (opcional; fica só no Painel).
+  // Por que sugere: obrigatório para o usuário. 01/01/2027 (André): onde encontrou e Grau de Feijão não são mais pedidos.
   const motivo = clean(b && b.motivo, 400), g = Number(b && b.grau);
   if (opt.publico && motivo.length < 3) return { error: 'motivo' };
-  // 10/12/2026 (André): quem sugere precisa dizer onde encontrou o filme
-  if (opt.publico && onde.length < 2) return { error: 'onde' };
   const grau = Number.isInteger(g) && g >= 1 && g <= 10 ? g : null;
   return { title, year, onde, motivo, grau };
 }

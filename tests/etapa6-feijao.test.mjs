@@ -57,7 +57,7 @@ const app = fs.readFileSync(ROOT + '/public/app.js', 'utf8'), html = fs.readFile
 ok((app.match(/<div class="gfr">\$\{o\}\$\{g\}<\/div>/g) || []).length >= 2, 'selo no card do catálogo e no sorteio (13/12/2026: à direita, entre o título e a sinopse)');
 ok(/Não é nota de qualidade/.test(app), 'explica que não é nota de qualidade');
 ok(html.includes('Compartilhe com a comunidade um título curioso, insólito, inusitado.') && !html.includes('Conhece um filme que leva feijão?'), 'texto novo do Sugerir um filme');
-ok(/id="sgW"/.test(html) && /id="sgG"/.test(html) && /motivo: \$\('sgW'\)/.test(app), 'campos opcionais: por que e grau');
+ok(/id="sgW"/.test(html) && !/sgG/.test(html + app) && /motivo: \$\('sgW'\)/.test(app) && !/v\.grau/.test(fs.readFileSync(F + '/api/sugestoes.js', 'utf8')), 'sugestão pede o porquê e não pede o Grau de Feijão (01/01/2027)');
 ok(/id="grauCard"/.test(adm) && /\/api\/admin\/feijao/.test(adm) && /data-grau/.test(adm), 'Painel: seção Grau de Feijão e grau no card da sugestão');
 ok(fs.existsSync(ROOT + '/supabase/etapa6.sql') && /add column if not exists grau/.test(fs.readFileSync(ROOT + '/supabase/etapa6.sql', 'utf8')), 'SQL só acrescenta colunas');
 
