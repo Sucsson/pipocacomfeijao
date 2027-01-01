@@ -78,6 +78,8 @@ def main():
     z_ = np.arange(N) / SR; jan = lambda x0, x1, g, r=.1: 10 ** (g * np.clip(np.minimum((z_ - x0 + r) / r, (x1 + r - z_) / r), 0, 1) / 20)
     voz = voz * jan(49.12, 49.72, 4, .05); mu = mu * (jan(48.95, 49.6, -6) * jan(88.6, 89.3, -4))[:, None]      # "rir." e "circo.": fins de frase que a música cobria
     if op == 'C': mu = mu * jan(35.6, 36.75, -7)[:, None]
+    if op == 'A':                         # revisão do Agente 09 (31/12): tranco em 36,4 s e palavras que a trilha encostava
+        mu = mu * (jan(36.35, 36.85, -5) * jan(67.85, 68.15, -4, .08) * jan(65.55, 65.9, -3) * jan(119.95, 122.45, -3, .2) * jan(125.5, 126.3, -3))[:, None]; voz = voz * jan(125.5, 126.3, 2)
     if op == 'A': mu = mu * jan(60.2, 63.2, -3, .3)[:, None]                                                       # o oboé encostava na voz
     mix = mu + voz[:, None] + ck; tmp = f'{FAIXAS}/cru-{op}.wav'; saida = f'{PASTA}/video11-trilha-{op}.mp3'
     ganho, lim = 6.0, .80                                             # acerta ganho e teto medindo o próprio mp3
