@@ -76,3 +76,11 @@ Com respiro curto entre as frases (`tools/videos/video11/narracao/respiro11.py`,
 ## 7. Imagens (31/12/2026)
 Prontas em `tools/videos/video11/img/`: 1 a 10. Faltam a 11, a 12, a 13 e a 14 (capa), pedidas em `video11-imagens-chatgpt-parte2.txt` (A a D). A letra E refaz a 3 com o homem sério, porque a narração diz "você responde, sério" e nela ele sorri.
 O ChatGPT improvisou duas a mais: `extra-palhaco.png` (o pai no picadeiro, de braços abertos), sugerida para "Ele sabe. E vai mesmo assim"; e `extra-cinema.png` (pai e filha rindo no cinema), de reserva, porque adianta a reconciliação do filme em mistério.
+
+**Parte 2 recebida (31/12/2026):** 11 (peruca), 12 (vidros), 14 (capa) e 03b (elevador com o homem sério, no lugar da 3; o rosto muda um pouco em relação às imagens 1, 4 e 5). A 13 (algema) veio com uma mancha vermelha na manga que parece sangue: **não usar**; pedida de novo ao ChatGPT com a manga limpa. Tirar por código deixou marca.
+
+## 8. Trechos recebidos (31/12/2026)
+Gravações de celular na horizontal (2532 × 1170 depois de girar; sem uso do áudio). Cortar as laterais e a marca do canto direito. Tempos da gravação:
+- **O Palhaço:** caminhão do circo na cidade 0:01; plateia rindo 0:08, 0:11, 0:17; Benjamim no picadeiro, de perto 0:12 a 0:16; sozinho no holofote 0:26 a 0:27; de cabeça baixa com o chapéu na mão 0:28 a 0:34; no ônibus, sem maquiagem 1:16 a 1:17; triste à noite 1:18 a 1:19; de moto, com a placa de Passos 1:22; de chapéu no balcão 1:26 a 1:27; na caçamba com o ventilador 1:31 a 1:35; de volta ao picadeiro 1:39; os dois de costas para a plateia 1:51 e dançando 1:52 (têm nomes escritos em cima: cortar). Com botões do YouTube, não usar: 1:47 a 1:48 e a partir de 1:53.
+- **Patch Adams:** ele olha a bandeja 0:14; pega a bombinha vermelha 0:15; a ala 0:18; nariz no rosto 0:19; menina rindo 0:20; ele brincando 0:25 a 0:29; crianças rindo 0:30; diretor sério 0:57 a 0:59; equipe rindo 1:03; estudantes de jaleco 1:33 a 1:36; segurando a mão do paciente 1:44 a 1:45.
+- **Falta:** a cena em que ele pergunta o nome da paciente (https://www.youtube.com/watch?v=Xx8JgW68rSA). O ato de se maquiar não está no trailer de O Palhaço; o picadeiro de perto cobre a frase.
