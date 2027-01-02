@@ -16,6 +16,8 @@ Registro do que **vale hoje**. Criado em 20/12/2026 a partir do PLANO.md, dos do
 ---
 
 ## 1. Marca e posicionamento
+- **APROVADO** (02/01/2027) **ECOSSISTEMA PCF**, nas palavras do André: "As descobertas partem de uma construção narrativa e tudo é totalmente original. Usamos os filmes reais de base para construir nosso próprio universo."
+- **APROVADO** (02/01/2027) **Trailers originais PCF com acesso antecipado:** vídeo pronto → trailers dos filmes dele vão ao ar no site → o assinante vê antes → o vídeo sai no Instagram. Até 30 s, com referências do filme e do vídeo, costuradas pela nossa história. Só para filmes dos vídeos, não para o acervo inteiro. Detalhes em `arvore-das-descobertas.md`.
 - **APROVADO** Nome: **Pipoca com Feijão** (antes Filmes Fora da Caixa). Pipoca com sal = o esperado; Pipoca com Feijão = a combinação inesperada, sem dizer que o convencional é ruim.
 - **APROVADO** Assinatura em todo lugar: "Critério na curadoria e caos na combinação" (com "e", caos minúsculo).
 - **APROVADO** Bio do Instagram: "Pra quem já enjoou do feijão com arroz e quer ir além da pipoca com sal 🍿" / "🎬 Descubra a história por trás dos vídeos 👇". Essa frase não vai no site.
