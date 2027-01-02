@@ -39,6 +39,7 @@ Em teste desde 01/01/2027. **Não está no site.**
 - **Nova porta de entrada (André, 02/01/2027):** o link da bio tem de dar a entender o que a pessoa vai encontrar, ser cativante e instigante, sem excesso de informação, e trazer os benefícios da assinatura que estão no site.
 - Como ficou no teste (proposta do Claude, uma página só, quatro passos):
   1. O Meu Pé de Feijão completo, com "Puxe uma folha" e, menor, "Já quero assinar" (ingresso vermelho com picote).
+     No topo do pé, um fruto em formação com o broto crescendo (animação em ciclo): "O próximo vídeo está brotando" e "Para quem assina, a árvore não para de crescer" (pedido do André, 02/01/2027).
   2. "Uma história puxa um filme": vídeo → frase → card. Três exemplos, um por vez, só com filmes que o próprio vídeo revelou (Tokyo Sonata, The Contestant, Berberian Sound Studio).
   3. Demonstração do site (pedido do André, 02/01/2027, para a pessoa "não cair no escuro"): "Aqui você é fisgado pela premissa" (título do André), com as 9 premissas; tocar numa abre o quadro completo dela, igual ao do site (texto inteiro, pedido do André), e só então aparece o Grau de Feijão. Textos e símbolos iguais aos do site (`PREMTX`, `GRAUTX`, `PREM`, `ICON`). Regra dele: não pode ficar confuso.
   4. Direto aos planos (André, 02/01/2027): saiu a lista de benefícios; fica só o destaque do acesso antecipado e exclusivo, depois planos, garantias, aviso de curadoria e conta grátis.
