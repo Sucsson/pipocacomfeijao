@@ -3,10 +3,10 @@ import fs from 'fs';
 const ROOT = new URL('..', import.meta.url).pathname, F = ROOT + 'functions';
 let bad = 0; const ok = (c, m) => { console.log((c ? '✅ ' : '❌ ') + m); if (!c) bad++; };
 const base = { SUPABASE_URL: 'https://sb.test', SUPABASE_ANON_KEY: 'a', SUPABASE_SERVICE_KEY: 'segredo-de-servico-bem-longo', MP_ACCESS_TOKEN: 'mp', SITE_URL: 'https://site.test', ADMIN_EMAIL: 'dono@site.test', MP_PUBLIC_KEY: 'APP_USR-pub' };
-const T = {}; const MPLOG = []; let pre = {}, n = 0, modo = 'ok', falhaPut = '', falhaDb = 0, falhaGet = '';
+const T = {}; const MPLOG = []; let pre = {}, n = 0, modo = 'ok', falhaPut = '', falhaDb = 0, falhaPatch = false, falhaGet = '';
 const J = (b, s = 200) => new Response(JSON.stringify(b), { status: s });
 const filtro = (q) => [...new URLSearchParams(q)].filter(([k]) => !['select', 'on_conflict', 'order', 'limit'].includes(k)).map(([k, v]) => { const i = v.indexOf('.'); return [k, v.slice(0, i), v.slice(i + 1)]; });
-const bate = (r, f) => f.every(([k, o, v]) => (o === 'eq' ? String(r[k]) === v : o === 'gt' ? String(r[k]) > v : o === 'like' ? new RegExp('^' + v.replace(/[.+?^${}()|[\]\\]/g, '\\$&').replace(/_/g, '.').replace(/\*/g, '.*') + '$').test(String(r[k] || '')) : o === 'lt' ? String(r[k]) < v : o === 'neq' ? String(r[k]) !== v : o === 'is' ? r[k] == null : true));
+const bate = (r, f) => f.every(([k, o, v]) => (o === 'eq' ? String(r[k]) === v : o === 'gt' ? String(r[k]) > v : o === 'like' ? new RegExp('^' + v.replace(/[.+?^${}()|[\]\\]/g, '\\$&').replace(/_/g, '.').replace(/\*/g, '.*') + '$').test(String(r[k] || '')) : o === 'lt' ? String(r[k]) < v : o === 'neq' ? String(r[k]) !== v : o === 'in' ? v.slice(1, -1).split(',').includes(String(r[k])) : o === 'is' && v === 'true' ? r[k] === true : o === 'is' ? r[k] == null : true));
 globalThis.fetch = async (url, init = {}) => {
   const u = new URL(url), m = (init.method || 'GET').toUpperCase(), b = init.body ? JSON.parse(init.body) : null;
   if (u.pathname === '/auth/v1/user') { const e = (init.headers.authorization || '').slice(7); return e ? J({ id: 'id-' + e.split('@')[0], email: e }) : J({}, 401); }
@@ -18,6 +18,7 @@ globalThis.fetch = async (url, init = {}) => {
     if (m === 'GET') return J(T[t].filter((r) => bate(r, f)));
     if (m === 'POST' && t === 'cartao_pedidos') { if (T[t].some((x) => x.email === b[0].email && x.status === 'aberto')) return J({ code: '23505' }, 409); T[t].push({ created_at: new Date().toISOString(), status: 'aberto', ...b[0] }); return J(b); }
     if (m === 'POST') { const c = u.searchParams.get('on_conflict'); for (const r of b) { const x = c && !c.includes(',') && T[t].find((y) => y[c] === r[c]); if (x) Object.assign(x, r); else T[t].push({ created_at: new Date().toISOString(), ...r }); } return J(b); }
+    if (m === 'PATCH' && t === 'cartao_pedidos' && falhaPatch) return J({}, 500);
     if (m === 'PATCH') { const L = T[t].filter((r) => bate(r, f)); L.forEach((r) => Object.assign(r, b)); return J(L); }
   }
   if (u.host === 'api.mercadopago.com') {
@@ -85,15 +86,29 @@ falhaGet = '*'; r = await chama(S, { plano: 'anual', email: 'p5@ex.com', cartao 
 r = await chama(S, { plano: 'anual', email: 'p5@ex.com', cartao }, null, todos, '4.4.4.5'); ok(r.s === 503 && n === n0, 'sem conseguir conferir a anterior, não cria outra');
 falhaGet = ''; r = await chama(S, { plano: 'anual', email: 'p5@ex.com', cartao }, null, todos, '4.4.4.5'); ok(r.s === 409 && n === n0 && sub('p5@ex.com').status === 'authorized' && Object.values(pre).pop().status === 'authorized', 'nova tentativa reconhece a aprovada, não cria nem cancela nada');
 // banco falha entre anotar o pedido e enviar
-falhaDb = 2; n0 = n; r = await chama(S, { plano: 'anual', email: 'p6@ex.com', cartao }, null, todos, '4.4.4.6'); ok(n === n0 && !/db |eq\./.test(r.j.msg) && T.cartao_pedidos.find((x) => x.email === 'p6@ex.com').status === 'erro', 'falha antes do envio: mensagem clara e pedido liberado'); falhaDb = 0;
+falhaDb = 2; n0 = n; r = await chama(S, { plano: 'anual', email: 'p6@ex.com', cartao }, null, todos, '4.4.4.6'); ok(n === n0 && !/db |eq\./.test(r.j.msg) && !T.cartao_pedidos.some((x) => x.email === 'p6@ex.com' && x.status === 'aberto'), 'falha antes do envio: mensagem clara e pedido liberado'); falhaDb = 0;
 r = await chama(S, { plano: 'anual', email: 'p6@ex.com', cartao }, null, todos, '4.4.4.6'); ok(r.j.situacao === 'aprovada', 'e a tentativa seguinte funciona');
 // duas abas
 const antes = n, duas = await Promise.all([1, 2].map(() => chama(S, { plano: 'anual', email: 'abas@ex.com', cartao }, null, todos, '5.5.5.5')));
 ok(n === antes + 1 && duas.filter((x) => x.j.situacao === 'aprovada').length === 1, 'duas abas ao mesmo tempo: só uma assinatura');
 ok(!!MPLOG.filter((x) => x.m === 'POST').pop().h['X-Idempotency-Key'], 'cada pedido leva chave contra repetição');
 modo = 'valor'; r = await chama(S, { plano: 'anual', email: 'valor@ex.com', cartao }, null, todos, '5.5.5.6'); ok(Object.values(pre).pop().status === 'cancelled' && !/nada foi cobrado/i.test(r.j.msg), 'valor diferente do plano: desfaz e não promete o que não sabe');
-falhaPut = 'pre' + (n + 1); r = await chama(S, { plano: 'anual', email: 'valor2@ex.com', cartao }, null, todos, '5.5.5.7'); ok(/Não tente de novo/.test(r.j.msg) && T.events.some((e) => e.kind === 'assinatura_divergente'), 'se não conseguir desfazer, avisa a pessoa e o dono'); falhaPut = ''; modo = 'outro';
+falhaPut = 'pre' + (n + 1); r = await chama(S, { plano: 'anual', email: 'valor2@ex.com', cartao }, null, todos, '5.5.5.7'); ok(/Não tente de novo/.test(r.j.msg) && T.events.some((e) => e.kind === 'assinatura_divergente'), 'se não conseguir desfazer, avisa a pessoa e o dono'); falhaPut = ''; modo = 'ok'; n0 = n; r = await chama(S, { plano: 'anual', email: 'valor2@ex.com', cartao }, null, todos, '5.5.5.7'); ok(r.s === 409 && n === n0, 'e segura outra tentativa enquanto a errada existir'); modo = 'outro';
 r = await chama(S, { plano: 'anual', email: 'cru@ex.com', cartao }, null, todos, '5.5.5.8'); ok(!/card_token|Invalid/.test(r.j.msg), 'nenhum texto técnico do Mercado Pago aparece para a pessoa'); modo = 'ok';
+// vencida, mas ainda autorizada, e a pessoa assina de novo pelo Mercado Pago
+pre.venc = { id: 'venc', status: 'authorized' }; T.subscriptions.push({ email: 'venc@ex.com', user_id: 'u9', preapproval_id: 'venc', status: 'authorized', until: '2026-01-01T00:00:00Z' });
+r = await chama(S, { plano: 'mensal' }, 'venc@ex.com', todos); const nv = Object.values(pre).pop(); ok(r.j.url && pre.venc.status === 'authorized', 'renovação que falhou: abre o checkout novo sem derrubar a antiga antes da hora');
+nv.status = 'authorized'; await L.syncPreapproval(todos, nv.id); ok(pre.venc.status === 'cancelled' && sub('venc@ex.com').preapproval_id === nv.id, 'e, paga a nova, a antiga é cancelada (sem cobrança dupla)');
+r = await chama(S, { plano: 'mensal', email: 'mpnova@ex.com' }, null, todos); const mn = Object.values(pre).pop(); mn.status = 'authorized'; n0 = n; r = await chama(S, { plano: 'mensal', email: 'mpnova@ex.com' }, null, todos); ok(r.s === 409 && n === n0 && sub('mpnova@ex.com').status === 'authorized', 'pagou no Mercado Pago, o aviso atrasou e tentou de novo: reconhece a paga');
+// banco falha ao anotar o checkout aberto
+pre.venc3 = { id: 'venc3', status: 'authorized' }; T.subscriptions.push({ email: 'venc3@ex.com', preapproval_id: 'venc3', status: 'authorized', until: '2026-01-01T00:00:00Z' });
+falhaPatch = true; r = await chama(S, { plano: 'mensal' }, 'venc3@ex.com', todos); falhaPatch = false; const n3 = Object.values(pre).pop(); n3.status = 'authorized'; await L.syncPreapproval(todos, n3.id); ok(r.j.url && pre.venc3.status === 'cancelled' && sub('venc3@ex.com').preapproval_id === n3.id, 'falha ao anotar o checkout: quem paga ainda recebe o acesso');
+pre.venc4 = { id: 'venc4', status: 'authorized' }; T.subscriptions.push({ email: 'venc4@ex.com', preapproval_id: 'venc4', status: 'authorized', until: '2026-01-01T00:00:00Z' });
+await chama(S, { plano: 'mensal' }, 'venc4@ex.com', todos); const ab = Object.values(pre).pop(); await chama(S, { plano: 'mensal', cartao }, 'venc4@ex.com', todos, '4.4.4.8'); ok(ab.status === 'cancelled' && pre.venc4.status === 'cancelled', 'pagou com o cartão: a página aberta no Mercado Pago deixa de valer');
+// a mesma situação pelo cartão, com falha na leitura logo depois de aprovar
+pre.venc2 = { id: 'venc2', status: 'authorized' }; T.subscriptions.push({ email: 'venc2@ex.com', preapproval_id: 'venc2', status: 'authorized', until: '2026-01-01T00:00:00Z' });
+falhaGet = '*'; r = await chama(S, { plano: 'mensal', cartao }, 'venc2@ex.com', todos, '4.4.4.7'); falhaGet = ''; n0 = n; ok(r.j.situacao === 'pendente' && sub('venc2@ex.com').preapproval_id === 'venc2', '(cenário) cartão aprovado, banco ainda com a antiga');
+r = await chama(S, { plano: 'mensal', cartao }, 'venc2@ex.com', todos, '4.4.4.7'); ok(r.s === 409 && n === n0 && pre.venc2.status === 'cancelled' && sub('venc2@ex.com').preapproval_id !== 'venc2', 'nova tentativa reconhece a aprovada e cancela a antiga, sem criar outra');
 // conferência do cartão não é venda
 await chama(W, { type: 'payment', data: { id: '77' } }); ok(!(T.payments || []).length, 'a cobrança de conferência do cartão não entra nas vendas do Painel');
 // cancelamento
@@ -114,15 +129,26 @@ const CF = await import(F + '/api/config.js'), CL = await import(F + '/api/claim
 const et = { ...base, CARTAO_MODO: 'dono', CARTAO_TESTE_HASH: await L.sha256Hex(cod) }, cfg = async (c, e = et) => (await (await CF.onRequestGet({ env: e, request: new Request('https://site.test/api/config' + (c ? '?teste=' + c : '')) })).json()).cartao;
 T.cartao_pedidos.forEach((x) => { x.created_at = '2026-12-01T00:00:00Z'; });
 ok((await cfg('')) === null && (await cfg('cd'.repeat(12))) === null, 'sem o link, ou com código errado, o visitante não vê o cartão');
-ok((await cfg(cod)).teste === true && (await cfg(cod)).pk, 'com o link, vê o cartão marcado como teste');
+ok(String((await cfg(cod)).teste) === 'mensal,anual' && (await cfg(cod)).pk, 'com o link, vê o cartão nos dois planos');
 ok((await cfg(cod, { ...et, CARTAO_MODO: 'desligado' })) === null && (await cfg(cod, { ...et, CARTAO_TESTE_HASH: 'off' })) === null, 'dá para desligar tudo, ou só o link, por variável');
-ok(!(await K.testeValido(et, cod, { ...K.TESTE, ate: '2026-01-01' })), 'o link vence');
+ok(!(await K.planosDoTeste(et, cod, { ...K.TESTE, ate: '2026-01-01' })).length, 'o link vence');
 r = await chama(S, { plano: 'mensal', email: 'semlink@ex.com', cartao, teste: 'cd'.repeat(12) }, null, et, '6.6.6.6'); ok(r.s === 403, 'código errado não paga');
-r = await chama(S, { plano: 'anual', email: 'conv@ex.com', cartao, teste: cod }, null, et, '6.6.6.6'); ok(r.s === 403, 'o link não paga o Anual');
 r = await chama(S, { plano: 'mensal', email: 'conv@ex.com', cartao, teste: cod }, null, et, '6.6.6.6'); ok(r.j.situacao === 'aprovada' && r.j.claim && L.subActive(sub('conv@ex.com')), 'com o link, a convidada assina o Mensal e recebe o acesso');
-ok((await cfg(cod)) === null, 'depois de uma assinatura aprovada, o link deixa de valer');
-r = await chama(S, { plano: 'mensal', email: 'outra@ex.com', cartao, teste: cod }, null, et, '6.6.6.7'); ok(r.s === 403, 'e uma segunda pessoa não assina com ele');
+ok(T.events.some((e) => e.kind === 'cartao_assinatura' && /busca achou/.test(e.detail)), 'no teste, fica registrado se a busca do Mercado Pago acha a assinatura');
+ok(String((await cfg(cod)).teste) === 'anual', 'depois do Mensal, o link ainda serve para o Anual');
+r = await chama(S, { plano: 'mensal', email: 'outra@ex.com', cartao, teste: cod }, null, et, '6.6.6.7'); ok(r.s === 403, 'e não para um segundo Mensal');
+r = await chama(S, { plano: 'anual', email: 'outra@ex.com', cartao, teste: cod }, null, et, '6.6.6.7'); ok(r.j.situacao === 'aprovada' && MPLOG.filter((x) => x.p === '/preapproval').pop().b.auto_recurring.transaction_amount === 119.9, 'o Anual também é aprovado, com R$ 119,90');
+ok((await cfg(cod)) === null, 'testados os dois planos, o link deixa de valer');
+// cartão numa aba e Mercado Pago na outra, ao mesmo tempo
+for (const ordem of [[cartao, undefined], [undefined, cartao]]) { const em = `mista${ordem[0] ? 1 : 2}@ex.com`; const x = await Promise.all(ordem.map((c) => chama(S, { plano: 'mensal', email: em, ...(c ? { cartao: c } : {}) }, null, todos, '7.7.7.' + (ordem[0] ? 1 : 2))));
+  const vivas = Object.values(pre).filter((p) => p.payer_email !== undefined && MPLOG.some((l) => l.b && l.b.payer_email === em && l.b.external_reference === p.external_reference) && p.status !== 'cancelled'); ok(vivas.length === 1, 'cartão e Mercado Pago ao mesmo tempo: só um segue (' + x.map((y) => y.s) + ')'); }
+await chama(S, { plano: 'mensal', email: 'abriu@ex.com' }, null, todos); const link1 = Object.values(pre).pop(); r = await chama(S, { plano: 'mensal', email: 'abriu@ex.com', cartao }, null, todos, '7.7.7.3');
+ok(r.j.situacao === 'aprovada' && link1.status === 'cancelled' && sub('abriu@ex.com').preapproval_id === r.j.id, 'quem abriu o Mercado Pago e depois pagou com o cartão: o link antigo é cancelado');
+r = await chama(S, { plano: 'mensal', email: 'abriu@ex.com' }, null, todos); ok(r.s === 409 && sub('abriu@ex.com').status === 'authorized', 'assinatura paga nunca vira pendente');
+r = await chama(S, { plano: 'mensal', email: 'duas@ex.com' }, null, todos); const r2 = await chama(S, { plano: 'anual', email: 'duas@ex.com' }, null, todos); ok(r.j.url && r2.j.url && !T.cartao_pedidos.some((x) => x.email === 'duas@ex.com' && x.status === 'aberto'), 'pelo Mercado Pago, dá para voltar e trocar de plano sem ficar preso');
 r = await chama(C, { confirmo: true }, 'conv@ex.com', et); ok(r.j.ok, 'a convidada cancela normalmente, mesmo com o link já usado');
+pre.atras = { id: 'atras', status: 'authorized', next_payment_date: new Date(Date.now() + 9e8).toISOString() }; T.subscriptions.push({ email: 'atras@ex.com', preapproval_id: 'atras', status: 'pending', until: null });
+r = await chama(C, { confirmo: true }, 'atras@ex.com'); ok(r.j.ok && pre.atras.status === 'cancelled', 'cancela mesmo com o banco atrasado (aprovada no Mercado Pago, pendente aqui)');
 // tela
 const A = fs.readFileSync(ROOT + 'public/app.js', 'utf8'), H = fs.readFileSync(ROOT + 'public/index.html', 'utf8');
 ok(/body\.teste = TESTE/.test(A) && /'\?teste=' \+ TESTE/.test(A), 'a tela manda o código do link ao carregar e ao pagar');

@@ -29,6 +29,7 @@ let ME = { loggedIn: false, active: false, admin: false };
 let SESSION = null;
 // Link de teste do cartão no site (?teste=código): vale só nesta aba.
 const TESTE = (() => { try { const c = new URLSearchParams(location.search).get('teste') || sessionStorage.getItem('pcf:teste') || ''; if (!/^[a-f0-9]{24}$/.test(c)) return ''; sessionStorage.setItem('pcf:teste', c); return c; } catch (e) { return ''; } })();
+const LINK_MORTO = 'Este link de teste já foi usado ou venceu. Não pague por aqui: avise quem te mandou.', linkMorto = () => !!TESTE && !CARTAO && !(ME && ME.cartao);
 let CARTAO = null; // { pk } quando o cartão no site está liberado para todos
 let RWD = { gift: 0, anual: 5, mensal: 3, review: 0, firstReview: 2, firstLines: 7, discussion: 5, discussionPeople: 3, referral: 10 }; // recompensas públicas (vêm de /api/config)
 let MK = LS.get('filmes-marcas', {}) || {};        // avaliações {titulo: 'bom'|'ruim'}
@@ -2089,7 +2090,7 @@ function ckAbre() {
   $('ckPlano').textContent = 'Acervo Completo · ' + (anual ? 'Anual' : 'Mensal'); $('ckNota').textContent = anual ? 'à vista, renova a cada 12 meses' : 'renova todo mês'; $('ckValor').textContent = v;
   $('ckGoT').textContent = 'Pagar ' + v; $('ckGoS').textContent = 'Libera seu acesso na hora';
   $('ckWho').append($('subWho')); $('subWho').hidden = !!SESSION;
-  const tst = !!(CARTAO && CARTAO.teste && !(ME && ME.cartao)); $('ckTeste').hidden = !tst; $('ckGo').disabled = tst && anual; if (tst && anual) $('ckMsg').textContent = 'Este link de teste vale só para o Mensal. Toque em "Trocar plano".';
+  const tst = !!(CARTAO && CARTAO.teste && !(ME && ME.cartao)); $('ckTeste').hidden = !tst; if (tst) $('ckMP').hidden = true; $('ckTesteV').textContent = v; const ja = tst && !CARTAO.teste.includes(planoEscolhido()); $('ckGo').disabled = ja; if (ja) $('ckMsg').textContent = `O ${anual ? 'Anual' : 'Mensal'} já foi testado por este link. Toque em "Trocar plano" e escolha o outro.`;
   $('ckPay').hidden = false; dApoio.classList.add('pg'); dApoio.scrollTop = 0;
   ckCampos().catch(ckSemCampos);
 }
@@ -2159,7 +2160,7 @@ const dataBR = (d) => d.toLocaleDateString('pt-BR', { day: '2-digit', month: '2-
 const maisMeses = (n) => { const d = new Date(); d.setMonth(d.getMonth() + n); return d; };
 // 13/12/2026 (André): resumo enxuto (o valor e a forma de cobrança já estão no card do plano e no botão)
 const RESUMO = { mensal: () => 'Renova todo mês · Cancele quando quiser', anual: () => 'Não é parcelado · Cancele quando quiser' };
-function mostraPlano() { const k = planoEscolhido(), t = PLANO_TXT[k]; $('plNota').textContent = MIG ? t.nota.replace(' cobrados de uma vez agora e renovados', ' cobrados de uma vez na data acima e renovados').replace(' cobrados todo mês', ' cobrados todo mês a partir da data acima') : RESUMO[k] ? RESUMO[k]() : t.nota; $('subSmall').textContent = t.btn; $('subMsg').textContent = ''; }
+function mostraPlano() { const k = planoEscolhido(), t = PLANO_TXT[k]; $('plNota').textContent = MIG ? t.nota.replace(' cobrados de uma vez agora e renovados', ' cobrados de uma vez na data acima e renovados').replace(' cobrados todo mês', ' cobrados todo mês a partir da data acima') : RESUMO[k] ? RESUMO[k]() : t.nota; $('subSmall').textContent = t.btn; $('subMsg').textContent = ''; if (linkMorto()) $('subMsg').textContent = LINK_MORTO; }
 document.querySelector('#dApoio .planos').addEventListener('change', (e) => { if (e.target.name === 'plano') mostraPlano(); }); // delegado: a opção de fundador é criada depois
 $('mpOutro').addEventListener('click', () => { $('subMp').hidden = false; $('mpOutro').hidden = true; $('mpOutro').setAttribute('aria-expanded', 'true'); const me = $('subMpEmail'); if (SESSION && me.value.trim().toLowerCase() === String(SESSION.user.email || '').toLowerCase()) me.select(); me.focus(); });
 function openApoio(paywall, mig) { track('assinar'); $('subMsg').textContent = ''; $('subWho').hidden = !!SESSION;
@@ -2180,7 +2181,7 @@ function openApoio(paywall, mig) { track('assinar'); $('subMsg').textContent = '
       const pg = document.querySelector('#dApoio .pl-anual .plg'), ab = $('anualBon'); pg.textContent = `🎁 +${n} créditos`; pg.hidden = ab.hidden = !(ate || pode);
       ab.innerHTML = ate ? `🎁 Assine o Anual até <b>${ateTxt(ate)}</b> e ganhe <b>+${n} créditos</b> para usar no chat` : `🎁 No Anual, <b>+${n} créditos</b> para usar no chat, assinando em até ${ANUAL_H} h depois de resgatar seu ingresso grátis`; } }
   { const an = document.querySelector('#dApoio input[name="plano"][value="anual"]'); if (an) { an.checked = true; mostraPlano(); } } // abre sempre com o Anual marcado
-  if (!MIG && CARTAO && CARTAO.teste) { document.querySelector('#dApoio input[name="plano"][value="mensal"]').checked = true; mostraPlano(); } // link de teste: só o Mensal
+  if (!MIG && CARTAO && CARTAO.teste && !CARTAO.teste.includes('anual')) { document.querySelector('#dApoio input[name="plano"][value="mensal"]').checked = true; mostraPlano(); } // link de teste: abre no plano que falta testar
   { const me = $('subMpEmail'); if (!me.value && SESSION && SESSION.user && SESSION.user.email) me.value = SESSION.user.email; me.placeholder = SESSION ? 'E-mail da sua conta do Mercado Pago' : 'E-mail da sua conta do Mercado Pago';
     // O campo do e-mail do Mercado Pago fica recolhido: só aparece para quem toca em "usa outro e-mail?" (ou já tinha trocado antes).
     const mine = SESSION && SESSION.user ? String(SESSION.user.email || '').toLowerCase() : '';
@@ -2251,7 +2252,7 @@ async function claimGuard() {
   if (am.claim_unverified && URL_LOGIN) await sb.auth.signOut({ scope: 'others' }).catch(() => {});
   if (v) { try { await api('/api/claim-verify', { method: 'POST', body: JSON.stringify({ v }) }); } catch (e) {} LS.set('fdc:v', ''); }
 }
-$('subBtn').addEventListener('click', () => (dApoio.classList.contains('ckt') ? ckAbre() : subscribe()));
+$('subBtn').addEventListener('click', () => linkMorto() ? ($('subMsg').textContent = LINK_MORTO) : (dApoio.classList.contains('ckt') ? ckAbre() : subscribe()));
 $('apoiar').addEventListener('click', () => openApoio());
 $('entrar').addEventListener('click', async () => {
   if (SESSION) { try { ['fdc:me', 'fdc:cat', 'fdc:chat', 'fdc:conv', 'fdc:prev', 'fdc:trilha', 'pcf:painel2fa'].forEach((k) => localStorage.removeItem(k)); } catch (e) {} CHM = []; CH = { chat: null, on: true }; CONV = newConv(); PREV = null; await sb.auth.signOut({ scope: 'local' }).catch(() => {}); /* sai só deste aparelho */ SESSION = null; D = []; ME = { loggedIn: false }; tab = 'all'; setMode(); return; }

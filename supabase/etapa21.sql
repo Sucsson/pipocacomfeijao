@@ -17,3 +17,10 @@ alter table public.cartao_pedidos enable row level security;
 revoke all on public.cartao_pedidos from anon, authenticated;
 grant all on public.cartao_pedidos to service_role;
 notify pgrst, 'reload schema';
+
+-- 01/01/2027 (2): o caminho pelo Mercado Pago também anota o pedido ('checkout' = página aberta, ainda sem pagamento),
+-- e teste = feito pelo link de teste.
+alter table public.cartao_pedidos add column if not exists teste boolean not null default false;
+alter table public.cartao_pedidos drop constraint if exists cartao_pedidos_status_check;
+alter table public.cartao_pedidos add constraint cartao_pedidos_status_check check (status in ('aberto', 'aprovado', 'recusado', 'erro', 'sem_resposta', 'checkout'));
+notify pgrst, 'reload schema';
