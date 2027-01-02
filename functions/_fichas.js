@@ -4996,39 +4996,45 @@ export default {
 "cf": "alta"
 },
 "The Contestant (2023)": {
-"cl": "documentário perturbador e humano sobre um reality show real, que começa curioso e vai apertando",
-"ri": "direto, com imagens da época e depoimentos",
-"av": "nudez (censurada na própria TV), humilhação, fome, solidão extrema e menção a pensamentos suicidas",
-"co": "a dois ou com quem gosta de debater depois",
-"pq": "quem gosta de histórias reais difíceis de acreditar, de bastidores da TV e de O Show de Truman",
-"nq": "quem quer algo leve ou se incomoda com crueldade tratada como piada",
-"pa": "O Show de Truman, Reality, A Experiência"
+"cl": "documentário desconcertante sobre um reality show japonês cruel, que começa como curiosidade bizarra e vira retrato de resistência",
+"ri": "envolvente, com muito material de arquivo e entrevistas de hoje",
+"av": "nudez censurada na tela, fome, isolamento extremo e humilhação pública",
+"co": "com quem gosta de conversar depois do filme; rende discussão",
+"pq": "quem gosta de documentários sobre mídia, fama e até onde vai a televisão",
+"nq": "quem se incomoda de ver alguém sofrendo para divertir o público",
+"pa": "O Show de Truman, Tiger King, Fyre Festival: Fiasco no Caribe",
+"cf": "alta"
 },
 "Experimenter (2015)": {
-"cl": "drama cerebral e irônico, com um narrador que conversa com o espectador",
-"ri": "calmo, movido a conversas e ideias",
-"av": "cenas de tensão com choques elétricos falsos; nada gráfico",
-"co": "sozinho ou com quem gosta de discutir comportamento",
-"pq": "quem gosta de psicologia, de dilemas morais e de filmes que brincam com a própria forma",
-"nq": "quem espera um suspense tradicional ou uma biografia convencional",
-"pa": "A Experiência, A Onda, Dogville"
+"cl": "drama biográfico frio e cerebral, com toques teatrais e o protagonista falando direto com a câmera",
+"ri": "calmo e conversado, mais de ideias do que de ação",
+"av": "cenas de pessoas sob forte pressão psicológica nos experimentos",
+"co": "sozinho ou com quem gosta de psicologia e de filmes que fazem pensar",
+"pq": "quem gosta de ciência, de comportamento humano e de cinema fora do padrão",
+"nq": "quem espera um drama tradicional, cheio de emoção e reviravoltas",
+"pa": "O Experimento de Aprisionamento de Stanford, A Onda, O Experimento",
+"cf": "alta"
 },
 "Metrópolis (1927)": {
-"cl": "épico mudo de ficção científica, grandioso e cheio de imagens famosas",
-"ri": "longo e solene, com momentos de multidão e de catástrofe",
-"av": "cenas de explosão, enchente e pânico, sem violência gráfica",
-"co": "com quem tem curiosidade por cinema antigo; de preferência em tela grande",
-"pq": "quem gosta de ficção científica, de arquitetura e de ver de onde vieram imagens que o cinema repete até hoje",
-"nq": "quem não tem paciência para filme mudo e em preto e branco",
-"pa": "Blade Runner, Brazil, Cidade das Sombras"
+"cl": "clássico mudo de ficção científica, grandioso e expressionista, com cenários monumentais e clima de fábula política",
+"ri": "lento para o público de hoje, mas com sequências de massa hipnotizantes",
+"av": "cenas de multidão em pânico e de inundação",
+"co": "sozinho ou com quem gosta de cinema clássico; melhor numa tela grande",
+"pq": "quem gosta de história do cinema, de ficção científica visionária e de imagens marcantes",
+"nq": "quem não tem paciência para filme mudo e longo",
+"pa": "Blade Runner, Tempos Modernos, O Gabinete do Dr. Caligari",
+"tr": "trilha orquestral nas versões restauradas, já que o filme é mudo",
+"fi": "o final aposta numa mensagem de conciliação, bem direta",
+"cf": "alta"
 },
 "Megalópolis (2024)": {
-"cl": "delírio visual e teatral, entre a fábula política e a ficção científica",
-"ri": "irregular de propósito, com muitos discursos e cenas oníricas",
-"av": "cenas de sexo, drogas e alguma violência",
-"co": "com amigos dispostos a discutir se aquilo é genial ou um desastre",
-"pq": "quem gosta de filmes ambiciosos, exagerados e sem medo do ridículo",
-"nq": "quem precisa de uma história clara e bem amarrada",
-"pa": "Southland Tales, Sinédoque, Nova York, O Mundo Imaginário do Dr. Parnassus"
+"cl": "épico excêntrico e operístico, que mistura Roma antiga com Nova York do futuro e divide muito as opiniões",
+"ri": "irregular, cheio de cenas grandiosas, discursos e desvios",
+"av": "cenas de sexo e nudez, violência e linguagem forte",
+"co": "com quem gosta de cinema estranho e topa discutir se adorou ou odiou",
+"pq": "quem tem curiosidade pelo projeto mais pessoal de Coppola e gosta de filmes ambiciosos e fora do comum",
+"nq": "quem procura uma história clara e bem amarrada",
+"pa": "A Origem, Cloud Atlas, Satyricon de Fellini",
+"cf": "média"
 }
 };
