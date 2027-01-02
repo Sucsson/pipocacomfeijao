@@ -8,6 +8,7 @@ Em teste desde 01/01/2027. **Não está no site.**
 - **Tocar no card abre o trailer do filme.**
 - **Trailer autoral:** até 30 s, só trilha e imagens, sem narração, sem spoiler, ritmo acelerado, sem créditos do ElevenLabs.
 - **Imagens inéditas no trailer** (André, 01/01/2027): o assinante merece conteúdo exclusivo, nunca um resumo do vídeo do Instagram. Pode haver referência ao vídeo da família, mas o trailer tem originalidade própria. A prova do Toni Erdmann, feita com as artes do vídeo 11, está superada.
+- **Nível de cinema nos trailers** (André, 01/01/2027): design "prime", conteúdo cinematográfico de ponta, à altura de quem assina.
 - **Abertura fixa dos trailers:** "Uma produção Pipoca com Feijão", com o picote se abrindo, no desenho do card real e na letra da marca. A cor é a da premissa do filme; o fundo remete à família (arte do vídeo).
 - **Porta de entrada:** uma visão geral com a árvore completa, o ecossistema inteiro. Tocar num vídeo abre a família dele.
 - **A árvore é um pé de feijão** (01/01/2027, "incrível"): a metáfora central da seção, ligada ao nome da marca.
@@ -21,7 +22,9 @@ Em teste desde 01/01/2027. **Não está no site.**
 - Frases que ligam cada vídeo aos filmes.
 - Tocar no nome do vídeo, na faixa, abre o vídeo original; curtir, salvar, resenhas, bastidores e compartilhar seguem como hoje. Botão dourado de play ao lado do título.
 - Método de cada trailer: escolher um ponto de vista sobre o filme que o vídeo não usou, com gênero, técnica e paleta próprios (a cor é a da premissa), e uma única ponte discreta com o vídeo da família.
-- Trailer do Toni Erdmann, direção nova: o pai como espião. Uma missão de infiltração filmada a sério, em guache de cartaz dos anos 1960, roxo e creme; o que ele quer alcançar é a filha. Ponte com o vídeo 11: um único ponto vermelho em cada cena e o elevador. 12 imagens em `roteiros/trailers/toni-erdmann-imagens-chatgpt.txt`, aguardando o André gerar.
+- Padrão visual proposto para o nível de cinema: aparência de longa-metragem filmado (não ilustração, que é a linguagem do Instagram), uma fonte de luz por cena, cenários monumentais, paleta da premissa e poucas imagens, todas fortes. Reprovar o que parecer banco de imagens.
+- Trailer do Toni Erdmann, direção nova: o pai como espião, um thriller de espionagem filmado a sério em que a arma secreta é uma dentadura. Roxo, violeta e luz creme. Ponte com o vídeo 11: um único ponto vermelho em cada cena. 7 imagens em `roteiros/trailers/toni-erdmann-imagens-chatgpt.txt`, aguardando o André gerar; 3 delas (monitor, reflexo, escada) ganham movimento no Wan 2.2 (Kaggle dele).
+- ElevenLabs para gerar imagem: consultado em 01/01/2027 (cerca de 190 créditos por imagem) e recusado pelo André. O ChatGPT não gera vídeo e não tem conector.
 - Descendentes do vídeo 9: Zelig (Pertencer), A Experiência (Obedecer), A Seita Misteriosa (Acreditar); ligações entre famílias.
 - Com duas premissas, o nome do vídeo vai na terceira linha da faixa.
 - Vídeos abertos a todos; trailers e galhos seguintes para assinantes.
