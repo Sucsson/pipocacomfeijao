@@ -3035,31 +3035,31 @@ export default {
 },
 "The Contestant (2023)": {
 "di": "Clair Titley",
-"el": "Tomoaki Hamatsu, o Nasubi (o participante do programa); Toshio Tsuchiya (o produtor do programa)",
-"ba": "história real do participante de um quadro do programa japonês Susunu! Denpa Shōnen, no fim dos anos 1990",
-"cf": "média"
+"ro": "Clair Titley",
+"el": "Nasubi, Tomoaki Hamatsu (ele mesmo); Toshio Tsuchiya (ele mesmo, produtor do programa); Fred Armisen (voz do narrador do programa)",
+"ba": "caso real de Nasubi no programa japonês Susunu! Denpa Shōnen, em 1998",
+"cu": "O produtor que confinou Nasubi dá entrevista no filme e conta a sua versão."
 },
 "Experimenter (2015)": {
 "di": "Michael Almereyda",
 "ro": "Michael Almereyda",
-"el": "Peter Sarsgaard (Stanley Milgram; Educação); Winona Ryder (Sasha Milgram; Stranger Things)",
-"ps": "Jim Gaffigan; Anton Yelchin; John Leguizamo; Kellan Lutz; Taryn Manning; Dennis Haysbert",
-"ba": "a vida e os experimentos de obediência do psicólogo Stanley Milgram",
-"cf": "média"
+"el": "Peter Sarsgaard (Stanley Milgram); Winona Ryder (Sasha Milgram); Jim Gaffigan; Edoardo Ballerini; John Leguizamo; Anton Yelchin",
+"ba": "vida e experimentos reais do psicólogo Stanley Milgram",
+"cu": "Várias cenas usam fundos projetados, falsos de propósito."
 },
 "Metrópolis (1927)": {
 "di": "Fritz Lang",
-"ro": "Thea von Harbou e Fritz Lang",
-"el": "Brigitte Helm (Maria e a robô); Gustav Fröhlich (Freder); Alfred Abel (Joh Fredersen); Rudolf Klein-Rogge (Rotwang)",
-"pr": "Primeiro filme incluído no registro Memória do Mundo da UNESCO",
-"cu": "Boa parte do filme ficou perdida por décadas; uma cópia quase completa foi achada em Buenos Aires em 2008, e a versão restaurada estreou em 2010."
+"ro": "Thea von Harbou",
+"el": "Brigitte Helm (Maria e o robô); Gustav Fröhlich (Freder); Alfred Abel (Joh Fredersen); Rudolf Klein-Rogge (Rotwang)",
+"ba": "romance Metrópolis, de Thea von Harbou",
+"cu": "As filmagens levaram 310 dias e 60 noites."
 },
 "Megalópolis (2024)": {
 "di": "Francis Ford Coppola",
 "ro": "Francis Ford Coppola",
-"el": "Adam Driver (Cesar Catilina; História de um Casamento); Giancarlo Esposito (o prefeito Franklyn Cicero; Breaking Bad); Nathalie Emmanuel (Julia Cicero; Game of Thrones); Aubrey Plaza (Wow Platinum; Parks and Recreation); Shia LaBeouf (Clodio Pulcher); Jon Voight (Hamilton Crassus III)",
-"ps": "Laurence Fishburne; Talia Shire; Jason Schwartzman; Dustin Hoffman",
-"pr": "Disputou a Palma de Ouro no Festival de Cannes de 2024",
-"cu": "Coppola pensava no projeto desde os anos 1980 e bancou a produção com dinheiro próprio, vendendo parte do seu negócio de vinhos."
+"el": "Adam Driver (Cesar Catilina); Giancarlo Esposito; Nathalie Emmanuel (Julia); Aubrey Plaza; Shia LaBeouf; Jon Voight; Laurence Fishburne; Dustin Hoffman",
+"pr": "Concorreu à Palma de Ouro em Cannes",
+"ba": "inspirado na conspiração de Catilina, da Roma antiga",
+"cu": "Coppola pensava neste filme desde o fim dos anos 1970."
 }
 };
