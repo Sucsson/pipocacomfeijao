@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><title>A árvore das descobertas</title>
-<meta name="claude:search" content="Página de teste do Pipoca com Feijão: um vídeo no topo e, embaixo, a árvore de filmes que nascem dele. A pessoa assiste ao vídeo, escolhe um de três galhos (pertencer, obedecer, acreditar) e abre os cards dos filmes, com uma família vizinha no fim. Visual escuro de cinema, com dourado e ingressos.">
+<meta name="claude:search" content="Página de teste do Pipoca com Feijão: a árvore completa dos vídeos do canal. Cada fruto é um vídeo e cada folha é um filme; ao tocar num fruto, a tela entra na família dele, com o vídeo original, os cards dos filmes, os títulos em mistério e o trailer. Visual escuro de cinema, com dourado e verde.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
 @font-face{font-family:BC;font-weight:800;src:url(barlow-condensed-latin-800-normal.woff2)}
@@ -7,7 +7,7 @@
 @font-face{font-family:IN;src:url(inter-latin-400-normal.woff2)}
 *{box-sizing:border-box;margin:0;min-width:0}
 body{background:#120e0b;color:#f6ead2;font:16px/1.45 IN,sans-serif;color-scheme:dark;overflow-x:clip}
-main{max-width:560px;margin:auto;padding:22px 18px 70px}
+main{max-width:560px;margin:auto;padding:74px 18px 90px}
 .mk{font:italic 800 27px/1 BC;text-transform:uppercase;text-align:center}.mk i{color:#f2c038}
 h1,h2,h3{font:800 44px/.96 BC;text-transform:uppercase;text-wrap:balance}button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;padding:0;text-align:inherit}
 button:focus-visible{outline:3px solid #fff;outline-offset:3px}
@@ -37,38 +37,139 @@ dialog{border:0;padding:0;background:#000;width:100vw;height:100dvh;max-width:no
 #av{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#f6ead2;color:#1b130b;border-radius:10px;padding:12px 16px;font-size:15px;width:max-content;max-width:88vw;opacity:0;pointer-events:none;transition:.2s;z-index:9}#av.on{opacity:1}
 footer{margin-top:46px;text-align:center;color:#b5a688;font-size:14px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-</style></head><body><main>
-<p class="mk">Pipoca <i>com Feijão</i></p>
-<button id="raiz" aria-label="Assistir ao vídeo Pra variar, sua mãe estava certa"><img src="raiz.jpg" alt=""><span class="pl"></span><span class="t"><span class="g">O vídeo que começa esta família</span><h1 style="margin-top:5px">Pra variar, sua mãe estava certa</h1></span></button>
-<div class="li" style="height:22px"></div><p class="per">Por qual lado você quer seguir?</p><div class="li" style="height:22px"></div>
-<div id="gal"></div><div id="ram" aria-live="polite"></div>
-<div class="li o" style="height:60px"></div>
-<button id="viz" aria-expanded="false"><img src="vizinha.jpg" alt=""><span><span class="g">Família vizinha</span><b>E quem escolhe ser o único?</b></span></button><div id="vizr"></div>
-<footer>Página de teste. Os botões dos cards são ilustrativos, e nada disso está no site.</footer></main>
-<dialog id="dv"><button class="x" id="fx">Fechar</button><video id="vd" controls playsinline preload="none"></video><div id="fim"><div><h2>A história tem família</h2><p style="font-size:18px;margin:6px 0 10px">Por qual lado você quer seguir?</p><div id="ops"></div></div></div></dialog><div id="av" role="status"></div>
-<script>{
-const V9='/_blob/38b207fbfa3e3d07a5e96f88c6844551',F9='Pra variar, sua mãe estava certa',$=i=>document.getElementById(i);
-const G=[['pertencer','Pertencer','E quando ninguém quer ser o único?',[['O vídeo mostrou uma linha na parede','E se a prova fosse uma camisa branca?','onda','A Onda'],['De se vestir igual','para virar, de corpo e tudo, igual a quem está do lado','zelig','Zelig']]],
-['obedecer','Obedecer','E quando alguém pede por favor?',[['O vídeo mostrou o botão','Aqui você conhece o homem que inventou a máquina','exper','Experimenter'],['De um botão','para um uniforme. Metade vira guarda, metade vira preso','expe','A Experiência']]],
-['acreditar','Acreditar','E quando a dúvida vira fé?',[['O vídeo mostrou quem está de fora','E se você entrasse só para desmascarar?','sound','A Seita Misteriosa',1],null]]];
+
+body{min-height:100vh}#arv{position:relative;max-width:1320px;margin:auto;padding:22px 0 0;overflow:hidden}
+#arv header{text-align:center;padding:0 18px;position:relative;z-index:3}#arv h1{font-size:clamp(39px,10.6vw,74px);margin:0 0 9px}#arv header p{color:#d9ccb2;font-size:clamp(15px,4vw,18px)}
+#pal{position:relative}#pal svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+#pal:before{content:"";position:absolute;inset:-60px -10% -140px;background:radial-gradient(50% 46% at 50% 44%,#3d4a1f66,#2a2a1230 60%,#0000),radial-gradient(40% 15% at 50% 84%,#f2c03822,#0000)}
+.nd{position:absolute;z-index:2;transform:translate(-50%,0);width:var(--w);text-align:center}
+.nd .fr{display:block;position:relative;width:var(--d);height:var(--d);margin:auto}.nd .fr:before{content:"";position:absolute;inset:-9px;border-radius:50%;background:radial-gradient(#f2c03855,#f2c03800 70%)}
+.nd .fr b{position:absolute;inset:0;border-radius:50%;border:3px solid #f2c038;background-size:cover;box-shadow:inset 0 -8px 18px #0008,0 6px 18px #000a;transition:transform .2s}.nd:hover .fr b,.nd:focus-visible .fr b{transform:scale(1.07)}
+.nd .tt{display:block;font:800 clamp(16px,4.3vw,20px)/1 BC;margin-top:9px;text-wrap:balance;text-shadow:0 0 6px #120e0b,0 0 6px #120e0b,0 0 10px #120e0b,0 0 14px #120e0b}
+.fo{position:absolute;left:50%;top:50%;width:calc(var(--d)*.34);height:calc(var(--d)*.22);border-radius:100% 0 100% 0;transform-origin:0 50%;transform:rotate(var(--a)) translateX(calc(var(--d)*.49)) skewX(-6deg);background:linear-gradient(160deg,color-mix(in srgb,var(--c),#fff 22%),var(--c))}.fo.q{background:#1a150f;border:2px solid #f2c038}
+.gl{position:absolute;z-index:2;transform:translate(-50%,-50%);font:italic 800 clamp(18px,4.9vw,25px)/1 BC;color:#f2c038;white-space:nowrap;background:radial-gradient(closest-side,#15120c 62%,#15120c00);padding:9px 24px}
+#bro{position:absolute;z-index:2;transform:translate(-50%,-100%);text-align:center;font-size:14px;color:#cdbd9f;white-space:nowrap;padding-bottom:28px}
+#raz{white-space:nowrap;position:absolute;z-index:3;left:50%;bottom:26px;transform:translateX(-50%);background:radial-gradient(closest-side,#15120c 55%,#15120c00);padding:20px 50px}
+.cre #pal path.t{stroke-dasharray:1;animation:tr 1.5s cubic-bezier(.3,.1,.3,1) both}.cre #pal path.r{stroke-dasharray:1;animation:tr .8s ease-out both;animation-delay:var(--e)}@keyframes tr{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+.cre .nd,.cre .gl,.cre #pal .fl{animation:po .5s cubic-bezier(.2,1.5,.5,1) both;animation-delay:var(--e)}@keyframes po{from{opacity:0;scale:.3}to{opacity:1;scale:1}}
+#fam{position:fixed;inset:0;z-index:5;overflow-y:auto;background:#120e0b;display:none}#fam.on{display:block}
+#vol{position:fixed;z-index:6;left:12px;top:12px;background:#1b130bee;border:2px solid #f2c038;border-radius:24px;padding:9px 16px 9px 12px;font:800 19px/1 BC;color:#f2c038;text-transform:uppercase;display:flex;gap:8px;align-items:center}#vol svg{width:19px;height:19px}
+#raiz{margin-top:0}#raiz .t i{font:italic 800 21px/1 BC;color:#f2c038;display:block}
+.mis{position:relative;background:#1a150f;border:2px dashed #f2c038}.mis p{font-size:16px}.mis.ult{border-color:#7d6b49}.mis.ult b{color:#cdbd9f}
+.vira{animation:vi .6s cubic-bezier(.2,.9,.3,1) both}@keyframes vi{from{transform:perspective(900px) rotateY(88deg)}to{transform:perspective(900px) rotateY(0)}}
+.irm{display:flex;gap:14px;justify-content:center;margin-top:18px}.irm button{width:44%;max-width:190px;text-align:center;font:800 20px/1 BC}.irm span{display:block;width:104px;height:104px;border-radius:50%;border:3px solid #f2c038;background-size:cover;margin:0 auto 10px}
+.dg{text-align:center;padding:14px 8px 0;font-size:17px}.dg b{display:block;font:italic 800 27px/1.05 BC;color:#f2c038;margin-top:3px}
+footer{position:relative;padding:0 18px 30px;margin-top:20px}#ver{position:relative;z-index:3;display:block;margin:58px auto 0;border:2px solid #f2c038;border-radius:24px;padding:11px 20px;font:800 19px/1 BC;color:#f2c038;text-transform:uppercase}#ver[hidden]{display:none}#ver[hidden]+footer{margin-top:58px}.cre .copa{animation:co 1.8s .4s both}@keyframes co{from{opacity:0}to{opacity:1}}
+</style></head><body><div id="arv" class="cre"><header><h1>A árvore das descobertas</h1><p>Cada fruto é um vídeo. Cada folha acesa, um filme. Toque num fruto.</p></header><div id="pal"></div><button id="ver" hidden>Ver a árvore inteira</button><footer>Página de teste. Nada disso está no site.</footer></div>
+<div id="fam" role="dialog" aria-modal="true" aria-label="Família do vídeo"><button id="vol"><svg viewBox="0 0 20 20" fill="none" stroke="#f2c038" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4L6 10l6 6"/></svg>Árvore</button><main id="fm"></main></div>
+<dialog id="dv"><button class="x" id="fx">Fechar</button><video id="vd" controls playsinline preload="none"></video><div id="fim"><div><h2>A história tem família</h2><p style="font-size:18px;margin:6px 0 10px">Por qual lado você quer seguir?</p><div id="ops"></div></div></div></dialog><div id="av" role="status"></div><script>{
+const $=i=>document.getElementById(i),calmo=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const C={S:'#6f9f55',R:'#dca92a',I:'#8f7bd0',X:'#e27a3c',A:'#dc7b93',T:'#4c8d96',E:'#cc4a35',M:'#4fa698',D:'#3f8db4'};
+/* filme: [chave, nome, premissa, frase pequena, frase grande, duas premissas?, mistério?] */
+const F={
+1:{t:'O Truman de verdade',v:'v1.mp4',p:'50% 24%',f:[['truman','O Show de Truman','S','O cinema inteiro saiu aliviado','Ainda bem que era ficção. Era?',1],['contest','The Contestant','S','O vídeo mostrou o quarto','Aqui é o próprio Nasubi quem conta'],['reality','Reality','S','De quem não sabia da câmera','para quem faria de tudo por uma']]},
+2:{t:'Por que o Brasil trocou a novela pelo dorama',c:'A novela e o dorama',v:'v2.mp4',p:'60% 62%',f:[['alq','Alquimia das Almas','X','Uma feiticeira perde o próprio corpo','E acorda no de uma jovem cega',1,1]]},
+3:{t:'Essa frase nunca foi dita',v:'v3.mp4',p:'55% 70%',f:[['coh','Coerência','R','Um cometa passa e a luz cai','Tem outra casa igual à sua, logo ali',0,1]]},
+4:{t:'O segredo do medo',v:'v4.mp4',p:'50% 34%',f:[['berb','Berberian Sound Studio','I','O monstro quase nunca está na imagem','Aqui, o filme de terror você só escuta']]},
+5:{t:'A mesa do all in',v:'v5.mp4',p:'50% 62%',f:[['mega','Megalópolis','M','Coppola apostou a fortuna','Foi esta a cidade que ele sonhou'],['vidas','Vidas em Jogo','S','O vídeo mostrou quem aposta tudo','E quem entrou no jogo sem saber?',0,1]]},
+6:{t:'A história que faz todo homem chorar',v:'v6.mp4',p:'50% 45%',f:[['tokyo','Tokyo Sonata','E','Todo dia ele sai de terno','Só que não tem mais emprego']]},
+7:{t:'O futuro tem 188 anos',v:'v7.mp4',p:'50% 14%',f:[['ela','Ela','A','O pedido era um amor tranquilo','Ela ri das suas piadas e não ronca'],['metro','Metrópolis','M','O pedido era morar bem','Mas quem mora embaixo dessa cidade?']],u:['2115','O último filme desta família está trancado num cofre até lá']},
+8:{t:'O mundo está ficando cinza',v:'v8.mp4',p:'50% 66%',f:[['pb','A Vida em Preto e Branco','R','Uma cidade inteira vive sem cor','Até que uma flor aparece vermelha',0,1]]},
+9:{t:'Pra variar, sua mãe estava certa',v:'/_blob/38b207fbfa3e3d07a5e96f88c6844551',p:'12% 46%',z:210,f:[['onda','A Onda','S'],['zelig','Zelig','I'],['exper','Experimenter','S'],['expe','A Experiência','S'],['sound','A Seita Misteriosa','T']],
+ g:[['pertencer','Pertencer','E quando ninguém quer ser o único?',[['onda','A Onda','S','O vídeo mostrou uma linha na parede','E se a prova fosse uma camisa branca?'],['zelig','Zelig','I','De se vestir igual','para virar, de corpo e tudo, igual a quem está do lado']]],
+ ['obedecer','Obedecer','E quando alguém pede por favor?',[['exper','Experimenter','S','O vídeo mostrou o botão','Aqui você conhece o homem que inventou a máquina'],['expe','A Experiência','S','De um botão','para um uniforme. Metade vira guarda, metade vira preso']]],
+ ['acreditar','Acreditar','E quando a dúvida vira fé?',[['sound','A Seita Misteriosa','T','O vídeo mostrou quem está de fora','E se você entrasse só para desmascarar?',1]]]]},
+10:{t:'Todo mundo quer ser galã',v:'/_blob/f494a7e7ede3680ecf2ed0a589c4c971',p:'50% 20%',f:[['estranho','Mais Estranho que a Ficção','R','Uma voz narra tudo o que ele faz','E se a sua vida já estivesse sendo escrita?',0,1]]},
+11:{t:'Sua segunda-feira começa na sexta',v:'/_blob/83090a0e4e48c0df0e6367df8c05801b',p:'50% 32%',f:[['toni','Toni Erdmann','I','Ela morre de vergonha. Ele sabe','E põe a peruca mesmo assim',0,1]]}};
+const G=[['E se o mundo fosse outro?',[2,7,8]],['Que papel é o seu?',[6,10,11]],['Quem está no controle?',[5,1,9]],['Você ouviu isso mesmo?',[4,3]]];
+const TR={toni:'trailer-toni.mp4'},visto={};
 const play='<svg viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="9" fill="#f2c038"/><path d="M7 5l6 4-6 4z" fill="#1b130b"/></svg>';
-const TR={toni:'trailer-toni.mp4'};
-const card=(k,n,f,v,d)=>`<div class="card"><img src="c-${k}.jpg" width="744" height="1360" alt="Card do filme ${n}"><button class="abre" data-t="${k}" aria-label="Assistir ao trailer de ${n}"><i></i></button><button class="fa${d?' d':''}" data-v="${v}" aria-label="Assistir ao vídeo ${f}">${play}${f}</button><button class="resto" tabindex="-1" aria-hidden="true"></button></div>`;
-const no=(x)=>x?`<div class="li"></div><p class="liga"><small>${x[0]}</small>${x[1]}</p><div class="li"></div>${card(x[2],x[3],F9,V9,x[4])}`:`<div class="li o"></div><button class="mis"><b>???</b>Abre quando você marcar que gostou do filme de cima</button>`;
-let ab=null;
-$('gal').innerHTML=G.map((g,i)=>`<button id="g${i}" aria-expanded="false" aria-controls="ram"><img src="${g[0]}.jpg" alt="">${g[1]}</button>`).join('');
-$('ops').innerHTML=G.map((g,i)=>`<button class="op" data-g="${i}"><img src="${g[0]}.jpg" alt=""><span><b>${g[1]}</b>${g[2]}</span></button>`).join('');
-const calmo=matchMedia('(prefers-reduced-motion:reduce)').matches;
-function abre(i,rola){ab=ab===i&&!rola?null:i;G.forEach((_,j)=>$('g'+j).setAttribute('aria-expanded',j===ab));
- $('ram').innerHTML=ab===null?'':`<div class="sobe">${G[ab][3].map(no).join('')}</div>`;if(rola)$('gal').scrollIntoView({behavior:calmo?'auto':'smooth',block:'start'})}
-G.forEach((_,i)=>$('g'+i).onclick=()=>abre(i));
-let fam=false;function ver(src,f){fam=f;$('fim').style.display='none';const v=$('vd');v.src=src;$('dv').showModal();v.play().catch(()=>{})}
+const bg=n=>`background-image:url(f${n}.jpg);background-position:${F[n].p};background-size:${F[n].z||118}%`;
+
+/* ---------- a árvore ---------- */
+function planta(){
+ const W=$('arv').clientWidth,larga=W>=860,pal=$('pal'),h0=$('arv').querySelector('header').offsetHeight+22;
+ const d=larga?Math.min(112,W*.1):Math.min(80,W*.2),w=larga?Math.min(178,W*.15):W*.315,cx=W/2;
+ let H,pos={},gl=[],topo;
+ if(larga){const A=290;topo=118;H=topo+A*2+104;
+  const X3=[.085,.235,.385],X2=[.16,.335],Y=[.02,.1,.2];
+  [[0,0,0],[1,1,0],[2,0,1],[3,1,1]].forEach(([g,dir,r])=>{const ns=G[g][1],xs=ns.length>2?X3:X2;ns.forEach((n,i)=>{const k=dir?ns.length-1-i:i;const x=xs[k];pos[n]=[dir?W*(1-x):W*x,topo+r*A+A*.16+Y[k]*A*.55]});
+   const mx=ns.reduce((a,n)=>a+pos[n][0],0)/ns.length;gl.push([g,mx,topo+r*A-6,r])})}
+ else{const A=178;topo=122;H=topo+A*4+104;
+  G.forEach(([,ns],g)=>{const xs=ns.length>2?[.175,.5,.825]:[.27,.73],y=topo+g*A;ns.forEach((n,i)=>pos[n]=[W*xs[i],y+32+(ns.length>2&&i===1?-4:7)]);gl.push([g,cx,y+6,g])})}
+ const r=d/2,onda=y=>cx+Math.sin(y/95)*(larga?15:9),atr=y=>(H-y)/H;
+ let sv='',ex='';
+ /* tronco: afina até o broto */
+ const y0=topo-(larga?56:62),pts=[];for(let y=H;y>=y0;y-=14)pts.push([onda(y),y,2.2+Math.pow((y-y0)/(H-y0),1.25)*(larga?17:12)+Math.pow((y-y0)/(H-y0),14)*(larga?16:11)]);
+ const lado=s=>pts.map(p=>[p[0]+s*p[2],p[1]]),L=[...lado(-1),...lado(1).reverse()].map(p=>p.map(v=>v.toFixed(1)).join(' ')).join('L');
+ sv+=`<defs><linearGradient id="tg" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#7a5a22"/><stop offset=".5" stop-color="#6c7030"/><stop offset="1" stop-color="#8fae4a"/></linearGradient><clipPath id="cp"><rect x="0" width="${W}" y="0" height="${H}">${calmo?'':`<animate attributeName="y" from="${H}" to="0" dur="1.5s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines=".3 .1 .3 1"/>`}</rect></clipPath></defs>`;
+ let ram='';
+ gl.forEach(([g,,,rw])=>{const ns=G[g][1],e=(.35+atr(pos[ns[0]][1])*1.1);
+  for(const s of[-1,1]){const l=ns.filter(n=>s<0?pos[n][0]<cx-20:pos[n][0]>cx+20).sort((a,b)=>Math.abs(pos[a][0]-cx)-Math.abs(pos[b][0]-cx));if(!l.length)continue;
+   const y1=Math.max(...l.map(n=>pos[n][1]))+r+(larga?46:58);let x=onda(y1),P=`M${x} ${y1}`,py=y1;
+   l.forEach((n,i)=>{const X=pos[n][0]-s*(i<l.length-1?0:r*.6),Y=pos[n][1]+r,m=x+(X-x)*.45;P+=i?`C${m} ${py-4} ${m} ${Y+4} ${X} ${Y}`:`C${x+s*26} ${y1-26} ${X-s*(larga?70:42)} ${Y+(larga?8:2)} ${X} ${Y}`;x=X;py=Y});
+   ram+=`<path class="r" pathLength="1" style="--e:${e}s" d="${P}" fill="none" stroke="#3a3c1b" stroke-width="${larga?13:10}" /><path class="r" pathLength="1" style="--e:${e}s" d="${P}" fill="none" stroke="#8a9a42" stroke-width="${larga?5:4}"/>`}
+  ns.forEach((n,i)=>{const fs=F[n].f,k=fs.length;ex+=`<button class="nd" data-n="${n}" style="left:${pos[n][0]}px;top:${pos[n][1]}px;--w:${w}px;--d:${d}px;--e:${(e+.35+i*.09).toFixed(2)}s" aria-label="Abrir a família do vídeo ${F[n].t}"><span class="fr">${fs.map((f,j)=>`<i class="fo${f[6]?' q':''}" style="--c:${C[f[2]]};--a:${(-90+(j-(k-1)/2)*36+ (n%2?9:-9)).toFixed(0)}deg"></i>`).join('')}<b style="${bg(n)}"></b></span><span class="tt">${F[n].c||F[n].t}</span></button>`})});
+ gl.forEach(([g,x,y])=>{const e=.5+atr(y)*1.1;ex+=`<span class="gl" style="left:${x}px;top:${y-(larga?2:3)}px;--e:${e}s">${G[g][0]}</span>`});
+ /* folhas verdes do tronco, raízes e broto */
+ let fl='';const fv=(x,y,a,s,c)=>`<g transform="translate(${x} ${y}) rotate(${a}) scale(${s})"><path class="fl" style="--e:${(.3+atr(y)*1.2).toFixed(2)}s;transform-origin:0 0" d="M0 0C8 -13 26 -13 36 0C26 9 9 9 0 0Z" fill="${c}"/></g>`;
+ for(let i=0,y=H-118;y>topo+20;y-=larga?47:61,i++){const s=i%2?1:-1;fl+=fv(onda(y)+s*3,y,s>0?-28:208,larga?.95:.62,i%3?'#4f6a2c':'#647f35')}
+ let rz='';[-1,1].forEach(s=>[[1,120,-4],[.6,70,8]].forEach(([k,dx,dy])=>rz+=`<path d="M${onda(H)+s*8*k} ${H-46}C${cx+s*24} ${H-12} ${cx+s*dx*.5} ${H-18} ${cx+s*dx} ${H+dy}" fill="none" stroke="#7a5a22" stroke-width="${9*k}" stroke-linecap="round"/>`));
+ const bx=onda(y0);fl+=fv(bx,y0+3,-38,.85,'#a8c65a')+fv(bx,y0+3,218,.85,'#8fae4a');
+ let sd=7;const rnd=()=>(sd=(sd*16807)%2147483647)/2147483647;const cp=['','',''];const nl=larga?520:430,ch=H-(larga?150:150)-topo+70;
+ for(let i=0;i<nl;i++){const a=rnd()*6.283,q=Math.sqrt(rnd()),x=cx+Math.cos(a)*q*W*(larga?.49:.53),y=topo-40+ch/2+Math.sin(a)*q*ch*.54,s=(larga?.5:.36)+rnd()*.42,t=rnd()*6.283,C=Math.cos(t)*s,S=Math.sin(t)*s,pt=(u,v)=>`${(x+u*C-v*S).toFixed(1)} ${(y+u*S+v*C).toFixed(1)}`;cp[i%3]+=`M${pt(0,0)}C${pt(8,-13)} ${pt(26,-13)} ${pt(36,0)}C${pt(26,9)} ${pt(9,9)} ${pt(0,0)}Z`}
+ const copa=`<g class="copa"><path d="${cp[0]}" fill="#1d2413"/><path d="${cp[1]}" fill="#242d17"/><path d="${cp[2]}" fill="#2d371b"/></g>`,chao=`<ellipse cx="${cx}" cy="${H+16}" rx="${W*(larga?.3:.44)}" ry="26" fill="#2a1d0e"/><ellipse cx="${cx}" cy="${H+24}" rx="${W*(larga?.34:.5)}" ry="26" fill="#1c140b"/>`;
+ pal.style.height=H+'px';pal.innerHTML=`<svg aria-hidden="true">${sv}${copa}${rz}${ram}<g clip-path="url(#cp)"><path d="M${L}Z" fill="url(#tg)"/></g>${chao}${fl}</svg><span id="bro" style="left:${bx}px;top:${y0}px">O próximo vídeo está brotando</span>${ex}<p id="raz" class="mk">Pipoca <i>com Feijão</i></p>`}
+planta();
+/* chegada: a árvore inteira na tela; depois a câmera aproxima */
+const A0=$('arv'),caber=()=>Math.min(1,innerHeight/(A0.offsetHeight-40));let longe=false;
+function afasta(anima){const k=caber();if(k>.93)return;longe=true;A0.style.transition=anima?'transform .7s cubic-bezier(.5,0,.2,1)':'none';A0.style.transformOrigin='50% 0';A0.style.transform=`scale(${k})`;scrollTo({top:0,behavior:anima?'smooth':'auto'});$('ver').hidden=true}
+function chega(){if(!longe)return;longe=false;A0.style.transition=calmo?'none':'transform 1.1s cubic-bezier(.5,0,.2,1)';A0.style.transform='none';$('ver').hidden=false}
+afasta(false);setTimeout(()=>A0.classList.remove('cre'),3600);setTimeout(chega,calmo?0:4200);
+for(const e of['wheel','touchmove'])addEventListener(e,chega,{passive:true});$('ver').onclick=()=>afasta(!calmo);A0.addEventListener('click',e=>{if(longe&&!e.target.closest('.nd'))chega()});
+if(caber()>.93)$('ver').hidden=true;
+let lw=innerWidth,rt;addEventListener('resize',()=>{if(innerWidth===lw)return;lw=innerWidth;clearTimeout(rt);rt=setTimeout(()=>{$('arv').classList.remove('cre');longe=false;A0.style.transform='none';planta();$('ver').hidden=caber()>.93},150)});
+
+/* ---------- a família ---------- */
+let atual=null,ab=null,dono=null;
+const card=([k,n,,,,d],f)=>`<div class="card"><img src="c-${k}.jpg" width="744" height="1360" alt="Card do filme ${n}"><button class="abre" data-t="${k}" aria-label="Assistir ao trailer de ${n}"><i></i></button><button class="fa${d?' d':''}" data-v="${f}" aria-label="Assistir ao vídeo ${F[f].t}">${play}${F[f].c||F[f].t}</button><button class="resto" tabindex="-1" aria-hidden="true"></button></div>`;
+const misterio=(x,f)=>`<button class="mis" data-m="${x[0]}"><b>???</b><p>Toque para descobrir o filme</p></button>`;
+const no=(x,f)=>`<div class="li"></div><p class="liga"><small>${x[3]}</small>${x[4]}</p><div class="li"></div><div class="cx">${x[6]&&!visto[x[0]]?misterio(x,f):card(x,f)}</div>`;
+function abre(i,rola){const g=F[9].g;ab=ab===i&&!rola?null:i;g.forEach((_,j)=>$('g'+j).setAttribute('aria-expanded',j===ab));
+ $('ram').innerHTML=ab===null?'':`<div class="sobe">${g[ab][3].map(x=>no(x,9)).join('')}</div>`;if(rola)$('gal').scrollIntoView({behavior:calmo?'auto':'smooth',block:'center'})}
+function pinta(n){const f=F[n],gr=G.find(g=>g[1].includes(n)),ir=gr[1].filter(x=>x!==n);ab=null;
+ $('fm').innerHTML=`<button id="raiz" data-v="${n}" aria-label="Assistir ao vídeo ${f.t}"><img src="f${n}.jpg" alt=""><span class="pl"></span><span class="t"><i>${gr[0]}</i><h1 style="margin-top:6px">${f.t}</h1></span></button>`+
+ (f.g?`<div class="li" style="height:22px"></div><p class="per">Por qual lado você quer seguir?</p><div class="li" style="height:22px"></div><div id="gal">${f.g.map((g,i)=>`<button id="g${i}" data-g="${i}" aria-expanded="false" aria-controls="ram"><img src="${g[0]}.jpg" alt="">${g[1]}</button>`).join('')}</div><div id="ram" aria-live="polite"></div>`:`<div id="ram">${f.f.map(x=>no(x,n)).join('')}</div>`)+
+ (f.u?`<div class="li o"></div><div class="mis ult"><b>${f.u[0]}</b><p>${f.u[1]}</p></div>`:'')+
+ `<div class="li o" style="height:54px"></div><p class="dg">No mesmo galho<b>${gr[0]}</b></p><div class="irm">${ir.map(x=>`<button data-n="${x}"><span style="${bg(x)}"></span>${F[x].c||F[x].t}</button>`).join('')}</div>`;
+ if(f.g)$('ops').innerHTML=f.g.map((g,i)=>`<button class="op" data-g="${i}"><img src="${g[0]}.jpg" alt=""><span><b>${g[1]}</b>${g[2]}</span></button>`).join('')}
+function entra(n,el,hist=true){const fam=$('fam'),novo=atual===null;atual=n;pinta(n);if(novo)dono=el&&el.dataset.n;
+ let x=innerWidth/2,y=innerHeight/2,r=40;const c=el&&(el.querySelector('.fr b')||el.querySelector('span'));if(c){const b=c.getBoundingClientRect();x=b.left+b.width/2;y=b.top+b.height/2;r=b.width/2}
+ fam.classList.add('on');fam.scrollTop=0;document.documentElement.style.overflow='hidden';$('arv').inert=true;
+ if(!calmo&&fam.animate){fam.animate([{clipPath:`circle(${r}px at ${x}px ${y}px)`},{clipPath:`circle(${Math.hypot(innerWidth,innerHeight)}px at ${x}px ${y}px)`}],{duration:620,easing:'cubic-bezier(.6,0,.2,1)'});
+  $('raiz').querySelector('img').animate([{transform:'scale(1.5)'},{transform:'none'}],{duration:900,easing:'cubic-bezier(.2,.7,.2,1)'})
+  if(novo){const a=$('arv').getBoundingClientRect();const k=longe?caber():1;A0.animate([{transform:`scale(${k})`,transformOrigin:`${(x-a.left)/k}px ${(y-a.top)/k}px`},{transform:`scale(${2.4*k})`,transformOrigin:`${(x-a.left)/k}px ${(y-a.top)/k}px`}],{duration:620,easing:'cubic-bezier(.6,0,.2,1)'})}}
+ $('vol').focus({preventScroll:true});if(hist&&novo)try{history.pushState({f:1},'')}catch(e){}}
+function sai(){if(atual===null)return;const n=atual;atual=null;const fam=$('fam'),b=document.querySelector(`.nd[data-n="${n}"]`),c=b.querySelector('.fr b').getBoundingClientRect();
+ const fim=()=>{fam.classList.remove('on')};document.documentElement.style.overflow='';$('arv').inert=false;if(c.top<0||c.bottom>innerHeight)b.scrollIntoView({block:'center'});const q=b.querySelector('.fr b').getBoundingClientRect(),x=q.left+q.width/2,y=q.top+q.height/2;
+ if(calmo||!fam.animate)fim();else fam.animate([{clipPath:`circle(${Math.hypot(innerWidth,innerHeight)}px at ${x}px ${y}px)`},{clipPath:`circle(${q.width/2}px at ${x}px ${y}px)`}],{duration:480,easing:'cubic-bezier(.5,0,.2,1)'}).onfinish=()=>{if(atual===null)fim()};b.focus({preventScroll:true})}
+function volta(){let ok=false;try{ok=history.state&&history.state.f}catch(e){}ok?history.back():sai()}
+addEventListener('popstate',()=>{if($('dv').open)fecha();sai()});$('vol').onclick=volta;
+addEventListener('keydown',e=>{if(e.key==='Escape'&&atual!==null&&!$('dv').open)volta()});
+
+/* ---------- vídeo ---------- */
+let fam9=false;function ver(src,f){fam9=f;$('fim').style.display='none';const v=$('vd');v.src=src;$('dv').showModal();v.play().catch(()=>{})}
 function fecha(){$('vd').pause();$('dv').close()}
-$('fx').onclick=fecha;$('dv').addEventListener('close',()=>$('vd').pause());$('vd').onended=()=>fam?$('fim').style.display='flex':fecha();
+$('fx').onclick=fecha;$('dv').addEventListener('close',()=>$('vd').pause());
+$('vd').onended=()=>{if(fam9)return $('fim').style.display='flex';fecha()};
 $('vd').onerror=()=>{if($('dv').open){fecha();avisa('O vídeo não carregou. Tente de novo em instantes.')}};
-$('raiz').onclick=()=>ver(V9,true);
 $('ops').onclick=e=>{const b=e.target.closest('[data-g]');if(b){fecha();abre(+b.dataset.g,true)}};
-let tm;function avisa(t){$('av').textContent=t;$('av').classList.add('on');clearTimeout(tm);tm=setTimeout(()=>$('av').classList.remove('on'),2600)}
-document.addEventListener('click',e=>{const q=e.target.closest('[data-t]');if(q)return TR[q.dataset.t]?ver(TR[q.dataset.t],false):avisa('O trailer deste filme ainda não foi feito. Por enquanto, só o de Toni Erdmann.');const a=e.target.closest('[data-v]');if(a)return ver(a.dataset.v,a.dataset.v===V9);if(e.target.closest('.resto'))avisa('No site, estes botões funcionam como hoje.');if(e.target.closest('.mis'))avisa('Este galho só abre depois que você conhece o filme anterior.')});
-$('viz').onclick=()=>{const o=$('viz').getAttribute('aria-expanded')==='true';$('viz').setAttribute('aria-expanded',!o);$('vizr').innerHTML=o?'':`<div class="sobe"><div class="li"></div><p class="liga"><small>De ninguém querer ser o único</small>para um pai que põe peruca no meio da reunião</p><div class="li"></div>${card('toni','Toni Erdmann','Sua segunda-feira começa na sexta','/_blob/83090a0e4e48c0df0e6367df8c05801b')}</div>`};
+let tm;function avisa(t){$('av').textContent=t;$('av').classList.add('on');clearTimeout(tm);tm=setTimeout(()=>$('av').classList.remove('on'),2800)}
+document.addEventListener('click',e=>{const q=s=>e.target.closest(s);let a;
+ if(a=q('[data-n]'))return entra(+a.dataset.n,a);
+ if(a=q('#gal [data-g]'))return abre(+a.dataset.g);
+ if(a=q('[data-m]')){const k=a.dataset.m,x=F[atual].f.find(f=>f[0]===k);visto[k]=1;const c=a.parentNode;c.innerHTML=card(x,atual);c.firstChild.classList.add('vira');document.querySelector(`.nd[data-n="${atual}"] .fo.q`)?.classList.remove('q');return c.querySelector('.abre').focus({preventScroll:true})}
+ if(a=q('[data-t]'))return TR[a.dataset.t]?ver(TR[a.dataset.t],false):avisa('O trailer deste filme ainda não foi feito. Por enquanto, só o de Toni Erdmann.');
+ if(a=q('[data-v]')){const n=+a.dataset.v;return F[n].v?ver(F[n].v,n===9):avisa('Este vídeo ainda não está ligado na página de teste.')}
+ if(q('.resto'))avisa('No site, estes botões funcionam como hoje.')});
 }</script></body></html>
