@@ -34,7 +34,7 @@ Em teste desde 01/01/2027. **Não está no site.**
 ## Antes de ir ao site
 - Decidir os filmes em mistério: hoje o filtro "Nos vídeos" não diz qual filme é de qual vídeo, e a árvore diz.
 - Só mostrar o cadeado do trailer em filme que já tem trailer pronto (hoje, só Toni Erdmann).
-- As respostas automáticas do Instagram mandam links diretos (ex.: `/palhaco`) que abrem o filme sem pedir e-mail: decidir se passam a cair na prévia.
+- Junto com a prévia, trocar o destino dos links das palavras (ex.: `/palhaco`) para a prévia já no vídeo certo. Aprovado em 01/01/2027; os textos já foram trocados em `respostas-automaticas.md`.
 - A prévia ocupa o lugar que a `/historias` teria no link da bio: confirmar se a substitui.
 - Trilhas da Meta Sound Collection só valem em produtos da Meta: o vídeo 4 usa duas e precisa de trilha nova para tocar no site.
 - Confirmar a licença das músicas do banco (ElevenLabs Starter) para área paga.
