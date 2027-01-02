@@ -108,6 +108,6 @@ A pessoa não assina só pela dica do que assistir. Assina para conhecer uma his
 - **Laço:** títulos distantes chegam ao mesmo lugar (ex.: O Palhaço, Patch Adams e Toni Erdmann, no vídeo 11). Em público, não juntar os três nomes: Toni Erdmann está em mistério.
 - **Repertório:** ela ganha histórias ligadas entre si, e não mais um título numa lista.
 
-Frase (proposta, em teste no botão "O que é o Pipoca com Feijão?"): "A dica, qualquer um dá. O caminho até ela, só aqui."
+Conceito aprovado (02/01/2027): **"Todo filme tem um parente que ninguém imagina."** Cada vídeo forma uma família de filmes que nunca se cruzaram, e o filme descoberto é o parente que faltava conhecer. Conversa com a Árvore das Descobertas.
 
 Texto completo, frases por lugar e proposta pendente ("O laço", texto só para assinantes em cada família da árvore): https://claude.ai/artifact/XPyB6B5bXtjdhSKqfgS7vd
