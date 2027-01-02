@@ -15,7 +15,11 @@ Em teste desde 01/01/2027. **Não está no site.**
 - **Prévia para o link da bio** (01/01/2027): o link do Instagram abre uma versão prévia do pé de feijão, em que algumas funções só existem na assinatura.
 - **Na prévia da bio** (01/01/2027): há um botão que leva direto à assinatura, com os benefícios exclusivos. **Todo título que o vídeo não revelou pede o e-mail antes** (inclusive o primeiro), e a revelação já leva à assinatura.
 
+- **O trailer é uma experiência criativa do PCF** (André, 01/01/2027), algo que só nós podemos trazer, ligado à árvore, aos cards e a tudo o que foi construído. Nunca a simulação de um trailer real: nenhum personagem parecido com o do filme.
+
 ## Em teste (proposta do Claude, falta o OK)
+- **A travessia** (esboço em `tools/videos/trailers/travessia-toni-erdmann.png`): folha acende, card rasga no picote, o espectador entra em primeira pessoa com o canhoto, o símbolo da premissa vira um lugar, o pé de feijão invade a cena conforme o Grau de Feijão, corte, e a folha acesa revela o nome do filme. Nove lugares, um por premissa.
+- **Lotes 1 a 6 da direção de arte do acervo (`roteiros/trailers/acervo/`) suspensos:** recontam demais os filmes. Não gerar imagens com eles.
 - Leitura do desenho: fruto = vídeo; folha acesa = filme, na cor da premissa; folha vazada = filme em mistério; folhas apagadas = o resto do acervo; broto no topo = próximo vídeo. Na chegada ela aparece inteira e depois a câmera aproxima.
 - Quatro galhos: "E se o mundo fosse outro?" (2, 7, 8), "Que papel é o seu?" (6, 10, 11), "Quem está no controle?" (5, 1, 9), "Você ouviu isso mesmo?" (4, 3).
 - Filme em mistério aparece como "???" na família; a pessoa toca para descobrir e a folha acende.
