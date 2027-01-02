@@ -877,3 +877,24 @@ Pedido do André. Regras e técnica em `docs/porta-de-entrada.md`. Testes novos 
 - 01/01/2027: pedidos do cartão anotados antes da cobrança (`cartao_pedidos`, `supabase/etapa21.sql`), para não criar duas assinaturas. Auditado pelo Agente 10 em 3 rodadas (2 REPROVADO, 1 APROVADO COM RESSALVAS, só para o cartão visível ao dono e o cancelamento para todos); pareceres em `docs/auditorias/2027-01-01-agente10-cartao-site-*.md`.
 - 01/01/2027 (André): **link de teste do cartão no site** (`?teste=código`, `TESTE` em `functions/_cartao.js`, só o hash no repositório, vence em 08/01/2027), para o teste real com o e-mail e o cartão de outra pessoa. app.js?v=20270101t.
 - 01/01/2027 (André): link de teste aceita **um Mensal e um Anual**; trava única por e-mail entre o cartão e o caminho pelo Mercado Pago (`cartao_pedidos`, o pedido é o external_reference). Corrigida uma falha antiga: assinar de novo pelo Mercado Pago com a anterior vencida, mas ainda autorizada, podia deixar duas ativas. Roteiro em `docs/roteiro-teste-cartao.md`. app.js?v=20270101u.
+
+## Trailers autorais e árvore das descobertas (01/01/2027, André)
+Um trailer exclusivo de até 30 segundos para cada filme do acervo que aparece no filtro "🎥 Instagram › Nos vídeos" (16 hoje). Tocar no card abre o trailer, dentro do pé de feijão (`arvore-das-descobertas.md`). Leitura de cada filme, pedidos de imagem e andamento em `roteiros/trailers/LEIA-ME.md`.
+
+**Regras (valem para todo trailer, inclusive dos próximos vídeos):**
+1. **Ler antes de criar:** ficha técnica, sinopse, premissa, sacada, emoções, Grau de Feijão, bastidores e a crítica do filme.
+2. **Dizer em uma frase o que o filme faz sentir.** O trailer é uma promessa: comédia faz rir, terror dá medo. Nunca vender outro gênero.
+3. **Achar o motor:** uma tensão simples, que se entende sem narração. Cortar um segundo antes de ela se resolver: a curiosidade é querer ver o que vem depois.
+4. **Imagens inéditas**, feitas só para o assinante. Nunca um resumo do vídeo do Instagram. Pode haver uma ponte discreta com o vídeo da família, com originalidade própria.
+5. **Nível de cinema:** direção de arte de primeiríssimo nível, aparência de longa-metragem filmado. A ilustração é a linguagem do Instagram.
+6. **A cor é a da premissa** do filme, inclusive na abertura. O Grau de Feijão dosa o estranho.
+7. **Até 30 segundos**, ritmo rápido, transições rápidas.
+8. **Só trilha e imagem:** sem narração, sem spoiler, sem créditos do ElevenLabs (nem para imagem).
+9. **Abertura fixa** "Uma produção Pipoca com Feijão", com o picote do card, a cor da premissa e a arte da família ao fundo.
+10. **Trilha de cinema** que siga a emoção do filme, com 3 opções montadas no vídeo para o André escolher. Não usar músicas da Meta Sound Collection: o trailer toca no site.
+11. Não usar cena, ator, cartaz ou personagem do filme. Rostos sempre inventados.
+12. Nenhum trailer é final sem os pareceres dos Agentes 09 e 10 (`portao` LIBERADO).
+
+**Vídeo novo do Instagram:** o filme indicado, que já entra no acervo sozinho, ganha também a leitura, a direção e o pedido de imagens do trailer, com estas regras.
+
+**Etapas:** (1) imagens no ChatGPT, filme a filme, começando pelos indicados nos vídeos mais recentes; (2) movimento em até 3 imagens por trailer; (3) montagem e trilha; (4) Agentes 09 e 10; (5) publicar no site junto com a árvore.

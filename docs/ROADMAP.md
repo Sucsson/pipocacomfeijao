@@ -17,6 +17,8 @@ Atualizado em **20/12/2026**. As prioridades mudam quando o André decide. Esta 
 | 9 | **Cobertura de "onde assistir" ≥ 80%** e renovação em ~05/01/2027 | Promessa central: o assinante precisa achar o filme. | Pesquisas das outras IAs | Médio |
 | 10 | **Marca e lançamento oficial**: mascote no INPI (P7) e fundadores na conta do CNPJ | Proteção antes de crescer. | Decisão do André | Baixo |
 
+**Frente nova (01/01/2027):** trailers autorais dos 16 filmes do filtro do Instagram e a árvore das descobertas (pé de feijão), com a prévia no link da bio. Regras em `PLANO.md` › Trailers autorais. Ordem em relação às prioridades acima: a definir com o André.
+
 **Operação, em paralelo (22/12):** implementação progressiva dos agentes 01 a 08, em etapas com critério de conclusão (`PLANO-AGENTES.md`). Usa tarefas que já estão nesta lista e não atrasa as prioridades 1 e 2.
 
 ## Plano dos próximos 30 dias (20/12/2026 → 19/01/2027)
