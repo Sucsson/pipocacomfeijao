@@ -902,3 +902,5 @@ Um trailer exclusivo de até 30 segundos para cada filme do acervo que aparece n
 - 01/01/2027 (André): **campos do pagamento claros nos dois modos**: o campo do cartão do Mercado Pago tem fundo branco fixo e destoava no modo escuro. app.js?v=20270101w.
 
 - 02/01/2027: o link de teste do cartão passa a valer no aparelho por 24 h (antes, só na aba): no 1º teste a pessoa entrou pelo link do e-mail, que abriu outra aba, e pagou pelo Mercado Pago. app.js?v=20270102a.
+
+- 02/01/2027: **chave pública do cartão corrigida** para a da conta do CNPJ (login financeiro@pipocacomfeijao.com.br, aplicação "Pipoca com Feijao CNPJ"). A anterior era da conta antiga (CPF, login contato@) e tem de ser sempre da mesma conta do MP_ACCESS_TOKEN.

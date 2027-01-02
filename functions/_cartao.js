@@ -3,7 +3,7 @@ import { db, mp, isAdmin, sha256Hex, lower } from './_lib.js';
 // número, validade e código nunca passam pelo nosso servidor; aqui só chega o "token" de uso único. O CPF e o nome também vão
 // do navegador direto para o Mercado Pago. Evita o login no Mercado Pago e o erro "Seu e-mail não corresponde ao da assinatura".
 // PUBLIC_KEY: a chave PÚBLICA da conta do CNPJ (não é segredo). Vazia = recurso desligado e tudo segue como antes.
-export const PUBLIC_KEY = 'APP_USR-2d43d467-941c-4990-9ab6-f3aa7809a542';
+export const PUBLIC_KEY = 'APP_USR-0af1922c-4db2-4c63-9827-f2ab0c3da936';
 // 'dono' = só o dono vê (teste com cartão real) · 'todos' = no ar para todo mundo.
 export const MODO = 'dono';
 // Link de teste (?teste=código): uma pessoa de confiança assina com o e-mail e o cartão dela, sem entrar na conta do dono.
