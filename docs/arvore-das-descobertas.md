@@ -42,7 +42,7 @@ Em teste desde 01/01/2027. **Não está no site.**
 - Como ficou no teste (proposta do Claude, uma página só, quatro passos):
      Topo igual em tudo (André, 02/01/2027): película, **faixa verde da folha** (#3f5524 → #24331a) com fio dourado, curador, marca e "Entrar". O vermelho do site antigo não entra no topo. Sem o curador ao pé da árvore nem o balão (saíram a pedido do André, 02/01/2027). Quem chega pelo link de um vídeo (`?v=6`) vê o fruto dele aceso com "Você veio daqui" por 3 s e entra nele.
      **Dois nomes, duas coisas (André, 02/01/2027):** *Meu Pé de Feijão* = link da bio, com **4 vídeos, dois de cada lado** (hoje 6 e 11 · 7 e 8, lista `BIO`). *Árvore das Descobertas* = no site, inteira, só para o assinante, e anunciada como vantagem acima dos planos.
-     **E-mail antes de qualquer card**, inclusive o exemplo. Um pedido só: abre todos os cards, ali mesmo na família.
+     **E-mail só para o filme em mistério** (André, 02/01/2027, substitui "antes de qualquer card"): o que o vídeo já revelou ou mostrou fica aberto; quem viu já sabe. O e-mail, dado uma vez, abre as dicas dos outros vídeos também.
      **Todos os filmes do vídeo aparecem**, não só a indicação: os do acervo com o card completo; os citados com card próprio (fichas de `CITADOS`, `public/app.js`; lista por vídeo em `CIT`). Cada filme é uma folha do fruto. Vídeo novo: acrescentar em `CIT`. Quem vem de um vídeo fora dos 4 vê o galho dele.
   1. O Meu Pé de Feijão completo, com "Puxe uma folha" e, menor, "Já quero assinar" (ingresso vermelho com picote).
      No topo do pé, um fruto em formação com o broto crescendo (animação em ciclo): "O próximo vídeo está brotando" e "Para quem assina, a árvore não para de crescer" (pedido do André, 02/01/2027).
