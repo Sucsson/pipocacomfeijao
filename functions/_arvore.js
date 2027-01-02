@@ -23,7 +23,7 @@ export const VIDEOS = {
   5: { t: 'A mesa do all in', p: '50% 24%', z: 104, ig: '', f: [
     ['Megalópolis (2024)', 'Coppola apostou a fortuna', 'Foi esta a cidade que ele sonhou'],
     ['Vidas em Jogo (The Game, 1997)', 'Há quem aposte tudo', 'E quem entrou no jogo sem saber?', 1]], cit: ['Branca de Neve e os Sete Anões', 'Rocky: Um Lutador', 'O Poderoso Chefão'] },
-  6: { t: 'A história que faz todo homem chorar', p: '50% 9%', ig: '', f: [
+  6: { t: 'A história que faz todo homem chorar', p: '88% 4%', z: 142, ig: '', f: [
     ['Tokyo Sonata (2008)', 'Todo dia ele sai de casa na mesma hora', 'Mas para onde ele vai?']], cit: ['Aftersun', 'À Procura da Felicidade', 'A Vida é Bela'] },
   7: { t: 'O futuro tem 188 anos', p: '52% 62%', ig: '', f: [
     ['Ela (2013)', 'O pedido era um amor tranquilo', 'Ela ri das suas piadas e não ronca'],
