@@ -14,6 +14,7 @@ export const KINDS = {
   promo: 2,          // 12/12/2026: crédito de recuperação: 1 = viu o presente na conta · 2 = sorteou o filme
   trilha_email: 0,    // pediu o link por e-mail ou tocou em "Continuar com Google" no fim da trilha
   ativo: 0,           // esteve no site logado (guarda o e-mail)
+  arvore: 99,         // 02/01/2027: abriu a Árvore das Descobertas (0 = árvore inteira, n = família do vídeo n)
   comunidade: 1,      // abriu a comunidade (0 = vitrine bloqueada, 1 = assinante lendo)
   sorteio: 1,         // usou o sorteio (0 = prévia da conta grátis, 1 = assinante)
   assinar: 0,         // abriu a tela da assinatura

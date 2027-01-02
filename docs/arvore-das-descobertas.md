@@ -3,7 +3,9 @@
 
 **O caminho do assinante (André, 02/01/2027):** o trailer original com acesso antecipado é um dos benefícios, e se descobre *seguindo a árvore*: começa no Meu Pé de Feijão (porta de entrada) e vai seguindo pela Árvore das Descobertas. As duas telas são etapas da mesma jornada, não páginas concorrentes.
 
-Em teste desde 01/01/2027. **Não está no site.**
+**No site desde 02/01/2027, só para assinante** (`/#arvore`, `/#arvore/N`). Dados em `functions/_arvore.js` (entregues por `/api/arvore`, só a assinante), tela em `public/arvore.js`, artes em `public/arvore/`. O Meu Pé de Feijão (link da bio) continua na página de teste.
+**Vídeo novo:** acrescentar em `functions/_arvore.js` (galho, frases, mistério, citados), pôr a arte em `public/arvore/fN.webp` e rodar `tests/arvore.test.mjs`. Quando o post sair, pôr o link no campo `ig`: aparece o botão "Ver o vídeo".
+**Por que o vídeo não toca na árvore do site:** os arquivos passam do limite de 25 MiB do Cloudflare Pages; a trilha da Meta Sound Collection (vídeo 4) só vale em produtos da Meta; falta confirmar a licença da narração em área paga.
 
 ## Aprovado pelo André (01/01/2027)
 - Objetivo atual: primeiro audiência e comunidade, depois conversão. A assinatura precisa valer mais que o card: a pessoa tem de perceber um ecossistema de histórias, nunca "um título frio".
@@ -25,7 +27,7 @@ Em teste desde 01/01/2027. **Não está no site.**
 - A travessia e os nove lugares por premissa (02/01/2027): **superados** pelo caminho acima.
 - **Lotes 1 a 6 da direção de arte do acervo (`roteiros/trailers/acervo/`) suspensos:** recontam demais os filmes. Não gerar imagens com eles.
 - Leitura do desenho: fruto = vídeo; folha acesa = filme, na cor da premissa; folha vazada = filme em mistério; folhas apagadas = o resto do acervo; broto no topo = próximo vídeo. Na chegada ela aparece inteira e depois a câmera aproxima.
-- Quatro galhos: "E se o mundo fosse outro?" (2, 7, 8), "Que papel é o seu?" (6, 10, 11), "Quem está no controle?" (5, 1, 9), "Você ouviu isso mesmo?" (4, 3).
+- Quatro galhos: "O mundo mudou e ninguém avisou" (2, 7, 8), "Gente que vive um personagem" (6, 10, 11), "Até onde uma pessoa vai" (5, 1, 9), "O que um filme faz com a sua cabeça" (4, 3).
 - Filme em mistério aparece como "???" na família; a pessoa toca para descobrir e a folha acende.
 - Frases que ligam cada vídeo aos filmes.
 - Tocar no nome do vídeo, na faixa, abre o vídeo original; curtir, salvar, resenhas, bastidores e compartilhar seguem como hoje. Botão dourado de play ao lado do título.
