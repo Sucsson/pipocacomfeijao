@@ -27,8 +27,9 @@ const LS = {
 let D = [];                 // acervo (só chega para assinantes)
 let ME = { loggedIn: false, active: false, admin: false };
 let SESSION = null;
-// Link de teste do cartão no site (?teste=código): vale só nesta aba.
-const TESTE = (() => { try { const c = new URLSearchParams(location.search).get('teste') || sessionStorage.getItem('pcf:teste') || ''; if (!/^[a-f0-9]{24}$/.test(c)) return ''; sessionStorage.setItem('pcf:teste', c); return c; } catch (e) { return ''; } })();
+// Link de teste do cartão no site (?teste=código): fica neste aparelho por 24 h, para não se perder quando a pessoa entra pelo link do
+// e-mail (que abre outra aba). Em 02/01/2027 o primeiro teste caiu no caminho pelo Mercado Pago por isso.
+const TESTE = (() => { try { const c = new URLSearchParams(location.search).get('teste') || '', ok = (x) => /^[a-f0-9]{24}$/.test(x || ''); if (ok(c)) { localStorage.setItem('pcf:teste', JSON.stringify({ c, at: Date.now() })); return c; } const g = JSON.parse(localStorage.getItem('pcf:teste') || 'null'); if (g && ok(g.c) && Date.now() - g.at < 864e5) return g.c; localStorage.removeItem('pcf:teste'); return ''; } catch (e) { return ''; } })();
 const LINK_MORTO = 'Este link de teste já foi usado ou venceu. Não pague por aqui: avise quem te mandou.', linkMorto = () => !!TESTE && !CARTAO && !(ME && ME.cartao);
 let CARTAO = null; // { pk } quando o cartão no site está liberado para todos
 let RWD = { gift: 0, anual: 5, mensal: 3, review: 0, firstReview: 2, firstLines: 7, discussion: 5, discussionPeople: 3, referral: 10 }; // recompensas públicas (vêm de /api/config)
@@ -146,7 +147,7 @@ async function initSupabase() {
   const [cfg, createClient] = await Promise.all([fetch('/api/config' + (TESTE ? '?teste=' + TESTE : '')).then((r) => r.json()), SB_LIB()]);
   CH.on = cfg.chat !== false; $('chatFab').hidden = !CH.on; if (cfg.rewards) RWD = cfg.rewards;
   try { abAplicar(cfg.ab); } catch (e) {}
-  GCID = cfg.googleClientId || ''; CARTAO = cfg.cartao || null;
+  GCID = cfg.googleClientId || ''; CARTAO = cfg.cartao || null; if (TESTE && !CARTAO) { try { localStorage.removeItem('pcf:teste'); } catch (e) {} } // link usado ou vencido: avisa nesta visita e não prende as próximas
   GOOGLE = !!cfg.google && !IN_APP; document.querySelectorAll('[data-gsi]').forEach((x) => { x.hidden = !GOOGLE; });
   sb = createClient(cfg.supabaseUrl, cfg.supabaseAnonKey, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true } });
   const { data } = await sb.auth.getSession();
