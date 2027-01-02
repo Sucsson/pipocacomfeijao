@@ -1,6 +1,8 @@
 # Árvore das descobertas e trailers autorais
 **Caminho dos trailers (André, 02/01/2027, vale sobre o que veio antes):** o vídeo fica pronto → os filmes que fazem parte dele ganham trailer → cada trailer tem até 30 s, com referências **tanto do filme como do vídeo** do Instagram. É "uma produção PCF" porque o storytelling criado por nós é trazido para dentro do conteúdo do filme. Rostos de atores continuam fora. **Acesso antecipado (André, 02/01/2027):** o trailer não espera o Instagram. Vídeo pronto → trailer vai ao ar no site → o assinante vê antes → só depois o vídeo sai no Instagram.
 
+**O caminho do assinante (André, 02/01/2027):** o trailer original com acesso antecipado é um dos benefícios, e se descobre *seguindo a árvore*: começa no Meu Pé de Feijão (porta de entrada) e vai seguindo pela Árvore das Descobertas. As duas telas são etapas da mesma jornada, não páginas concorrentes.
+
 Em teste desde 01/01/2027. **Não está no site.**
 
 ## Aprovado pelo André (01/01/2027)
