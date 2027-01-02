@@ -40,7 +40,7 @@ Em teste desde 01/01/2027. **Não está no site.**
 - Como ficou no teste (proposta do Claude, uma página só, três passos):
   1. O Meu Pé de Feijão completo, com "Puxe uma folha" e, menor, "Já quero assinar".
   2. "Uma história puxa um filme": vídeo → frase → card. Três exemplos, um por vez, só com filmes que o próprio vídeo revelou (Tokyo Sonata, The Contestant, Berberian Sound Studio).
-  3. Os benefícios do site (5 à vista, 3 em "Ver tudo o que está incluído"), planos, garantias, aviso de curadoria e conta grátis no fim.
+  3. Os benefícios do site, com "descobertas" no lugar de "indicações" (André, 02/01/2027) (5 à vista, 3 em "Ver tudo o que está incluído"), planos, garantias, aviso de curadoria e conta grátis no fim.
 - Saíram dos benefícios "O pé inteiro" e "Trailers": só voltam quando existirem no site. Saíram também os cadeados e as nuvens.
 - Link por vídeo (`?v=9`) cai direto no fruto; filme em mistério pede o e-mail e se revela no topo dos benefícios.
 
