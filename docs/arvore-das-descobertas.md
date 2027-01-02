@@ -7,6 +7,7 @@ Em teste desde 01/01/2027. **Não está no site.**
 - **O card não muda de layout.** Na faixa de cima entra a arte do vídeo, em tom único na cor da premissa, entre o nome e o símbolo, e o nome do vídeo embaixo da premissa. Nome, cor, símbolo e picote ficam intactos.
 - **Tocar no card abre o trailer do filme.**
 - **Trailer autoral:** até 30 s, só trilha e imagens, sem narração, sem spoiler, ritmo acelerado, sem créditos do ElevenLabs.
+- **Imagens inéditas no trailer** (André, 01/01/2027): o assinante merece conteúdo exclusivo, nunca um resumo do vídeo do Instagram. Pode haver referência ao vídeo da família, mas o trailer tem originalidade própria. A prova do Toni Erdmann, feita com as artes do vídeo 11, está superada.
 - **Abertura fixa dos trailers:** "Uma produção Pipoca com Feijão", com o picote se abrindo, no desenho do card real e na letra da marca. A cor é a da premissa do filme; o fundo remete à família (arte do vídeo).
 - **Porta de entrada:** uma visão geral com a árvore completa, o ecossistema inteiro. Tocar num vídeo abre a família dele.
 - **A árvore é um pé de feijão** (01/01/2027, "incrível"): a metáfora central da seção, ligada ao nome da marca.
@@ -19,7 +20,8 @@ Em teste desde 01/01/2027. **Não está no site.**
 - Filme em mistério aparece como "???" na família; a pessoa toca para descobrir e a folha acende.
 - Frases que ligam cada vídeo aos filmes.
 - Tocar no nome do vídeo, na faixa, abre o vídeo original; curtir, salvar, resenhas, bastidores e compartilhar seguem como hoje. Botão dourado de play ao lado do título.
-- Trailer do Toni Erdmann: ritmo e trilha (ainda sem parecer dos Agentes 09 e 10).
+- Método de cada trailer: escolher um ponto de vista sobre o filme que o vídeo não usou, com gênero, técnica e paleta próprios (a cor é a da premissa), e uma única ponte discreta com o vídeo da família.
+- Trailer do Toni Erdmann, direção nova: o pai como espião. Uma missão de infiltração filmada a sério, em guache de cartaz dos anos 1960, roxo e creme; o que ele quer alcançar é a filha. Ponte com o vídeo 11: um único ponto vermelho em cada cena e o elevador. 12 imagens em `roteiros/trailers/toni-erdmann-imagens-chatgpt.txt`, aguardando o André gerar.
 - Descendentes do vídeo 9: Zelig (Pertencer), A Experiência (Obedecer), A Seita Misteriosa (Acreditar); ligações entre famílias.
 - Com duas premissas, o nome do vídeo vai na terceira linha da faixa.
 - Vídeos abertos a todos; trailers e galhos seguintes para assinantes.
