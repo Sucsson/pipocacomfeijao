@@ -55,13 +55,13 @@ body{min-height:100vh}#arv{position:relative;max-width:1320px;margin:auto;paddin
 .cre .nd,.cre .gl,.cre #pal .fl{animation:po .5s cubic-bezier(.2,1.5,.5,1) both;animation-delay:var(--e)}@keyframes po{from{opacity:0;scale:.3}to{opacity:1;scale:1}}
 #fam{position:fixed;inset:0;z-index:5;overflow-y:auto;background:#120e0b;display:none}#fam.on{display:block}
 #vol{position:fixed;z-index:6;left:12px;top:12px;background:#1b130bee;border:2px solid #f2c038;border-radius:24px;padding:9px 16px 9px 12px;font:800 19px/1 BC;color:#f2c038;text-transform:uppercase;display:flex;gap:8px;align-items:center}#vol svg{width:19px;height:19px}
-#raiz{margin-top:0}#raiz .t i{font:italic 800 21px/1 BC;color:#f2c038;display:block}
+#raiz{margin-top:0}body.dr #fam{position:static;display:block;overflow:visible}body.dr #vol{display:none}body.dr #fm{padding-top:16px;padding-bottom:0}body.dr #raiz{height:clamp(230px,62vw,330px)}body.dr #raiz img{object-position:var(--op)}body.dr #bio{min-height:0}body.dr #puxa{display:none}body.dr #demo{margin-top:30px}body.dr #raiz .pl{width:54px;height:54px;top:12px;right:12px}body.dr #raiz h1{font-size:clamp(33px,9vw,44px)}body.dr #raiz .t i{font-size:19px}#raiz .t i{font:italic 800 21px/1 BC;color:#f2c038;display:block}
 .mis{position:relative;background:#1a150f;border:2px dashed #f2c038}.mis p{font-size:16px}.mis.ult{border-color:#7d6b49}.mis.ult b{color:#cdbd9f}
 .vira{animation:vi .6s cubic-bezier(.2,.9,.3,1) both}@keyframes vi{from{transform:perspective(900px) rotateY(88deg)}to{transform:perspective(900px) rotateY(0)}}
 .irm{display:flex;gap:14px;justify-content:center;margin-top:18px}.irm button{width:44%;max-width:190px;text-align:center;font:800 20px/1 BC}.irm span{display:block;width:104px;height:104px;border-radius:50%;border:3px solid #f2c038;background-size:cover;margin:0 auto 10px}
 .dg{text-align:center;padding:14px 8px 0;font-size:17px}.dg b{display:block;font:italic 800 27px/1.05 BC;color:#f2c038;margin-top:3px}
 body.b #arv{display:none}body:not(.b) #bio{display:none}
-#md{position:relative;z-index:4;display:flex;justify-content:center;gap:6px;padding:8px;background:#000;font-size:14px}#md button{white-space:nowrap;padding:7px 14px;border-radius:18px;color:#cdbd9f}#md [aria-pressed=true]{background:#3a3226;color:#fff}
+#md{position:relative;z-index:4;display:flex;justify-content:safe center;overflow-x:auto;scrollbar-width:none;gap:6px;padding:8px;background:#000;font-size:14px}#md button{white-space:nowrap;flex:none;width:auto;padding:7px 14px;border-radius:18px;color:#cdbd9f}#md [aria-pressed=true]{background:#3a3226;color:#fff}
 #bio{position:relative;height:calc(100svh - 52px);min-height:500px;overflow:hidden;background:radial-gradient(90% 34% at 50% 0,#f2c03840,#0000),radial-gradient(60% 50% at 50% 55%,#35411c70,#0000),#120e0b}
 @keyframes dr{from{transform:translateX(-9px)}to{transform:translateX(9px)}}
 #bh{position:relative;z-index:3;text-align:center;padding:16px 16px 0}#bh h1{font-size:clamp(42px,12.6vw,68px);line-height:.92;text-shadow:0 2px 14px #120e0b,0 0 4px #120e0b}
@@ -95,14 +95,14 @@ form.mis small{display:block;font-size:13.5px;color:#cdbd9f;margin-top:14px}
 
 
 footer{position:relative;padding:0 18px 30px;margin-top:20px}#ver{position:relative;z-index:3;display:block;margin:58px auto 0;border:2px solid #f2c038;border-radius:24px;padding:11px 20px;font:800 19px/1 BC;color:#f2c038;text-transform:uppercase}#ver[hidden]{display:none}#ver[hidden]+footer{margin-top:58px}.cre .copa{animation:co 1.8s .4s both}@keyframes co{from{opacity:0}to{opacity:1}}
-</style></head><body><nav id="md" aria-label="Versões para testar"><button data-modo="bio" aria-pressed="true">Link da bio</button><button data-modo="video" aria-pressed="false">De um vídeo</button><button data-modo="tudo" aria-pressed="false">Do assinante</button></nav>
+</style></head><body><nav id="md" aria-label="Versões para testar"><button data-modo="bio" aria-pressed="true">Link da bio</button><button data-modo="d1" aria-pressed="false">Direct: 1ª vez</button><button data-modo="d2" aria-pressed="false">Direct: 2ª vez</button><button data-modo="d3" aria-pressed="false">Já deu o e-mail</button><button data-modo="tudo" aria-pressed="false">Do assinante</button></nav>
 <section id="bio" class="cre"><div id="tp"><div class="pel" aria-hidden="true"></div><div class="fx"><img src="chat-curador.webp" alt="" width="52" height="52"><p aria-label="Pipoca com Feijão">Pipoca <i>c<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="currentColor"/><circle cx="20" cy="20" r="3.4" fill="#1d2a13"/><circle cx="20" cy="9.5" r="5" fill="#1d2a13"/><circle cx="20" cy="30.5" r="5" fill="#1d2a13"/><circle cx="9.5" cy="20" r="5" fill="#1d2a13"/><circle cx="30.5" cy="20" r="5" fill="#1d2a13"/></svg>m Feijão</i></p><button data-ir="entrar">Entrar</button></div></div><header id="bh"><h1>Meu pé de feijão</h1><p><span>Cada fruto é uma história que a gente contou.</span> <span>Cada folha, um filme que foge do óbvio.</span></p></header><div id="bpal"></div><div id="bp"><button id="ass" class="bt" data-ir="folha">Puxe uma folha</button><button id="jaq" data-ir="planos"><span>Já quero assinar</span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 4v11M5 10.5l5 5 5-5"/></svg></button></div></section>
 <section id="nuvens" aria-label="O que você encontra"><div id="nc"><div id="rev"></div>
 <div id="puxa"><h2 tabindex="-1">Uma história puxa um filme</h2><div id="fio" aria-live="polite"></div></div>
 <div id="demo"><h2>Aqui você é fisgado pela premissa</h2><p class="sbt" style="text-wrap:balance">Toque em uma. Duvido você parar na primeira.</p><div id="ide" role="group" aria-label="Ideias"></div><div id="idt" aria-live="polite"></div><div id="gra" hidden><h3>E o quanto ela foge do comum?</h3><p>Isso é o Grau de Feijão, que você vê nos cards.</p><div id="gros" aria-hidden="true"></div><div id="grb" role="group" aria-label="Grau de Feijão"></div><div id="grt" aria-live="polite"></div></div></div>
 <h2 id="nh"></h2><p id="ns">Tem mais de <b>500 filmes</b> à sua espera</p><p id="cura"><b>Somos uma curadoria, não um streaming.</b>Cada história é escolhida a dedo e contada do jeito que a gente acredita que vai encantar você.<small>Para assistir aos filmes, você usa os serviços da sua preferência, que podem ser pagos à parte.</small></p><div id="ants"><figure class="ant"><img src="vitrine-arvore.webp" width="1280" height="1200" loading="lazy" alt="A árvore inteira, com cadeado em cada história e galhos novos brotando"><figcaption><b>A Árvore das Descobertas inteira</b>O Meu Pé de Feijão mostra 4 vídeos. Quem assina abre todos os cadeados, e a árvore segue brotando histórias novas.</figcaption></figure><figure class="ant"><img src="vitrine-trailer.webp" width="1280" height="888" loading="lazy" alt="Trailers originais do Pipoca com Feijão, trancados com cadeado"><figcaption><b>Acesso antecipado e exclusivo</b>Os novos frutos da árvore das descobertas chegam primeiro para quem assina, com o Trailer Original PCF de cada filme.</figcaption></figure></div>
 <div id="pls"><div class="pln an"><b>Anual</b><p><strong>R$ 9,99</strong> por mês</p><small>R$ 119,90 cobrados uma vez por ano</small><button class="bt" data-ir="assina">Assinar o anual</button></div><div class="pln"><b>Mensal</b><p><strong>R$ 14,90</strong> por mês</p><small>Cobrado todo mês</small><button class="bt" data-ir="assina">Assinar o mensal</button></div></div>
-<p class="obs">Pagamento no cartão, pelo Mercado Pago. 7 dias para desistir, com o valor de volta. Cancele quando quiser.</p><button class="gra" data-ir="conta"><b>Começar com a conta grátis</b><small>1 ingresso e 9 títulos · sem cartão</small></button></div></section>
+<p class="obs">Pagamento no cartão, pelo Mercado Pago. 7 dias para desistir, com o valor de volta. Cancele quando quiser.</p><button class="gra" data-ir="conta"><b>Começar com a conta grátis</b></button></div></section>
 <div id="arv" class="cre"><header><h1>A árvore das descobertas</h1><p>Cada fruto é um vídeo. Cada folha acesa, um filme. Toque num fruto.</p></header><div id="pal"></div><button id="ver" hidden>Ver a árvore inteira</button><footer>Página de teste. Nada disso está no site.</footer></div>
 <div id="fam" role="dialog" aria-modal="true" aria-label="Família do vídeo"><button id="vol"><svg viewBox="0 0 20 20" fill="none" stroke="#f2c038" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4L6 10l6 6"/></svg>Árvore</button><main id="fm"></main></div>
 <dialog id="dv"><button class="x" id="fx">Fechar</button><video id="vd" controls playsinline preload="none"></video><div id="fim"><div><h2>A história tem família</h2><p style="font-size:18px;margin:6px 0 10px">Por qual lado você quer seguir?</p><div id="ops"></div></div></div></dialog><div id="av" role="status"></div><script>{
@@ -133,9 +133,9 @@ const bg=n=>`background-image:url(f${n}.jpg);background-position:${F[n].p};backg
 
 /* ---------- a árvore ---------- */
 let veio=0;
-/* link da bio (Meu Pé de Feijão): 4 vídeos, um galho de cada lado. Quem vem de um vídeo fora deles vê o galho dele */
+/* link da bio (Meu Pé de Feijão): 4 vídeos, um galho de cada lado, sempre os mesmos */
 const BIO=[[1,[6,11]],[0,[7,8]]];
-function bioG(){const L=BIO.map(([g,l])=>[G[g][0],l]);if(!veio||BIO.some(([,l])=>l.includes(veio)))return L;const g=G.findIndex(x=>x[1].includes(veio));if(g===1)return[[L[0][0],[veio,BIO[0][1][0]]],L[1]];return[L[0],[G[g][0],[veio,G[g][1].filter(x=>x!==veio).sort((a,b)=>b-a)[0]]]]}
+function bioG(){return BIO.map(([g,l])=>[G[g][0],l])}
 const naBio=()=>bioG().flatMap(x=>x[1]);
 /* foto = a tela do link da bio: o pé completo, sem nomes, cabendo inteiro na tela */
 function planta(foto){const u=foto?'f':'',GG=foto?bioG():G;
@@ -184,34 +184,39 @@ let lw=innerWidth,rt;addEventListener('resize',()=>{if(innerWidth===lw)return;lw
 /* ---------- a família ---------- */
 let atual=null,ab=null,dono=null;
 const card=([k,n,,,,d],f)=>P?`<div class="card cut"><img src="c-${k}.jpg" width="744" height="1360" alt="Card do filme ${n}"><button class="trl" data-ir="planos" aria-label="Trailer de ${n}, só para assinantes. Ver os planos"><span><i><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 9V6.5a4 4 0 018 0V9" fill="none" stroke="currentColor" stroke-width="2.2"/><rect x="4" y="8.6" width="12" height="8.4" rx="2" fill="currentColor"/></svg></i></span></button></div>`:`<div class="card"><img src="c-${k}.jpg" width="744" height="1360" alt="Card do filme ${n}"><button class="abre" data-t="${k}" aria-label="Assistir ao trailer de ${n}"><i></i></button><button class="fa${d?' d':''}" data-v="${f}" aria-label="Assistir ao vídeo ${F[f].t}">${play}${F[f].c||F[f].t}</button><button class="resto" tabindex="-1" aria-hidden="true"></button></div>`;
-const misterio=(x,f)=>P&&!email?`<form class="mis" data-k="${x[0]}"><b>???</b><p>Deixe o seu e-mail e o filme aparece.</p><input type="email" required aria-label="Seu e-mail" placeholder="voce@email.com" autocomplete="off"><button class="bt">Descobrir o filme</button><small>Você recebe também as novidades do Pipoca com Feijão. Dá para sair quando quiser.</small></form>`:`<button class="mis" data-m="${x[0]}"><b>???</b><p>Toque para descobrir o filme</p></button>`;
+const misterio=(x,f)=>P&&!email?`<form class="mis" data-k="${x[0]}"><b>???</b><p>${dr?`A primeira história foi presente nosso. Para ver ${F[f].f.length>1&&!F[f].g?"os filmes desta":"o filme desta"} e das próximas, deixe o seu e-mail. É só uma vez.`:"Deixe o seu e-mail e o filme aparece."}</p><input type="email" required aria-label="Seu e-mail" placeholder="voce@email.com" autocomplete="off"><button class="bt">Descobrir o filme</button><small>Você recebe também as novidades do Pipoca com Feijão. Dá para sair quando quiser.</small></form>`:`<button class="mis" data-m="${x[0]}"><b>???</b><p>Toque para descobrir o filme</p></button>`;
 const feixe=n=>`background-image:linear-gradient(90deg,#4a3817f2 20%,#4a381766),url(f${n}.jpg);background-position:0 0,${F[n].p};background-size:auto,cover`;
 const citados=n=>{const L=CIT[n];if(!L)return'';const ok=true;return`<div class="li o" style="height:30px"></div><p class="liga"><small>A mesma história também passa por</small>${ok?'':'mais '}${L.length} ${L.length>1?'filmes':'filme'}</p><div class="cits">${L.map(c=>ok?`<article class="cit"><div style="${feixe(n)}"><span>No vídeo</span></div><h3>${c[0]} <small>(${c[1]})</small></h3><p class="cm">${c[3]} · ${c[4]}</p><p>${c[5]}</p></article>`:`<div class="cit fe"><div style="${feixe(n)}"><span>No vídeo</span></div><b>???</b></div>`).join('')}</div>`};
 /* um pedido de e-mail só por tela; os outros cards esperam junto */
 let pediu=false;
 const espera=()=>'<div class="mis"><b>???</b><p>Aparece junto, com o mesmo e-mail.</p></div>';
-const no=(x,f)=>`<div class="li"></div><p class="liga"><small>${x[3]}</small>${x[4]}</p><div class="li"></div><div class="cx">${(x[6]&&(P?!email:!visto[x[0]]))?(P&&pediu?espera():(P&&(pediu=true),misterio(x,f))):card(x,f)}</div>`;
+/* quem abre: no direct, a 1ª história é de presente; da 2ª em diante, o e-mail (uma vez só) abre o filme. Na árvore, só o filme em mistério pede o e-mail */
+let dr=0,livre=0;const trava=(x,f)=>!P?x[6]&&!visto[x[0]]:!email&&livre!==f&&(dr||x[6]);
+const no=(x,f)=>`<div class="li"></div><p class="liga"><small>${x[3]}</small>${x[4]}</p><div class="li"></div><div class="cx">${trava(x,f)?(P&&pediu?espera():(P&&(pediu=true),misterio(x,f))):card(x,f)}</div>`;
 function abre(i,rola){const g=F[9].g;ab=ab===i&&!rola?null:i;g.forEach((_,j)=>$('g'+j).setAttribute('aria-expanded',j===ab));
  pediu=false;$('ram').innerHTML=ab===null?'':`<div class="sobe">${g[ab][3].map(x=>no(x,9)).join('')}</div>`;if(rola)$('gal').scrollIntoView({behavior:calmo?'auto':'smooth',block:'center'})}
 function pinta(n){pediu=false;const f=F[n],gr=G.find(g=>g[1].includes(n)),ir=gr[1].filter(x=>x!==n&&(!P||naBio().includes(x)));ab=null;
- $('fm').innerHTML=`<button id="raiz" data-v="${n}" aria-label="Assistir ao vídeo ${f.t}"><img src="f${n}.jpg" alt=""><span class="pl"></span><span class="t"><i>${gr[0]}</i><h1 style="margin-top:6px">${f.t}</h1></span></button>`+
+ $('fm').innerHTML=`<button id="raiz" data-v="${n}" aria-label="Assistir ao vídeo ${f.t}"><img src="f${n}.jpg" alt="" style="--op:${f.p}"><span class="pl"></span><span class="t"><i>${gr[0]}</i><h1 style="margin-top:6px">${f.t}</h1></span></button>`+
  (f.g?`<div class="li" style="height:22px"></div><p class="per">Por qual lado você quer seguir?</p><div class="li" style="height:22px"></div><div id="gal">${f.g.map((g,i)=>`<button id="g${i}" data-g="${i}" aria-expanded="false" aria-controls="ram"><img src="${g[0]}.jpg" alt="">${g[1]}</button>`).join('')}</div><div id="ram" aria-live="polite"></div>`:`<div id="ram">${f.f.map(x=>no(x,n)).join('')}</div>`)+citados(n)+
  (f.u?`<div class="li o"></div><div class="mis ult"><b>${f.u[0]}</b><p>${f.u[1]}</p></div>`:'')+
- (ir.length?`<div class="li o" style="height:54px"></div><p class="dg">No mesmo galho<b>${gr[0]}</b></p><div class="irm">${ir.map(x=>`<button data-n="${x}"><span style="${bg(x)}"></span>${F[x].c||F[x].t}</button>`).join('')}</div>`:'')+(P?'<div style="text-align:center;margin-top:34px"><button class="bt" data-ir="arvore">Explorar a árvore inteira</button></div>':'');
+ (dr?`<div class="li o" style="height:44px"></div><p class="dg">Esta história deu num pé<b>E ele tem outras para você</b></p><div class="li" style="height:40px;margin-top:14px"></div>`:ir.length?`<div class="li o" style="height:54px"></div><p class="dg">No mesmo galho<b>${gr[0]}</b></p><div class="irm">${ir.map(x=>`<button data-n="${x}"><span style="${bg(x)}"></span>${F[x].c||F[x].t}</button>`).join('')}</div>`:'')+(P&&!dr?'<div style="text-align:center;margin-top:34px"><button class="bt" data-ir="arvore">Explorar a árvore inteira</button></div>':'');
  if(f.g)$('ops').innerHTML=f.g.map((g,i)=>`<button class="op" data-g="${i}"><img src="${g[0]}.jpg" alt=""><span><b>${g[1]}</b>${g[2]}</span></button>`).join('')}
-function entra(n,el,hist=true){const fam=$('fam'),novo=atual===null;atual=n;pinta(n);if(novo)dono=el&&el.dataset.n;
+function direto(n){desdir();clearTimeout(ent);veio=n;dr=n;atual=null;if(!livre&&!email)livre=n;if(livre===n||email)F[n].f.forEach(z=>visto[z[0]]=1);guarda();
+ const fam=$('fam');document.body.classList.add('dr');$('bio').before($('tp'),fam);atual=n;pinta(n);plantaBio();scrollTo(0,0)}
+function desdir(){if(!dr)return;const y=$('bio').getBoundingClientRect().top;dr=0;atual=null;document.body.classList.remove('dr');$('bio').prepend($('tp'));$('dv').before($('fam'));$('fm').innerHTML='';plantaBio();scrollBy({top:$('bio').getBoundingClientRect().top-y,behavior:'instant'})}
+function entra(n,el,hist=true){desdir();const fam=$('fam'),novo=atual===null;atual=n;pinta(n);if(novo)dono=el&&el.dataset.n;
  let x=innerWidth/2,y=innerHeight/2,r=40;const c=el&&(el.querySelector('.fr b')||el.querySelector('span'));if(c){const b=c.getBoundingClientRect();x=b.left+b.width/2;y=b.top+b.height/2;r=b.width/2}
  fam.classList.add('on');fam.scrollTop=0;document.documentElement.style.overflow='hidden';S().inert=true;if(P)$('nuvens').inert=true;
  if(!calmo&&fam.animate){fam.animate([{clipPath:`circle(${r}px at ${x}px ${y}px)`},{clipPath:`circle(${Math.hypot(innerWidth,innerHeight)}px at ${x}px ${y}px)`}],{duration:620,easing:'cubic-bezier(.6,0,.2,1)'});
   $('raiz').querySelector('img').animate([{transform:'scale(1.5)'},{transform:'none'}],{duration:900,easing:'cubic-bezier(.2,.7,.2,1)'})
   if(novo&&!P){const a=$('arv').getBoundingClientRect();const k=longe?caber():1;A0.animate([{transform:`scale(${k})`,transformOrigin:`${(x-a.left)/k}px ${(y-a.top)/k}px`},{transform:`scale(${2.4*k})`,transformOrigin:`${(x-a.left)/k}px ${(y-a.top)/k}px`}],{duration:620,easing:'cubic-bezier(.6,0,.2,1)'})}}
  $('vol').focus({preventScroll:true});if(hist&&novo)try{history.pushState({f:1},'')}catch(e){}}
-function sai(){if(atual===null)return;const n=atual;atual=null;const fam=$('fam'),b=S().querySelector(`.nd[data-n="${n}"]`)||$('ass');const im=()=>(b.querySelector('.fr b')||b).getBoundingClientRect(),c=im();
+function sai(){if(atual===null||dr)return;const n=atual;atual=null;const fam=$('fam'),b=S().querySelector(`.nd[data-n="${n}"]`)||$('ass');const im=()=>(b.querySelector('.fr b')||b).getBoundingClientRect(),c=im();
  const fim=()=>{fam.classList.remove('on')};document.documentElement.style.overflow='';S().inert=false;$('nuvens').inert=false;if(c.top<0||c.bottom>innerHeight)b.scrollIntoView({block:'center'});const q=im(),x=q.left+q.width/2,y=q.top+q.height/2;
  if(calmo||!fam.animate)fim();else fam.animate([{clipPath:`circle(${Math.hypot(innerWidth,innerHeight)}px at ${x}px ${y}px)`},{clipPath:`circle(${q.width/2}px at ${x}px ${y}px)`}],{duration:480,easing:'cubic-bezier(.5,0,.2,1)'}).onfinish=()=>{if(atual===null)fim()};b.focus({preventScroll:true})}
-function volta(){let ok=false;try{ok=history.state&&history.state.f}catch(e){}ok?history.back():sai()}
+function volta(){if(dr)return;let ok=false;try{ok=history.state&&history.state.f}catch(e){}ok?history.back():sai()}
 addEventListener('popstate',()=>{if($('dv').open)fecha();sai()});$('vol').onclick=volta;
-addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('dv').open&&atual!==null)volta()});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('dv').open&&atual!==null&&!dr)volta()});
 
 /* ---------- vídeo ---------- */
 let fam9=false;function ver(src,f){fam9=f;$('fim').style.display='none';const v=$('vd');v.src=src;$('dv').showModal();v.play().catch(()=>{})}
@@ -224,7 +229,7 @@ function acende(k){const x=F[atual].f.find(f=>f[0]===k);visto[k]=1;const c=$('ra
 /* na prévia, o filme em mistério se revela já dentro da página da assinatura */
 function revela(k){const x=F[atual].f.find(f=>f[0]===k);acende(k);sobe(x)}
 let tm;function avisa(t){$('av').textContent=t;$('av').classList.add('on');clearTimeout(tm);tm=setTimeout(()=>$('av').classList.remove('on'),2800)}
-document.addEventListener('submit',e=>{e.preventDefault();const k=e.target.dataset.k;if(k){email=1;if(atual===null){visto[k]=1;puxa();$('fio').querySelectorAll('.card,.cit').forEach(c=>c.classList.add('vira'))}else{const a=ab,y=$('fam').scrollTop;visto[k]=1;F[atual].f.forEach(z=>visto[z[0]]=1);S().querySelector(`.nd[data-n="${atual}"] .fo.q`)?.classList.remove('q');puxa();pinta(atual);if(a!==null&&F[atual].g)abre(a);$('fam').scrollTop=y;$('fm').querySelectorAll('.card,.cit').forEach(c=>c.classList.add('vira'))}}});
+document.addEventListener('submit',e=>{e.preventDefault();const k=e.target.dataset.k;if(k){email=1;guarda();if(dr){F[dr].f.forEach(z=>visto[z[0]]=1);const a=ab,y=scrollY;pinta(dr);if(a!==null&&F[dr].g)abre(a);plantaBio();scrollTo({top:y,behavior:'instant'});$('ram').querySelectorAll('.card').forEach(c=>c.classList.add('vira'))}else if(atual===null){visto[k]=1;puxa();$('fio').querySelectorAll('.card,.cit').forEach(c=>c.classList.add('vira'))}else{const a=ab,y=$('fam').scrollTop;visto[k]=1;F[atual].f.forEach(z=>visto[z[0]]=1);S().querySelector(`.nd[data-n="${atual}"] .fo.q`)?.classList.remove('q');puxa();pinta(atual);if(a!==null&&F[atual].g)abre(a);$('fam').scrollTop=y;$('fm').querySelectorAll('.card,.cit').forEach(c=>c.classList.add('vira'))}}});
 document.addEventListener('click',e=>{const q=s=>e.target.closest(s);let a;
  if(a=q('[data-n]')){return entra(+a.dataset.n,a)}
  if(a=q('#gal [data-g]'))return abre(+a.dataset.g);
@@ -232,11 +237,13 @@ document.addEventListener('click',e=>{const q=s=>e.target.closest(s);let a;
   if(a=q('[data-t]'))return TR[a.dataset.t]?ver(TR[a.dataset.t],false):avisa('O trailer deste filme ainda não foi feito. Por enquanto, só o de Toni Erdmann.');
  if(a=q('[data-v]')){const n=+a.dataset.v;return F[n].v?ver(F[n].v,n===9):avisa('Este vídeo ainda não está ligado na página de teste.')}
  if(a=q('[data-ir]'))return ({nuvens:()=>sobe(),folha:puxaFolha,arvore:()=>{solta();vai($('nh'))},entrar:()=>avisa('No site, este botão abre o acesso de quem já tem conta.'),planos,assina:()=>avisa('No site, este botão abre o pagamento.'),conta:()=>avisa('No site, este botão cria a conta grátis.')})[a.dataset.ir]();
- if(a=q('[data-modo]')){const m=a.dataset.modo;clearTimeout(ent);veio=0;modo(m!=='tudo');for(const x of document.querySelectorAll('[data-modo]'))x.setAttribute('aria-pressed',x===a);if(m==='video')vem(6);return}
+ if(a=q('[data-modo]')){const m=a.dataset.modo;clearTimeout(ent);veio=0;sim=1;email=m==='d3'?1:0;livre=m==='d2'||m==='d3'?6:0;for(const k in visto)delete visto[k];desdir();solta();modo(m!=='tudo');for(const x of document.querySelectorAll('[data-modo]'))x.setAttribute('aria-pressed',x===a);const d={d1:6,d2:11,d3:11}[m];if(d)direto(d);return}
  if(q('.resto'))avisa('No site, estes botões funcionam como hoje.')});
 
 /* ---------- prévia: o link da bio ---------- */
-let email=0;const PR={1:'reality',2:'alq',3:'coh',4:'berb',5:'vidas',6:'tokyo',7:'metro',8:'pb',9:'onda',10:'estranho',11:'toni'};
+/* o aparelho lembra a história que foi presente e se o e-mail já foi dado; as abas de teste não gravam */
+let sim=0,email=0;const MEM='pcf:pe';function guarda(){if(sim)return;try{localStorage.setItem(MEM,JSON.stringify({livre,email}))}catch(e){}}
+const PR={1:'reality',2:'alq',3:'coh',4:'berb',5:'vidas',6:'tokyo',7:'metro',8:'pb',9:'onda',10:'estranho',11:'toni'};
 const ONDA=['onda','A Onda','S','O vídeo mostrou uma linha na parede','E se a prova fosse uma camisa branca?'];
 /* altura: a tela toda, ou o que os dois galhos pedem para nenhum texto encostar no outro */
 function plantaBio(){const b=$('bio'),larga=b.clientWidth>=860,h0=$('bh').offsetTop+$('bh').offsetHeight+18,min=larga?560:h0+84+2*((innerHeight<700?60:72)+54)+52+$('bp').offsetHeight;b.style.height=`max(100svh - 52px,${min}px)`;planta(true)}
@@ -244,9 +251,9 @@ function plantaBio(){const b=$('bio'),larga=b.clientWidth>=860,h0=$('bh').offset
 function puxa(){const n=6,x=F[n].f[0];$('fio').innerHTML=`<button class="fr2" data-v="${n}" aria-label="Assistir ao vídeo ${F[n].t}"><span style="${bg(n)}"></span><b><small>O vídeo</small>${F[n].t}</b></button><div class="li"></div><p class="liga"><small>${x[3]}</small>${x[4]}</p><div class="li"></div>${card(x,n)}${citados(n)}`}
 /* "Puxe uma folha": um fruto treme, solta uma folha, ela voa até o centro e o vídeo dele se abre */
 let puxando=false,ultimo=0;
-async function puxaFolha(){if(puxando||atual!==null)return;const L=naBio(),op=L.filter(n=>n!==ultimo),n=veio&&!ultimo?veio:op[Math.floor(Math.random()*op.length)];ultimo=n;
+async function puxaFolha(){if(puxando||atual!==null&&!dr)return;const L=naBio(),op=L.filter(n=>n!==ultimo&&n!==veio),n=op[Math.floor(Math.random()*op.length)];ultimo=n;
  const nd=$('bio').querySelector(`.nd[data-n="${n}"]`),fr=nd.querySelector('.fr b'),fs=[...nd.querySelectorAll('.fo')],fo=fs[Math.floor(fs.length/2)];
- if(calmo||!fr.animate)return entra(n,nd);puxando=true;scrollTo({top:0,behavior:'smooth'});await new Promise(r=>setTimeout(r,scrollY>4?420:0));
+ if(calmo||!fr.animate)return entra(n,nd);puxando=true;const topo=dr?$('bio').offsetTop:0,longe2=Math.abs(scrollY-topo)>4;scrollTo({top:topo,behavior:'smooth'});await new Promise(r=>setTimeout(r,longe2?520:0));
  const a=parseFloat(fo.style.getPropertyValue('--a')),rad=a*Math.PI/180,vx=Math.cos(rad),vy=Math.sin(rad),c=getComputedStyle(fo).getPropertyValue('--c');
  fr.animate([{translate:'0 0',rotate:'0deg'},{translate:`${vx*3}px ${vy*3}px`,rotate:'-5deg'},{translate:`${vx*4}px ${vy*4}px`,rotate:'5deg'},{translate:`${vx*6}px ${vy*6}px`,rotate:'-3deg'},{translate:`${-vx*5}px ${-vy*5}px`,rotate:'2deg'},{translate:'0 0',rotate:'0deg'}],{duration:900,easing:'ease-in-out'});
  await fo.animate([{translate:'0 0'},{translate:`${vx*5}px ${vy*5}px`},{translate:`${vx*3}px ${vy*3}px`},{translate:`${vx*13}px ${vy*13}px`}],{duration:620,easing:'ease-in'}).finished;
@@ -256,7 +263,7 @@ async function puxaFolha(){if(puxando||atual!==null)return;const L=naBio(),op=L.
  await e.animate([{transform:`translate(0,0) rotate(${a}deg) scale(.8)`},{transform:`translate(${dx*.25+sw*26}px,${dy*.2-34}px) rotate(${a+50}deg) scale(1.6)`,offset:.35},{transform:`translate(${dx*.7+sw*-22}px,${dy*.65}px) rotate(${a+10}deg) scale(${s1*.55})`,offset:.7},{transform:`translate(${dx}px,${dy}px) rotate(-18deg) scale(${s1})`}],{duration:1050,easing:'cubic-bezier(.35,.1,.3,1)',fill:'forwards'}).finished;
  entra(n,e);e.animate([{opacity:1},{opacity:0}],{duration:380,delay:120,fill:'forwards'}).finished.then(()=>{e.remove();fo.style.visibility='';puxando=false})}
 const vai=e=>e.scrollIntoView({behavior:calmo?'auto':'smooth',block:'start'});
-function solta(){if(atual===null)return;atual=null;$('fam').classList.remove('on');document.documentElement.style.overflow='';S().inert=false;$('nuvens').inert=false}
+function solta(){if(atual===null||dr)return;atual=null;$('fam').classList.remove('on');document.documentElement.style.overflow='';S().inert=false;$('nuvens').inert=false}
 function planos(){solta();vai($('pls'))}
 function sobe(x){const n=atual;solta();$('nuvens').classList.toggle('rv',!!x);$('rev').innerHTML=x?`<h2 tabindex="-1">O filme é este</h2><div style="height:20px"></div>${card(x,n)}`:'';
  $('nh').textContent=x?'Essa foi só a primeira folha':'Transforme este pé numa árvore de descobertas';
@@ -305,8 +312,7 @@ puxa();$('nh').textContent='Transforme este pé numa árvore de descobertas';
 function modo(bio){P=bio;document.body.classList.toggle('b',bio);for(const m of document.querySelectorAll('[data-modo]'))m.setAttribute('aria-pressed',(m.dataset.modo==='bio')===bio);scrollTo(0,0);if(bio){plantaBio()}else inicia()}
 addEventListener('resize',()=>{if(P)plantaBio()});
 modo(true);if(document.fonts)Promise.all(['800 40px BC','italic 800 20px BC','16px IN'].map(x=>document.fonts.load(x))).then(()=>{if(P)plantaBio()});setTimeout(()=>$('bio').classList.remove('cre'),3200);
-/* link de cada vídeo (?v=9): a árvore marca o fruto de onde a pessoa veio e entra nele */
-let ent;function vem(n){veio=n;plantaBio();clearTimeout(ent);ent=setTimeout(()=>{if(P&&atual===null&&scrollY<80)entra(n,$('bio').querySelector(`.nd[data-n="${n}"]`),false)},3000)}
-const di=+((location.search+location.hash).match(/v=(\d+)/)||[])[1];if(F[di])vem(di);
+/* link que vai no direct de cada vídeo (?v=9): cai na história dele, e o Meu Pé de Feijão continua embaixo */
+let ent;const di=+((location.search+location.hash).match(/v=(\d+)/)||[])[1];if(F[di]){try{const m=JSON.parse(localStorage.getItem(MEM)||'{}');livre=+m.livre||0;email=+m.email||0}catch(e){}direto(di);document.querySelectorAll('[data-modo]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.modo===(email?'d3':livre===di?'d1':'d2')))}
 
 }</script></body></html>
