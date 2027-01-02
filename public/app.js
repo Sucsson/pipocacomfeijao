@@ -40,7 +40,7 @@ let FAV = new Set();                               // Favoritos do Público: os 
 let tab = 'all';
 // 10/12/2026 (Ciclo 2): "Minhas descobertas" = filmes que a plataforma te indicou: curador no chat (vem do histórico do servidor),
 // sorteio pelo gosto, sorteios e ingresso da trilha (estes três ficam neste aparelho, em pcf:desc). Mais recentes primeiro.
-const DESC_LBL = { curador: '💬 Indicado pelo curador', gosto: '🫘 Sorteado pelo seu gosto', sorteio: '🎲 Sorteado', trilha: '🎟️ Ingresso da trilha', premissa: '💡 Descoberto pelos filtros' };
+const DESC_LBL = { curador: '💬 Indicado pelo curador', gosto: '🫘 Sorteado pelo seu gosto', sorteio: '🎲 Sorteado', trilha: '🎟️ Ingresso da trilha', premissa: '💡 Descoberto pelos filtros', arvore: '🌳 Descoberto na árvore' };
 const descAdd = (t, o) => { if (!t) return; const m = LS.get('pcf:desc', {}) || {}; m[t] = { o, at: Date.now() }; const k = Object.keys(m); if (k.length > 800) k.sort((a, b) => m[a].at - m[b].at).slice(0, k.length - 800).forEach((x) => delete m[x]); LS.set('pcf:desc', m); };
 function descMap() {
   const m = new Map(Object.entries(LS.get('pcf:desc', {}) || {}));
@@ -3377,6 +3377,22 @@ async function cSubmit(e, ctx) {
   msg.textContent = j.msg || 'Não consegui publicar agora. Tente de novo.';
 }
 addEventListener('hashchange', cRoute);
+// 02/01/2027 (André): A Árvore das Descobertas (#arvore, #arvore/<vídeo>), só para assinantes. O desenho fica em /arvore.js, baixado só aqui.
+let ARV = null;
+async function avRota() {
+  if (!location.hash.startsWith('#arvore')) { if (ARV) ARV.then((a) => a.rota(location.hash)).catch(() => {}); return; }
+  await READY;
+  if (!location.hash.startsWith('#arvore')) return;
+  if (!FULL()) { try { sessionStorage.setItem('pcf:arv', location.hash); } catch (e) {} history.replaceState(null, '', location.pathname + location.search); if (SESSION) openApoio(); else $('entrar').click(); return; }
+  for (let i = 0; i < 60 && !D.length; i++) await new Promise((r) => setTimeout(r, 150)); // o acervo vem junto com a conta
+  if (!D.length) { history.replaceState(null, '', location.pathname + location.search); return; }
+  if (!ARV) ARV = import('/arvore.js?v=20270102d').then((m) => m.criaArvore({
+    api, esc, track, rate, salva: (t) => { toggleSave(t); render(); }, filme: (t) => D.find((d) => d[0] === t), card: (d) => item(d, true), cor: (d) => PREM[premOf(d)[0] || 'E'][0],
+    citado: (n) => CITADOS.find((c) => c[0] === n), visto: (t) => !!MK[t] || SV.has(t) || descMap().has(t), descobre: (t) => { descAdd(t, 'arvore'); stats(); },
+    sai: () => { history.pushState(null, '', location.pathname + location.search); avRota(); } }));
+  try { (await ARV).rota(location.hash); } catch (e) { ARV = null; history.replaceState(null, '', location.pathname + location.search); }
+}
+addEventListener('hashchange', avRota); addEventListener('popstate', avRota);
 // 6F: no celular, dentro da comunidade, o botão da Comunidade vira "VOLTAR AO CATÁLOGO" e leva direto ao catálogo.
 $('comuBtn').addEventListener('click', (e) => {
   if (!document.body.classList.contains('cmode') || !matchMedia('(max-width:899px)').matches) return;
@@ -3899,6 +3915,9 @@ function setMode() {
   if (!FAV.size && tab === 'fav') tab = 'all';
   showQuota(); showSaved(); showPick(); render();
   if (location.hash.startsWith('#comunidade') || document.body.classList.contains('cmode')) cRoute();
+  // quem abriu o link da árvore sem ter entrado volta para o mesmo fruto depois do login
+  try { const h = sessionStorage.getItem('pcf:arv'); if (h && FULL()) { sessionStorage.removeItem('pcf:arv'); setMode.arv = 0; if (!location.hash) history.replaceState(null, '', location.pathname + location.search + h); } } catch (e) {}
+  if (location.hash.startsWith('#arvore') && !setMode.arv) { setMode.arv = 1; avRota(); } // link direto
   // 11/12/2026: link dos e-mails (/assinatura?plano=anual) abre a janela de assinatura com o plano marcado
   try { const q = new URLSearchParams(location.search), pl = q.get('plano'); if (pl && /^(anual|mensal)$/.test(pl) && SESSION !== undefined && !setMode.plano) { setMode.plano = 1; q.delete('plano'); history.replaceState(null, '', location.pathname + (q.toString() ? '?' + q : '') + location.hash); if (!FULL()) setTimeout(() => abrirPlano(pl), 300); } } catch (e) {}
   // 10/12/2026: link do e-mail de lembrete (/?renovar=1) abre a renovação direto

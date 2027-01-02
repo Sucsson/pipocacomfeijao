@@ -62,7 +62,7 @@ const sql = fs.readFileSync(ROOT + '/supabase/etapa5.sql', 'utf8');
 ok(/create unique index if not exists metrics_uq on public\.metrics \(sid, kind, step, day\)/.test(sql) && /enable row level security/.test(sql), 'tabela de métricas: única por dia e fechada ao navegador');
 ok(/security definer/.test(sql) && /revoke all on function public\.fdc_metrics/.test(sql) && /to_regclass\('public\.posts'\)/.test(sql), 'função só para o servidor e funciona mesmo sem as tabelas de outras etapas');
 ok(!/delete from|drop table|truncate/i.test(sql), 'SQL não apaga nada');
-for (const k of Object.keys(KINDS)) if (k !== 'ativo' && k !== 'visita' && k !== 'onde' /* 28/12/2026: só histórico */) ok(new RegExp(`track\\('${k}'`).test(fs.readFileSync(P + '/app.js', 'utf8')), `site registra "${k}"`);
+for (const k of Object.keys(KINDS)) if (k !== 'ativo' && k !== 'visita' && k !== 'onde' /* 28/12/2026: só histórico */) ok(new RegExp(`track\\('${k}'`).test((fs.readFileSync(P + '/app.js', 'utf8') + fs.readFileSync(P + '/arvore.js', 'utf8'))), `site registra "${k}"`);
 
 // ---------- Painel ----------
 const admin = fs.readFileSync(P + '/admin.html', 'utf8');
