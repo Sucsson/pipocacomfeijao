@@ -55,7 +55,7 @@ body{min-height:100vh}#arv{position:relative;max-width:1320px;margin:auto;paddin
 .cre .nd,.cre .gl,.cre #pal .fl{animation:po .5s cubic-bezier(.2,1.5,.5,1) both;animation-delay:var(--e)}@keyframes po{from{opacity:0;scale:.3}to{opacity:1;scale:1}}
 #fam{position:fixed;inset:0;z-index:5;overflow-y:auto;background:#120e0b;display:none}#fam.on{display:block}
 #vol{position:fixed;z-index:6;left:12px;top:12px;background:#1b130bee;border:2px solid #f2c038;border-radius:24px;padding:9px 16px 9px 12px;font:800 19px/1 BC;color:#f2c038;text-transform:uppercase;display:flex;gap:8px;align-items:center}#vol svg{width:19px;height:19px}
-#raiz{margin-top:0}body.b #fam{position:static;display:none;overflow:visible}body.b #fam.on{display:block}body.b #vol{display:none}body.b #fm{padding-top:34px;padding-bottom:26px}body.b #nuvens{background:#120e0b}body.dr #fm{padding-top:16px}.uh{text-align:center;font-size:clamp(38px,10.4vw,56px);outline:0;margin:0 0 20px}.outra{text-align:center;margin-top:30px}.outra button{display:inline-flex;align-items:center;gap:9px;padding:12px 20px;border:1.5px solid #8a6a1e;border-radius:24px;font:800 19px/1 BC;color:#f2c038}.outra svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round}.sel .fr b{box-shadow:0 0 0 5px #f2c03855,0 0 26px #f2c038}body.dr #bio{min-height:0}#demo{margin-top:26px!important}body.b #raiz h1{font-size:clamp(33px,9vw,44px)}body.b #raiz .t i{font-size:19px}#raiz .t i{font:italic 800 21px/1 BC;color:#f2c038;display:block}
+#raiz{margin-top:0}body.b #fam{position:static;display:none;overflow:visible}body.b #fam.on{display:block}body.b #vol{display:none}body.b #fm{padding-top:34px;padding-bottom:26px}body.b #nuvens{background:#120e0b}body.b.so #nuvens{display:none}.cham{animation:cham .7s ease-in-out}@keyframes cham{0%,100%{transform:none}25%{transform:scale(1.035) rotate(-.7deg)}60%{transform:scale(1.035) rotate(.7deg)}}body.dr #fm{padding-top:16px}.uh{text-align:center;font-size:clamp(38px,10.4vw,56px);outline:0;margin:0 0 20px}.outra{text-align:center;margin-top:30px}.outra button{display:inline-flex;align-items:center;gap:9px;padding:12px 20px;border:1.5px solid #8a6a1e;border-radius:24px;font:800 19px/1 BC;color:#f2c038}.outra svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round}.sel .fr b{box-shadow:0 0 0 5px #f2c03855,0 0 26px #f2c038}body.dr #bio{min-height:0}#demo{margin-top:26px!important}body.b #raiz h1{font-size:clamp(33px,9vw,44px)}body.b #raiz .t i{font-size:19px}#raiz .t i{font:italic 800 21px/1 BC;color:#f2c038;display:block}
 .mis{position:relative;background:#1a150f;border:2px dashed #f2c038}.mis p{font-size:16px}.mis.ult{border-color:#7d6b49}.mis.ult b{color:#cdbd9f}
 .vira{animation:vi .6s cubic-bezier(.2,.9,.3,1) both}@keyframes vi{from{transform:perspective(900px) rotateY(88deg)}to{transform:perspective(900px) rotateY(0)}}
 .irm{display:flex;gap:14px;justify-content:center;margin-top:18px}.irm button{width:44%;max-width:190px;text-align:center;font:800 20px/1 BC}.irm span{display:block;width:104px;height:104px;border-radius:50%;border:3px solid #f2c038;background-size:cover;margin:0 auto 10px}
@@ -206,12 +206,12 @@ function pinta(n){pediu=false;const f=F[n],gr=G.find(g=>g[1].includes(n)),ir=gr[
  if(f.g)$('ops').innerHTML=f.g.map((g,i)=>`<button class="op" data-g="${i}"><img src="${g[0]}.jpg" alt=""><span><b>${g[1]}</b>${g[2]}</span></button>`).join('')}
 /* link da bio e direct: uma página só. A história escolhida ocupa sempre o mesmo espaço e troca a anterior.
    Pelo link da bio o espaço fica embaixo do pé, escondido até o toque; pelo direct ele já chega aberto, em cima do pé. */
-let cur=0;
-function arruma(){document.body.classList.toggle('dr',!!dr);if(dr)$('bio').before($('tp'),$('fam'));else{$('bio').prepend($('tp'));P?$('bio').after($('fam')):$('dv').before($('fam'))}
+let cur=0,solto=0;/* antes da 1ª escolha só existe o pé: o resto da página aparece com a história (ou com "Já quero assinar") */
+function arruma(){document.body.classList.toggle('so',P&&!cur&&!solto);document.body.classList.toggle('dr',!!dr);if(dr)$('bio').before($('tp'),$('fam'));else{$('bio').prepend($('tp'));P?$('bio').after($('fam')):$('dv').before($('fam'))}
  $('fam').classList.toggle('on',P&&!!cur);P?$('fam').removeAttribute('role'):$('fam').setAttribute('role','dialog');P?$('fam').removeAttribute('aria-modal'):$('fam').setAttribute('aria-modal','true')}
 const marcaFruto=()=>$('bio').querySelectorAll('.nd').forEach(x=>{const o=+x.dataset.n===cur;x.classList.toggle('sel',o);o?x.setAttribute('aria-current','true'):x.removeAttribute('aria-current')});
-function fecha1(){cur=0;dr=0;veio=0;ultimo=0;$('fm').innerHTML='';arruma()}
-function mostra(n,jeito='smooth'){cur=n;pinta(n);arruma();marcaFruto();const m=$('fm');if(!calmo&&m.animate)m.animate([{opacity:0,transform:'translateY(16px)'},{opacity:1,transform:'none'}],{duration:420,easing:'cubic-bezier(.2,.7,.2,1)'});
+function fecha1(){cur=0;solto=0;dr=0;veio=0;ultimo=0;$('fm').innerHTML='';arruma()}
+function mostra(n,jeito='smooth'){cur=n;pinta(n);arruma();marcaFruto();$('av').classList.remove('on');const m=$('fm');if(!calmo&&m.animate)m.animate([{opacity:0,transform:'translateY(16px)'},{opacity:1,transform:'none'}],{duration:420,easing:'cubic-bezier(.2,.7,.2,1)'});
  const y=Math.max(0,$('fam').getBoundingClientRect().top+scrollY-(dr?$('tp').offsetHeight:0));scrollTo({top:y,behavior:calmo?'instant':jeito});const h=m.querySelector('.uh')||$('raiz');if(h.classList.contains('uh'))h.tabIndex=-1;h.focus({preventScroll:true})}
 function direto(n){fecha1();veio=n;dr=n;if(!livre&&!email)livre=n;if(livre===n||email)F[n].f.forEach(z=>visto[z[0]]=1);guarda();cur=n;pinta(n);arruma();plantaBio();scrollTo(0,0)}
 function entra(n,el,hist=true){if(P)return mostra(n,hist==='ja'?'instant':'smooth');const fam=$('fam'),novo=atual===null;atual=n;pinta(n);if(novo)dono=el&&el.dataset.n;
@@ -228,6 +228,10 @@ function volta(){if(P)return;let ok=false;try{ok=history.state&&history.state.f}
 addEventListener('popstate',()=>{if($('dv').open)fecha();sai()});$('vol').onclick=volta;
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('dv').open&&atual!==null&&!P)volta()});
 
+/* tentou rolar antes de escolher: o botão chama e a página explica */
+let cham=0,ty=0;function chama(){if(!document.body.classList.contains('so')||puxando||Date.now()-cham<2600||innerHeight+scrollY<document.documentElement.scrollHeight-4)return;cham=Date.now();const b=$('ass');avisa('Escolha uma história para continuar');$('av').style.bottom=innerHeight-b.getBoundingClientRect().top+12+'px';b.classList.remove('cham');void b.offsetWidth;b.classList.add('cham')}
+addEventListener('wheel',e=>{if(e.deltaY>8)chama()},{passive:true});addEventListener('touchstart',e=>{ty=e.touches[0].clientY},{passive:true});addEventListener('touchmove',e=>{if(ty-e.touches[0].clientY>28)chama()},{passive:true});addEventListener('keydown',e=>{if(['PageDown','End','ArrowDown'].includes(e.key))chama()});
+
 /* ---------- vídeo ---------- */
 let fam9=false;function ver(src,f){fam9=f;$('fim').style.display='none';const v=$('vd');v.src=src;$('dv').showModal();v.play().catch(()=>{})}
 function fecha(){$('vd').pause();$('dv').close()}
@@ -238,7 +242,7 @@ $('ops').onclick=e=>{const b=e.target.closest('[data-g]');if(b){fecha();abre(+b.
 function acende(k){const x=F[atual].f.find(f=>f[0]===k);visto[k]=1;const c=$('ram').querySelector('.mis').parentNode;c.innerHTML=card(x,atual);c.firstChild.classList.add('vira');S().querySelector(`.nd[data-n="${atual}"] .fo.q`)?.classList.remove('q');document.querySelector('.dep')?.classList.add('on');return c.querySelector('.abre')}
 /* na prévia, o filme em mistério se revela já dentro da página da assinatura */
 function revela(k){const x=F[atual].f.find(f=>f[0]===k);acende(k);sobe(x)}
-let tm;function avisa(t){$('av').textContent=t;$('av').classList.add('on');clearTimeout(tm);tm=setTimeout(()=>$('av').classList.remove('on'),2800)}
+let tm;function avisa(t){$('av').style.bottom='';$('av').textContent=t;$('av').classList.add('on');clearTimeout(tm);tm=setTimeout(()=>$('av').classList.remove('on'),2800)}
 document.addEventListener('submit',e=>{e.preventDefault();const k=e.target.dataset.k;if(k){email=1;guarda();if(P){F[cur].f.forEach(z=>visto[z[0]]=1);const a=ab,y=scrollY;pinta(cur);if(a!==null&&F[cur].g)abre(a);plantaBio();scrollTo({top:y,behavior:'instant'});$('ram').querySelectorAll('.card').forEach(c=>c.classList.add('vira'))}else if(atual===null){visto[k]=1;puxa();$('fio').querySelectorAll('.card,.cit').forEach(c=>c.classList.add('vira'))}else{const a=ab,y=$('fam').scrollTop;visto[k]=1;F[atual].f.forEach(z=>visto[z[0]]=1);S().querySelector(`.nd[data-n="${atual}"] .fo.q`)?.classList.remove('q');puxa();pinta(atual);if(a!==null&&F[atual].g)abre(a);$('fam').scrollTop=y;$('fm').querySelectorAll('.card,.cit').forEach(c=>c.classList.add('vira'))}}});
 document.addEventListener('click',e=>{const q=s=>e.target.closest(s);let a;
  if(a=q('[data-n]')){return entra(+a.dataset.n,a)}
@@ -274,7 +278,7 @@ async function puxaFolha(){if(puxando)return;const L=naBio(),op=L.filter(n=>n!==
  entra(n,e,'ja');e.animate([{opacity:1},{opacity:0}],{duration:380,delay:120,fill:'forwards'}).finished.then(()=>{e.remove();fo.style.visibility='';puxando=false})}
 const vai=e=>e.scrollIntoView({behavior:calmo?'auto':'smooth',block:'start'});
 function solta(){if(atual===null||P)return;atual=null;$('fam').classList.remove('on');document.documentElement.style.overflow='';S().inert=false;$('nuvens').inert=false}
-function planos(e){solta();vai($(e==='fim'||!$('maisp').hidden?'pls':'mais'))}
+function planos(e){solta();if(P&&!cur&&!solto){solto=1;arruma()}vai($(e==='fim'||!$('maisp').hidden?'pls':'mais'))}
 function sobe(x){const n=atual;solta();$('nuvens').classList.toggle('rv',!!x);$('rev').innerHTML=x?`<h2 tabindex="-1">O filme é este</h2><div style="height:20px"></div>${card(x,n)}`:'';
  $('nh').textContent=x?'Essa foi só a primeira folha':'Transforme este pé numa árvore de descobertas';
  const h=$(x?'rev':'demo').querySelector('h2');if(x){scrollTo({top:$('nuvens').offsetTop,behavior:'instant'});if(!calmo)$('rev').querySelector('.card').classList.add('vira')}else vai(h);h.focus({preventScroll:true})}
