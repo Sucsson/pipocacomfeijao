@@ -40,7 +40,7 @@ Em teste desde 01/01/2027. **Não está no site.**
 - Como ficou no teste (proposta do Claude, uma página só, quatro passos):
   1. O Meu Pé de Feijão completo, com "Puxe uma folha" e, menor, "Já quero assinar".
   2. "Uma história puxa um filme": vídeo → frase → card. Três exemplos, um por vez, só com filmes que o próprio vídeo revelou (Tokyo Sonata, The Contestant, Berberian Sound Studio).
-  3. Demonstração do site (pedido do André, 02/01/2027, para a pessoa "não cair no escuro"): "Aqui você escolhe pela ideia", com as 9 premissas; tocar numa abre a pergunta dela e só então aparece o Grau de Feijão. Textos e símbolos iguais aos do site (`PREMTX`, `GRAUTX`, `PREM`, `ICON`). Regra dele: não pode ficar confuso.
+  3. Demonstração do site (pedido do André, 02/01/2027, para a pessoa "não cair no escuro"): "Aqui você escolhe pela ideia", com as 9 premissas; tocar numa abre o quadro completo dela, igual ao do site (texto inteiro, pedido do André), e só então aparece o Grau de Feijão. Textos e símbolos iguais aos do site (`PREMTX`, `GRAUTX`, `PREM`, `ICON`). Regra dele: não pode ficar confuso.
   4. Os benefícios do site, 7, todos à vista, com "descobertas" no lugar de "indicações" e **sem o Consulte o PCF** (André, 02/01/2027), planos, garantias, aviso de curadoria e conta grátis no fim.
 - Saíram dos benefícios "O pé inteiro" e "Trailers": só voltam quando existirem no site. Saíram também os cadeados e as nuvens.
 - Link por vídeo (`?v=9`) cai direto no fruto; filme em mistério pede o e-mail e se revela no topo dos benefícios.
