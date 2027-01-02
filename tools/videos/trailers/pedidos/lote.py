@@ -27,4 +27,6 @@ async def pdf(c,t,out):
     open(x,'w').write(f'<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><title>{t}</title><style>{CSS}.fi p{{margin-bottom:5pt}}.fi{{font-size:10pt;line-height:1.42}}</style></head><body>{c}</body></html>')
     g=await br.new_page();await g.goto('file://'+x);await g.wait_for_timeout(800);await g.pdf(path=out,prefer_css_page_size=True,print_background=True,display_header_footer=True,header_template='<span></span>',footer_template='<div style="font-size:8pt;width:100%;text-align:center;color:#555"><span class="pageNumber"></span></div>');await br.close()
 if __name__=='__main__':
-    L=sorted(le([V+'dir/lote01a.txt',V+'dir/lote01b.txt']));asyncio.run(pdf(doc(L,'Direção de arte: lote 1',f'{len(L)} títulos do acervo, com a mesma numeração do PDF do catálogo completo.'),'Direção de arte: lote 1',V+'pdf/Trailers - direcao de arte lote 1.pdf'))
+    import glob
+    k=sys.argv[1];fs=sorted(glob.glob(V+f'dir/lote{int(k):02d}*.txt'));L=sorted(le(fs))
+    asyncio.run(pdf(doc(L,f'Direção de arte: lote {int(k)}',f'{len(L)} títulos do acervo, com a mesma numeração do PDF do catálogo completo.'),f'Direção de arte: lote {int(k)}',V+f'pdf/Trailers - direcao de arte lote {int(k)}.pdf'))
