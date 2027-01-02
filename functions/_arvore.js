@@ -10,7 +10,7 @@ export const GALHOS = [
   ['O que um filme faz com a sua cabeça', [4, 3]],
 ];
 export const VIDEOS = {
-  1: { t: 'O Truman de verdade', p: '50% 22%', z: 106, ig: '', f: [
+  1: { t: 'O Truman de verdade', p: '50% 9%', z: 166, ig: '', f: [
     ['O Show de Truman (1998)', 'O cinema inteiro saiu aliviado', 'Ainda bem que era ficção. Era?'],
     ['The Contestant (2023)', 'Um homem trancado num quarto', 'Aqui é o próprio Nasubi quem conta'],
     ['Reality (2012)', 'De quem não sabia da câmera', 'para quem faria de tudo por uma']] },

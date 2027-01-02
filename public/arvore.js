@@ -29,7 +29,7 @@ html.amode{overflow:hidden}html.amode :is(.chatfab,.chathide,.chatshow,.totop){d
 .av-dg{text-align:center;padding:14px 8px 0;font-size:17px}.av-dg b{display:block;font:italic 800 27px/1.05 var(--cond);color:#f2c038;margin-top:3px}.av-irm{display:flex;gap:14px;justify-content:center;margin-top:18px}.av-irm button{width:44%;max-width:190px;border:0;background:none;padding:0;text-align:center;font:800 20px/1 var(--cond)!important}.av-irm span{display:block;width:104px;height:104px;border-radius:50%;border:3px solid #f2c038;margin:0 auto 10px}
 .av-vira{animation:avvi .6s cubic-bezier(.2,.9,.3,1) both}@keyframes avvi{from{transform:perspective(900px) rotateY(88deg)}to{transform:perspective(900px) rotateY(0)}}.av-msg{text-align:center;padding:90px 24px;font-size:18px}.av-msg .av-bt{display:block;margin:20px auto 0}
 @media(prefers-reduced-motion:reduce){#arv *{animation:none!important;transition:none!important}}`;
-const V = '20270102f', IMG = (k) => `/arvore/${k}.webp?v=${V}`;
+const V = '20270102g', IMG = (k) => `/arvore/${k}.webp?v=${V}`;
 const REEL = '<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="currentColor"/><circle cx="20" cy="20" r="3.4" fill="#1d2a13"/><circle cx="20" cy="9.500" r="5" fill="#1d2a13"/><circle cx="20" cy="30.500" r="5" fill="#1d2a13"/><circle cx="9.500" cy="20" r="5" fill="#1d2a13"/><circle cx="30.500" cy="20" r="5" fill="#1d2a13"/></svg>';
 const SETA = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4L6 10l6 6"/></svg>';
 const FOLHA = 'M0 0C8 -13 26 -13 36 0C26 9 9 9 0 0Z';
