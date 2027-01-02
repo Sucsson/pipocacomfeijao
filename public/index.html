@@ -2635,6 +2635,9 @@ dialog.md.trilha.tramigo .mdx{position:absolute!important;z-index:6;background:#
 #dApoio .ckf:is(:focus,.foc){outline:none;border-color:var(--ap-acc);box-shadow:0 0 0 3px light-dark(rgba(156,15,39,.15),rgba(255,215,106,.2))}
 #dApoio.ap2 .ckp input:not([type=checkbox]){color-scheme:inherit;margin:0;background:var(--ap-card)!important;color:var(--ap-ink)!important;border-color:var(--ap-line)}#dApoio.ap2 .ckl input.ckf:focus{border-color:var(--ap-acc)}
 #dApoio.ap2 .ckl .ckf.bad{border-color:#d3402f}
+/* Os campos do Mercado Pago têm fundo branco próprio, que não dá para mudar: no passo do pagamento, todos ficam claros, nos dois modos */
+#dApoio.ap2 .ckp :is(.ckf,input:not([type=checkbox])){color-scheme:light;background:#fff!important;color:#25221f!important;border-color:light-dark(#ecdfc6,#cdbb9c)}
+#dApoio.ap2 .ckp input::placeholder{color:#6b6157!important}
 #dApoio .ck2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 #dApoio .ckgo{display:block;width:100%;min-height:64px;margin:4px 0 10px;padding:10px 18px;border:0;border-radius:18px;background:linear-gradient(180deg,#ffeaa0 0%,#ffd24a 55%,#f0b92c 100%);box-shadow:0 4px 0 #c99a1c,0 12px 24px -8px rgba(60,10,20,.4);color:#3b1a05;text-align:center;cursor:pointer}
 #dApoio .ckgo b{display:block;font:800 21px/1.1 var(--cond);letter-spacing:.5px;text-transform:uppercase}#dApoio .ckgo small{font:600 12px Inter,sans-serif;color:#5a3405}
@@ -3520,5 +3523,5 @@ body:not(.guest) .acctbar.on :is(#pfBtn,#walBtn){gap:5px!important}
 <p class="legal">Ao entrar, você concorda com os <a href="/termos.html" target="_blank">Termos de Uso e a Política de Privacidade</a>.</p>
 <p class="msg" id="lgMsg" role="status"></p>
 <div class="mdsp" aria-hidden="true"></div></dialog>
-<script type="module" src="/app.js?v=20270101u"></script>
+<script type="module" src="/app.js?v=20270101w"></script>
 </body></html>
