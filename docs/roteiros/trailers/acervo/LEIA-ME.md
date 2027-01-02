@@ -1,4 +1,4 @@
-> **SUSPENSO em 01/01/2027:** os lotes 1 a 6 recontam demais os filmes. Não gerar imagens. Novo conceito em `docs/arvore-das-descobertas.md`.
+> **ENCERRADO em 02/01/2027:** só os filmes dos vídeos do Instagram ganham trailer. Não continuar nem usar estes lotes.
 
 # Direção de arte do acervo inteiro (pedido do André, 01/01/2027)
 Além dos 16 do filtro do Instagram, os outros 501 títulos, em lotes. Numeração: ordem alfabética do PDF do catálogo (`tools/videos/trailers/pedidos/num.json`).
