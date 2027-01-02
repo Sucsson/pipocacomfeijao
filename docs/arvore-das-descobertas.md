@@ -36,12 +36,13 @@ Em teste desde 01/01/2027. **Não está no site.**
 - Vídeos abertos a todos; trailers e galhos seguintes para assinantes.
 
 ### Prévia da bio (em teste)
-- **Tela do link da bio (pedido do André, 02/01/2027):** a imagem do "Meu Pé de Feijão" completo e um botão que leva à assinatura. Substitui a tela "De qual vídeo você veio?" e a lista de vídeos. Nos detalhes (Claude): a imagem não traz nomes de vídeos, tocar nela também leva à assinatura, botão "Assinar e subir no pé".
-- Link por vídeo (`?v=9`), para as respostas das palavras-chave, continua caindo direto no fruto.
-- Livre: ver os vídeos, ler o card dos filmes revelados no vídeo, compartilhar.
-- Com e-mail (pedido uma vez só): descobrir os filmes em mistério. O card se revela no topo da página da assinatura, seguido dos benefícios e dos planos.
-- Trancado, com cadeado que leva à assinatura: trailer, outros filmes e lados da família, famílias do mesmo galho, folhas guardadas, salvar, resenhas e bastidores.
-- Nas nuvens: página da assinatura (6 benefícios, Anual e Mensal) e a conta grátis como alternativa no fim.
+- **Nova porta de entrada (André, 02/01/2027):** o link da bio tem de dar a entender o que a pessoa vai encontrar, ser cativante e instigante, sem excesso de informação, e trazer os benefícios da assinatura que estão no site.
+- Como ficou no teste (proposta do Claude, uma página só, três passos):
+  1. O Meu Pé de Feijão completo, com "Puxe uma folha" e, menor, "Já quero assinar".
+  2. "Uma história puxa um filme": vídeo → frase → card. Três exemplos, um por vez, só com filmes que o próprio vídeo revelou (Tokyo Sonata, The Contestant, Berberian Sound Studio).
+  3. Os benefícios do site (5 à vista, 3 em "Ver tudo o que está incluído"), planos, garantias, aviso de curadoria e conta grátis no fim.
+- Saíram dos benefícios "O pé inteiro" e "Trailers": só voltam quando existirem no site. Saíram também os cadeados e as nuvens.
+- Link por vídeo (`?v=9`) cai direto no fruto; filme em mistério pede o e-mail e se revela no topo dos benefícios.
 
 ## Antes de ir ao site
 - Decidir os filmes em mistério: hoje o filtro "Nos vídeos" não diz qual filme é de qual vídeo, e a árvore diz.
