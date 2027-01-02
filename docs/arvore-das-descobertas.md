@@ -11,6 +11,7 @@ Em teste desde 01/01/2027. **Não está no site.**
 - **Porta de entrada:** uma visão geral com a árvore completa, o ecossistema inteiro. Tocar num vídeo abre a família dele.
 - **A árvore é um pé de feijão** (01/01/2027, "incrível"): a metáfora central da seção, ligada ao nome da marca.
 - **Prévia para o link da bio** (01/01/2027): o link do Instagram abre uma versão prévia do pé de feijão, em que algumas funções só existem na assinatura.
+- **Na prévia da bio** (01/01/2027): há um botão que leva direto à assinatura, com os benefícios exclusivos. **Todo título que o vídeo não revelou pede o e-mail antes** (inclusive o primeiro), e a revelação já leva à assinatura.
 
 ## Em teste (proposta do Claude, falta o OK)
 - Leitura do desenho: fruto = vídeo; folha acesa = filme, na cor da premissa; folha vazada = filme em mistério; folhas apagadas = o resto do acervo; broto no topo = próximo vídeo. Na chegada ela aparece inteira e depois a câmera aproxima.
@@ -25,13 +26,15 @@ Em teste desde 01/01/2027. **Não está no site.**
 
 ### Prévia da bio (em teste)
 - Uma tela só: "De qual vídeo você veio?", os 5 vídeos mais recentes, "Vim de outro vídeo" (todos) e o pé sumindo nas nuvens. Link por vídeo (`?v=9`) cai direto no fruto.
-- Livre: ver os vídeos, 1ª descoberta, 2ª em diante com e-mail (regra da `/historias`), ler o card, compartilhar.
+- Livre: ver os vídeos, ler o card dos filmes revelados no vídeo, compartilhar.
+- Com e-mail (pedido uma vez só): descobrir os filmes em mistério. O card se revela no topo da página da assinatura, seguido dos benefícios e dos planos.
 - Trancado, com cadeado que leva à assinatura: trailer, outros filmes e lados da família, famílias do mesmo galho, folhas guardadas, salvar, resenhas e bastidores.
-- Nas nuvens: conta grátis (1 ingresso + 9 filmes) em destaque e a assinatura logo abaixo.
+- Nas nuvens: página da assinatura (6 benefícios, Anual e Mensal) e a conta grátis como alternativa no fim.
 
 ## Antes de ir ao site
 - Decidir os filmes em mistério: hoje o filtro "Nos vídeos" não diz qual filme é de qual vídeo, e a árvore diz.
 - Só mostrar o cadeado do trailer em filme que já tem trailer pronto (hoje, só Toni Erdmann).
+- As respostas automáticas do Instagram mandam links diretos (ex.: `/palhaco`) que abrem o filme sem pedir e-mail: decidir se passam a cair na prévia.
 - A prévia ocupa o lugar que a `/historias` teria no link da bio: confirmar se a substitui.
 - Trilhas da Meta Sound Collection só valem em produtos da Meta: o vídeo 4 usa duas e precisa de trilha nova para tocar no site.
 - Confirmar a licença das músicas do banco (ElevenLabs Starter) para área paga.
