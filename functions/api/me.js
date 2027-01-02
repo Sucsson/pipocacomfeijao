@@ -1,3 +1,4 @@
+import { cartaoPublico } from '../_cartao.js';
 import { nomeDaConta } from '../_nome.js';
 import { linhaPromo, estadoPromo } from '../_promo.js';
 import { promoCard } from './curador.js';
@@ -17,6 +18,7 @@ export const onRequestGet = async ({ request, env }) => {
     // Nome de usuário (10/12/2026): usado em todo o site; sem nome, o site pede para escolher. Veja _nome.js.
     ...(await nomeDaConta(env, user.email).catch(() => ({ nick: null, regras: false }))),
     admin: isAdmin(user, env),
+    cartao: cartaoPublico(env, user), // cartão no site (01/01/2027)
     // 30/12/2026: respostas do Fale conosco ainda não lidas (número no botão)
     ...(isAdmin(user, env) || subActive(sub) ? { fale: ((await db(env, `contact_messages?email=eq.${encodeURIComponent(user.email.toLowerCase())}&de=eq.equipe&lida_at=is.null&select=id&limit=50`).catch(() => [])) || []).length } : {}),
     active: isAdmin(user, env) || subActive(sub),

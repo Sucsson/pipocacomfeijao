@@ -43,6 +43,7 @@ Registro do que **vale hoje**. Criado em 20/12/2026 a partir do PLANO.md, dos do
 
 ## 3. Preços e monetização
 - **APROVADO** (13/12) **Mensal R$ 14,90 · Anual R$ 119,90**, exibido como R$ 9,99/mês. Fundadores ficam no Mensal de R$ 9,99 até cancelar e podem migrar para o Anual. O plano de fundador nunca aparece em público.
+- **APROVADO** (01/01/2027) **Cartão dentro do site** (formulário seguro do Mercado Pago, sem login nem conta lá), com a opção "Prefiro pagar pela minha conta do Mercado Pago". Em teste só para o dono (`MODO` em `functions/_cartao.js`) até uma assinatura real dar certo. **Cancelar assinatura no Meu Perfil**, para todos.
 - **APROVADO** Só cartão, sem Pix, enquanto for MEI. Sem parcelamento por enquanto (reavaliar com dados).
 - **APROVADO** (29/12) **Carteira ao lado do "Meu perfil"** na área do usuário, além do chat (antes, desde 14/12, só no chat).
 - **APROVADO** Créditos do chat: 10 de presente para o assinante, +10 no Anual. Amigo indicado que assina rende **5** (13/12). Primeira resenha +3. Resenha com 10 HYPAR +3 (oculto). Pacotes à venda só na carteira (5 por R$ 9,90; 10 por R$ 12,90).

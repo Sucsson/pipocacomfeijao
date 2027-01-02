@@ -27,6 +27,7 @@ const LS = {
 let D = [];                 // acervo (só chega para assinantes)
 let ME = { loggedIn: false, active: false, admin: false };
 let SESSION = null;
+let CARTAO = null; // { pk } quando o cartão no site está liberado para todos
 let RWD = { gift: 0, anual: 5, mensal: 3, review: 0, firstReview: 2, firstLines: 7, discussion: 5, discussionPeople: 3, referral: 10 }; // recompensas públicas (vêm de /api/config)
 let MK = LS.get('filmes-marcas', {}) || {};        // avaliações {titulo: 'bom'|'ruim'}
 let SV = new Set(LS.get('filmes-lista', []));      // minha lista (títulos)
@@ -142,7 +143,7 @@ async function initSupabase() {
   const [cfg, createClient] = await Promise.all([fetch('/api/config').then((r) => r.json()), SB_LIB()]);
   CH.on = cfg.chat !== false; $('chatFab').hidden = !CH.on; if (cfg.rewards) RWD = cfg.rewards;
   try { abAplicar(cfg.ab); } catch (e) {}
-  GCID = cfg.googleClientId || '';
+  GCID = cfg.googleClientId || ''; CARTAO = cfg.cartao || null;
   GOOGLE = !!cfg.google && !IN_APP; document.querySelectorAll('[data-gsi]').forEach((x) => { x.hidden = !GOOGLE; });
   sb = createClient(cfg.supabaseUrl, cfg.supabaseAnonKey, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true } });
   const { data } = await sb.auth.getSession();
@@ -2056,6 +2057,90 @@ async function subscribe() {
   } catch (e) { msg.textContent = 'Não consegui abrir o pagamento agora. Tente de novo em instantes. (' + String(e && e.message || e).slice(0, 120) + ')'; }
   btn.classList.remove('busy');
 }
+// Cartão dentro do site (01/01/2027, André). Número, validade e código são campos do próprio Mercado Pago (iframes dele):
+// o site recebe só um token de uso único. Nome e CPF vão do navegador direto para o Mercado Pago, nunca para o nosso servidor.
+// Liga quando o servidor manda a chave pública (/api/config para todos; /api/me só para o dono, no teste). Renovação de fundador segue no Mercado Pago.
+const cartaoOn = () => (MIG ? null : (ME && ME.cartao) || CARTAO);
+let CKF = [], CKMP = null, CKBAD = {}, CKN = 0, sdkP = null, CKPAG = false;
+const sdkMP = () => (sdkP = sdkP || new Promise((ok, no) => { const s = document.createElement('script'); s.src = 'https://sdk.mercadopago.com/js/v2'; s.onload = ok; s.onerror = () => { sdkP = null; s.remove(); no(new Error('sdk')); }; document.head.append(s); }));
+const cpfOk = (c) => { if (!/^\d{11}$/.test(c) || /^(\d)\1+$/.test(c)) return false; const d = (n) => { let s = 0; for (let i = 0; i < n; i++) s += c[i] * (n + 1 - i); return ((s * 10) % 11) % 10; }; return d(9) === +c[9] && d(10) === +c[10]; };
+function ckLimpa() { CKN++; CKF.forEach((f) => { try { f.unmount(); } catch (e) {} }); CKF = []; ['ckNum', 'ckVal', 'ckCvv'].forEach((i) => { $(i).innerHTML = ''; $(i).className = 'ckf'; }); }
+// Volta para a escolha do plano (e devolve o campo de e-mail ao lugar dele)
+function ckFecha() { ckLimpa(); dApoio.classList.remove('pg'); $('ckPay').hidden = $('ckErr').hidden = true; $('ckMsg').textContent = ''; document.querySelector('#dApoio .apgo').prepend($('subWho')); }
+async function ckCampos() {
+  ckLimpa(); const vez = CKN;
+  await sdkMP(); if (vez !== CKN || $('ckPay').hidden) return;
+  CKMP = CKMP || new window.MercadoPago(cartaoOn().pk, { locale: 'pt-BR' });
+  const style = { color: getComputedStyle($('ckNome')).color, placeholderColor: getComputedStyle($('ckNota')).color, fontSize: '16px', fontFamily: 'Inter, Arial, sans-serif', height: '45px' };
+  CKBAD = { cardNumber: 1, expirationDate: 1, securityCode: 1 };
+  [['cardNumber', 'ckNum', '0000 0000 0000 0000', 'Número do cartão'], ['expirationDate', 'ckVal', 'MM/AA', 'Validade'], ['securityCode', 'ckCvv', '123', 'Código de segurança']].forEach(([tipo, id, placeholder, srLabel]) => {
+    const f = CKMP.fields.create(tipo, { placeholder, style, srLabel, ariaRequired: true, ...(tipo === 'expirationDate' ? { mode: 'short' } : {}) }).mount(id);
+    f.on('focus', () => $(id).classList.add('foc')); f.on('blur', () => $(id).classList.remove('foc'));
+    f.on('validityChange', (e) => { CKBAD[tipo] = e.errorMessages && e.errorMessages.length ? 1 : 0; if (!CKBAD[tipo]) $(id).classList.remove('bad'); });
+    CKF.push(f);
+  });
+}
+const ckSemCampos = () => { $('ckMsg').textContent = 'Não consegui carregar os campos do cartão. Confira a internet ou pague pela sua conta do Mercado Pago, no link abaixo.'; };
+function ckAbre() {
+  const anual = planoEscolhido() === 'anual', v = anual ? 'R$ 119,90' : 'R$ 14,90';
+  $('ckTit').textContent = 'Falta só o cartão'; $('ckMP').hidden = false; $('ckErr').hidden = true; $('ckMsg').textContent = '';
+  $('ckPlano').textContent = 'Acervo Completo · ' + (anual ? 'Anual' : 'Mensal'); $('ckNota').textContent = anual ? 'à vista, renova a cada 12 meses' : 'renova todo mês'; $('ckValor').textContent = v;
+  $('ckGoT').textContent = 'Pagar ' + v; $('ckGoS').textContent = 'Libera seu acesso na hora';
+  $('ckWho').append($('subWho')); $('subWho').hidden = !!SESSION;
+  $('ckPay').hidden = false; dApoio.classList.add('pg'); dApoio.scrollTop = 0;
+  ckCampos().catch(ckSemCampos);
+}
+async function ckPagar(e) {
+  e.preventDefault(); const btn = $('ckGo'), msg = $('ckMsg'); if (btn.disabled) return;
+  const body = {}, nome = $('ckNome').value.trim(), cpf = $('ckCpf').value.replace(/\D/g, '');
+  const falta = (t, el) => { msg.textContent = t; if (el) { if (el.classList.contains('ckf')) el.classList.add('bad'); if (el.tagName === 'INPUT') el.focus(); else el.scrollIntoView({ block: 'center' }); } };
+  if (!SESSION) {
+    const em = $('subEmail').value.trim().toLowerCase();
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(em)) return falta('Digite o seu e-mail para continuar.', $('subEmail'));
+    body.email = em; body.marketing = $('subNews').checked;
+  }
+  if (!CKF.length) return falta('Os campos do cartão ainda não carregaram. Espere alguns segundos.');
+  for (const [t, id, m] of [['cardNumber', 'ckNum', 'Confira o número do cartão.'], ['expirationDate', 'ckVal', 'Confira a validade do cartão.'], ['securityCode', 'ckCvv', 'Confira o código de segurança.']]) if (CKBAD[t]) return falta(m, $(id));
+  if (nome.split(/\s+/).length < 2) return falta('Digite o nome completo, como está no cartão.', $('ckNome'));
+  if (!cpfOk(cpf)) return falta('Confira o CPF do titular do cartão.', $('ckCpf'));
+  // Enquanto confirma, a janela não fecha (senão o resultado sumiria da tela).
+  const trava = (on) => { CKPAG = on; btn.disabled = $('ckBack').disabled = $('ckMP').disabled = dApoio.querySelector('.mdx').disabled = on; };
+  trava(true); msg.textContent = 'Confirmando o pagamento… não feche esta janela.'; $('ckErr').hidden = true;
+  let tk = null, rede = !navigator.onLine;
+  try { tk = await CKMP.fields.createCardToken({ cardholderName: nome, identificationType: 'CPF', identificationNumber: cpf }); } catch (x) { rede = rede || !navigator.onLine || /network|fetch/i.test(String((x && x.message) || x)); }
+  if (!tk || !tk.id) { trava(false); return falta(rede ? 'A internet caiu antes do envio, e nada foi cobrado. Confira a conexão e tente de novo.' : 'O Mercado Pago não aceitou os dados do cartão. Confira o número, a validade e o código.'); }
+  body.plano = planoEscolhido(); body.cartao = { token: tk.id, device: window.MP_DEVICE_SESSION_ID || '' };
+  { const rf = LS.get('fdc:ref', null); if (rf && rf.c) body.ref = rf.c; }
+  body.sid = MSID; body.src = MSRC; body.a = MATTR;
+  let j; try { j = await api('/api/subscribe', { method: 'POST', body: JSON.stringify(body) }).then((r) => r.json()); } catch (x) { j = { error: 'incerto', msg: 'A conexão caiu antes da resposta, e ainda não sabemos se a assinatura foi criada. Não tente de novo agora: se tiver dado certo, avisamos por e-mail.' }; }
+  trava(false); msg.textContent = '';
+  if (j.situacao) {
+    if (j.claim) LS.set('fdc:claim', { c: j.claim, e: body.email, at: Date.now() });
+    LS.set('fdc:checkout', { id: j.id, plano: j.plano, at: Date.now() });
+    $('ckNome').value = $('ckCpf').value = ''; dApoio.close(); scrollTo({ top: 0 });
+    if (j.claim) { claimPurchase.id = j.id; await claimPurchase(true); return; }
+    const ok = $('okMsg'); ok.hidden = false; ok.textContent = '⏳ Confirmando sua assinatura…';
+    for (let i = 0; i < 6; i++) { await refreshMe().catch(() => {}); if (ME.status === 'authorized') break; await new Promise((r) => setTimeout(r, 4000)); }
+    if (ME.status === 'authorized') { ok.textContent = '🎉 Assinatura ativa! O acervo completo já está liberado.'; LS.set('fdc:checkout', null); } else await voltaCheckout(j.id);
+    return;
+  }
+  ckCampos().catch(ckSemCampos); // o token do cartão é de uso único: para tentar de novo, campos novos
+  if (j.error === 'recusado') {
+    $('ckTit').textContent = 'Vamos tentar de novo'; $('ckGoT').textContent = 'Tentar de novo'; $('ckGoS').textContent = $('ckPlano').textContent.split(' · ')[1] + ' · ' + $('ckValor').textContent;
+    $('ckErr').innerHTML = '<b>O pagamento não foi aprovado</b>O cartão não passou na conferência do Mercado Pago, e a assinatura não foi criada.<span>• Tente com outro cartão</span><span>• Ou pague pela sua conta do Mercado Pago, no link abaixo</span>';
+    $('ckErr').hidden = false; dApoio.scrollTop = 0; return;
+  }
+  $('ckMP').hidden = ['incerto', 'andamento'].includes(j.error); // sem saber se o 1º deu certo, não oferece um segundo pagamento
+  msg.textContent = j.msg || 'Não consegui concluir agora. Tente de novo em instantes.';
+  if (j.error === 'ativa') { msg.innerHTML = esc(j.msg) + ' <button type="button" class="lnk" id="ckLogin">Entrar</button>'; $('ckLogin').onclick = () => { dApoio.close(); askLogin(); $('lgEmail').value = body.email; }; }
+}
+$('ckForm').addEventListener('submit', ckPagar);
+$('ckBack').addEventListener('click', ckFecha);
+$('ckMP').addEventListener('click', () => { ckFecha(); dApoio.classList.remove('ckt'); $('subWho').hidden = !!SESSION; $('subMsg').textContent = 'Toque em Assinar para continuar no Mercado Pago.'; $('subBtn').focus(); });
+$('ckCpf').addEventListener('input', (e) => { const d = e.target.value.replace(/\D/g, '').slice(0, 11); e.target.value = [d.slice(0, 3), d.slice(3, 6), d.slice(6, 9)].filter(Boolean).join('.') + (d.length > 9 ? '-' + d.slice(9) : ''); e.target.classList.remove('bad'); });
+$('ckNome').addEventListener('input', (e) => e.target.classList.remove('bad'));
+dApoio.addEventListener('cancel', (e) => { if (CKPAG) e.preventDefault(); });
+dApoio.addEventListener('close', ckFecha);
 // Planos (dez/2026): mensal R$ 14,90 todo mês · anual R$ 119,90 cobrado de uma vez a cada 12 meses (≈ R$ 9,99/mês só para comparar).
 const PLANO_TXT = {
   mensal: { nota: 'No cartão · R$ 14,90 cobrados todo mês · cancele quando quiser', btn: 'Mensal · R$ 14,90 por mês no cartão' },
@@ -2076,7 +2161,7 @@ $('mpOutro').addEventListener('click', () => { $('subMp').hidden = false; $('mpO
 function openApoio(paywall, mig) { track('assinar'); $('subMsg').textContent = ''; $('subWho').hidden = !!SESSION;
   { const n = $('dia1Nota'); if (n) { const h = mig ? '' : dia1HTML(); n.innerHTML = h; n.hidden = !h; } }
   // Migração (fundadores): Anual ou Mensal de fundador (preço de sempre); nada é cobrado agora, a nova começa quando a atual renovaria.
-  MIG = mig || null;
+  MIG = mig || null; ckFecha(); dApoio.classList.toggle('ckt', !!cartaoOn());
   // 11/12/2026 (Plano do funil, seção 8): nada de fundador na página nem no código da janela; a opção só é criada
   // para o próprio fundador, na renovação dele (tratado de forma pessoal e à parte).
   if (MIG && MIG.fundador && !document.querySelector('#dApoio .pl-fund')) document.querySelector('#dApoio .pl-mensal').insertAdjacentHTML('beforebegin', FUND_HTML());
@@ -2161,7 +2246,7 @@ async function claimGuard() {
   if (am.claim_unverified && URL_LOGIN) await sb.auth.signOut({ scope: 'others' }).catch(() => {});
   if (v) { try { await api('/api/claim-verify', { method: 'POST', body: JSON.stringify({ v }) }); } catch (e) {} LS.set('fdc:v', ''); }
 }
-$('subBtn').addEventListener('click', subscribe);
+$('subBtn').addEventListener('click', () => (dApoio.classList.contains('ckt') ? ckAbre() : subscribe()));
 $('apoiar').addEventListener('click', () => openApoio());
 $('entrar').addEventListener('click', async () => {
   if (SESSION) { try { ['fdc:me', 'fdc:cat', 'fdc:chat', 'fdc:conv', 'fdc:prev', 'fdc:trilha', 'pcf:painel2fa'].forEach((k) => localStorage.removeItem(k)); } catch (e) {} CHM = []; CH = { chat: null, on: true }; CONV = newConv(); PREV = null; await sb.auth.signOut({ scope: 'local' }).catch(() => {}); /* sai só deste aparelho */ SESSION = null; D = []; ME = { loggedIn: false }; tab = 'all'; setMode(); return; }
@@ -2919,10 +3004,19 @@ async function openPerfil() {
   if (!SESSION) { askLogin(); return; }
   if (SESSION && !SESSION.access_token) await READY;
   PFEDIT = null; PFADJ = false; PFMAIS = false; $('pfBody').innerHTML = '<p class="msg">Montando o seu perfil… (pode levar alguns segundos)</p>';
-  $('pfConta').innerHTML = (FULL() && !ME.admin && ME.until ? `Assinatura ativa até <b>${new Date(ME.until).toLocaleDateString('pt-BR')}</b>` : '') + `<button type="button" data-trocar-nome>${ME.nick ? 'Trocar' : 'Escolher'} nome de usuário</button>`; // 30/12/2026 (André)
+  $('pfConta').innerHTML = (FULL() && !ME.admin && ME.until ? `${ME.status === 'cancelled' ? 'Assinatura cancelada: acesso' : 'Assinatura ativa'} até <b>${new Date(ME.until).toLocaleDateString('pt-BR')}</b>` : '') + (['authorized', 'paused'].includes(ME.status) ? '<button type="button" data-cancelar>Cancelar assinatura</button>' : '') + `<button type="button" data-trocar-nome>${ME.nick ? 'Trocar' : 'Escolher'} nome de usuário</button>`; // 30/12/2026 (André)
   openD(dPerf); ppMark('perfil');
   await pfLoad(); pfDraw();
 }
+// Cancelar pelo site (01/01/2027, André): com confirmação; o acesso pago continua até o fim do período.
+const dCanc = $('dCanc');
+document.addEventListener('click', (e) => { if (!e.target.closest('[data-cancelar]')) return; const q = ME.until ? new Date(ME.until).toLocaleDateString('pt-BR') : '';
+  $('cnTit').textContent = 'Cancelar a assinatura?'; $('cnTxt').innerHTML = `A próxima renovação não será cobrada${q ? `, e o seu acesso continua até <b>${esc(q)}</b>` : ''}. Assinou há menos de 7 dias e quer o valor de volta? Escreva para <b>contato@pipocacomfeijao.com.br</b>.`;
+  $('cnMsg').textContent = ''; $('cnSim').hidden = $('cnSim').disabled = false; $('cnNao').textContent = 'Continuar assinando'; openD(dCanc); });
+$('cnSim').addEventListener('click', async () => { const b = $('cnSim'), m = $('cnMsg'); b.disabled = true; m.textContent = 'Cancelando…';
+  let j = {}; try { j = await api('/api/cancelar', { method: 'POST', body: '{"confirmo":true}' }).then((r) => r.json()); } catch (x) {}
+  if (!j.ok) { b.disabled = false; m.textContent = j.msg || 'Não consegui cancelar agora. Tente de novo em instantes.'; return; }
+  b.hidden = $('okMsg').hidden = true; $('cnTit').textContent = 'Assinatura cancelada'; $('cnNao').textContent = 'Fechar'; $('cnTxt').innerHTML = j.until ? `O seu acesso continua até <b>${esc(new Date(j.until).toLocaleDateString('pt-BR'))}</b>.` : ''; m.textContent = '✅ Não haverá novas cobranças.'; if (dPerf.open) dPerf.close(); await refreshMe().catch(() => {}); });
 document.addEventListener('click', (e) => { if (e.target.closest('[data-perfil]')) { e.preventDefault(); openPerfil(); } });
 const pfPost = async (body) => { try { const r = await api('/api/perfil', { method: 'POST', body: JSON.stringify(body) }); if (r.ok) { const j = await r.json(); PF = { ...PF, ...j }; return true; } } catch (e) {} return false; };
 $('pfBody').addEventListener('click', async (e) => {

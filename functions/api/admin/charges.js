@@ -1,4 +1,5 @@
 import { json, getUser, isAdmin, db, mp, PLANOS, PRECO_FUNDADOR } from '../../_lib.js';
+import { ehConferencia } from '../../_cartao.js';
 import { paymentRow, savePayments } from '../../_analitica.js';
 // Painel do dono: cobranças das assinaturas (mensal, anual e fundadores) no cartão, com valor bruto e líquido.
 // Busca direto nos pagamentos do Mercado Pago (os de assinatura) e, como reforço,
@@ -49,7 +50,7 @@ export const onRequestGet = async ({ request, env }) => {
       for (let offset = 0; offset < 1000; offset += 100) {
         const r = await mp(env, `/v1/payments/search?sort=date_created&criteria=desc&range=date_created&begin_date=${encodeURIComponent(begin)}&end_date=NOW&limit=100&offset=${offset}`, { conta });
         const res = (r && r.results) || [];
-        lista.push(...res);
+        lista.push(...res.filter((p) => !ehConferencia(p)));
         if (res.length < 100) break;
       }
     } catch (e) { errors.push('payments/search' + (conta ? ' (' + conta + ')' : '') + ': ' + e.message); }

@@ -58,6 +58,7 @@ export const SQLS = [
   ['etapa18', 'supabase/etapa18.sql', '3 indicações grátis juntas no fim da trilha', 'rpc/fdc_trilha_tres'],
   ['etapa19', 'supabase/etapa19.sql', 'Crédito de recuperação: sorteio personalizado 5 dias depois da Maratona', 'promo_credits?select=email&limit=1'],
   ['etapa20', 'supabase/etapa20.sql', 'Fale conosco: conversa com os assinantes', 'contact_messages?select=id&limit=1'],
+  ['etapa21', 'supabase/etapa21.sql', 'Cartão no site: pedidos anotados antes da cobrança', 'cartao_pedidos?select=ref&limit=1'],
 ];
 // SQL que depende de outro: sem o primeiro, o aviso é só o dele.
 export const SQL_DEP = { etapa6: 'sugestoes', etapa2b: 'etapa2', etapa8: 'etapa5', etapa9: 'etapa8', etapa10: 'etapa9', etapa12: 'sugestoes', etapa15: 'etapa1', etapa17: 'etapa3', etapa18: 'etapa15', etapa19: 'etapa1' };

@@ -1,5 +1,6 @@
 import { json, mp, db, hmacHex, lower, creditPixPayment, notify, syncPreapproval, planoDoValor, NOME_PLANO } from '../_lib.js';
 import { rewardReferral } from '../_creditos.js';
+import { ehConferencia } from '../_cartao.js';
 import { paymentRow, savePayments } from '../_analitica.js';
 // Recebe os avisos do Mercado Pago e atualiza a assinatura no banco.
 // Cadastre no Mercado Pago: https://pipocacomfeijao.com.br/api/mp-webhook
@@ -36,6 +37,7 @@ export const onRequestPost = async ({ request, env }) => {
     if (isPayment) {
       if (/^\d+$/.test(String(dataId))) {
         const p = await mp(env, `/v1/payments/${dataId}`);
+        if (ehConferencia(p)) return json({ ok: true, ignored: 'conferência de cartão' });
         await creditPixPayment(env, p);
         await savePayments(env, [paymentRow(p)]); // cópia local (Fase 2 do painel); sem a tabela, só pula
       }
