@@ -7,6 +7,12 @@
 
 **No site desde 02/01/2027, só para assinante** (`/#arvore`, `/#arvore/N`). Dados em `functions/_arvore.js` (entregues por `/api/arvore`, só a assinante), tela em `public/arvore.js`, artes em `public/arvore/`. O Meu Pé de Feijão (link da bio) continua na página de teste.
 **Vídeo novo:** acrescentar em `functions/_arvore.js` (galho, frases, mistério, citados), pôr a arte em `public/arvore/fN.webp` e rodar `tests/arvore.test.mjs`. Quando o post sair, pôr o link no campo `ig`: aparece o botão "Ver o vídeo".
+**Link do direct (André, 02/01/2027, na página de teste):** `?v=N`, um por vídeo. Comentou a palavra-chave → recebe o link → cai na história N, com o card já na primeira tela.
+- 1ª história pelo direct: aberta, sem e-mail (inclusive filme em mistério). Ela continua aberta se a pessoa voltar.
+- 2ª história em diante: pede o e-mail, uma vez só, mesmo que o vídeo tenha revelado o filme. Os filmes "No vídeo" ficam abertos.
+- Já deu o e-mail: o card aparece sozinho.
+- Embaixo da história, na mesma rolagem, vem o Meu Pé de Feijão (as 4 histórias fixas, "Puxe uma folha", premissas, curadoria e planos).
+- Limite: hoje a memória é do aparelho (`pcf:pe`). Outro navegador, ou o navegador de dentro do Instagram, conta como primeira vez. No site, quem deixou o e-mail deve ser reconhecido também pelo servidor.
 **Por que o vídeo não toca na árvore do site:** os arquivos passam do limite de 25 MiB do Cloudflare Pages; a trilha da Meta Sound Collection (vídeo 4) só vale em produtos da Meta; falta confirmar a licença da narração em área paga.
 
 ## Aprovado pelo André (01/01/2027)
