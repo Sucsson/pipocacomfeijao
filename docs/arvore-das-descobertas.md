@@ -41,8 +41,8 @@ Em teste desde 01/01/2027. **Não está no site.**
   1. O Meu Pé de Feijão completo, com "Puxe uma folha" e, menor, "Já quero assinar".
   2. "Uma história puxa um filme": vídeo → frase → card. Três exemplos, um por vez, só com filmes que o próprio vídeo revelou (Tokyo Sonata, The Contestant, Berberian Sound Studio).
   3. Demonstração do site (pedido do André, 02/01/2027, para a pessoa "não cair no escuro"): "Aqui você é fisgado pela premissa" (título do André), com as 9 premissas; tocar numa abre o quadro completo dela, igual ao do site (texto inteiro, pedido do André), e só então aparece o Grau de Feijão. Textos e símbolos iguais aos do site (`PREMTX`, `GRAUTX`, `PREM`, `ICON`). Regra dele: não pode ficar confuso.
-  4. Os benefícios do site, 7, todos à vista, com "descobertas" no lugar de "indicações" e **sem o Consulte o PCF** (André, 02/01/2027), planos, garantias, aviso de curadoria e conta grátis no fim.
-- **Cadeado na faixa do card** (pedido do André, 02/01/2027): ali fica o **Trailer Original PCF**, só para assinantes. Tocar abre um aviso curto com "Ver os planos". Em destaque no topo dos benefícios: **acesso antecipado e exclusivo** aos frutos da árvore das descobertas.
+  4. Direto aos planos (André, 02/01/2027): saiu a lista de benefícios; fica só o destaque do acesso antecipado e exclusivo, depois planos, garantias, aviso de curadoria e conta grátis.
+- **Cadeado na faixa do card** (André, 02/01/2027): ali fica o **Trailer Original PCF**, só para assinantes. Só o cadeado, sem texto nem explicação do que é o trailer; tocar leva aos planos. Em destaque acima dos planos: **acesso antecipado e exclusivo** aos frutos da árvore das descobertas.
 - **Antes de publicar no site:** os trailers dos filmes que aparecem com cadeado precisam estar prontos (Tokyo Sonata, The Contestant e Berberian Sound Studio são os três exemplos).
 - Saiu dos benefícios "O pé inteiro": só volta quando existir no site. Saíram também os cadeados e as nuvens.
 - Link por vídeo (`?v=9`) cai direto no fruto; filme em mistério pede o e-mail e se revela no topo dos benefícios.
