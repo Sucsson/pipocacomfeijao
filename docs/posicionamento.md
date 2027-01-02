@@ -98,3 +98,16 @@ Essa pessoa já existe. A comunicação precisa fazer com que ela olhe para o pe
 - **Chat no centro**: aqui a IA é bastidor. Reforça a avaliação do André de tirar o chat do centro.
 - **Nova entrada**: as perguntas de situação ("o que você faria…", "como lidaria com isso") combinam com a diretriz; o nome "carta do filme da sua vida" bate de frente com a seção "A ideia central" e precisa de outro nome.
 - **Ponte para a assinatura**: o que se vende é o acesso aos caminhos de descoberta (combinação de famílias de premissa, emoções e Grau de Feijão, e o acervo completo), não o acesso a uma IA.
+
+## 6. O diferencial: o caminho até o filme (André, 02/01/2027)
+
+A pessoa não assina só pela dica do que assistir. Assina para conhecer uma história sob uma perspectiva que só o Pipoca com Feijão entrega. É uma descoberta em conjunto.
+
+- **Perspectiva:** um assunto conhecido visto por um ângulo que ela não imaginava.
+- **Espera:** todo vídeo termina numa indicação, e a narrativa deixa pistas do que vem. Quem acompanha assiste querendo descobrir qual é.
+- **Laço:** títulos distantes chegam ao mesmo lugar (ex.: O Palhaço, Patch Adams e Toni Erdmann, no vídeo 11). Em público, não juntar os três nomes: Toni Erdmann está em mistério.
+- **Repertório:** ela ganha histórias ligadas entre si, e não mais um título numa lista.
+
+Frase (proposta, em teste no botão "O que é o Pipoca com Feijão?"): "A dica, qualquer um dá. O caminho até ela, só aqui."
+
+Texto completo, frases por lugar e proposta pendente ("O laço", texto só para assinantes em cada família da árvore): https://claude.ai/artifact/XPyB6B5bXtjdhSKqfgS7vd
