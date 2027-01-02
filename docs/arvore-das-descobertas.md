@@ -23,7 +23,7 @@ Em teste desde 01/01/2027. **Não está no site.**
 - Tocar no nome do vídeo, na faixa, abre o vídeo original; curtir, salvar, resenhas, bastidores e compartilhar seguem como hoje. Botão dourado de play ao lado do título.
 - Método de cada trailer: escolher um ponto de vista sobre o filme que o vídeo não usou, com gênero, técnica e paleta próprios (a cor é a da premissa), e uma única ponte discreta com o vídeo da família.
 - Padrão visual proposto para o nível de cinema: aparência de longa-metragem filmado (não ilustração, que é a linguagem do Instagram), uma fonte de luz por cena, cenários monumentais, paleta da premissa e poucas imagens, todas fortes. Reprovar o que parecer banco de imagens.
-- Trailer do Toni Erdmann, direção nova: o pai como espião, um thriller de espionagem filmado a sério em que a arma secreta é uma dentadura. Roxo, violeta e luz creme. Ponte com o vídeo 11: um único ponto vermelho em cada cena. 7 imagens em `roteiros/trailers/toni-erdmann-imagens-chatgpt.txt`, aguardando o André gerar; 3 delas (monitor, reflexo, escada) ganham movimento no Wan 2.2 (Kaggle dele).
+- Trailer do Toni Erdmann: "o riso preso", 8 imagens. Método e direção em `roteiros/trailers/LEIA-ME.md`; aguardando o OK e as imagens do André.
 - ElevenLabs para gerar imagem: consultado em 01/01/2027 (cerca de 190 créditos por imagem) e recusado pelo André. O ChatGPT não gera vídeo e não tem conector.
 - Descendentes do vídeo 9: Zelig (Pertencer), A Experiência (Obedecer), A Seita Misteriosa (Acreditar); ligações entre famílias.
 - Com duas premissas, o nome do vídeo vai na terceira linha da faixa.
