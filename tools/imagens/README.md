@@ -11,3 +11,6 @@ Tempos medidos aqui (CPU): 384×688 com 5 a 6 passos = 3 a 3,5 min; 576×1024 co
 
 ## Universo PCF nos trailers (pedido do André, 02/01/2027; elementos propostos pelo Claude)
 Todo trailer está contido no universo PCF: cor da premissa, broto de feijão, ingresso picotado, um objeto do vídeo do Instagram e o filme citado por objeto ou situação. Sem recriar personagem do filme nem pessoa real.
+
+## Vídeo a partir de imagem (testado em 02/01/2027)
+Wan2.2 TI2V-5B Turbo (`yetter-ai/Wan2.2-TI2V-5B-Turbo-Diffusers`, base Apache-2.0; o pacote convertido não declara licença: conferir antes de publicar) só com CPU: `video.py` calcula o movimento (2 s em 480×832: 4,5 min) e `decod.py` transforma em imagem (13 min, em faixas, por causa da memória). `video.py` pode parar por falta de memória depois de salvar o `.pt`: rodar `decod.py` em seguida. Defeito visto: manchas de cor no rosto e no fundo.
