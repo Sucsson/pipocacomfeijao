@@ -9,6 +9,7 @@
 
 **No site desde 02/01/2027, só para assinante** (`/#arvore`, `/#arvore/N`). Dados em `functions/_arvore.js` (entregues por `/api/arvore`, só a assinante), tela em `public/arvore.js`, artes em `public/arvore/`. O Meu Pé de Feijão (link da bio) continua na página de teste.
 **Vídeo novo:** acrescentar em `functions/_arvore.js` (galho, frases, mistério, citados), pôr a **arte da capa do Instagram** (sem título) em `public/arvore/fN.webp` e em `tools/videos/trailers/arvore/fN.jpg` (`artes_das_capas.py`, que também gera a arte da abertura `aN`, 7:5, levada a `public/arvore/aN.webp`; `faixas_das_capas.py` faz a faixa dos cards). Conferir o enquadramento: o melhor da arte inteiro e rodar `tests/arvore.test.mjs`. Quando o post sair, pôr o link no campo `ig`: aparece o botão "Ver o vídeo".
+**Uma página só (André, 02/01/2027):** no Meu Pé de Feijão a história escolhida ocupa sempre o mesmo espaço (`mostra(n)`), sem tela nova. Link da bio: espaço embaixo do pé, escondido até o toque. Direct: aberto, em cima do pé.
 **Link do direct (André, 02/01/2027, na página de teste):** `?v=N`, um por vídeo. Comentou a palavra-chave → recebe o link → cai na história N, com o card já na primeira tela.
 - 1ª história pelo direct: aberta, sem e-mail (inclusive filme em mistério). Ela continua aberta se a pessoa voltar.
 - 2ª história em diante: pede o e-mail, uma vez só, mesmo que o vídeo tenha revelado o filme. Os filmes "No vídeo" ficam abertos.
