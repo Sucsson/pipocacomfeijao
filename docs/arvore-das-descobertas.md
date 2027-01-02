@@ -1,4 +1,6 @@
 # Árvore das descobertas e trailers autorais
+**Caminho dos trailers (André, 02/01/2027, vale sobre o que veio antes):** o vídeo sai no Instagram → os filmes que fazem parte dele ganham trailer → cada trailer tem até 30 s, com referências **tanto do filme como do vídeo** do Instagram. É "uma produção PCF" porque o storytelling criado por nós é trazido para dentro do conteúdo do filme. Rostos de atores continuam fora.
+
 Em teste desde 01/01/2027. **Não está no site.**
 
 ## Aprovado pelo André (01/01/2027)
@@ -18,7 +20,7 @@ Em teste desde 01/01/2027. **Não está no site.**
 - **O trailer é uma experiência criativa do PCF** (André, 01/01/2027), algo que só nós podemos trazer, ligado à árvore, aos cards e a tudo o que foi construído. Nunca a simulação de um trailer real: nenhum personagem parecido com o do filme.
 
 ## Em teste (proposta do Claude, falta o OK)
-- **A travessia** (esboço em `tools/videos/trailers/travessia-toni-erdmann.png`): folha acende, card rasga no picote, o espectador entra em primeira pessoa com o canhoto, o símbolo da premissa vira um lugar, o pé de feijão invade a cena conforme o Grau de Feijão, corte, e a folha acesa revela o nome do filme. Nove lugares, um por premissa.
+- A travessia e os nove lugares por premissa (02/01/2027): **superados** pelo caminho acima.
 - **Lotes 1 a 6 da direção de arte do acervo (`roteiros/trailers/acervo/`) suspensos:** recontam demais os filmes. Não gerar imagens com eles.
 - Leitura do desenho: fruto = vídeo; folha acesa = filme, na cor da premissa; folha vazada = filme em mistério; folhas apagadas = o resto do acervo; broto no topo = próximo vídeo. Na chegada ela aparece inteira e depois a câmera aproxima.
 - Quatro galhos: "E se o mundo fosse outro?" (2, 7, 8), "Que papel é o seu?" (6, 10, 11), "Quem está no controle?" (5, 1, 9), "Você ouviu isso mesmo?" (4, 3).
