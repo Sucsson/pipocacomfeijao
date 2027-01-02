@@ -900,3 +900,5 @@ Um trailer exclusivo de até 30 segundos para cada filme do acervo que aparece n
 **Etapas:** (1) imagens no ChatGPT, filme a filme, começando pelos indicados nos vídeos mais recentes; (2) movimento em até 3 imagens por trailer; (3) montagem e trilha; (4) Agentes 09 e 10; (5) publicar no site junto com a árvore.
 
 - 01/01/2027 (André): **campos do pagamento claros nos dois modos**: o campo do cartão do Mercado Pago tem fundo branco fixo e destoava no modo escuro. app.js?v=20270101w.
+
+- 02/01/2027: o link de teste do cartão passa a valer no aparelho por 24 h (antes, só na aba): no 1º teste a pessoa entrou pelo link do e-mail, que abriu outra aba, e pagou pelo Mercado Pago. app.js?v=20270102a.
