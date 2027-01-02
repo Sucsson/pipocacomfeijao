@@ -10,7 +10,7 @@ export const GALHOS = [
   ['O que um filme faz com a sua cabeça', [4, 3]],
 ];
 export const VIDEOS = {
-  1: { t: 'O Truman de verdade', p: '50% 66%', ig: '', f: [
+  1: { t: 'O Truman de verdade', p: '50% 22%', z: 106, ig: '', f: [
     ['O Show de Truman (1998)', 'O cinema inteiro saiu aliviado', 'Ainda bem que era ficção. Era?'],
     ['The Contestant (2023)', 'Um homem trancado num quarto', 'Aqui é o próprio Nasubi quem conta'],
     ['Reality (2012)', 'De quem não sabia da câmera', 'para quem faria de tudo por uma']] },
@@ -20,7 +20,7 @@ export const VIDEOS = {
     ['Coherence (2013)', 'Um cometa passa e a luz cai', 'Tem outra casa igual à sua, logo ali', 1]], cit: ['O Império Contra-Ataca', 'Forrest Gump', 'Casablanca', 'Apollo 13'] },
   4: { t: 'O segredo do medo', p: '52% 45%', ig: '', f: [
     ['Berberian Sound Studio (2012)', 'O monstro quase nunca está na imagem', 'Aqui, o filme de terror você só escuta']], cit: ['Curtindo a Vida Adoidado', 'Psicose', 'Tubarão', 'O Iluminado'] },
-  5: { t: 'A mesa do all in', p: '50% 20%', ig: '', f: [
+  5: { t: 'A mesa do all in', p: '50% 24%', z: 104, ig: '', f: [
     ['Megalópolis (2024)', 'Coppola apostou a fortuna', 'Foi esta a cidade que ele sonhou'],
     ['Vidas em Jogo (The Game, 1997)', 'Há quem aposte tudo', 'E quem entrou no jogo sem saber?', 1]], cit: ['Branca de Neve e os Sete Anões', 'Rocky: Um Lutador', 'O Poderoso Chefão'] },
   6: { t: 'A história que faz todo homem chorar', p: '50% 9%', ig: '', f: [

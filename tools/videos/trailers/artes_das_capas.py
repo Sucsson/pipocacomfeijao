@@ -2,7 +2,7 @@
 # Os vídeos 6, 8 e 9 já usavam a capa. O 2 não tem a arte solta: endireita a tela da capa (capa-video-2.png, página Vídeos prontos) -> python3 artes_das_capas.py capa-video-2.png
 import cv2,numpy as np,sys
 T='../'
-C={1:('truman/arte/estudio.png',0,50,941,1100),3:('video3/arte/retrato_cineasta.png',50,360,1072,1402),4:('video4/arte/cortina.png',0,0,1254,1254),7:('video7/arte/11_capa_cofre.png',0,340,1051,1470),10:('video10/img/15.jpg',0,170,941,1230),11:('video11/img/14-capa.jpg',0,150,1024,1300)}
+C={1:('truman/arte/v59_globo.png',0,60,941,1130),3:('video3/arte/retrato_cineasta.png',50,360,1072,1402),4:('video4/arte/cortina.png',0,0,1254,1254),7:('video7/arte/11_capa_cofre.png',0,340,1051,1470),10:('video10/img/15.jpg',0,170,941,1230),11:('video11/img/14-capa.jpg',0,150,1024,1300)}
 def salva(n,i):cv2.imwrite(f'arvore/f{n}.jpg',cv2.resize(i,(900,round(900*i.shape[0]/i.shape[1])),interpolation=cv2.INTER_AREA if i.shape[1]>900 else cv2.INTER_CUBIC),[1,88])
 for n,(f,x,y,X,Y) in C.items():salva(n,cv2.imread(T+f)[y:Y,x:X])
 P=[]
