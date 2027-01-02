@@ -2,9 +2,14 @@
 # Os vídeos 6, 8 e 9 já usavam a capa. O 2 não tem a arte solta: endireita a tela da capa (capa-video-2.png, página Vídeos prontos) -> python3 artes_das_capas.py capa-video-2.png
 import cv2,numpy as np,sys
 T='../'
-C={1:('truman/arte/v59_globo.png',0,60,941,1130),3:('video3/arte/retrato_cineasta.png',50,360,1072,1402),4:('video4/arte/cortina.png',0,0,1254,1254),7:('video7/arte/11_capa_cofre.png',0,340,1051,1470),10:('video10/img/15.jpg',0,170,941,1230),11:('video11/img/14-capa.jpg',0,150,1024,1300)}
+C={3:('video3/arte/retrato_cineasta.png',50,360,1072,1402),4:('video4/arte/cortina.png',0,0,1254,1254),7:('video7/arte/11_capa_cofre.png',0,340,1051,1470),10:('video10/img/15.jpg',0,170,941,1230),11:('video11/img/14-capa.jpg',0,150,1024,1300)}
 def salva(n,i):cv2.imwrite(f'arvore/f{n}.jpg',cv2.resize(i,(900,round(900*i.shape[0]/i.shape[1])),interpolation=cv2.INTER_AREA if i.shape[1]>900 else cv2.INTER_CUBIC),[1,88])
 for n,(f,x,y,X,Y) in C.items():salva(n,cv2.imread(T+f)[y:Y,x:X])
+# vídeo 1: o domo inteiro, com o ambiente escuro continuado dos lados (a arte original encosta nas bordas)
+i=cv2.imread(T+'truman/arte/v59_globo.png')[40:1290].astype(np.float32);h,w=i.shape[:2];p=270;y=np.arange(h)
+c=np.minimum(i[:,2:12].mean(1),i[:,-12:-2].mean(1))*.85;fora=(y<270)|(y>1010);c=np.stack([np.interp(y,y[fora],c[fora,q]) for q in range(3)],1);c=cv2.blur(c.astype(np.float32).reshape(h,1,3),(1,81))
+g=np.repeat(c,w+2*p,1);m=np.zeros((h,w+2*p,1),np.float32);m[:,p:p+w,0]=np.clip(np.minimum(y[:w],y[:w][::-1])/22,0,1)[None];F=g.copy();F[:,p:p+w]=i;r=np.random.default_rng(1).normal(0,1.5,(h,w+2*p,1))
+salva(1,np.clip(F*m+g*(1-m)+r*(1-m),0,255).astype(np.uint8))
 P=[]
 for k,cx in(('disney',478),('stallone',478),('coppola',492)):
     i=cv2.imread(T+f'video5/retratos/{k}.jpg')[90:1250,cx-189:cx+189];P.append(cv2.resize(i,(300,920),interpolation=cv2.INTER_AREA))
