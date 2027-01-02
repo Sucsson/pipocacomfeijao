@@ -1,5 +1,5 @@
 # Árvore das descobertas e trailers autorais
-**Caminho dos trailers (André, 02/01/2027, vale sobre o que veio antes):** o vídeo sai no Instagram → os filmes que fazem parte dele ganham trailer → cada trailer tem até 30 s, com referências **tanto do filme como do vídeo** do Instagram. É "uma produção PCF" porque o storytelling criado por nós é trazido para dentro do conteúdo do filme. Rostos de atores continuam fora.
+**Caminho dos trailers (André, 02/01/2027, vale sobre o que veio antes):** o vídeo fica pronto → os filmes que fazem parte dele ganham trailer → cada trailer tem até 30 s, com referências **tanto do filme como do vídeo** do Instagram. É "uma produção PCF" porque o storytelling criado por nós é trazido para dentro do conteúdo do filme. Rostos de atores continuam fora. **Acesso antecipado (André, 02/01/2027):** o trailer não espera o Instagram. Vídeo pronto → trailer vai ao ar no site → o assinante vê antes → só depois o vídeo sai no Instagram.
 
 Em teste desde 01/01/2027. **Não está no site.**
 

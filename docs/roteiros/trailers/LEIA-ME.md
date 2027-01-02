@@ -2,7 +2,7 @@
 
 Um trailer exclusivo para cada filme do acervo que aparece no filtro "Nos vídeos" do Instagram. Tocar no card abre o trailer.
 
-**Caminho dos trailers (André, 02/01/2027, vale sobre o que veio antes):** o vídeo sai no Instagram → os filmes que fazem parte dele ganham trailer → cada trailer tem até 30 s, com referências **tanto do filme como do vídeo** do Instagram. É "uma produção PCF" porque o storytelling criado por nós é trazido para dentro do conteúdo do filme. Rostos de atores continuam fora.
+**Caminho dos trailers (André, 02/01/2027, vale sobre o que veio antes):** o vídeo fica pronto → os filmes que fazem parte dele ganham trailer → cada trailer tem até 30 s, com referências **tanto do filme como do vídeo** do Instagram. É "uma produção PCF" porque o storytelling criado por nós é trazido para dentro do conteúdo do filme. Rostos de atores continuam fora. **Acesso antecipado (André, 02/01/2027):** o trailer não espera o Instagram. Vídeo pronto → trailer vai ao ar no site → o assinante vê antes → só depois o vídeo sai no Instagram.
 
 ## As regras (André, 01/01/2027)
 1. **Ler antes de criar:** ficha técnica, sinopse, premissa, sacada, emoções, Grau de Feijão, bastidores e a crítica do filme.
