@@ -36,6 +36,7 @@ Registro do que **vale hoje**. Criado em 20/12/2026 a partir do PLANO.md, dos do
 - **APROVADO** (01/01/2027) **A cada vídeo novo, o Claude inclui os filmes citados no site sem perguntar:** no acervo, os que fogem do óbvio (a escolha é dele); como participação especial, os que são só referência. O Grau de Feijão sai publicado direto com a proposta do Claude, e o André só ajusta no Painel se discordar (01/01/2027).
 - **APROVADO** (01/01/2027) **"Sugira um filme" pede só nome, ano (opcional) e por que sugere.** Saíram o Grau de Feijão que a pessoa daria (quem define é a curadoria, e frustraria ver outro número) e onde encontrou o filme. Passo a passo em `videos-instagram.md`.
 - **APROVADO** (01/01/2027) **Árvore das descobertas e trailers autorais**: a seção é um pé de feijão com a árvore completa na entrada; os vídeos do Instagram são as famílias e ficam no site dentro da árvore; o card mantém o desenho e ganha a família na faixa de cima; tocar no card abre o trailer autoral (até 30 s, só trilha e **imagens inéditas**, feitas para o assinante), com a abertura fixa "Uma produção Pipoca com Feijão" na cor da premissa. Em teste, fora do site. Detalhes em `arvore-das-descobertas.md`.
+- **APROVADO** (02/01/2027) **Tela do link da bio:** a imagem do "Meu Pé de Feijão" completo com um botão que leva à assinatura. Na página de teste; ainda fora do site. Substitui a tela "De qual vídeo você veio?".
 - **APROVADO** (01/01/2027) **O link da bio abre uma prévia do pé de feijão**, com parte das funções só na assinatura (a lista está em teste), botão direto para a assinatura e **e-mail antes de qualquer título que o vídeo não revelou**; a revelação já leva à assinatura. Detalhes em `arvore-das-descobertas.md`.
 - **APROVADO** (01/01/2027) **Trailer autoral para todos os filmes do acervo no filtro do Instagram**, com as regras do `PLANO.md` › Trailers autorais: ler tudo sobre o filme, respeitar o gênero, imagens inéditas, nível de cinema, até 30 s. As direções de cada filme são proposta do Claude.
 - **APROVADO** Sem vitrine pública do catálogo. O total do acervo fica escondido (o texto de venda usa "mais de 500 filmes" e "mais de 40 países").
@@ -130,6 +131,7 @@ Registro do que **vale hoje**. Criado em 20/12/2026 a partir do PLANO.md, dos do
 | Pacotes 5 por R$ 1,99 / 50 por R$ 12,90; depois 40 por R$ 19,90 | 5 por R$ 9,90 / 10 por R$ 12,90, só na carteira | dez/2026 |
 | Pix para giros, indicações e créditos | Sem Pix (só cartão) | 10–11/12 |
 | Indicações grátis mensais e giros pagos | 3 grátis, depois Maratona | 06/12 → 12/12 |
+| Tela "De qual vídeo você veio?" no link da bio | Imagem do Meu Pé de Feijão completo + botão da assinatura | 02/01/2027 |
 | 1ª revelação livre e e-mail só na 2ª (link da bio) | E-mail antes de qualquer título não revelado, na prévia da árvore | 01/01/2027 |
 | **Maratona dos 3 ingressos como porta de entrada** | /historias + "Suas 3 primeiras descobertas" para o assinante | 15–16/12 |
 | **"Suas 3 primeiras descobertas"** (quiz + chat + filtros, 16/12) | "Comece por aqui": só chat e filtros | 30/12 |

@@ -36,7 +36,8 @@ Em teste desde 01/01/2027. **Não está no site.**
 - Vídeos abertos a todos; trailers e galhos seguintes para assinantes.
 
 ### Prévia da bio (em teste)
-- Uma tela só: "De qual vídeo você veio?", os 5 vídeos mais recentes, "Vim de outro vídeo" (todos) e o pé sumindo nas nuvens. Link por vídeo (`?v=9`) cai direto no fruto.
+- **Tela do link da bio (pedido do André, 02/01/2027):** a imagem do "Meu Pé de Feijão" completo e um botão que leva à assinatura. Substitui a tela "De qual vídeo você veio?" e a lista de vídeos. Nos detalhes (Claude): a imagem não traz nomes de vídeos, tocar nela também leva à assinatura, botão "Assinar e subir no pé".
+- Link por vídeo (`?v=9`), para as respostas das palavras-chave, continua caindo direto no fruto.
 - Livre: ver os vídeos, ler o card dos filmes revelados no vídeo, compartilhar.
 - Com e-mail (pedido uma vez só): descobrir os filmes em mistério. O card se revela no topo da página da assinatura, seguido dos benefícios e dos planos.
 - Trancado, com cadeado que leva à assinatura: trailer, outros filmes e lados da família, famílias do mesmo galho, folhas guardadas, salvar, resenhas e bastidores.
