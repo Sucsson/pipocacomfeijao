@@ -22,5 +22,5 @@ vae=AutoencoderKL.from_pretrained(M+'vae',torch_dtype=torch.float32);vae.enable_
 pi=ZImagePipeline(scheduler=sch,vae=vae,text_encoder=None,tokenizer=tok,transformer=tr)
 for p in it:
     for s in p.get('seeds',[7]):
-        t=time.time();im=pi(prompt_embeds=E[p['id']],negative_prompt_embeds=[],height=H,width=W,num_inference_steps=9,guidance_scale=0.0,generator=torch.Generator().manual_seed(s)).images[0]
-        im.save(f'{out}/{p["id"]}_{s}.png');print('OK',p['id'],s,round(time.time()-t),'s',flush=True)
+        t=time.time();im=pi(prompt_embeds=E[p['id']],negative_prompt_embeds=[],height=H,width=W,num_inference_steps=int(os.environ.get('PASSOS','9')),guidance_scale=0.0,generator=torch.Generator().manual_seed(s)).images[0]
+        im.save(f'{out}/{p["id"]}_{s}{os.environ.get("SUF","")}.png');print('OK',p['id'],s,round(time.time()-t),'s',flush=True)
