@@ -9,9 +9,10 @@ Em teste desde 01/01/2027. **Não está no site.**
 - **Trailer autoral:** até 30 s, só trilha e imagens, sem narração, sem spoiler, ritmo acelerado, sem créditos do ElevenLabs.
 - **Abertura fixa dos trailers:** "Uma produção Pipoca com Feijão", com o picote se abrindo, no desenho do card real e na letra da marca. A cor é a da premissa do filme; o fundo remete à família (arte do vídeo).
 - **Porta de entrada:** uma visão geral com a árvore completa, o ecossistema inteiro. Tocar num vídeo abre a família dele.
+- **A árvore é um pé de feijão** (01/01/2027, "incrível"): a metáfora central da seção, ligada ao nome da marca.
 
 ## Em teste (proposta do Claude, falta o OK)
-- Desenho da árvore: pé de feijão. Fruto = vídeo; folha acesa = filme, na cor da premissa; folha vazada = filme em mistério; folhas apagadas = o resto do acervo; broto no topo = próximo vídeo. Na chegada ela aparece inteira e depois a câmera aproxima.
+- Leitura do desenho: fruto = vídeo; folha acesa = filme, na cor da premissa; folha vazada = filme em mistério; folhas apagadas = o resto do acervo; broto no topo = próximo vídeo. Na chegada ela aparece inteira e depois a câmera aproxima.
 - Quatro galhos: "E se o mundo fosse outro?" (2, 7, 8), "Que papel é o seu?" (6, 10, 11), "Quem está no controle?" (5, 1, 9), "Você ouviu isso mesmo?" (4, 3).
 - Filme em mistério aparece como "???" na família; a pessoa toca para descobrir e a folha acende.
 - Frases que ligam cada vídeo aos filmes.
