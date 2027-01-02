@@ -103,7 +103,7 @@ const handle = async ({ request, env }) => {
     const tries = [base(`${site}/?assinatura=ok`), base(`${site}/`), base(`${alt}/?assinatura=ok`)];
     let p = null, lastErr = null;
     for (let i = 0; i < tries.length && !p; i++) {
-      try { p = await mp(env, '/preapproval', { method: 'POST', body: tries[i], headers: cartao ? { 'X-Idempotency-Key': `${pedido}-${i}`, ...(cartao.device ? { 'X-meli-session-id': cartao.device } : {}) } : {} }); }
+      try { p = await mp(env, '/preapproval', { method: 'POST', body: tries[i], headers: cartao ? { 'X-Idempotency-Key': `${pedido}-${i}`, ...(cartao.device ? { 'X-meli-session-id': cartao.device, 'X-Device-Session-Id': cartao.device } : {}) } : {} }); }
       catch (e) { lastErr = e; console.log('preapproval tentativa', i + 1, String(e.message || e).slice(0, 300)); if (!/disallowed content/i.test(String(e.message))) break; }
     }
     if (!p) throw lastErr;
