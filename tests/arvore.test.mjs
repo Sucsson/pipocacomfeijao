@@ -9,7 +9,7 @@ ok(ids.every((n) => VIDEOS[n].f.length && VIDEOS[n].f.every((x) => T.has(x[0]) &
 ok(Object.entries(INSTA).every(([t, n]) => VIDEOS[n] && VIDEOS[n].f.some((x) => x[0] === t)), 'todo filme de _insta.js está na família do vídeo certo');
 ok(ids.every((n) => (VIDEOS[n].cit || []).every((c) => CIT.includes(c))) && CIT.every((c) => ids.some((n) => (VIDEOS[n].cit || []).includes(c))), 'todo citado tem ficha e todo filme com ficha está em algum vídeo');
 ok(GALHOS.flatMap((g) => g[1]).sort((a, b) => a - b).join() === ids.join(), 'cada vídeo está em um galho, e só em um');
-ok(ids.every((n) => fs.existsSync(`${P}/arvore/f${n}.webp`)) && ids.flatMap((n) => VIDEOS[n].lados || []).every((l) => fs.existsSync(`${P}/arvore/${l[0]}.webp`) && l[3].every((t) => ids.some((n) => VIDEOS[n].f.some((x) => x[0] === t)))), 'toda arte existe e os lados só usam filmes da família');
+ok(ids.every((n) => fs.existsSync(`${P}/arvore/f${n}.webp`) && fs.existsSync(`${P}/arvore/a${n}.webp`)) && ids.flatMap((n) => VIDEOS[n].lados || []).every((l) => fs.existsSync(`${P}/arvore/${l[0]}.webp`) && l[3].every((t) => ids.some((n) => VIDEOS[n].f.some((x) => x[0] === t)))), 'toda arte existe e os lados só usam filmes da família');
 const L9 = VIDEOS[9]; ok(L9.f.every((x) => L9.lados.some((l) => l[3].includes(x[0]))), 'nos vídeos com lados, nenhum filme fica sem lado');
 // acesso
 const env = { SUPABASE_URL: 'https://sb.test', SUPABASE_ANON_KEY: 'a', SUPABASE_SERVICE_KEY: 's', ADMIN_EMAIL: 'dono@ex.com' };
