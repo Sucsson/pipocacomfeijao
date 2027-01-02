@@ -1,6 +1,8 @@
 # Árvore das descobertas e trailers autorais
 **Caminho dos trailers (André, 02/01/2027, vale sobre o que veio antes):** o vídeo fica pronto → os filmes que fazem parte dele ganham trailer → cada trailer tem até 30 s, com referências **tanto do filme como do vídeo** do Instagram. É "uma produção PCF" porque o storytelling criado por nós é trazido para dentro do conteúdo do filme. Rostos de atores continuam fora. **Acesso antecipado (André, 02/01/2027):** o trailer não espera o Instagram. Vídeo pronto → trailer vai ao ar no site → o assinante vê antes → só depois o vídeo sai no Instagram.
 
+**Identidade do trailer (André, 02/01/2027):** não usar o símbolo da premissa dentro das cenas (ex.: máscaras em Jogos de identidade), senão todo filme teria de repetir o símbolo. A identidade PCF está nas cores. Trailer do Toni Erdmann montado em 02/01/2027 (28 s, 3 trilhas A/B/C), **sem parecer dos Agentes 09 e 10**, aguardando a escolha da trilha; código em `tools/videos/trailers/montagem/`.
+
 **O caminho do assinante (André, 02/01/2027):** o trailer original com acesso antecipado é um dos benefícios, e se descobre *seguindo a árvore*: começa no Meu Pé de Feijão (porta de entrada) e vai seguindo pela Árvore das Descobertas. As duas telas são etapas da mesma jornada, não páginas concorrentes.
 
 **No site desde 02/01/2027, só para assinante** (`/#arvore`, `/#arvore/N`). Dados em `functions/_arvore.js` (entregues por `/api/arvore`, só a assinante), tela em `public/arvore.js`, artes em `public/arvore/`. O Meu Pé de Feijão (link da bio) continua na página de teste.
