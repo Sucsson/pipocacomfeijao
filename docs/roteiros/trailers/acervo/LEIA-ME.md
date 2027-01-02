@@ -2,7 +2,7 @@
 Além dos 16 do filtro do Instagram, os outros 501 títulos, em lotes. Numeração: ordem alfabética do PDF do catálogo (`tools/videos/trailers/pedidos/num.json`).
 
 - O André aprovou o estilo do lote 1 em 01/01/2027 e pediu os demais.
-- Feitos até o lote 3. Faltam 335 títulos (ordem alfabética).
+- Feitos até o lote 4. Faltam 279 títulos (ordem alfabética).
 
 Formato de cada título: G gênero e tom · S faz sentir · M ideia do trailer · C corta em · T trilha · W mundo e personagens · 1 a 7 imagens. As cores saem da premissa. O PDF é montado por `lote.py`.
 
