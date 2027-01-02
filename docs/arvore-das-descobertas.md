@@ -37,10 +37,11 @@ Em teste desde 01/01/2027. **Não está no site.**
 
 ### Prévia da bio (em teste)
 - **Nova porta de entrada (André, 02/01/2027):** o link da bio tem de dar a entender o que a pessoa vai encontrar, ser cativante e instigante, sem excesso de informação, e trazer os benefícios da assinatura que estão no site.
-- Como ficou no teste (proposta do Claude, uma página só, três passos):
+- Como ficou no teste (proposta do Claude, uma página só, quatro passos):
   1. O Meu Pé de Feijão completo, com "Puxe uma folha" e, menor, "Já quero assinar".
   2. "Uma história puxa um filme": vídeo → frase → card. Três exemplos, um por vez, só com filmes que o próprio vídeo revelou (Tokyo Sonata, The Contestant, Berberian Sound Studio).
-  3. Os benefícios do site, com "descobertas" no lugar de "indicações" (André, 02/01/2027) (5 à vista, 3 em "Ver tudo o que está incluído"), planos, garantias, aviso de curadoria e conta grátis no fim.
+  3. Demonstração do site (pedido do André, 02/01/2027, para a pessoa "não cair no escuro"): "Aqui você escolhe pela ideia", com as 9 premissas; tocar numa abre a pergunta dela e só então aparece o Grau de Feijão. Textos e símbolos iguais aos do site (`PREMTX`, `GRAUTX`, `PREM`, `ICON`). Regra dele: não pode ficar confuso.
+  4. Os benefícios do site, 7, todos à vista, com "descobertas" no lugar de "indicações" e **sem o Consulte o PCF** (André, 02/01/2027), planos, garantias, aviso de curadoria e conta grátis no fim.
 - Saíram dos benefícios "O pé inteiro" e "Trailers": só voltam quando existirem no site. Saíram também os cadeados e as nuvens.
 - Link por vídeo (`?v=9`) cai direto no fruto; filme em mistério pede o e-mail e se revela no topo dos benefícios.
 
