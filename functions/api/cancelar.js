@@ -18,6 +18,8 @@ export const onRequestPost = async ({ request, env }) => {
   const body = await request.json().catch(() => ({}));
   if (body.confirmo !== true) return json({ error: 'confirmar' }, 400);
   let sub = await getSub(env, user.email);
+  // O banco pode estar atrasado: pendente aqui, mas já aprovada no Mercado Pago.
+  if (sub && sub.status === 'pending' && sub.preapproval_id) { await syncPreapproval(env, sub.preapproval_id, { email: user.email }).catch(() => {}); sub = await getSub(env, user.email); }
   if (!sub || !sub.preapproval_id || !['authorized', 'paused'].includes(sub.status)) return json({ error: 'sem_assinatura', msg: 'Não há assinatura ativa no cartão nesta conta.' }, 409);
   try {
     // Antes de cancelar, traz a data paga do Mercado Pago (a cobrança pode ter caído e o aviso ainda não).

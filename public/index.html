@@ -2631,7 +2631,7 @@ dialog.md.trilha.tramigo .mdx{position:absolute!important;z-index:6;background:#
 #dApoio .ckres strong{font:800 21px Inter,sans-serif;color:var(--ap-acc);white-space:nowrap}
 #dApoio .ckl{display:block;margin:0 0 11px}#dApoio .ckl>span{display:block;margin:0 0 5px;font:700 12.5px Inter,sans-serif;color:var(--ap-ink)}
 #dApoio .ckf{display:block;width:100%;height:48px;box-sizing:border-box;margin:0;padding:0 14px;border-radius:14px;background:var(--ap-card);border:1.5px solid var(--ap-line);font:500 16px Inter,sans-serif;color:var(--ap-ink);overflow:hidden}
-#dApoio .ckf::placeholder{color:var(--ap-soft);opacity:1}#dApoio .ckf iframe{color-scheme:light;display:block;width:100%;height:100%;border:0}
+#dApoio.ap2 .ckp input::placeholder{color:var(--ap-soft)!important;opacity:1}#dApoio .ckf::placeholder{color:var(--ap-soft);opacity:1}#dApoio .ckf iframe{color-scheme:light;display:block;width:100%;height:100%;border:0}
 #dApoio .ckf:is(:focus,.foc){outline:none;border-color:var(--ap-acc);box-shadow:0 0 0 3px light-dark(rgba(156,15,39,.15),rgba(255,215,106,.2))}
 #dApoio.ap2 .ckp input:not([type=checkbox]){color-scheme:inherit;margin:0;background:var(--ap-card)!important;color:var(--ap-ink)!important;border-color:var(--ap-line)}#dApoio.ap2 .ckl input.ckf:focus{border-color:var(--ap-acc)}
 #dApoio.ap2 .ckl .ckf.bad{border-color:#d3402f}
@@ -3432,7 +3432,7 @@ body:not(.guest) .acctbar.on :is(#pfBtn,#walBtn){gap:5px!important}
 <div class="ckp" id="ckPay" hidden><button type="button" class="ckbk" id="ckBack">‹ Trocar plano</button>
 <div class="aph"><span class="apk">🔒 Pagamento</span><h3 id="ckTit">Falta só o cartão</h3></div>
 <div class="cker" id="ckErr" role="alert" hidden></div>
-<p class="ckte" id="ckTeste" hidden>🧪 <b>Sessão de teste: a cobrança de R$ 14,90 é real.</b> Não cancele logo: espere o nosso aviso. Depois do teste, a equipe devolve o valor.</p>
+<p class="ckte" id="ckTeste" hidden>🧪 <b>Sessão de teste: a cobrança de <span id="ckTesteV"></span> é real.</b> Não cancele logo: espere o nosso aviso. Depois do teste, a equipe devolve o valor.</p>
 <div class="ckres"><span><b id="ckPlano"></b><small id="ckNota"></small></span><strong id="ckValor"></strong></div>
 <form id="ckForm" novalidate><div id="ckWho"></div>
 <div class="ckl"><span>Número do cartão</span><div class="ckf" id="ckNum"></div></div>
@@ -3520,5 +3520,5 @@ body:not(.guest) .acctbar.on :is(#pfBtn,#walBtn){gap:5px!important}
 <p class="legal">Ao entrar, você concorda com os <a href="/termos.html" target="_blank">Termos de Uso e a Política de Privacidade</a>.</p>
 <p class="msg" id="lgMsg" role="status"></p>
 <div class="mdsp" aria-hidden="true"></div></dialog>
-<script type="module" src="/app.js?v=20270101t"></script>
+<script type="module" src="/app.js?v=20270101u"></script>
 </body></html>

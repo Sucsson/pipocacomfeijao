@@ -1,5 +1,5 @@
 import { json, getUser, mp, db, upsertSub, getSub, syncPreapproval, notify, subActive, lower, randomToken, sha256Hex, planoValido, isAdminEmail, isFundador, NOME_PLANO, naContaAntiga, renovacaoAutorizada } from '../_lib.js';
-import { cartaoPublico, testeValido, lerCartao, foiRecusa, semResposta, podeTentar, abrePedido, fechaPedido, resolvePedido, pendenteAutorizada } from '../_cartao.js';
+import { cartaoPublico, planosDoTeste, buscaAcha, soltaPedido, lerCartao, foiRecusa, semResposta, podeTentar, abrePedido, fechaPedido, autorizadaEsquecida, semTabela } from '../_cartao.js';
 import { bindReferral } from '../_creditos.js';
 import { linkOrigin, serverEvent } from '../_analitica.js';
 import { cleanAttr, validSid } from '../_metricas.js';
@@ -46,10 +46,12 @@ const handle = async ({ request, env }) => {
     if (n && n.length >= 5) return json({ error: 'limite', msg: 'Muitas tentativas com este e-mail. Tente de novo daqui a pouco.' }, 429);
   }
   // Cartão digitado no site (01/01/2027): vem só o token de uso único do Mercado Pago. A assinatura já nasce autorizada, sem login lá.
+  let teste = false, viaLink = false;
   const cartao = body.cartao ? lerCartao(body.cartao) : null;
   if (body.cartao) {
-    const lib = cartaoPublico(env, user, await testeValido(env, body.teste));
-    if (!lib || (lib.teste && plano.id !== 'mensal') || migra || plano.restrito) return json({ error: 'cartao_off', msg: 'O pagamento com o cartão aqui no site não está disponível agora. Use o Mercado Pago.' }, 403);
+    const lib = cartaoPublico(env, user, await planosDoTeste(env, body.teste));
+    viaLink = !!(lib && lib.teste); teste = viaLink || isAdminEmail(email, env);
+    if (!lib || (lib.teste && !lib.teste.includes(plano.id)) || migra || plano.restrito) return json({ error: 'cartao_off', msg: body.teste ? 'Este link de teste não vale mais para este plano. Não pague por outro caminho: avise quem te mandou.' : 'O pagamento com o cartão aqui no site não está disponível agora. Use o Mercado Pago.' }, 403);
     if (!cartao) return json({ error: 'cartao', msg: 'Confira os dados do cartão.' }, 400);
     const v = await podeTentar(env, request, email).catch(() => 'site');
     if (v !== 'ok') return json({ error: 'limite', msg: v === 'pessoa' ? 'Muitas tentativas seguidas. Tente de novo daqui a uma hora ou pague pela sua conta do Mercado Pago.' : 'O pagamento com o cartão aqui no site está indisponível por alguns minutos. Você pode pagar pela sua conta do Mercado Pago.' }, 429);
@@ -57,25 +59,28 @@ const handle = async ({ request, env }) => {
   // Antes de criar (ou cancelar) qualquer coisa: a assinatura que o banco ainda dá como pendente já foi aprovada? Há pedido de cartão sem resposta?
   const jaTem = async (id) => { const s = id ? await syncPreapproval(env, id, { email }).catch(() => null) : null; return json({ error: 'assinante', msg: s ? 'Sua assinatura já foi aprovada! Não criamos outra. Entre com o seu e-mail para usar o acervo.' : 'Seu pagamento anterior foi aprovado, e estamos liberando o acesso. Não criamos outra assinatura: avisamos por e-mail.' }, 409); };
   const ANDAMENTO = { error: 'andamento', msg: 'Já existe um pagamento em andamento para este e-mail. Espere alguns minutos antes de tentar de novo: se ele for aprovado, avisamos por e-mail.' };
-  if (!migra) {
-    let aut; try { aut = await pendenteAutorizada(env, prev); } catch (e) { return json({ error: 'assinante', msg: 'Não consegui conferir a sua última tentativa no Mercado Pago. Espere um minuto e tente de novo.' }, 503); }
-    if (aut) return jaTem(prev.preapproval_id);
-    if (!cartao) { const a = await resolvePedido(env, email).catch((e) => (/42P01|PGRST205|: 404 /.test(String(e.message || e)) ? null : { espere: true })); if (a) return a.aprovada ? jaTem(a.aprovada) : json({ ...ANDAMENTO, error: 'assinante' }, 409); }
-  }
   // O Mercado Pago só deixa pagar se a pessoa estiver logada lá com o mesmo e-mail do payer_email.
   // Por isso aceitamos o e-mail da conta do MP à parte; o acesso ao acervo continua no `email`
   // (a ligação é feita pelo id da assinatura no banco, não pelo e-mail do pagador).
   const mpRaw = lower(body.mp_email || '');
   if (mpRaw && !EMAIL_RE.test(mpRaw)) return json({ error: 'email', msg: 'Confira o e-mail da sua conta do Mercado Pago.' }, 400);
-  let pedido = '';
-  if (cartao) {
-    const a = await abrePedido(env, email, plano.id).catch((e) => { console.log('pedido', String(e.message || e).slice(0, 200)); return { espere: true }; });
+  // Uma vez só por e-mail, nos DOIS caminhos (cartão e Mercado Pago): quem chega junto espera. O pedido vira o external_reference, então a
+  // assinatura sempre acha a dona. No Mercado Pago, a vez é solta assim que o checkout abre; no cartão, quando se sabe o resultado.
+  const FALHOU = { error: 'assinante', msg: 'Algo falhou do nosso lado antes do pagamento, e nada foi enviado ao Mercado Pago. Tente de novo em instantes.' };
+  let pedido = '', criada = false;
+  if (!migra) {
+    const a = await abrePedido(env, email, plano.id, viaLink).catch((e) => { console.log('pedido', String(e.message || e).slice(0, 200)); return !cartao && semTabela(e) ? { ref: '' } : { falhou: true }; });
+    if (a.falhou) return json(FALHOU, 503);
     if (a.aprovada) return jaTem(a.aprovada);
-    if (!a.ref) return json(ANDAMENTO, 409);
+    if (a.espere) return json(cartao ? ANDAMENTO : { ...ANDAMENTO, error: 'assinante' }, 409);
     pedido = a.ref;
-    // Confere de novo depois de garantir a vez: outra aba pode ter acabado de assinar.
-    try { prev = await getSub(env, email); } catch (e) { await fechaPedido(env, pedido, 'erro').catch(() => {}); return json({ error: 'crash', msg: 'Algo falhou do nosso lado antes do pagamento, e nada foi enviado ao Mercado Pago. Tente de novo em instantes.' }, 503); }
-    if (prev && ['authorized', 'manual'].includes(prev.status) && subActive(prev) && (prev.status === 'authorized' || !user)) { await fechaPedido(env, pedido, 'erro').catch(() => {}); return json({ error: 'assinante', msg: 'Este e-mail já tem uma assinatura ativa. Nenhuma outra foi criada.' }, 409); }
+    // Com a vez garantida, confere tudo de novo: outra aba pode ter acabado de assinar.
+    const solta = () => (pedido ? soltaPedido(env, pedido).catch(() => {}) : null);
+    try {
+      prev = await getSub(env, email);
+      if (prev && subActive(prev) && (prev.status === 'authorized' || (!user && prev.status === 'manual'))) { await solta(); return json({ error: 'assinante', msg: 'Este e-mail já tem uma assinatura ativa. Nenhuma outra foi criada.' }, 409); }
+      const ja = await autorizadaEsquecida(env, email, prev); if (ja) { await solta(); return jaTem(ja); }
+    } catch (e) { await solta(); return json(FALHOU, 503); }
   }
   const payerEmail = (!cartao && mpRaw) || email;
   const site = (env.SITE_URL || new URL(request.url).origin).replace(/\/$/, '');
@@ -102,11 +107,13 @@ const handle = async ({ request, env }) => {
       catch (e) { lastErr = e; console.log('preapproval tentativa', i + 1, String(e.message || e).slice(0, 300)); if (!/disallowed content/i.test(String(e.message))) break; }
     }
     if (!p) throw lastErr;
+    criada = true; // daqui em diante o pedido nunca é apagado: é por ele que a assinatura acha a dona
     // Conferência: o Mercado Pago tem de ter gravado exatamente o valor e a frequência do plano (o que aparece é o que se cobra).
     const ar = p.auto_recurring || {};
     if (ar.transaction_amount != null && (Math.abs(Number(ar.transaction_amount) - plano.valor) > 0.001 || Number(ar.frequency || plano.meses) !== plano.meses)) {
       const desfez = await mp(env, `/preapproval/${p.id}`, { method: 'PUT', body: { status: 'cancelled' } }).then(() => true, () => false);
-      if (cartao) await fechaPedido(env, pedido, 'erro', p.id).catch(() => {});
+      // Não deu para desfazer: no cartão, o pedido continua aberto (com o id) e segura outra tentativa até a equipe resolver.
+      if (cartao) await fechaPedido(env, pedido, desfez ? 'erro' : 'aberto', p.id).catch(() => {});
       if (!desfez) await notify(env, 'assinatura_divergente', 'Assinatura com valor errado: cancele no Mercado Pago', [`A assinatura ${p.id} (${email}) saiu com valor diferente do plano e o site não conseguiu cancelar. Cancele no Mercado Pago.`], 'erro').catch(() => {});
       console.log('preapproval divergente', JSON.stringify(ar).slice(0, 200));
       return json({ error: 'mp', msg: desfez ? 'O Mercado Pago não confirmou o valor do plano, e desfizemos a assinatura. Tente de novo em instantes.' : 'Algo saiu errado com o valor do plano. Já avisamos a equipe, que vai resolver e falar com você por e-mail. Não tente de novo agora.' });
@@ -122,7 +129,7 @@ const handle = async ({ request, env }) => {
       const ant = await db(env, `events?kind=eq.checkout_migracao&detail=like.${encodeURIComponent(email + '|*')}&select=detail`).catch(() => []);
       for (const e of (ant || []).filter((x) => String(x.detail || '').split('|')[0] === email)) { const id = String(e.detail).split('|')[1]; if (!id || id === p.id) continue; const q = await mp(env, `/preapproval/${encodeURIComponent(id)}`).catch(() => null); if (q && q.status === 'pending') await mp(env, `/preapproval/${encodeURIComponent(id)}`, { method: 'PUT', body: { status: 'cancelled' } }).catch(() => {}); }
       await db(env, 'events', { method: 'POST', body: [{ kind: 'checkout_migracao', level: 'info', detail: email + '|' + p.id + '|' + plano.id }] }).catch(() => {});
-    } else if (!(cartao && prev && prev.status === 'authorized')) // cartão: a anterior só sai no syncPreapproval, que também a cancela
+    } else if (!(pedido && prev && prev.status === 'authorized')) // anterior ainda autorizada (ex.: renovação que falhou): só sai no syncPreapproval, quando a nova for paga, e aí é cancelada
     await upsertSub(env, {
       email,
       user_id: user ? user.id : prev ? prev.user_id : null,
@@ -148,11 +155,15 @@ const handle = async ({ request, env }) => {
     }
     if (cartao) {
       await fechaPedido(env, pedido, 'aprovado', p.id).catch(() => {});
+      // Páginas do Mercado Pago que esta pessoa deixou abertas sem pagar: fecha, para ela não pagar duas vezes.
+      const abertas = (await db(env, `cartao_pedidos?email=eq.${encodeURIComponent(email)}&status=eq.checkout&select=preapproval_id&limit=10`).catch(() => [])) || [];
+      for (const { preapproval_id: id } of abertas) if (id && id !== p.id) try { const q = await mp(env, `/preapproval/${encodeURIComponent(id)}`); if (q && q.status === 'pending') await mp(env, `/preapproval/${encodeURIComponent(id)}`, { method: 'PUT', body: { status: 'cancelled' } }); } catch (e) { console.log('fechar checkout', String(e.message || e).slice(0, 160)); }
       // Guarda a resposta do Mercado Pago (sem dados da pessoa) para conferir a 1ª cobrança.
-      await db(env, 'events', { method: 'POST', body: [{ kind: 'cartao_assinatura', level: 'info', detail: [p.id, p.status, 'prox ' + (p.next_payment_date || '-'), 'cobradas ' + ((p.summarized && p.summarized.charged_quantity) ?? '-'), cartao.device ? 'com aparelho' : 'sem aparelho'].join(' | ') }] }).catch(() => {});
+      await db(env, 'events', { method: 'POST', body: [{ kind: 'cartao_assinatura', level: 'info', detail: [p.id, p.status, 'prox ' + (p.next_payment_date || '-'), 'cobradas ' + ((p.summarized && p.summarized.charged_quantity) ?? '-'), cartao.device ? 'com aparelho' : 'sem aparelho', ...(teste ? [await buscaAcha(env, email, pedido)] : [])].join(' | ') }] }).catch(() => {});
       const s = p.status === 'authorized' ? await syncPreapproval(env, p.id, { email }).catch((e) => { console.log('cartao sync', String(e.message || e).slice(0, 200)); return null; }) : null;
       return json({ situacao: s && s.status === 'authorized' ? 'aprovada' : 'pendente', id: p.id, plano: plano.id, valor: plano.valor, ...(claim ? { claim } : {}) });
     }
+    if (pedido) await fechaPedido(env, pedido, 'checkout', p.id).catch(() => fechaPedido(env, pedido, 'checkout', p.id)).catch((e) => console.log('pedido checkout', String(e.message || e).slice(0, 160)));
     return json({ url: p.init_point, id: p.id, plano: plano.id, valor: plano.valor, ...(inicio ? { inicio } : {}), ...(claim ? { claim } : {}) });
   } catch (e) {
     const detail = String(e.message || e);
@@ -170,5 +181,5 @@ const handle = async ({ request, env }) => {
     }
     if (cartao) { await fechaPedido(env, pedido, 'erro').catch(() => {}); return json({ error: 'mp', msg: 'O Mercado Pago não aceitou o pedido, e a assinatura não foi criada. Confira os dados do cartão e tente de novo.' }, 502); }
     return json({ error: 'mp', msg });
-  }
+  } finally { if (!cartao && pedido && !criada) await soltaPedido(env, pedido).catch(() => {}); }
 };

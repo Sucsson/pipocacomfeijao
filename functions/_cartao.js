@@ -13,15 +13,16 @@ export const TESTE = { desde: '2027-01-01T22:00:00-03:00', hash: '69542b4f5ff953
 const chave = (env) => (modo(env) === 'desligado' ? '' : String(env.MP_PUBLIC_KEY || PUBLIC_KEY).trim());
 const modo = (env) => String(env.CARTAO_MODO || MODO).trim();
 export const cartaoLiberado = (env, user) => !!chave(env) && (modo(env) === 'todos' || isAdmin(user, env));
-// Vale para UMA assinatura aprovada pelo link, só no plano Mensal. Desliga também pelo Cloudflare: CARTAO_MODO=desligado (tudo) ou CARTAO_TESTE_HASH=off.
-export async function testeValido(env, c, T = TESTE) {
+// Vale para UMA assinatura aprovada de CADA plano (um Mensal e um Anual). Devolve os planos que ainda dá para testar ([] = link inválido,
+// vencido ou já usado). Desliga também pelo Cloudflare: CARTAO_MODO=desligado (tudo) ou CARTAO_TESTE_HASH=off (só o link).
+export async function planosDoTeste(env, c, T = TESTE) {
   const hash = String(env.CARTAO_TESTE_HASH || T.hash);
-  if (!/^[a-f0-9]{64}$/.test(hash) || !(Date.now() < Date.parse(T.ate)) || !/^[a-f0-9]{24}$/.test(String(c || '')) || (await sha256Hex(String(c))) !== hash) return false;
-  const usados = await db(env, `cartao_pedidos?status=eq.aprovado&created_at=gt.${encodeURIComponent(new Date(T.desde).toISOString())}&select=ref&limit=1`).catch(() => null);
-  return !!usados && !usados.length; // sem conseguir conferir, não libera
+  if (!/^[a-f0-9]{64}$/.test(hash) || !(Date.now() < Date.parse(T.ate)) || !/^[a-f0-9]{24}$/.test(String(c || '')) || (await sha256Hex(String(c))) !== hash) return [];
+  const usados = await db(env, `cartao_pedidos?teste=is.true&status=eq.aprovado&created_at=gt.${encodeURIComponent(new Date(T.desde).toISOString())}&select=plano&limit=50`).catch(() => null);
+  return usados ? ['mensal', 'anual'].filter((p) => !usados.some((u) => u.plano === p)) : []; // sem conseguir conferir, não libera
 }
 // O que o navegador precisa para mostrar o formulário (null = não mostra).
-export const cartaoPublico = (env, user, teste = false) => (cartaoLiberado(env, user) || (teste && chave(env)) ? { pk: chave(env), ...(cartaoLiberado(env, user) ? {} : { teste: true }) } : null);
+export const cartaoPublico = (env, user, planos = []) => (cartaoLiberado(env, user) ? { pk: chave(env) } : planos.length && chave(env) ? { pk: chave(env), teste: planos } : null);
 
 const TOKEN = /^[A-Za-z0-9]{16,80}$/, DEVICE = /^[\w.+/=:|-]{8,1000}$/;
 // Confere o que veio do navegador. Devolve { token, device } ou null.
@@ -50,6 +51,8 @@ export async function podeTentar(env, request, email) {
 // Cobrança de conferência do cartão (valor simbólico, devolvido pelo Mercado Pago na hora): não é venda, fica fora do Painel.
 export const ehConferencia = (p) => !!p && (p.operation_type === 'card_validation' || /AUTOMATIC_PAYMENTS_VALIDATION/i.test(String(p.description || '')));
 
+export const semTabela = (e) => /42P01|42703|PGRST20[45]|: 404 /.test(String(e.message || e)); // etapa21.sql ainda não rodou
+
 // ---------- pedido anotado antes de chamar o Mercado Pago (supabase/etapa21.sql) ----------
 // Um pedido 'aberto' por e-mail (índice único no banco): duas abas não criam duas assinaturas. Sem resposta do Mercado Pago, o pedido
 // continua aberto e segura novas tentativas até o aviso dele chegar (syncPreapproval acha a pessoa pelo ref) ou a busca resolver.
@@ -61,25 +64,36 @@ export async function resolvePedido(env, email) {
   if (!velho) return null;
   const idade = Date.now() - new Date(velho.created_at).getTime();
   if (idade < 60e3) return { espere: true }; // o outro pedido ainda está em andamento
-  const r = await mp(env, `/preapproval/search?payer_email=${encodeURIComponent(lower(email))}&limit=100`);
-  const achada = ((r && r.results) || []).find((p) => p.external_reference === velho.ref);
-  if (achada && achada.status === 'authorized') return { aprovada: achada.id };
+  // Com o id anotado, pergunta direto; sem ele (resposta perdida), procura pela referência.
+  const achada = velho.preapproval_id ? await mp(env, `/preapproval/${encodeURIComponent(velho.preapproval_id)}`)
+    : (((await mp(env, `/preapproval/search?payer_email=${encodeURIComponent(lower(email))}&limit=100`)) || {}).results || []).find((p) => p.external_reference === velho.ref);
+  if (achada && achada.status === 'authorized') { await fechaPedido(env, velho.ref, 'aprovado', achada.id).catch(() => {}); return { aprovada: achada.id }; }
   if (!achada && idade < ESPERA_MIN * 60e3) return { espere: true };
   await fechaPedido(env, velho.ref, 'sem_resposta', achada && achada.id);
   return null;
 }
 // Anota o pedido. Devolve { ref } (pode seguir) ou o que resolvePedido disser.
-export async function abrePedido(env, email, plano) {
+export async function abrePedido(env, email, plano, teste = false) {
   // Faxina: pedidos resolvidos saem em 90 dias; os códigos da trava, em 2 dias.
   const antes = (d) => new Date(Date.now() - d * 864e5).toISOString();
   await Promise.all([`cartao_pedidos?status=neq.aberto&created_at=lt.${antes(90)}`, `events?kind=eq.cartao_tentativa&created_at=lt.${antes(2)}`].map((p) => db(env, p, { method: 'DELETE' }).catch(() => {})));
-  const novo = async () => { const ref = crypto.randomUUID(); await db(env, 'cartao_pedidos', { method: 'POST', body: [{ ref, email: lower(email), plano }] }); return { ref }; };
+  const novo = async () => { const ref = crypto.randomUUID(); await db(env, 'cartao_pedidos', { method: 'POST', body: [{ ref, email: lower(email), plano, teste }] }); return { ref }; };
   try { return await novo(); } catch (e) { if (!/: 409 |23505/.test(String(e.message || e))) throw e; }
   return (await resolvePedido(env, email)) || novo();
 }
-// Situação real, no Mercado Pago, da última assinatura que o banco ainda dá como 'pending' (o aviso dele pode não ter chegado).
-export async function pendenteAutorizada(env, sub) {
-  if (!sub || sub.status !== 'pending' || !sub.preapproval_id) return false;
-  try { const p = await mp(env, `/preapproval/${encodeURIComponent(sub.preapproval_id)}`); return !!p && p.status === 'authorized'; }
-  catch (e) { if (/: 4(00|01|03|04) /.test(String(e.message || e))) return false; throw e; } // não existe (mais): segue
+// Esta pessoa já tem uma assinatura aprovada no Mercado Pago que o banco ainda não sabe? (o aviso dele atrasou, ou a leitura falhou)
+// Olha a que o banco dá como 'pending' e os últimos pedidos anotados. Devolve o id dela ou null. Falha de rede: erro (quem chama não segue).
+export async function autorizadaEsquecida(env, email, sub) {
+  const ids = sub && sub.status === 'pending' && sub.preapproval_id ? [sub.preapproval_id] : [];
+  const peds = await db(env, `cartao_pedidos?email=eq.${encodeURIComponent(lower(email))}&status=in.(aprovado,checkout)&select=preapproval_id&order=created_at.desc&limit=5`).catch((e) => { if (semTabela(e)) return []; throw e; });
+  for (const p of peds || []) if (p.preapproval_id && !(sub && sub.status !== 'pending' && sub.preapproval_id === p.preapproval_id)) ids.push(p.preapproval_id);
+  for (const id of new Set(ids)) {
+    try { const p = await mp(env, `/preapproval/${encodeURIComponent(id)}`); if (p && p.status === 'authorized') return id; }
+    catch (e) { if (!/: 4(00|01|03|04) /.test(String(e.message || e))) throw e; } // não existe (mais): segue
+  }
+  return null;
 }
+// A busca por e-mail do Mercado Pago encontra a assinatura que acabou de nascer? (só no teste, para validar a proteção contra resposta perdida)
+export const buscaAcha = (env, email, ref) => mp(env, `/preapproval/search?payer_email=${encodeURIComponent(lower(email))}&limit=100`).then((r) => (((r && r.results) || []).some((p) => p.external_reference === ref) ? 'busca achou' : 'busca NÃO achou'), () => 'busca falhou');
+// Libera a vez sem deixar rastro (nada chegou a ser criado)
+export const soltaPedido = (env, ref) => db(env, `cartao_pedidos?ref=eq.${encodeURIComponent(ref)}`, { method: 'DELETE' });
