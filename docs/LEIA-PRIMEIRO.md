@@ -42,6 +42,8 @@ Quando dois documentos discordam, vale o de cima:
 | `docs/videos-instagram.md` | Regras e status dos vídeos em escala | **Vigente**: ler antes de qualquer vídeo |
 | `docs/identidade-textual.md` | Identidade textual dos roteiros: as seis características e a conferência | **Vigente** (30/12): ler antes de escrever qualquer roteiro |
 | `docs/audiovisual/` | Padrão de qualidade, método, checklist do crítico, briefing, modelo de imagem, **direção de áudio (Agente 09, `AUDIO_DIRECTION_GUIDELINES.md`)** | **Vigente**: ler `padrao-de-qualidade.md` antes de qualquer vídeo |
+| `docs/arvore-das-descobertas.md` | Pé de feijão (vídeos = famílias), prévia do link da bio e faixa do card | **Vigente** (01/01/2027), em teste fora do site |
+| `docs/roteiros/trailers/LEIA-ME.md` | Trailers autorais: regras, leitura de cada filme e pedidos de imagem | **Vigente** (01/01/2027): ler antes de qualquer trailer |
 | `tools/videos/assets/README.md` | Peças fixas dos vídeos | **Vigente** |
 | `docs/roteiros/` | Roteiros, briefings e pareceres por vídeo (vídeo 4, vídeo 6 Tokyo Sonata) | **Vigente** |
 | `docs/pedidos-pesquisa.md` | Pedido padrão PCF-IMPORT v1 (ChatGPT/Gemini/Grok) | **Vigente** |
