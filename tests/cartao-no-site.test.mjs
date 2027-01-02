@@ -40,7 +40,7 @@ const chama = async (mod, body, quem, env = base, ip = '1.1.1.1') => { const r =
 const cartao = { token: 'a'.repeat(32), device: 'armor.abc123/x+y=' }, todos = { ...base, CARTAO_MODO: 'todos' };
 const sub = (e) => (T.subscriptions || []).find((x) => x.email === e);
 
-ok(K.cartaoPublico({ ...base, MP_PUBLIC_KEY: '' }, { email: 'dono@site.test' }) === null || K.PUBLIC_KEY, 'sem chave pública, o recurso fica desligado');
+ok(K.cartaoPublico({ ...base, CARTAO_MODO: 'desligado' }, { email: 'dono@site.test' }) === null, 'desligado por variável: nem o dono vê');
 if (K.MODO === 'dono') ok(K.cartaoPublico(base, { email: 'x@y.com' }) === null && K.cartaoPublico(base, null) === null && K.cartaoPublico(base, { email: 'dono@site.test' }).pk === 'APP_USR-pub', 'no teste, só o dono recebe a chave e vê o formulário');
 let r = await chama(S, { plano: 'mensal', cartao }, 'x@y.com', { ...base, CARTAO_MODO: 'dono' }); ok(r.s === 403 && !MPLOG.length, 'quem não é o dono não consegue usar o cartão durante o teste');
 r = await chama(S, { plano: 'mensal', cartao }, 'dono@site.test', { ...base, CARTAO_MODO: 'dono' });
@@ -109,8 +109,23 @@ falhaPut = ''; r = await chama(C, { confirmo: true }, 'fund@ex.com'); ok(r.j.ok 
 pre.b1 = { id: 'b1', status: 'authorized' }; pre.b2 = { id: 'b2', status: 'authorized' }; T.subscriptions.push({ email: 'ana_luz@ex.com', preapproval_id: 'b1', status: 'authorized', until: '2027-06-01T00:00:00Z' }); T.events.push({ kind: 'checkout_migracao', detail: 'ana.luz@ex.com|b2|anual' });
 r = await chama(C, { confirmo: true }, 'ana_luz@ex.com'); ok(r.j.ok && pre.b1.status === 'cancelled' && pre.b2.status === 'authorized', 'cancelar nunca alcança a conta de e-mail parecido (ana_luz × ana.luz)');
 const SQL = fs.readFileSync(ROOT + 'supabase/etapa21.sql', 'utf8'); ok(/unique index[^;]+where status = 'aberto'/.test(SQL) && /enable row level security/.test(SQL) && /revoke all/.test(SQL), 'tabela dos pedidos: um aberto por e-mail, fechada ao público');
+// link de teste, do link ao acesso
+const CF = await import(F + '/api/config.js'), CL = await import(F + '/api/claim.js'), cod = 'ab'.repeat(12);
+const et = { ...base, CARTAO_MODO: 'dono', CARTAO_TESTE_HASH: await L.sha256Hex(cod) }, cfg = async (c, e = et) => (await (await CF.onRequestGet({ env: e, request: new Request('https://site.test/api/config' + (c ? '?teste=' + c : '')) })).json()).cartao;
+T.cartao_pedidos.forEach((x) => { x.created_at = '2026-12-01T00:00:00Z'; });
+ok((await cfg('')) === null && (await cfg('cd'.repeat(12))) === null, 'sem o link, ou com código errado, o visitante não vê o cartão');
+ok((await cfg(cod)).teste === true && (await cfg(cod)).pk, 'com o link, vê o cartão marcado como teste');
+ok((await cfg(cod, { ...et, CARTAO_MODO: 'desligado' })) === null && (await cfg(cod, { ...et, CARTAO_TESTE_HASH: 'off' })) === null, 'dá para desligar tudo, ou só o link, por variável');
+ok(!(await K.testeValido(et, cod, { ...K.TESTE, ate: '2026-01-01' })), 'o link vence');
+r = await chama(S, { plano: 'mensal', email: 'semlink@ex.com', cartao, teste: 'cd'.repeat(12) }, null, et, '6.6.6.6'); ok(r.s === 403, 'código errado não paga');
+r = await chama(S, { plano: 'anual', email: 'conv@ex.com', cartao, teste: cod }, null, et, '6.6.6.6'); ok(r.s === 403, 'o link não paga o Anual');
+r = await chama(S, { plano: 'mensal', email: 'conv@ex.com', cartao, teste: cod }, null, et, '6.6.6.6'); ok(r.j.situacao === 'aprovada' && r.j.claim && L.subActive(sub('conv@ex.com')), 'com o link, a convidada assina o Mensal e recebe o acesso');
+ok((await cfg(cod)) === null, 'depois de uma assinatura aprovada, o link deixa de valer');
+r = await chama(S, { plano: 'mensal', email: 'outra@ex.com', cartao, teste: cod }, null, et, '6.6.6.7'); ok(r.s === 403, 'e uma segunda pessoa não assina com ele');
+r = await chama(C, { confirmo: true }, 'conv@ex.com', et); ok(r.j.ok, 'a convidada cancela normalmente, mesmo com o link já usado');
 // tela
 const A = fs.readFileSync(ROOT + 'public/app.js', 'utf8'), H = fs.readFileSync(ROOT + 'public/index.html', 'utf8');
+ok(/body\.teste = TESTE/.test(A) && /'\?teste=' \+ TESTE/.test(A), 'a tela manda o código do link ao carregar e ao pagar');
 ok(/id="ckNum"><\/div>/.test(H) && !/<input[^>]+id="ck(Num|Val|Cvv)"/.test(H), 'número, validade e código são campos do Mercado Pago, não do site');
 ok(!/body\.(cpf|nome)/.test(A), 'CPF e nome do titular não são enviados ao nosso servidor');
 ok(/data-cancelar/.test(A) && /Meu Perfil/.test(fs.readFileSync(ROOT + 'public/termos.html', 'utf8')), 'botão de cancelar no Meu Perfil e nos Termos');

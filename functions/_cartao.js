@@ -6,12 +6,22 @@ import { db, mp, isAdmin, sha256Hex, lower } from './_lib.js';
 export const PUBLIC_KEY = 'APP_USR-2d43d467-941c-4990-9ab6-f3aa7809a542';
 // 'dono' = só o dono vê (teste com cartão real) · 'todos' = no ar para todo mundo.
 export const MODO = 'dono';
+// Link de teste (?teste=código): uma pessoa de confiança assina com o e-mail e o cartão dela, sem entrar na conta do dono.
+// Aqui fica só o hash do código. Vence sozinho. Para desligar antes, apague o hash.
+export const TESTE = { desde: '2027-01-01T22:00:00-03:00', hash: '69542b4f5ff9537fd32586b0353c7dc5fc74f2ff2ca20f4db00d9b47093395c9', ate: '2027-01-08T23:59:59-03:00' };
 
-const chave = (env) => String(env.MP_PUBLIC_KEY || PUBLIC_KEY).trim();
+const chave = (env) => (modo(env) === 'desligado' ? '' : String(env.MP_PUBLIC_KEY || PUBLIC_KEY).trim());
 const modo = (env) => String(env.CARTAO_MODO || MODO).trim();
 export const cartaoLiberado = (env, user) => !!chave(env) && (modo(env) === 'todos' || isAdmin(user, env));
+// Vale para UMA assinatura aprovada pelo link, só no plano Mensal. Desliga também pelo Cloudflare: CARTAO_MODO=desligado (tudo) ou CARTAO_TESTE_HASH=off.
+export async function testeValido(env, c, T = TESTE) {
+  const hash = String(env.CARTAO_TESTE_HASH || T.hash);
+  if (!/^[a-f0-9]{64}$/.test(hash) || !(Date.now() < Date.parse(T.ate)) || !/^[a-f0-9]{24}$/.test(String(c || '')) || (await sha256Hex(String(c))) !== hash) return false;
+  const usados = await db(env, `cartao_pedidos?status=eq.aprovado&created_at=gt.${encodeURIComponent(new Date(T.desde).toISOString())}&select=ref&limit=1`).catch(() => null);
+  return !!usados && !usados.length; // sem conseguir conferir, não libera
+}
 // O que o navegador precisa para mostrar o formulário (null = não mostra).
-export const cartaoPublico = (env, user) => (cartaoLiberado(env, user) ? { pk: chave(env) } : null);
+export const cartaoPublico = (env, user, teste = false) => (cartaoLiberado(env, user) || (teste && chave(env)) ? { pk: chave(env), ...(cartaoLiberado(env, user) ? {} : { teste: true }) } : null);
 
 const TOKEN = /^[A-Za-z0-9]{16,80}$/, DEVICE = /^[\w.+/=:|-]{8,1000}$/;
 // Confere o que veio do navegador. Devolve { token, device } ou null.

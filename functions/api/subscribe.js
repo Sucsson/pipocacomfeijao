@@ -1,5 +1,5 @@
 import { json, getUser, mp, db, upsertSub, getSub, syncPreapproval, notify, subActive, lower, randomToken, sha256Hex, planoValido, isAdminEmail, isFundador, NOME_PLANO, naContaAntiga, renovacaoAutorizada } from '../_lib.js';
-import { cartaoLiberado, lerCartao, foiRecusa, semResposta, podeTentar, abrePedido, fechaPedido, resolvePedido, pendenteAutorizada } from '../_cartao.js';
+import { cartaoPublico, testeValido, lerCartao, foiRecusa, semResposta, podeTentar, abrePedido, fechaPedido, resolvePedido, pendenteAutorizada } from '../_cartao.js';
 import { bindReferral } from '../_creditos.js';
 import { linkOrigin, serverEvent } from '../_analitica.js';
 import { cleanAttr, validSid } from '../_metricas.js';
@@ -48,7 +48,8 @@ const handle = async ({ request, env }) => {
   // Cartão digitado no site (01/01/2027): vem só o token de uso único do Mercado Pago. A assinatura já nasce autorizada, sem login lá.
   const cartao = body.cartao ? lerCartao(body.cartao) : null;
   if (body.cartao) {
-    if (!cartaoLiberado(env, user) || migra || plano.restrito) return json({ error: 'cartao_off', msg: 'O pagamento com o cartão aqui no site não está disponível agora. Use o Mercado Pago.' }, 403);
+    const lib = cartaoPublico(env, user, await testeValido(env, body.teste));
+    if (!lib || (lib.teste && plano.id !== 'mensal') || migra || plano.restrito) return json({ error: 'cartao_off', msg: 'O pagamento com o cartão aqui no site não está disponível agora. Use o Mercado Pago.' }, 403);
     if (!cartao) return json({ error: 'cartao', msg: 'Confira os dados do cartão.' }, 400);
     const v = await podeTentar(env, request, email).catch(() => 'site');
     if (v !== 'ok') return json({ error: 'limite', msg: v === 'pessoa' ? 'Muitas tentativas seguidas. Tente de novo daqui a uma hora ou pague pela sua conta do Mercado Pago.' : 'O pagamento com o cartão aqui no site está indisponível por alguns minutos. Você pode pagar pela sua conta do Mercado Pago.' }, 429);
