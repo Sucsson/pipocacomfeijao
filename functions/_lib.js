@@ -156,7 +156,7 @@ export async function canSeeCatalog(user, env) {
 // (404) são refeitas na conta antiga. Criar assinaturas e buscas usam a conta nova (ou conta: 'antiga' para forçar).
 // O MP responde 404, e às vezes 400/401/403, quando o recurso é de OUTRA conta: em todos esses casos tenta a antiga.
 const NAO_E_DESTA_CONTA = [400, 401, 403, 404];
-const MP_RECURSO = /^\/(preapproval|v1\/payments|authorized_payments)\/[^/?]+$/;
+const MP_RECURSO = /^\/(?!preapproval\/search$)(preapproval|v1\/payments|authorized_payments)\/[^/?]+$/;
 async function mpCall(token, path, method, body, headers) {
   const r = await fetch(`https://api.mercadopago.com${path}`, {
     method,
@@ -183,7 +183,7 @@ export async function naContaAntiga(env, id) { return (await contaDaAssinatura(e
 // Serve para o site não mostrar o botão de novo e não cancelar essa renovação se a pessoa abrir outro checkout.
 export async function renovacaoAutorizada(env, email) {
   const e = lower(email); if (!e) return null;
-  const evs = (await db(env, `events?kind=eq.checkout_migracao&detail=like.${encodeURIComponent(e + '|*')}&select=detail`).catch(() => [])) || [];
+  const evs = ((await db(env, `events?kind=eq.checkout_migracao&detail=like.${encodeURIComponent(e + '|*')}&select=detail`).catch(() => [])) || []).filter((ev) => String(ev.detail || '').split('|')[0] === e); // o like trata _ como qualquer letra: confere o e-mail exato
   for (const ev of evs) {
     const id = String(ev.detail || '').split('|')[1]; if (!id) continue;
     const p = await mp(env, `/preapproval/${encodeURIComponent(id)}`).catch(() => null);
@@ -394,7 +394,7 @@ export async function sendWelcome(env, email, opts = {}) {
 <tr><td align="center" style="padding:4px 28px 10px">
 <a href="${link}" style="display:inline-block;background:#f2b41f;background-image:linear-gradient(180deg,#ffd76a,#e0a526);color:#3b1a05;text-decoration:none;font-weight:bold;font-size:17px;padding:15px 30px;border-radius:999px">Entrar no acervo</a></td></tr>
 <tr><td style="padding:8px 28px 26px;font-size:13px;line-height:1.5;color:#6b4a46">${opts.verify ? 'O botão confirma que este e-mail é seu e protege a sua conta.' : 'O botão já entra na sua conta e vale por 1 hora.'} Depois, é só abrir <a href="${site}" style="color:#b3122e">${site.replace(/^https?:\/\//, '')}</a> e entrar com este e-mail (${email}).<br><br>
-Você pode cancelar quando quiser pelo Mercado Pago. Dúvidas? É só responder este e-mail.</td></tr>
+Você pode cancelar quando quiser em Meu Perfil, no site. Dúvidas? É só responder este e-mail.</td></tr>
 </table></td></tr></table></body></html>`;
   try {
     const r = await fetch('https://api.resend.com/emails', {
@@ -407,7 +407,7 @@ Você pode cancelar quando quiser pelo Mercado Pago. Dúvidas? É só responder 
         subject: 'Sua assinatura está ativa · Pipoca com Feijão',
         html,
         // Versão em texto simples: provedores de e-mail confiam mais em mensagens que trazem as duas versões.
-        text: `Bem-vindo ao acervo completo do Pipoca com Feijão!\n\nSua assinatura está ativa. A partir de agora você tem:\n- Indicações ilimitadas para sortear filmes\n- Mais de 500 filmes inusitados de mais de 40 países\n- Curiosidades de bastidores dos filmes\n- Busca personalizada e filtros exclusivos\n- Curador no chat, com créditos de presente para conversar\n- Comunidade com resenhas e HYPAR\n- Um acervo em constante descoberta\n\nEntrar no acervo: ${link}\n\nO link já entra na sua conta e vale por 1 hora. Depois, é só abrir ${site} e entrar com este e-mail (${email}).\n\nVocê pode cancelar quando quiser pelo Mercado Pago. Dúvidas? É só responder este e-mail.`,
+        text: `Bem-vindo ao acervo completo do Pipoca com Feijão!\n\nSua assinatura está ativa. A partir de agora você tem:\n- Indicações ilimitadas para sortear filmes\n- Mais de 500 filmes inusitados de mais de 40 países\n- Curiosidades de bastidores dos filmes\n- Busca personalizada e filtros exclusivos\n- Curador no chat, com créditos de presente para conversar\n- Comunidade com resenhas e HYPAR\n- Um acervo em constante descoberta\n\nEntrar no acervo: ${link}\n\nO link já entra na sua conta e vale por 1 hora. Depois, é só abrir ${site} e entrar com este e-mail (${email}).\n\nVocê pode cancelar quando quiser em Meu Perfil, no site. Dúvidas? É só responder este e-mail.`,
       }),
     });
     if (!r.ok) { const t = (await r.text()).slice(0, 200); console.log('resend', r.status, t); await mailError(env, 'HTTP ' + r.status + ': ' + t); }
@@ -443,13 +443,17 @@ ${lines.map((l) => `<p style="margin:0 0 6px">${esc(l)}</p>`).join('')}
 
 // ---------- assinatura (compartilhado entre o webhook e o /api/claim) ----------
 // Lê a assinatura no Mercado Pago e grava no banco. Devolve a assinatura do MP.
-export async function syncPreapproval(env, id) {
+// dica.email: de quem é a assinatura, quando quem chama já sabe (cartão no site).
+export async function syncPreapproval(env, id, dica = {}) {
   const p = await mp(env, `/preapproval/${id}`);
-  let email = lower(p.external_reference || '');
+  let email = lower(dica.email || p.external_reference || '');
   if (!email.includes('@')) { // referência pode ser o id do usuário: acha pelo id da assinatura, depois pelo id do usuário
     const rows = await db(env, `subscriptions?preapproval_id=eq.${encodeURIComponent(p.id)}&select=email`).catch(() => null);
     const byUser = !(rows && rows[0]) && p.external_reference ? await db(env, `subscriptions?user_id=eq.${encodeURIComponent(p.external_reference)}&select=email`).catch(() => null) : null;
-    email = rows && rows[0] ? rows[0].email : byUser && byUser[0] ? byUser[0].email : lower(p.payer_email || '');
+    // Cartão no site: a referência é a do pedido anotado antes da cobrança (vale mesmo que a resposta do Mercado Pago tenha se perdido).
+    const ped = !(rows && rows[0]) && /^[0-9a-f-]{36}$/.test(email) ? await db(env, `cartao_pedidos?ref=eq.${email}&select=email`).catch(() => null) : null;
+    email = rows && rows[0] ? rows[0].email : ped && ped[0] ? ped[0].email : byUser && byUser[0] ? byUser[0].email : lower(p.payer_email || '');
+    if (ped && ped[0] && p.status === 'authorized') await db(env, `cartao_pedidos?ref=eq.${lower(p.external_reference)}`, { method: 'PATCH', body: { status: 'aprovado', preapproval_id: p.id } }).catch(() => {});
   }
   if (!email) return p;
   const prev = await getSub(env, email);

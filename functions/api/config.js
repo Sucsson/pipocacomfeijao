@@ -1,3 +1,4 @@
+import { cartaoPublico } from '../_cartao.js';
 import { json } from '../_lib.js';
 import { REWARDS } from '../_creditos.js';
 import { CONVERSA } from '../_comunidade.js';
@@ -22,6 +23,7 @@ async function googleOn(env) {
 export const onRequestGet = async ({ env }) => json({
   supabaseUrl: env.SUPABASE_URL,
   supabaseAnonKey: env.SUPABASE_ANON_KEY,
+  cartao: cartaoPublico(env, null), // cartão no site: só aparece aqui quando estiver liberado para todos
   chat: !!env.ANTHROPIC_API_KEY,
   google: await googleOn(env),
   ab: configPublica(), // teste A/B ligado (functions/_ab.js) ou null
