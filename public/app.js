@@ -2074,7 +2074,7 @@ async function ckCampos() {
   ckLimpa(); const vez = CKN;
   await sdkMP(); if (vez !== CKN || $('ckPay').hidden) return;
   CKMP = CKMP || new window.MercadoPago(cartaoOn().pk, { locale: 'pt-BR' });
-  const style = { color: getComputedStyle($('ckNome')).color, placeholderColor: getComputedStyle($('ckNota')).color, fontSize: '16px', fontFamily: 'Inter, Arial, sans-serif', height: '45px' };
+  const style = { color: getComputedStyle($('ckNome')).color, placeholderColor: '#6b6157', fontSize: '16px', fontFamily: 'Inter, Arial, sans-serif', height: '45px' };
   CKBAD = { cardNumber: 1, expirationDate: 1, securityCode: 1 };
   [['cardNumber', 'ckNum', '0000 0000 0000 0000', 'Número do cartão'], ['expirationDate', 'ckVal', 'MM/AA', 'Validade'], ['securityCode', 'ckCvv', '123', 'Código de segurança']].forEach(([tipo, id, placeholder, srLabel]) => {
     const f = CKMP.fields.create(tipo, { placeholder, style, srLabel, ariaRequired: true, ...(tipo === 'expirationDate' ? { mode: 'short' } : {}) }).mount(id);

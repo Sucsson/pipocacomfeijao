@@ -898,3 +898,5 @@ Um trailer exclusivo de até 30 segundos para cada filme do acervo que aparece n
 **Vídeo novo do Instagram:** o filme indicado, que já entra no acervo sozinho, ganha também a leitura, a direção e o pedido de imagens do trailer, com estas regras.
 
 **Etapas:** (1) imagens no ChatGPT, filme a filme, começando pelos indicados nos vídeos mais recentes; (2) movimento em até 3 imagens por trailer; (3) montagem e trilha; (4) Agentes 09 e 10; (5) publicar no site junto com a árvore.
+
+- 01/01/2027 (André): **campos do pagamento claros nos dois modos**: o campo do cartão do Mercado Pago tem fundo branco fixo e destoava no modo escuro. app.js?v=20270101w.
