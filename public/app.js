@@ -27,6 +27,8 @@ const LS = {
 let D = [];                 // acervo (só chega para assinantes)
 let ME = { loggedIn: false, active: false, admin: false };
 let SESSION = null;
+// Link de teste do cartão no site (?teste=código): vale só nesta aba.
+const TESTE = (() => { try { const c = new URLSearchParams(location.search).get('teste') || sessionStorage.getItem('pcf:teste') || ''; if (!/^[a-f0-9]{24}$/.test(c)) return ''; sessionStorage.setItem('pcf:teste', c); return c; } catch (e) { return ''; } })();
 let CARTAO = null; // { pk } quando o cartão no site está liberado para todos
 let RWD = { gift: 0, anual: 5, mensal: 3, review: 0, firstReview: 2, firstLines: 7, discussion: 5, discussionPeople: 3, referral: 10 }; // recompensas públicas (vêm de /api/config)
 let MK = LS.get('filmes-marcas', {}) || {};        // avaliações {titulo: 'bom'|'ruim'}
@@ -140,7 +142,7 @@ function abAplicar(t) {
   track('ab', 0, t.id + ':' + v);
 }
 async function initSupabase() {
-  const [cfg, createClient] = await Promise.all([fetch('/api/config').then((r) => r.json()), SB_LIB()]);
+  const [cfg, createClient] = await Promise.all([fetch('/api/config' + (TESTE ? '?teste=' + TESTE : '')).then((r) => r.json()), SB_LIB()]);
   CH.on = cfg.chat !== false; $('chatFab').hidden = !CH.on; if (cfg.rewards) RWD = cfg.rewards;
   try { abAplicar(cfg.ab); } catch (e) {}
   GCID = cfg.googleClientId || ''; CARTAO = cfg.cartao || null;
@@ -2087,6 +2089,7 @@ function ckAbre() {
   $('ckPlano').textContent = 'Acervo Completo · ' + (anual ? 'Anual' : 'Mensal'); $('ckNota').textContent = anual ? 'à vista, renova a cada 12 meses' : 'renova todo mês'; $('ckValor').textContent = v;
   $('ckGoT').textContent = 'Pagar ' + v; $('ckGoS').textContent = 'Libera seu acesso na hora';
   $('ckWho').append($('subWho')); $('subWho').hidden = !!SESSION;
+  const tst = !!(CARTAO && CARTAO.teste && !(ME && ME.cartao)); $('ckTeste').hidden = !tst; $('ckGo').disabled = tst && anual; if (tst && anual) $('ckMsg').textContent = 'Este link de teste vale só para o Mensal. Toque em "Trocar plano".';
   $('ckPay').hidden = false; dApoio.classList.add('pg'); dApoio.scrollTop = 0;
   ckCampos().catch(ckSemCampos);
 }
@@ -2109,6 +2112,7 @@ async function ckPagar(e) {
   let tk = null, rede = !navigator.onLine;
   try { tk = await CKMP.fields.createCardToken({ cardholderName: nome, identificationType: 'CPF', identificationNumber: cpf }); } catch (x) { rede = rede || !navigator.onLine || /network|fetch/i.test(String((x && x.message) || x)); }
   if (!tk || !tk.id) { trava(false); return falta(rede ? 'A internet caiu antes do envio, e nada foi cobrado. Confira a conexão e tente de novo.' : 'O Mercado Pago não aceitou os dados do cartão. Confira o número, a validade e o código.'); }
+  if (TESTE) body.teste = TESTE;
   body.plano = planoEscolhido(); body.cartao = { token: tk.id, device: window.MP_DEVICE_SESSION_ID || '' };
   { const rf = LS.get('fdc:ref', null); if (rf && rf.c) body.ref = rf.c; }
   body.sid = MSID; body.src = MSRC; body.a = MATTR;
@@ -2176,6 +2180,7 @@ function openApoio(paywall, mig) { track('assinar'); $('subMsg').textContent = '
       const pg = document.querySelector('#dApoio .pl-anual .plg'), ab = $('anualBon'); pg.textContent = `🎁 +${n} créditos`; pg.hidden = ab.hidden = !(ate || pode);
       ab.innerHTML = ate ? `🎁 Assine o Anual até <b>${ateTxt(ate)}</b> e ganhe <b>+${n} créditos</b> para usar no chat` : `🎁 No Anual, <b>+${n} créditos</b> para usar no chat, assinando em até ${ANUAL_H} h depois de resgatar seu ingresso grátis`; } }
   { const an = document.querySelector('#dApoio input[name="plano"][value="anual"]'); if (an) { an.checked = true; mostraPlano(); } } // abre sempre com o Anual marcado
+  if (!MIG && CARTAO && CARTAO.teste) { document.querySelector('#dApoio input[name="plano"][value="mensal"]').checked = true; mostraPlano(); } // link de teste: só o Mensal
   { const me = $('subMpEmail'); if (!me.value && SESSION && SESSION.user && SESSION.user.email) me.value = SESSION.user.email; me.placeholder = SESSION ? 'E-mail da sua conta do Mercado Pago' : 'E-mail da sua conta do Mercado Pago';
     // O campo do e-mail do Mercado Pago fica recolhido: só aparece para quem toca em "usa outro e-mail?" (ou já tinha trocado antes).
     const mine = SESSION && SESSION.user ? String(SESSION.user.email || '').toLowerCase() : '';
