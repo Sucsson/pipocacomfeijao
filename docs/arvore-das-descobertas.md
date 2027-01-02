@@ -40,6 +40,7 @@ Em teste desde 01/01/2027. **Não está no site.**
 ### Prévia da bio (em teste)
 - **Nova porta de entrada (André, 02/01/2027):** o link da bio tem de dar a entender o que a pessoa vai encontrar, ser cativante e instigante, sem excesso de informação, e trazer os benefícios da assinatura que estão no site.
 - Como ficou no teste (proposta do Claude, uma página só, quatro passos):
+     Topo igual em tudo (André, 02/01/2027): película, **faixa verde da folha** (#3f5524 → #24331a) com fio dourado, curador, marca e "Entrar". O vermelho do site antigo não entra no topo. Curador ao pé da árvore. Quem chega pelo link de um vídeo (`?v=6`) vê o fruto dele aceso com "Você veio daqui" por 3 s e entra nele.
   1. O Meu Pé de Feijão completo, com "Puxe uma folha" e, menor, "Já quero assinar" (ingresso vermelho com picote).
      No topo do pé, um fruto em formação com o broto crescendo (animação em ciclo): "O próximo vídeo está brotando" e "Para quem assina, a árvore não para de crescer" (pedido do André, 02/01/2027).
   2. "Uma história puxa um filme": vídeo → frase → card, com um exemplo só, o Tokyo Sonata (o botão "Puxar outra folha" saiu a pedido do André, 02/01/2027).
