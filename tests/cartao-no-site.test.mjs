@@ -47,7 +47,7 @@ let r = await chama(S, { plano: 'mensal', cartao }, 'x@y.com', { ...base, CARTAO
 r = await chama(S, { plano: 'mensal', cartao }, 'dono@site.test', { ...base, CARTAO_MODO: 'dono' });
 const env1 = MPLOG.find((x) => x.m === 'POST');
 ok(r.j.situacao === 'aprovada' && env1.b.status === 'authorized' && env1.b.card_token_id === cartao.token && env1.b.auto_recurring.transaction_amount === 14.9, 'cartão aprovado: assinatura autorizada, com o valor definido no servidor');
-ok(env1.h['X-meli-session-id'] === cartao.device, 'a identificação do aparelho vai para o antifraude');
+ok(env1.h['X-meli-session-id'] === cartao.device && env1.h['X-Device-Session-Id'] === cartao.device, 'a identificação do aparelho vai para o antifraude');
 ok(sub('dono@site.test').status === 'authorized' && new Date(sub('dono@site.test').until) > new Date(), 'acesso liberado na hora');
 r = await chama(S, { plano: 'anual', email: 'nova@ex.com', mp_email: 'outro@ex.com', cartao }, null, todos);
 ok(r.j.situacao === 'aprovada' && r.j.claim && sub('nova@ex.com').status === 'authorized', 'visitante sem login assina e recebe o código de entrada (mesmo sem o Mercado Pago devolver o e-mail)');

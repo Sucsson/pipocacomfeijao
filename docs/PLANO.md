@@ -904,3 +904,5 @@ Um trailer exclusivo de até 30 segundos para cada filme do acervo que aparece n
 - 02/01/2027: o link de teste do cartão passa a valer no aparelho por 24 h (antes, só na aba): no 1º teste a pessoa entrou pelo link do e-mail, que abriu outra aba, e pagou pelo Mercado Pago. app.js?v=20270102a.
 
 - 02/01/2027: **chave pública do cartão corrigida** para a da conta do CNPJ (login financeiro@pipocacomfeijao.com.br, aplicação "Pipoca com Feijao CNPJ"). A anterior era da conta antiga (CPF, login contato@) e tem de ser sempre da mesma conta do MP_ACCESS_TOKEN.
+
+- 02/01/2027: o cartão no site passa a enviar também `X-Device-Session-Id`, indicado pelo atendimento do Mercado Pago (caso 507331150). O resto da lista já ia: payer_email, card_token_id, external_reference, reason e X-Meli-Session-Id.
