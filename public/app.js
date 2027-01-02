@@ -3386,7 +3386,7 @@ async function avRota() {
   if (!FULL()) { try { sessionStorage.setItem('pcf:arv', location.hash); } catch (e) {} history.replaceState(null, '', location.pathname + location.search); if (SESSION) openApoio(); else $('entrar').click(); return; }
   for (let i = 0; i < 60 && !D.length; i++) await new Promise((r) => setTimeout(r, 150)); // o acervo vem junto com a conta
   if (!D.length) { history.replaceState(null, '', location.pathname + location.search); return; }
-  if (!ARV) ARV = import('/arvore.js?v=20270102e').then((m) => m.criaArvore({
+  if (!ARV) ARV = import('/arvore.js?v=20270102f').then((m) => m.criaArvore({
     api, esc, track, rate, salva: (t) => { toggleSave(t); render(); }, filme: (t) => D.find((d) => d[0] === t), card: (d) => item(d, true), cor: (d) => PREM[premOf(d)[0] || 'E'][0],
     citado: (n) => CITADOS.find((c) => c[0] === n), visto: (t) => !!MK[t] || SV.has(t) || descMap().has(t), descobre: (t) => { descAdd(t, 'arvore'); stats(); },
     sai: () => { history.pushState(null, '', location.pathname + location.search); avRota(); } }));

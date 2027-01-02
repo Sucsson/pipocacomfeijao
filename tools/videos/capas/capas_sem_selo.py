@@ -1,4 +1,4 @@
-# HISTÓRICO: a capa 1 depois passou a usar truman/arte/estudio.png (ver docs/videos-instagram.md).
+# HISTÓRICO: a capa 1 passou a usar truman/arte/estudio.png e, em 02/01/2027, o domo (truman/arte/v59_globo.png) (ver docs/videos-instagram.md).
 # Refaz as capas 1-6 sem selo a partir das publicadas em 21/12 (em D/antes); na 6, desenho 20% maior e sem o boneco malformado.
 import sys, cv2, numpy as np
 sys.path.insert(0,'/home/claude/pipocacomfeijao/tools/videos/capas')
